@@ -2,7 +2,7 @@
 
 StudyGOAT is a browser study app with lessons, quizzes, flashcards, games, mistake review, and saved progress. It includes CS 315, CPSC 222, and CISE 320, certification study, and selected driving topics for all 50 states and DC. Built-in lessons and practice work without an AI key.
 
-[Open StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html), follow the [illustrated download and study guide](docs/Download%20and%20Study%20Guide.md), or [check coverage by course](docs/wiki/Coverage-Checklist.md).
+[Open StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html), follow the [illustrated download and study guide](docs/Download%20and%20Study%20Guide.md), or [check coverage by course](docs/wiki/Coverage-Checklist.md). The hosted app receives published updates when reopened or refreshed. Downloaded local copies require a new download to update.
 
 ## Screenshots
 

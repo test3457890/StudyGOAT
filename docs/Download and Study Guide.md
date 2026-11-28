@@ -1,10 +1,11 @@
 # Download and use StudyGOAT
 
-StudyGOAT works in a browser. You can [open the hosted app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) without installing anything, or download a copy to keep on your computer. Built-in lessons, cards and games do not need an AI key.
+StudyGOAT works in a browser. You can [open the hosted app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) without installing anything, or download a copy to keep on your computer. Built-in lessons, cards and games do not need an AI key. The hosted app receives updates when they are published to GitHub Pages; a downloaded copy stays at the version you saved.
 
 ## Option A: Open the hosted app (easiest way to keep progress)
 
 1. Open [StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) in a normal Firefox, Chrome, or Edge window. Bookmark that exact address. Avoid private or incognito browsing if you want results to stay saved.
+     In Edge, you can also install that page as a site app from the browser menu for a separate StudyGOAT window and shortcut. Use the hosted address for the shortcut so later published updates appear when you reopen or refresh the app.
 2. Choose a course from the library. The example below uses the built-in course library.
 
    [![Course library in StudyGOAT](screenshots/guide-course-library.png)](screenshots/guide-course-library.png)
@@ -35,6 +36,10 @@ StudyGOAT works in a browser. You can [open the hosted app](https://test3457890.
 2. Keep **StudyGOAT.html** and the **courses** folder together. Open **StudyGOAT.html** in a modern browser. Opening only a copied HTML file without its `courses` folder leaves out the add-on course programs and games.
 3. For predictable saved progress in a downloaded copy, serve the extracted folder from the same local address every time. If Python is already installed, open Command Prompt in that folder and run `py -m http.server 8765`. Visit [http://localhost:8765/StudyGOAT.html](http://localhost:8765/StudyGOAT.html). Keep the Command Prompt window open while studying. Reuse the same port and browser on later days.
 4. If you prefer to double-click **StudyGOAT.html**, the core app still opens, but browsers can handle saved data for `file:` pages differently. Export a backup from **Settings** after a session. Do not assume a copied or renamed file will automatically find progress from the old path.
+
+## One-click updates for a Windows Git checkout
+
+If you keep a downloaded copy and have Git installed, clone the complete repository once to a permanent folder. Double-click `scripts/update-studygoat.cmd` whenever you want to check for an update. The script accepts updates only from the official StudyGOAT GitHub repository, checks that the update is a fast-forward, and asks before installing it. It keeps the same app file path so browser progress remains associated with the same local copy. If you downloaded a ZIP, use the hosted app for automatic updates or download a new ZIP; the ZIP has no Git history for this updater.
 
 ## Moving or restoring progress
 
