@@ -123,6 +123,7 @@ section.cs{border-top:1px solid var(--line);padding:10px 0}section.cs h3{margin:
 @media print{body{background:#fff;color:#000}header,nav,.footer,.noprint,.prepbar{display:none}.card{border:0;box-shadow:none;background:#fff}.hint{color:#444}}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
 #view>.card+.menu,#view>.menu+.card,#view>.card+.card{margin-top:18px}
+.builder-groups{display:grid;gap:10px;margin-top:12px}.builder-group{border:1px solid var(--line);border-radius:12px;padding:12px}.builder-group summary{cursor:pointer;font-weight:800}.builder-group .row{margin-top:12px}
 .card.course{cursor:pointer;transition:transform .12s}.card.course:hover{transform:translateY(-3px)}.card.course.add{cursor:default;border:2px dashed var(--line);background:transparent;box-shadow:none}.card.course.add:hover{transform:none}
 .cicon{font-size:46px}.ccode{font-weight:800;color:var(--gold);letter-spacing:.06em;margin-top:6px}.card.course h2{margin:4px 0 6px}
 table.ht.mat td{min-width:38px}table.ht.tt td{min-width:40px;height:34px}table.ht.tt tr.hlr td{outline:2px solid var(--gold)}table.ht.ham td{min-width:46px}
@@ -1932,7 +1933,7 @@ const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/
 let AI=null,AIready=false,AIimg=null;
 const AI_ERR={not_granted:'AI is turned off for this page. Allow it when Claude asks, or reload and try again.',sampling_disabled:'Claude is not available on this account.',rate_limited:'You hit a usage limit. Wait a bit, then try again.',session_expired:'Please sign in to Claude again.',prompt_too_large:'That was too much text at once. Try fewer files.',invalid_json:'The AI answer came back in the wrong format. Click try again.',refused:'Claude declined that request. Try rewording it.',image_rejected:'One of the images could not be read. Try a clearer photo.',images_unavailable:'Images are not available here. Paste the text instead.',cancelled:'Stopped.',no_ai:'AI is not connected. See ⚙️ Settings → AI.'};
 const aiErr=e=>AI_ERR[e&&e.code]||'Something went wrong talking to the AI. Try again in a moment.';
-const noAI=()=>`<div class="card warn"><b>AI is not connected.</b> Open StudyGOAT inside Claude to use Claude, or open your downloaded copy and add your Gemini key in <a href="#" onclick="event.preventDefault();settings()">⚙️ Settings → AI</a>. Everything else still works.</div>`;
+const noAI=()=>`<div class="card warn"><b>AI tools are not connected.</b> Choose a supported provider in <a href="#" onclick="event.preventDefault();settings()">⚙️ Settings → AI</a> to use uploads and tutoring. Built-in study tools still work.</div>`;
 async function aiJSON(prompt,opts){if(!AI)throw{code:'no_ai'};const v=await AI.json(prompt,Object.assign({cache:false},opts||{}));return deDash(v)}
 
 /* ---------- cloud save (your Claude account) + local backup ---------- */
@@ -2284,6 +2285,9 @@ function trQuiz(id){const r=S.reviews.find(x=>x.id===id);const qs=shuffle(r.item
 /* ---------- Upload & build: 15 files per batch, up to 12 batches ---------- */
 const MAXF=15,MAXB=12;let BLD={cid:null,files:[],busy:false,ctl:null,log:[]};
 const batchesOf=cid=>Object.keys(CUSTOM.batches).filter(k=>CUSTOM.batches[k].course===cid).map(k=>CUSTOM.batches[k]).sort((a,b)=>a.n-b.n);
+function builderCourseGroups(){const tracks=new Map((window.STUDYGOAT_CATALOG?.tracks||[]).map(t=>[t.id,t])),ids=Object.keys(COURSES),driving=id=>{const t=tracks.get(id);return !!(t&&(t.jurisdiction||id==='drivingfoundations'))};
+ const groups=[['Classes',ids.filter(id=>!tracks.has(id))],['Certifications',ids.filter(id=>tracks.has(id)&&!driving(id))],['Driving prep',ids.filter(driving)]];
+ return `<div class="builder-groups">${groups.filter(([,list])=>list.length).map(([label,list],i)=>`<details class="builder-group" ${i===0?'open':''}><summary>${label} (${list.length})</summary><div class="row">${list.map(id=>`<button onclick="builder('${id}')">${COURSES[id].icon} ${esc(COURSES[id].code)}</button>`).join('')}</div></details>`).join('')}</div>`}
 function builder(target){screen='builder';LS=null;quiz=null;cur=null;activePrep=null;if(target&&COURSES[target]){CC=target;BLD.cid=target}else if(target===undefined)BLD.cid=null;drawNav();
  const cid=BLD.cid,C=cid&&COURSES[cid],bs=cid?batchesOf(cid):[];const n=bs.length;const unbuilt=bs.filter(b=>!b.built).length;
  view.innerHTML=(AI?'':noAI())+`<div class="card"><h2>📤 ${cid?'Add class documents: '+esc(C.code):'Build a new class from your documents'}</h2>
@@ -2292,7 +2296,7 @@ function builder(target){screen='builder';LS=null;quiz=null;cur=null;activePrep=
  ${cid?'':`<div class="card"><h3 style="margin-top:0">1. About the class</h3><div class="formrow"><label>Course code<input id="bCode" placeholder="MA 345"></label><label style="flex:2">Course name<input id="bName" placeholder="Differential Equations"></label><label>Course description<input id="bProf" placeholder="Your class"></label></div>
  <div class="formrow"><label>Type of class<select id="bKind"><option value="math">Math class (math tutor)</option><option value="code">Coding class (coding teacher)</option><option value="other">Other class</option></select></label><label>Language used in class<select id="bLang"><option value="">None</option><option>Python</option><option>C</option><option>C++</option><option>Java</option><option>MATLAB</option></select></label></div>
  <div class="row"><button class="primary" onclick="bCreate()">Create class and start uploading →</button><span id="bErr" class="bad"></span></div>
- <p class="hint">Want to add docs to a class you already have? ${Object.keys(COURSES).map(c=>`<button onclick="builder('${c}')">${COURSES[c].icon} ${esc(COURSES[c].code)}</button>`).join(' ')}</p></div>`}
+ <p class="hint">Add documents to an existing study area:</p>${builderCourseGroups()}</div>`}
  ${cid?`<div class="card"><h3 style="margin-top:0">Batches read: ${n} of ${MAXB}</h3>${n?`<div class="blist">${bs.map(b=>`<div class="brow"><b>Batch ${b.n}</b> <span class="hint">${b.files.length} files · ${(b.digest&&b.digest.topics||[]).length} topics found · ${b.built?'✅ built':'⏳ not built yet'}</span><details><summary class="hint">What the AI read</summary><ul>${b.files.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${(b.digest&&b.digest.topics||[]).length?`<p><b>Topics:</b> ${b.digest.topics.map(t=>esc(t.title)).join(', ')}</p>`:''}</details></div>`).join('')}</div>`:'<p class="hint">No batches yet.</p>'}
  ${n<MAXB?`<h3>${n?'Add batch '+(n+1):'Upload batch 1'}</h3><div class="drop" id="bDrop"><label class="filebtn">📁 Choose up to ${MAXF} files<input type="file" id="bFiles" multiple accept=".pptx,.pdf,.docx,.txt,.md,.csv,.c,.h,.py,.java,.png,.jpg,.jpeg,.webp" onchange="bPick(this.files)"></label><span class="hint">or drop files here</span></div><div id="bPicked"></div>
  <div class="row"><button class="primary" id="bReadBtn" onclick="bRead()" ${AI?'':'disabled'}>📖 Read this batch</button></div>`:'<p><b>You reached the 12 batch limit for this class.</b></p>'}

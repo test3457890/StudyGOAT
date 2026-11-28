@@ -4,6 +4,8 @@ StudyGOAT is a browser study app with lessons, quizzes, flashcards, games, mista
 
 [Open StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html), follow the [illustrated download and study guide](docs/Download%20and%20Study%20Guide.md), or [check coverage by course](docs/wiki/Coverage-Checklist.md). The hosted app receives published updates when reopened or refreshed. Downloaded local copies require a new download to update.
 
+Choose **Take a tour** from the main menu for a guided walkthrough that highlights controls and waits for you to use them. Course navigation is grouped by task, and existing study areas in Upload & build are grouped into classes, certifications and driving prep. **Feedback** saves a local copy and opens an email draft addressed to `techtipsalwaysoutside@protonmail.com`; you must press Send in your mail app. The static site cannot deliver email in the background.
+
 ## Screenshots
 
 Captured from the app with a fresh browser profile and built-in study material. The phone image uses a narrow browser viewport. [View all 26 screenshots](docs/screenshots/README.md).

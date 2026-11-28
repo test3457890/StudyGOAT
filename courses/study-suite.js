@@ -48,14 +48,21 @@ function installStudySuite() {
   }
   function feedback(){
     prepare('feedback');const c=card();one('h2',c,'💬 Make StudyGOAT better');
-    one('p',c,'Save a feature idea, confusing question, accessibility problem, or bug. Your notes stay in this browser until you choose to download a feedback file and share it.');
+    one('p',c,'Send a feature idea, confusing question, accessibility problem, or bug. Email opens a draft in your mail app; you choose when to send it. A copy stays in this browser.');
     const type=one('select',c);type.setAttribute('aria-label','Feedback type');
     ['Feature idea','Question or explanation','Bug','Accessibility','Other'].forEach(x=>{const o=one('option',type,x);o.value=x;});
     const title=one('input',c);title.setAttribute('aria-label','Feedback title');title.placeholder='Short description';title.style.cssText='display:block;width:100%;margin:10px 0';
     const detail=one('textarea',c);detail.setAttribute('aria-label','Feedback details');detail.placeholder='What happened? What would help?';detail.style.cssText='display:block;width:100%;min-height:100px';
     const status=one('p',c);status.setAttribute('role','status');
-    button(c,'Save feedback',()=>{if(!title.value.trim()||!detail.value.trim()){status.textContent='Add a title and details first.';return;}
-      S.studyFeedback=S.studyFeedback||[];S.studyFeedback.push({type:type.value,title:title.value.trim().slice(0,120),detail:detail.value.trim().slice(0,1500),course:CC,at:new Date().toISOString()});S.studyFeedback=S.studyFeedback.slice(-100);save();feedback();
+    const record=()=>{if(!title.value.trim()||!detail.value.trim()){status.textContent='Add a title and details first.';return null;}
+      const item={type:type.value,title:title.value.trim().slice(0,120),detail:detail.value.trim().slice(0,1500),course:CC,at:new Date().toISOString()};
+      S.studyFeedback=S.studyFeedback||[];S.studyFeedback.push(item);S.studyFeedback=S.studyFeedback.slice(-100);save();return item;};
+    button(c,'Save feedback here',()=>{if(record())feedback();});
+    button(c,'Email feedback',()=>{const item=record();if(!item)return;
+      const message=`${item.type}: ${item.title}\n\n${item.detail}\n\nCourse: ${COURSES[item.course]?.code||item.course}\nDate: ${item.at}`;
+      const fallback=one('textarea',c);fallback.readOnly=true;fallback.value=message;fallback.setAttribute('aria-label','Feedback email text');fallback.style.cssText='display:block;width:100%;min-height:130px';
+      status.textContent='Your mail app should open a draft addressed to techtipsalwaysoutside@protonmail.com. Press Send there. If no app opens, copy the message below into an email.';
+      window.location.href=feedbackMailto(item);
     });
     const records=S.studyFeedback||[];
     one('h3',c,'Saved feedback ('+records.length+')');
@@ -72,6 +79,7 @@ function installStudySuite() {
     publicLink.target='_blank';publicLink.rel='noopener noreferrer';
     one('p',c,'GitHub issues are public. Review what you share; remove names, grades, private notes and class material you do not have permission to publish. StudyGOAT does not submit feedback automatically.').className='hint';
   }
+  function feedbackMailto(item){const subject=`StudyGOAT ${item.type}: ${item.title}`;const body=`${item.detail}\n\nCourse: ${COURSES[item.course]?.code||item.course}\nDate: ${item.at}`;return 'mailto:techtipsalwaysoutside@protonmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
   const baseFinish=finish;
   finish=function(ok,pick){
     baseFinish.apply(this,arguments);
@@ -200,6 +208,6 @@ function installStudySuite() {
        const tile=one('div',box);tile.className='card game';const b=button(tile,title,action);b.style.cssText='width:100%;text-align:left';one('p',tile,desc);
      });
   };
-  window.studySuite={dashboard,feedback,startTraversal,startSorting,startPlaylist,stopAudio};
+  window.studySuite={dashboard,feedback,feedbackMailto,startTraversal,startSorting,startPlaylist,stopAudio};
 }
 installStudySuite();

@@ -43,8 +43,15 @@ if errorlevel 1 (
   goto fail
 )
 
+powershell -NoProfile -Command "$ErrorActionPreference='Stop'; try { if (Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'msedge.exe','chrome.exe','firefox.exe' -and $_.CommandLine -like '*StudyGOAT.html*' }) { exit 2 }; exit 0 } catch { exit 3 }"
+if errorlevel 1 (
+  echo Close StudyGOAT and finish your current study session before installing the update.
+  goto fail
+)
+
 echo An update is available.
-choice /C YN /M "Install the StudyGOAT update"
+echo Your saved progress stays in this browser profile. A backup is available in Settings.
+choice /C YN /M "Have you finished your session and closed StudyGOAT? Install update"
 if errorlevel 2 (
   echo Update skipped.
   goto done
