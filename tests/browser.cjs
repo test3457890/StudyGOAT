@@ -2,7 +2,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('file://'+path.resolve('StudyGOAT.html'));await page.waitForFunction(()=>typeof installStudyPrograms==='function');
 const tracks=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.map(t=>t.id));
 assert.equal(await page.locator('#courseCategories button').count(),3);
+assert.match(await page.locator('.footer').innerText(),/Progress saves in this browser between sessions/);
+assert(await page.evaluate(()=>{const a=document.querySelector('#view>.card').getBoundingClientRect(),b=document.querySelector('#courseCategories').getBoundingClientRect();return b.top-a.bottom>=16}),'Category cards have space below the intro');
 await page.locator('#courseCategories button').filter({hasText:'Classes'}).click();assert.equal(await page.locator('.course').count(),3);
+assert(await page.evaluate(()=>{const a=document.querySelector('#view>.card').getBoundingClientRect(),b=document.querySelector('#categoryCourses').getBoundingClientRect(),c=document.querySelector('#view>.card:last-child').getBoundingClientRect();return b.top-a.bottom>=16&&c.top-b.bottom>=16}),'Course list and class tools have section spacing');
+assert(await page.evaluate(()=>{const [a,b]=[...document.querySelectorAll('#view>.card:last-child .row button')].map(x=>x.getBoundingClientRect());return b.left-a.right>=8}),'Class tool buttons have space between them');
 await page.locator('#courseSearch').fill('CPSC 222');assert.equal(await page.locator('.course').count(),1);
 await page.locator('#courseSearch').fill('missing course');assert.equal(await page.locator('.course').count(),0);assert.match(await page.locator('#courseSearchStatus').innerText(),/No courses/);
 await page.locator('#courseSearch').fill('');assert.equal(await page.locator('.course').count(),3);
@@ -10,9 +14,10 @@ assert(!/Heather Marriott|Rizi Aznita/.test(await page.locator('body').innerText
 await page.evaluate(()=>openCourseCategory('certifications'));assert.equal(await page.locator('.course').count(),5);
 await page.locator('#courseSearch').fill('FAA');assert.equal(await page.locator('.course').count(),1);
 await page.locator('.course').click();assert.equal(await page.evaluate(()=>CC),'faa107');
+await page.getByRole('button',{name:'Go to main menu'}).click();assert.equal(await page.locator('#courseCategories button').count(),3);
 // The state directory must not inherit a university course's title or course-only tools.
 await page.evaluate(()=>{enterCourse('cpsc222');drivingDirectory();});
-assert.equal((await page.locator('#ttl').innerText()).trim(),'🐐 StudyGOAT');
+assert.equal((await page.locator('#ttl').innerText()).replace(/\s+/g,' ').trim(),'🐐 StudyGOAT');
 assert.match(await page.locator('#sub').innerText(),/Driving Tests/);
 assert.equal(await page.locator('#nav button').filter({hasText:'Topics'}).count(),0);
 assert.equal(await page.evaluate(()=>CC),'cpsc222','Directory preserves selected course and progress');
@@ -270,7 +275,7 @@ const fs=require('node:fs'),os=require('node:os');
 const exportDir=fs.mkdtempSync(path.join(os.tmpdir(),'studygoat-export-'));
 const exportPath=path.join(exportDir,'StudyGOAT.html');
 fs.writeFileSync(exportPath,await page.evaluate(()=>getPristine()));
-const exported=await browser.newPage();await exported.goto('file://'+exportPath);
+const exported=await browser.newPage();await exported.goto('file://'+exportPath,{waitUntil:'domcontentloaded'});
 assert.equal(await exported.locator('#courseCategories button').count(),3);await exported.evaluate(()=>openCourseCategory('classes'));assert.equal(await exported.locator('.course[role=button]').count(),3);await exported.evaluate(()=>openCourseCategory('certifications'));assert.equal(await exported.locator('.course[role=button]').count(),5,'Export preserves categorized study tracks');
 await exported.evaluate(()=>{enterCourse('technician');technicianPoolOpen()});assert.match(await exported.locator('#view').innerText(),/All 409/);assert.match(await exported.locator('#poolProgress').innerText(),/^0 distinct/);
 await exported.locator('#poolQuery').fill('T6C02');await exported.locator('#poolStart').click();assert(await exported.locator('#poolQuestion img').evaluate(img=>img.complete&&img.naturalWidth>0),'Export embeds offline diagrams');

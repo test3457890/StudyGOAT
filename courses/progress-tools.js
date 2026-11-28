@@ -11,7 +11,7 @@ function installProgressTools(){
   settings=function(){
     baseSettings();const c=view.querySelector('.card');if(!c)return;
     const h=make('h3',c,'💾 Progress backup and restore');
-    const text=make('p',c,'StudyGOAT saves results in this browser as you answer. Closing and reopening the same hosted page in the same browser keeps that progress. Download a backup before switching devices, moving a local file, or clearing browser data.');
+    const text=make('p',c,'StudyGOAT saves results in this browser as you answer. Closing and reopening the same app address in the same browser keeps that progress. Download a backup before switching devices, moving a local file, or clearing browser data.');
     text.className='hint';
     const status=make('p',c);status.setAttribute('role','status');
     status.textContent=testStorage()?'Browser save check passed on this page.':'Browser saving is unavailable here. Keep a backup and use a regular browser window.';

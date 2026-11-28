@@ -376,7 +376,7 @@ function openCourseCategory(category){
   const grid=document.getElementById('categoryCourses'),input=document.getElementById('courseSearch');
   const update=()=>{const query=input.value.trim().toLocaleLowerCase();const matches=kept.filter(c=>c.textContent.toLocaleLowerCase().includes(query));grid.replaceChildren(...matches);document.getElementById('courseSearchStatus').textContent=matches.length?matches.length+' '+(matches.length===1?'course':'courses')+' found':'No courses match your search.';};
   input.addEventListener('input',update);update();
-  if(courseCategory==='classes')view.insertAdjacentHTML('beforeend','<div class="card"><h3>Class tools</h3><button onclick="builder()">Upload & build a class</button><button onclick="testReview(true)">Review a graded test</button></div>');
+  if(courseCategory==='classes')view.insertAdjacentHTML('beforeend','<div class="card"><h3>Class tools</h3><div class="row" style="margin-top:0"><button onclick="builder()">Upload & build a class</button><button onclick="testReview(true)">Review a graded test</button></div></div>');
 }
 menu=function(){
   screen='menu';LS=null;quiz=null;cur=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);drawNav();
