@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudyGOAT</title>
+<link rel="icon" type="image/png" href="assets/studygoat-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#101827;--panel:#18243a;--line:#385072;--text:#eef5ff;--muted:#a9bad4;--blue:#62b6ff;--green:#54d88b;--red:#ff7185;--gold:#ffd166}
@@ -12,7 +13,8 @@ body{margin:0;background:radial-gradient(circle at top,#20375a,#101827 60%);colo
 body.spaced{letter-spacing:.04em;word-spacing:.14em;line-height:1.85}
 .app{max-width:1100px;margin:auto;padding:22px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(24px,4.5vw,40px)}
+h1{margin:0;font-size:clamp(24px,4.5vw,40px);display:flex;align-items:center;flex-wrap:wrap;gap:.25em;line-height:1.2}
+.title-brand{white-space:nowrap}
 h2{margin:0 0 10px}
 .muted{color:var(--muted)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;max-width:100%}
@@ -121,7 +123,7 @@ section.cs{border-top:1px solid var(--line);padding:10px 0}section.cs h3{margin:
 .card.course{cursor:pointer;transition:transform .12s}.card.course:hover{transform:translateY(-3px)}.card.course.add{cursor:default;border:2px dashed var(--line);background:transparent;box-shadow:none}.card.course.add:hover{transform:none}
 .cicon{font-size:46px}.ccode{font-weight:800;color:var(--gold);letter-spacing:.06em;margin-top:6px}.card.course h2{margin:4px 0 6px}
 table.ht.mat td{min-width:38px}table.ht.tt td{min-width:40px;height:34px}table.ht.tt tr.hlr td{outline:2px solid var(--gold)}table.ht.ham td{min-width:46px}
-.crs{font-size:.55em;vertical-align:middle;background:#203555;border:1px solid var(--line);border-radius:12px;padding:3px 10px;margin-left:6px}
+.crs{display:inline-flex;align-items:center;gap:.3em;font-size:.55em;line-height:1;background:#203555;border:1px solid var(--line);border-radius:12px;padding:6px 10px;white-space:nowrap}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
 .card.game{cursor:pointer;transition:transform .12s,border-color .12s}.card.game:hover{transform:translateY(-3px);border-color:var(--gold)}.card.game h3{margin:6px 0}.card.game p{color:var(--muted);margin:0 0 10px;font-size:15px}.gicon{font-size:40px}.gbest{font-weight:800;color:var(--gold)}
 .fc{perspective:1200px;margin:14px auto;max-width:640px;cursor:pointer;outline:none}.fc-in{position:relative;min-height:290px;transition:transform .5s;transform-style:preserve-3d}.fc.flipped .fc-in{transform:rotateY(180deg)}
@@ -1625,7 +1627,7 @@ const COURSES={cs315:{code:'CS 315',name:'Data Structures & Analysis of Algorith
 let CC=S.course&&COURSES[S.course]?S.course:'cs315';
 const CT=()=>Object.keys(TOPICS).filter(id=>TOPICS[id].course===CC);
 const inCourse=id=>TOPICS[id]&&TOPICS[id].course===CC;
-function setTitle(){const c=COURSES[CC];const t=document.getElementById('ttl'),u=document.getElementById('sub');if(screen==='menu'){t.innerHTML='🐐 StudyGOAT';u.textContent='Every class, one place. Learn it, play it, ace it.'}else{t.innerHTML=`🐐 StudyGOAT <span class="crs">${c.icon} ${esc(c.code)}</span>`;u.textContent=c.name+' · '+c.prof}const f=document.querySelector('.footer');if(f)f.textContent=screen==='menu'?'Progress saves in this browser. Use ⚙️ Settings to move it to another device.':c.foot+' Shortcuts: 1 to 4 to answer, Enter for next, arrow keys in lessons.'}
+function setTitle(){const c=COURSES[CC];const t=document.getElementById('ttl'),u=document.getElementById('sub');if(screen==='menu'){t.innerHTML='<span class="title-brand">🐐 StudyGOAT</span>';u.textContent='Every class, one place. Learn it, play it, ace it.'}else{t.innerHTML=`<span class="title-brand">🐐 StudyGOAT</span><span class="crs">${c.icon}<span>${esc(c.code)}</span></span>`;u.textContent=c.name+' · '+c.prof}const f=document.querySelector('.footer');if(f)f.textContent=screen==='menu'?'Progress saves in this browser. Use ⚙️ Settings to move it to another device.':c.foot+' Shortcuts: 1 to 4 to answer, Enter for next, arrow keys in lessons.'}
 function save(){try{localStorage.setItem('cs315trainer',JSON.stringify(S))}catch(e){}}
 function hud(){document.getElementById('xp').textContent=S.xp;const td=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');const g=(S.set&&S.set.goal)||15;const n=S.day&&S.day.d===td?S.day.n:0;const te=document.getElementById('today');te.textContent=n+' / '+g;te.className=n>=g?'good':'';document.getElementById('dstreak').textContent=(S.lastGoal===td||S.lastGoal===y)?(S.dstreak||0):0;let r=0,t=0;for(const k in S.stats){r+=S.stats[k].r;t+=S.stats[k].t}document.getElementById('acc').textContent=t?Math.round(100*r/t)+'%':'-'}
 const view=document.getElementById('view'),nav=document.getElementById('nav');
@@ -2074,7 +2076,7 @@ function drawNav(){if(screen!=='exam'&&EX&&EX.timer){clearInterval(EX.timer);EX=
  const C=COURSES[CC];const B=(s,on,fn,txt,cls)=>`<button class="${cls||''} ${on?'on':''}" onclick="${fn}">${txt}</button>`;
  nav.innerHTML=B(0,0,'menu()','🏠 Menu')+B(0,screen==='home','home()',`${C.icon} Topics`)+B(0,screen==='learn','learnHome()','📘 Learn')+B(0,screen==='videos','resources()','🎬 Videos')+B(0,screen==='tutor','tutor()',C.kind==='math'?'🧮 Math tutor':'🧑‍🏫 Coding teacher')+B(0,screen==='agent','agent()','✨ AI Builder')+B(0,screen==='play','playHub()','🎮 Play')+B(0,screen==='prep','prepHome()','📅 Quiz Prep')+B(0,screen==='quiz','startQuiz()','🎯 Mixed Quiz','primary')+B(0,screen==='exam','activePrep=null;examSetup()','📝 Practice Test')+B(0,screen==='review','reviewMistakes()',`🔁 Mistakes${m?` <span class="badge">${m}</span>`:''}`)+B(0,screen==='treview','testReview()','📄 Test Review')+B(0,screen==='builder','builder(CC)','📤 Add docs')+`<button class="${screen==='settings'?'on':''}" onclick="settings()" aria-label="Settings">⚙️</button>`}
 function setTitle(){const c=COURSES[CC];const t=document.getElementById('ttl'),u=document.getElementById('sub');const top=screen==='menu'||screen==='builder'&&!BLD.cid||screen==='treview'&&TRV.global;
- if(top){t.innerHTML='🐐 StudyGOAT';u.textContent='Every class, one place. Learn it, play it, ace it.'}else{t.innerHTML=`🐐 StudyGOAT <span class="crs">${c.icon} ${esc(c.code)}</span>`;u.textContent=c.name+' · '+c.prof}
+ if(top){t.innerHTML='<span class="title-brand">🐐 StudyGOAT</span>';u.textContent='Every class, one place. Learn it, play it, ace it.'}else{t.innerHTML=`<span class="title-brand">🐐 StudyGOAT</span><span class="crs">${c.icon}<span>${esc(c.code)}</span></span>`;u.textContent=c.name+' · '+c.prof}
  const f=document.querySelector('.footer');if(f)f.textContent=top?'Progress syncs to your Claude account when StudyGOAT is open inside Claude. ⚙️ Settings has a backup file too.':(c.foot||'')+' Shortcuts: 1 to 4 to answer, Enter for next, arrow keys in lessons.'}
 const _home=home;
 home=function(){_home();const C=COURSES[CC];const strip=document.createElement('div');strip.className='quickrow';
