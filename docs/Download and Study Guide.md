@@ -6,6 +6,7 @@ StudyGOAT works in a browser. You can [open the hosted app](https://test3457890.
 
 1. Open [StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) in a normal Firefox, Chrome, or Edge window. Bookmark that exact address. Avoid private or incognito browsing if you want results to stay saved.
      In Edge, you can also install that page as a site app from the browser menu for a separate StudyGOAT window and shortcut. Use the hosted address for the shortcut so later published updates appear when you reopen or refresh the app.
+     A GitHub Pages update does not reload a study session already open in your browser. Finish the question or activity you are doing before refreshing, and use Settings → Download full backup for a separate copy of your progress.
 2. Choose a course from the library. The example below uses the built-in course library.
 
    [![Course library in StudyGOAT](screenshots/guide-course-library.png)](screenshots/guide-course-library.png)
@@ -39,7 +40,7 @@ StudyGOAT works in a browser. You can [open the hosted app](https://test3457890.
 
 ## One-click updates for a Windows Git checkout
 
-If you keep a downloaded copy and have Git installed, clone the complete repository once to a permanent folder. Double-click `scripts/update-studygoat.cmd` whenever you want to check for an update. The script accepts updates only from the official StudyGOAT GitHub repository, checks that the update is a fast-forward, and asks before installing it. It keeps the same app file path so browser progress remains associated with the same local copy. If you downloaded a ZIP, use the hosted app for automatic updates or download a new ZIP; the ZIP has no Git history for this updater.
+If you keep a downloaded copy and have Git installed, clone the complete repository once to a permanent folder. Double-click `scripts/update-studygoat.cmd` whenever you want to check for an update. The script accepts updates only from the official StudyGOAT GitHub repository, checks that the update is a fast-forward, and asks before installing it. It stops if StudyGOAT is open and asks you to finish your session before installing. It keeps the same app file path so browser progress remains associated with the same local copy. Use Settings → Download full backup before important updates. If you downloaded a ZIP, use the hosted app for automatic updates or download a new ZIP; the ZIP has no Git history for this updater.
 
 ## Moving or restoring progress
 
