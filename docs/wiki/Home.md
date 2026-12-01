@@ -22,7 +22,7 @@ Explore how StudyGOAT organizes courses and study activities. Help improve accur
 - [Getting Started](https://github.com/test3457890/StudyGOAT/wiki/Getting-Started)
 - [Study Tools](https://github.com/test3457890/StudyGOAT/wiki/Study-Tools)
 - [StudyGOAT for Students](https://github.com/test3457890/StudyGOAT/wiki/For-Students)
-- [CISE 320 Ethical Hacking study guide](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/CISE-320-Ethical-Hacking.md)
+- [Ethical Hacking and Penetration Testing study guide](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/CISE-320-Ethical-Hacking.md)
 - [StudyGOAT for Certifications](https://github.com/test3457890/StudyGOAT/wiki/For-Certifications)
 - [Custom Courses](https://github.com/test3457890/StudyGOAT/wiki/Custom-Courses)
 - [AI, Privacy and Data](https://github.com/test3457890/StudyGOAT/wiki/AI-Privacy-and-Data)
@@ -34,7 +34,7 @@ Explore how StudyGOAT organizes courses and study activities. Help improve accur
 ## Current project status
 
 <!-- STUDYGOAT SUMMARY START -->
-Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 original questions, excluding the university classes. All sourced tracks remain partial. All 50 states and DC have selected jurisdiction-specific lessons. The shared national course is counted once, not once per jurisdiction. Full-manual reading checklists and official links are available for all 51 jurisdictions. Reading assignments do not expand the selected built-in question coverage. No complete certification or state permit course is claimed. Technician also offers 409 separate public-domain NCVEC questions out of 409; these are excluded from the original-question counts above.
+Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 original questions, excluding the original academic learning modules. All sourced tracks remain partial. All 50 states and DC have selected jurisdiction-specific lessons. The shared national course is counted once, not once per jurisdiction. Full-manual reading checklists and official links are available for all 51 jurisdictions. Reading assignments do not expand the selected built-in question coverage. No complete certification or state permit course is claimed. Technician also offers 409 separate public-domain NCVEC questions out of 409; these are excluded from the original-question counts above.
 <!-- STUDYGOAT SUMMARY END -->
 
 The [roadmap](https://github.com/test3457890/StudyGOAT/wiki/Roadmap) separates existing capabilities from proposals. A public GitHub repository does not automatically mean the GitHub Pages website is live.
