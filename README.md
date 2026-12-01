@@ -10,6 +10,10 @@ StudyGOAT is not an official university course or an endorsed institutional reso
 
 Choose **Take a tour** from the main menu for a guided walkthrough that highlights controls and waits for you to use them. Course navigation is grouped by task, and existing study areas in Upload & build are grouped into classes, certifications and driving prep. **Feedback** saves a local copy and opens an email draft addressed to `techtipsalwaysoutside@protonmail.com`; you must press Send in your mail app. The static site cannot deliver email in the background.
 
+## Why all 50 states and DC?
+
+The driving-preparation library also serves as a broad regression-testing surface. Its many jurisdiction-specific modules exercise course selection, search, content loading, quiz delivery, and progress tracking across different datasets. The development goal is to reproduce and diagnose bugs using these modules before making changes to the academic and certification study banks relied on for day-to-day learning. This reduces the need to edit core study material during testing; it does not guarantee isolation or eliminate the need for backups and regression checks. Driving content remains a partial educational resource, not an official licensing course.
+
 ## Screenshots
 
 Captured from the app with a fresh browser profile and built-in study material. The phone image uses a narrow browser viewport. [View all 26 screenshots](docs/screenshots/README.md).
@@ -28,13 +32,13 @@ Captured from the app with a fresh browser profile and built-in study material. 
 
 ## Ethical hacking and penetration testing
 
-Choose **Classes → CISE 320** for 11 chapter topics, guided lessons, 22 flashcards and 44 original questions aligned to the chapter structure of Santos and Gregg's *CEH Certified Ethical Hacker Cert Guide*, fifth edition (© 2026). Use **Learn**, **Practice**, **Today**, **Recall Sprint** and **Build exam**; progress and backups work the same way as other courses. [Chapter coverage and study steps](docs/wiki/CISE-320-Ethical-Hacking.md) explain what is included and what remains unverified against the original course syllabus. These are original introductory questions, not textbook or instructor test questions.
+The ethical hacking learning module contains 11 chapter topics, guided lessons, 22 flashcards and 44 original questions aligned to the chapter structure of Santos and Gregg's *CEH Certified Ethical Hacker Cert Guide*, fifth edition (© 2026). Use **Learn**, **Practice**, **Today**, **Recall Sprint** and **Build exam**; progress and backups work the same way as other courses. [Chapter coverage and study steps](docs/wiki/CISE-320-Ethical-Hacking.md) explain what is included and what remains unverified against the original course syllabus. These are original introductory questions, not textbook or instructor test questions.
 
 ## Data structures and algorithms practice
 
-In **CS 315**, choose **CPSC 315 exam practice** from the course navigation. The seven supplied quiz screenshots informed the practice topics: Big O, linked lists and recursion, BSTs and traversals, sets and Huffman coding, shortest paths and spanning trees, AVL trees, skip lists, and B-trees. Choose a five-question topic set, a mixed set, or a 25-question cumulative review. The cumulative set reveals explanations at the end. These are original practice prompts, not official questions or a prediction of the final.
+The data structures and algorithms practice area includes the following topics, selected with reference to seven supplied university quiz screenshots: Big O, linked lists and recursion, BSTs and traversals, sets and Huffman coding, shortest paths and spanning trees, AVL trees, skip lists, and B-trees. Choose a five-question topic set, a mixed set, or a 25-question cumulative review. The cumulative set reveals explanations at the end. These are original practice prompts, not official questions or a prediction of the final.
 
-**Write C code** provides short C function prompts and reference solutions in the rule/example style of the supplied CS315 cheat sheet. Drafts save as you type. There is no C compiler or automatic grading; compare your code to the reference and test the listed edge cases. The CPSC222 sheet informed the explanation format, not the CPSC 315 subject matter.
+**Write C code** provides short C function prompts and reference solutions in a rule-and-example format informed by supplied university study sheets. Drafts save as you type. There is no C compiler or automatic grading; compare your code to the reference and test the listed edge cases. A discrete mathematics study sheet informed the explanation format, not the algorithms subject matter.
 
 The practice bank contains 34 questions and four C writing exercises. Quiz answers, session position, scores, and drafts save with the existing browser progress. If you download the repository, keep `courses/cs315-exam-lab.js`, `courses/integration.js`, `courses/catalog.js`, and `StudyGOAT.html` in their original relative locations. The app's **Download StudyGOAT.html** export embeds this practice code and the existing course catalog in one file; simply copying the repository's unprocessed `StudyGOAT.html` without its `courses` folder does not. Browser progress belongs to the browser and page origin; use **Settings → Show my progress code**, copy it somewhere safe, then **Import** in the new browser or downloaded copy. Replacing a downloaded app file does not automatically transfer progress across different locations.
 
@@ -176,7 +180,7 @@ The repository has no project license. No license was added.
 
 ## Academic learning modules and recent content
 
-The discrete mathematics module (currently labeled CPSC 222 in the app) includes eight added finite-state-machine topics, 16 lessons, 64 questions and an interactive turnstile/DFA/keypad lab. Moore state outputs, Mealy transition actions, Petri-net resources and the 3, 1, 4, 1 keypad model extend the earlier FSM material. Source lecture files and professor names are not published.
+The discrete mathematics module includes eight added finite-state-machine topics, 16 lessons, 64 questions and an interactive turnstile/DFA/keypad lab. Moore state outputs, Mealy transition actions, Petri-net resources and the 3, 1, 4, 1 keypad model extend the earlier FSM material. Source lecture files and professor names are not published.
 
 The November 12 driving batch adds selected Alabama, Alaska, Arkansas, Colorado and Connecticut content. Coverage remains incomplete. See the coverage checklist for source editions and the remaining state-by-state inventory.
 
