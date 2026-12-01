@@ -1,6 +1,6 @@
 # Ethical Hacking and Penetration Testing
 
-[Open StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) and select the ethical hacking module (currently labeled Classes → CISE 320 in the app). This is an independent introductory study resource, not an official university course.
+[Open StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) and select the ethical hacking module. This is an independent introductory study resource, not an official university course.
 
 ## Book and coverage
 
