@@ -70,4 +70,4 @@ To synchronize Wiki drafts after enabling and initializing the separate Wiki, us
 
 ## Generated status documentation
 
-`node courses/build.cjs` also refreshes marked status tables, summaries and the state directory using `courses/status.cjs`. Edit the source catalog and keep the marked blocks generated. The catalog `updated` date is a content-release date; individual sources retain their own check dates. Counts exclude the university classes and count shared national material once. Update the short coverage descriptions in `status.cjs` when a track's scope changes. Status checks fail if the committed documentation is stale.
+`node courses/build.cjs` also refreshes marked status tables, summaries and the state directory using `courses/status.cjs`. Edit the source catalog and keep the marked blocks generated. The catalog `updated` date is a content-release date; individual sources retain their own check dates. Counts exclude the original academic learning modules and count shared national material once. Update the short coverage descriptions in `status.cjs` when a track's scope changes. Status checks fail if the committed documentation is stale.
