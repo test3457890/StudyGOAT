@@ -1,6 +1,10 @@
 # StudyGOAT
 
-StudyGOAT is a browser study app with lessons, quizzes, flashcards, games, mistake review, and saved progress. It includes CS 315, CPSC 222, and CISE 320, certification study, and selected driving topics for all 50 states and DC. Built-in lessons and practice work without an AI key.
+StudyGOAT is an independent browser-based learning platform with lessons, quizzes, flashcards, games, mistake review, and saved progress. Its learning library includes data structures and algorithms, discrete mathematics, ethical hacking, certification preparation, and selected driving topics for all 50 states and DC. Built-in lessons and practice work without an AI key.
+
+## Independence and responsible use
+
+StudyGOAT is not an official university course or an endorsed institutional resource. It supports independent learning and does not award academic credit or credentials. Some original academic modules were developed with reference to university course materials, including supplied lecture material and quiz examples; see the content notes and changelog for provenance. Redistribution permissions for those inputs have not been independently verified. Use only materials you are authorized to share or upload, and follow applicable academic integrity and intellectual property policies. Do not use the application to obtain unauthorized assistance on graded work.
 
 [Open StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html), follow the [illustrated download and study guide](docs/Download%20and%20Study%20Guide.md), or [check coverage by course](docs/wiki/Coverage-Checklist.md). The hosted app receives published updates when reopened or refreshed. Downloaded local copies require a new download to update.
 
@@ -22,11 +26,11 @@ Captured from the app with a fresh browser profile and built-in study material. 
 | --- | --- |
 | [![Today dashboard](docs/screenshots/daily-review.png)](docs/screenshots/daily-review.png) | [![Tree Traversal](docs/screenshots/tree-traversal-game.png)](docs/screenshots/tree-traversal-game.png) |
 
-## CISE 320 ethical hacking
+## Ethical hacking and penetration testing
 
-Choose **Classes → CISE 320** for 11 chapter topics, guided lessons, 22 flashcards and 44 original questions aligned to the chapter structure of Santos and Gregg's *CEH Certified Ethical Hacker Cert Guide*, fifth edition (© 2026). Use **Learn**, **Practice**, **Today**, **Recall Sprint** and **Build exam**; progress and backups work the same way as other courses. [Chapter coverage and study steps](docs/wiki/CISE-320-Ethical-Hacking.md) explain what is included and what still needs verification against the private Canvas course. These are original introductory questions, not textbook or instructor test questions.
+Choose **Classes → CISE 320** for 11 chapter topics, guided lessons, 22 flashcards and 44 original questions aligned to the chapter structure of Santos and Gregg's *CEH Certified Ethical Hacker Cert Guide*, fifth edition (© 2026). Use **Learn**, **Practice**, **Today**, **Recall Sprint** and **Build exam**; progress and backups work the same way as other courses. [Chapter coverage and study steps](docs/wiki/CISE-320-Ethical-Hacking.md) explain what is included and what remains unverified against the original course syllabus. These are original introductory questions, not textbook or instructor test questions.
 
-## CPSC 315 exam practice
+## Data structures and algorithms practice
 
 In **CS 315**, choose **CPSC 315 exam practice** from the course navigation. The seven supplied quiz screenshots informed the practice topics: Big O, linked lists and recursion, BSTs and traversals, sets and Huffman coding, shortest paths and spanning trees, AVL trees, skip lists, and B-trees. Choose a five-question topic set, a mixed set, or a 25-question cumulative review. The cumulative set reveals explanations at the end. These are original practice prompts, not official questions or a prediction of the final.
 
@@ -57,7 +61,7 @@ No server, account or AI key is needed for built-in study. `index.html` redirect
 ## Study program status
 
 <!-- STUDYGOAT TABLE START -->
-Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 original questions, excluding the university classes. All sourced tracks remain partial. All 50 states and DC have selected jurisdiction-specific lessons. The shared national course is counted once, not once per jurisdiction. Full-manual reading checklists and official links are available for all 51 jurisdictions. Reading assignments do not expand the selected built-in question coverage. No complete certification or state permit course is claimed. Technician also offers 409 separate public-domain NCVEC questions out of 409; these are excluded from the original-question counts above.
+Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 original questions, excluding the original academic learning modules. All sourced tracks remain partial. All 50 states and DC have selected jurisdiction-specific lessons. The shared national course is counted once, not once per jurisdiction. Full-manual reading checklists and official links are available for all 51 jurisdictions. Reading assignments do not expand the selected built-in question coverage. No complete certification or state permit course is claimed. Technician also offers 409 separate public-domain NCVEC questions out of 409; these are excluded from the original-question counts above.
 
 | Track | Lessons | Questions | Coverage |
 | --- | ---: | ---: | --- |
@@ -144,7 +148,7 @@ Custom classes and topics built by AI or restored from a backup are treated as u
 
 For the owner's Windows browser and visual review, use the [Windows test checklist](docs/Windows%20Test%20Checklist.md). Its boxes are pending manual tests.
 
-The original university and custom-course tools retain optional Gemini and Claude integrations. They require configuration and do not automatically work on GitHub Pages. Gemini keys are stored in local storage, not a secure vault. Never publish keys, private records, employer files or controlled test material.
+The original academic learning modules and custom-course tools retain optional Gemini and Claude integrations. They require configuration and do not automatically work on GitHub Pages. Gemini keys are stored in local storage, not a secure vault. Never publish keys, private records, employer files or controlled test material.
 
 The new built-in tracks use checked static content. Their navigation omits AI generation controls, and registration restores their sourced banks after custom-course updates so generated additions are not silently treated as verified.
 
@@ -170,9 +174,9 @@ The [live Wiki](https://github.com/test3457890/StudyGOAT/wiki) provides study gu
 
 The repository has no project license. No license was added.
 
-## Classes and recent content
+## Academic learning modules and recent content
 
-CPSC 222 includes eight added finite-state-machine topics, 16 lessons, 64 questions and an interactive turnstile/DFA/keypad lab. Moore state outputs, Mealy transition actions, Petri-net resources and the 3, 1, 4, 1 keypad model extend the earlier FSM material. Source lecture files and professor names are not published.
+The discrete mathematics module (currently labeled CPSC 222 in the app) includes eight added finite-state-machine topics, 16 lessons, 64 questions and an interactive turnstile/DFA/keypad lab. Moore state outputs, Mealy transition actions, Petri-net resources and the 3, 1, 4, 1 keypad model extend the earlier FSM material. Source lecture files and professor names are not published.
 
 The November 12 driving batch adds selected Alabama, Alaska, Arkansas, Colorado and Connecticut content. Coverage remains incomplete. See the coverage checklist for source editions and the remaining state-by-state inventory.
 
