@@ -54,7 +54,7 @@ New tracks use fixed original questions with checked source sections. Their Prac
 
 ## Navigation and coverage
 
-Choose Classes, Certifications or Driving Tests, then use the course or state search. FAA study is Part 107 drone preparation. Academic and custom learning modules keep their existing tools. The discrete mathematics module (CPSC 222 in the current app) includes a finite-state-machine lab.
+Choose Classes, Certifications or Driving Tests, then use the course or state search. FAA study is Part 107 drone preparation. Academic and custom learning modules keep their existing tools. The discrete mathematics module includes a finite-state-machine lab.
 
 <!-- STUDYGOAT SUMMARY START -->
 Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 original questions, excluding the original academic learning modules. All sourced tracks remain partial. All 50 states and DC have selected jurisdiction-specific lessons. The shared national course is counted once, not once per jurisdiction. Full-manual reading checklists and official links are available for all 51 jurisdictions. Reading assignments do not expand the selected built-in question coverage. No complete certification or state permit course is claimed. Technician also offers 409 separate public-domain NCVEC questions out of 409; these are excluded from the original-question counts above.
