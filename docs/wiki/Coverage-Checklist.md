@@ -1,7 +1,7 @@
 # Coverage checklist
 
 <!-- STUDYGOAT TABLE START -->
-Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 original questions, excluding the university classes. All sourced tracks remain partial. All 50 states and DC have selected jurisdiction-specific lessons. The shared national course is counted once, not once per jurisdiction. Full-manual reading checklists and official links are available for all 51 jurisdictions. Reading assignments do not expand the selected built-in question coverage. No complete certification or state permit course is claimed. Technician also offers 409 separate public-domain NCVEC questions out of 409; these are excluded from the original-question counts above.
+Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 original questions, excluding the original academic learning modules. All sourced tracks remain partial. All 50 states and DC have selected jurisdiction-specific lessons. The shared national course is counted once, not once per jurisdiction. Full-manual reading checklists and official links are available for all 51 jurisdictions. Reading assignments do not expand the selected built-in question coverage. No complete certification or state permit course is claimed. Technician also offers 409 separate public-domain NCVEC questions out of 409; these are excluded from the original-question counts above.
 
 | Track | Lessons | Questions | Coverage |
 | --- | ---: | ---: | --- |
@@ -67,7 +67,7 @@ Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 origi
 ## Implemented and checked
 
 - [x] Original classes, source models and existing saved-progress keys preserved.
-- [x] CPSC 222 includes eight FSM topics, 16 lessons, 64 questions and turnstile/DFA/keypad tools.
+- [x] The discrete mathematics module (CPSC 222 in the current app) includes eight FSM topics, 16 lessons, 64 questions and turnstile/DFA/keypad tools.
 - [x] All 35 Technician groups have two guided lessons. Every one of the 409 pool items appears once in the item walkthroughs with an original explanation.
 - [x] Technician retains the unchanged official pool, diagrams, corrections, missed-question review and 35-group practice exams.
 - [x] Security+ has 28 objective routes and four fictional exercises: access review, log triage, network allowlist and account baseline.
