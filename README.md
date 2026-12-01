@@ -10,7 +10,15 @@ StudyGOAT is not an official university course or an endorsed institutional reso
 
 Choose **Take a tour** from the main menu for a guided walkthrough that highlights controls and waits for you to use them. Course navigation is grouped by task, and existing study areas in Upload & build are grouped into classes, certifications and driving prep. **Feedback** saves a local copy and opens an email draft addressed to `techtipsalwaysoutside@protonmail.com`; you must press Send in your mail app. The static site cannot deliver email in the background.
 
-## Why all 50 states and DC?
+## Development approach and test libraries
+
+The developer's background in Civil Air Patrol (CAP), including prior completion of relevant professional development material, provided a familiar subject area for prototyping Quizlet-style study tools. Working with topics whose answers were already familiar made it easier to spot incorrect answer associations, misplaced questions, duplicate items, and category or subcategory mapping errors. The developer used AI-assisted iteration to diagnose and correct those issues rather than repeatedly hard-coding individual answer mappings.
+
+The driving-preparation library provided a complementary test case: retrieving and organizing publicly available material, adapting question variations to different jurisdictions, correcting small content differences, and generating multiple practice tests from reusable data. Together, these libraries helped refine the study workflow before relying on it for personal coursework and subsequent certification preparation. This describes the developer's intended validation approach, not a verified chronology of every repository release or independent proof of answer accuracy.
+
+CAP study content is based on public references and original practice material; it does not reproduce controlled tests, grant official credit, or imply CAP approval. Prior familiarity with the subject is useful for spotting errors but is not a substitute for source checks.
+
+### Why all 50 states and DC?
 
 The driving-preparation library also serves as a broad regression-testing surface. Its many jurisdiction-specific modules exercise course selection, search, content loading, quiz delivery, and progress tracking across different datasets. The development goal is to reproduce and diagnose bugs using these modules before making changes to the academic and certification study banks relied on for day-to-day learning. This reduces the need to edit core study material during testing; it does not guarantee isolation or eliminate the need for backups and regression checks. Driving content remains a partial educational resource, not an official licensing course.
 
