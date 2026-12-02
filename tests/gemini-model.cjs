@@ -37,6 +37,18 @@ const path=require('node:path');
   assert.equal(result,'gem_model');
   assert.equal(await unavailable.evaluate(()=>S.set.gModel),'gemini-2.5-flash');
   await unavailable.close();
+
+  const limited=await browser.newPage();
+  await limited.route('https://generativelanguage.googleapis.com/**',route=>route.fulfill({status:429,contentType:'application/json',body:JSON.stringify({error:{message:'Quota reached for test-key'}})}));
+  await limited.goto('file://'+path.resolve('StudyGOAT.html'));
+  await limited.evaluate(()=>{setGKey('test-key');settings()});
+  await limited.getByRole('button',{name:'Save & test key'}).click();
+  await limited.waitForFunction(()=>document.getElementById('gMsg')?.textContent.includes('HTTP 429'));
+  assert.match(await limited.locator('#gMsg').innerText(),/usage limit/i);
+  const diagnostics=await limited.evaluate(()=>gemDiagText());
+  assert.match(diagnostics,/"status": 429/);
+  assert.doesNotMatch(diagnostics,/test-key|Quota reached/);
+  await limited.close();
   console.log('Gemini model recovery and failure behavior passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
