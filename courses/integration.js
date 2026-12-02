@@ -346,51 +346,78 @@ function certCurriculum(t) {
 }
 function drivingDirectory() {
   screen='driving';LS=null;quiz=null;cur=null;activePrep=null;drawNav();
-  view.innerHTML=`<div class="card"><button onclick="menu()">Back to categories</button><h2>Driving Tests: all 50 states and DC</h2><label>Search states <input id="stateSearch" type="search" placeholder="State name or abbreviation" oninput="filterDrivingStates()"></label><p id="stateSearchStatus" role="status"></p><p>Choose your jurisdiction. National safety foundations are shared across all 50 states and DC. ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdictions have selected local lessons. National foundations do not verify your state manual, traffic laws or permit-test requirements.</p><label>State or district <select id="drivingState" style="display:block;width:100%;max-width:100%;box-sizing:border-box">${CERT.drivingJurisdictions.map(j=>`<option value="${j.code}">${esc(j.name)}: ${j.track?'state-specific partial course':'national foundations only'}</option>`).join('')}</select></label><button onclick="openDrivingState()">View availability</button><div id="drivingAvailability" aria-live="polite"></div><button onclick="menu()">Back to courses</button></div>`;
+  view.innerHTML=`<div class="card"><button onclick="menu()">Back to categories</button><h2>Driving Tests: all 50 states and DC</h2><label>Search states <input id="stateSearch" type="search" placeholder="State name or abbreviation" oninput="filterDrivingStates()"></label><p id="stateSearchStatus" role="status"></p><p>Choose your jurisdiction. National safety foundations are shared across all 50 states and DC. ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdictions have selected local lessons. National foundations do not verify your state manual, traffic laws or permit-test requirements.</p><label>State or district <select id="drivingState" style="display:block;width:100%;max-width:100%;box-sizing:border-box">${CERT.drivingJurisdictions.map(j=>`<option value="${j.code}">${esc(j.name)}: ${j.track?'state-specific partial course':'national foundations only'}</option>`).join('')}</select></label><button onclick="openDrivingState()">View availability</button><div id="drivingAvailability" aria-live="polite"></div><div class="row"><button onclick="menu()">Back to courses</button><button id="manageDrivingCourses">Organize driving courses</button></div></div>`;
+  document.getElementById('manageDrivingCourses').onclick=()=>window.libraryTools?.open('driving',filterDrivingStates);
+  filterDrivingStates();
   document.getElementById('drivingState').value='US-AZ';openDrivingState();
 }
 function filterDrivingStates(){
   const query=document.getElementById('stateSearch').value.trim().toLocaleLowerCase();
   const matches=CERT.drivingJurisdictions.filter(j=>(j.name+' '+j.code.replace('US-','')).toLocaleLowerCase().includes(query));
-  const select=document.getElementById('drivingState');select.innerHTML=matches.map(j=>`<option value="${esc(j.code)}">${esc(j.name)}: ${j.track?'state-specific partial course':'national foundations only'}</option>`).join('');
+  const courses=matches.filter(j=>j.track).map(j=>j.track);
+  const order=window.libraryTools?.ordered('driving',courses,true)||courses;
+  if(order.some((id,index)=>id!==courses[index])){
+    const rank=new Map(order.map((id,index)=>[id,index]));
+    matches.sort((a,b)=>(rank.get(a.track)??Infinity)-(rank.get(b.track)??Infinity));
+  }
+  const select=document.getElementById('drivingState'),previous=select.value;select.innerHTML=matches.map(j=>`<option value="${esc(j.code)}">${esc(j.name)}: ${j.track?'state-specific partial course':'national foundations only'}</option>`).join('');
   const exact=matches.find(j=>j.name.toLocaleLowerCase()===query||j.code.replace('US-','').toLocaleLowerCase()===query);
   if(exact)select.value=exact.code;
+  else if(!query&&matches.some(j=>j.code===previous))select.value=previous;
   document.getElementById('stateSearchStatus').textContent=matches.length?matches.length+' jurisdictions found':'No states match your search.';
   if(matches.length)openDrivingState();else document.getElementById('drivingAvailability').textContent='Try another state name or abbreviation.';
 }
 function openDrivingState() {
   const j=CERT.drivingJurisdictions.find(j=>j.code===document.getElementById('drivingState').value);if(!j)return;
   const track=CERT.tracks.find(t=>t.id===j.track),source=track&&CERT.sources[track.topics[0].refs[0].source];
-  document.getElementById('drivingAvailability').innerHTML=`<h3>${esc(j.name)}: ${j.track?'partial course':'national foundations only'}</h3>${j.track?`<p>Use the complete current official manual alongside this selected practice.</p>${source?`<p><a href="${esc(source.url)}" target="_blank" rel="noopener">Official source for these selected topics</a></p>`:''}<button onclick="enterCourse('${j.track}')">Open ${esc(j.name)} driving prep</button>`:'<p>State-specific permit lessons and questions are not built yet. The shared national course below covers safety principles only.</p>'}<p>Shared national material: attention, distraction, speed and seat-belt safety. This is the same four lessons and 16 questions for every jurisdiction.</p><button onclick="enterCourse('drivingfoundations')">Study national driving foundations</button><p><a href="https://www.usa.gov/state-motor-vehicle-services" target="_blank" rel="noopener">Find state motor vehicle services through USAGov</a>. Locate the current official driver manual and permit requirements for ${esc(j.name)}.</p>`;
+  const hidden=window.libraryTools?.hidden('driving',j.track),foundationsHidden=window.libraryTools?.hidden('driving','drivingfoundations');
+  document.getElementById('drivingAvailability').innerHTML=`<h3>${esc(j.name)}: ${j.track?'partial course':'national foundations only'}</h3>${j.track?`<p>Use the complete current official manual alongside this selected practice.</p>${source?`<p><a href="${esc(source.url)}" target="_blank" rel="noopener">Official source for these selected topics</a></p>`:''}${hidden?'<p>This course is hidden. Use Organize driving courses to show it.</p>':`<button onclick="enterCourse('${j.track}')">Open ${esc(j.name)} driving prep</button>`}`:'<p>State-specific permit lessons and questions are not built yet. The shared national course below covers safety principles only.</p>'}<p>Shared national material: attention, distraction, speed and seat-belt safety. This is the same four lessons and 16 questions for every jurisdiction.</p>${foundationsHidden?'<p>National foundations is hidden in your study list.</p>':'<button onclick="enterCourse(\'drivingfoundations\')">Study national driving foundations</button>'}<p><a href="https://www.usa.gov/state-motor-vehicle-services" target="_blank" rel="noopener">Find state motor vehicle services through USAGov</a>. Locate the current official driver manual and permit requirements for ${esc(j.name)}.</p>`;
 }
 const legacyMenu=menu;
 let courseCategory='classes';
-function openCourseCategory(category){
+function openCourseCategory(category,search=''){
   if(category==='driving')return drivingDirectory();
   courseCategory=category==='certifications'?'certifications':'classes';
+  const current=courseCategory;
   legacyMenu();
-  const cards=[...view.querySelectorAll('.course')];
-  const ids=Object.keys(COURSES);
-  const kept=cards.slice(0,ids.length).filter((card,i)=>{
-    const t=CERT.tracks.find(t=>t.id===ids[i]);
-    const match=courseCategory==='classes'?!t:!!t&&!t.jurisdiction;
-    if(match&&courseCategory==='classes'){
-      const line=card.querySelector('.muted');
-      if(line){const st=courseStats(ids[i]);line.textContent=st.ids.length+' topics · '+st.lt+' lessons';}
+  const cards=[...view.querySelectorAll('[data-library-course]')];
+  const kept=new Map();
+  for(const card of cards){
+    const id=card.dataset.libraryCourse;
+    const track=CERT.tracks.find(t=>t.id===id);
+    const match=current==='classes'?!track:!!track&&!track.jurisdiction;
+    if(!match)continue;
+    if(current==='classes'){
+      const line=card.querySelector('.muted'),st=courseStats(id);
+      if(line)line.textContent=st.ids.length+' topics · '+st.lt+' lessons';
     }
-    return match;
-  });
-  const title=courseCategory==='classes'?'Classes':'Certifications';
-  view.innerHTML=`<div class="card"><button onclick="menu()">Back to categories</button><h2>${title}</h2><label>Search ${title.toLowerCase()} <input id="courseSearch" type="search" placeholder="Search by name or course code"></label><p id="courseSearchStatus" role="status"></p></div><div class="menu" id="categoryCourses"></div>`;
+    kept.set(id,card);
+  }
+  const title=current==='classes'?'Classes':'Certifications';
+  view.innerHTML=`<div class="card"><div class="row"><button onclick="menu()">Back to categories</button><button id="manageCourseCategory">Organize courses</button></div><h2>${title}</h2><label>Search ${title.toLowerCase()} <input id="courseSearch" type="search" placeholder="Search by name or course code"></label><p id="courseSearchStatus" role="status"></p></div><div class="menu" id="categoryCourses"></div>`;
   const grid=document.getElementById('categoryCourses'),input=document.getElementById('courseSearch');
-  const update=()=>{const query=input.value.trim().toLocaleLowerCase();const matches=kept.filter(c=>c.textContent.toLocaleLowerCase().includes(query));grid.replaceChildren(...matches);document.getElementById('courseSearchStatus').textContent=matches.length?matches.length+' '+(matches.length===1?'course':'courses')+' found':'No courses match your search.';};
+  input.value=search;
+  const update=()=>{
+    const query=input.value.trim().toLocaleLowerCase(),ids=[...kept.keys()];
+    const order=window.libraryTools?.ordered(current,ids)||ids;
+    const matches=order.map(id=>kept.get(id)).filter(card=>card.textContent.toLocaleLowerCase().includes(query));
+    grid.classList.toggle('library-list',window.libraryTools?.list(current)===true);
+    grid.replaceChildren(...matches);
+    document.getElementById('courseSearchStatus').textContent=matches.length?matches.length+' '+(matches.length===1?'course':'courses')+' found':'No courses match your search.';
+  };
+  document.getElementById('manageCourseCategory').onclick=()=>window.libraryTools?.open(current,()=>{
+    const query=document.getElementById('courseSearch')?.value||'';
+    openCourseCategory(current,query);
+  });
   input.addEventListener('input',update);update();
-  if(courseCategory==='classes')view.insertAdjacentHTML('beforeend','<div class="card"><h3>Class tools</h3><div class="row" style="margin-top:0"><button onclick="builder()">Upload & build a class</button><button onclick="testReview(true)">Review a graded test</button></div></div>');
+  if(current==='classes')view.insertAdjacentHTML('beforeend','<div class="card"><h3>Class tools</h3><div class="row" style="margin-top:0"><button onclick="builder()">Upload & build a class</button><button onclick="testReview(true)">Review a graded test</button></div></div>');
 }
 menu=function(){
   screen='menu';LS=null;quiz=null;cur=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);drawNav();
-  const classCount=Object.keys(COURSES).filter(id=>!CERT.tracks.some(t=>t.id===id)).length;
-  const certCount=CERT.tracks.filter(t=>!t.jurisdiction).length;
+  const classes=Object.keys(COURSES).filter(id=>!CERT.tracks.some(t=>t.id===id));
+  const certifications=CERT.tracks.filter(t=>!t.jurisdiction).map(t=>t.id);
+  const classCount=(window.libraryTools?.ordered('classes',classes)||classes).length;
+  const certCount=(window.libraryTools?.ordered('certifications',certifications)||certifications).length;
   view.innerHTML=`<div class="card"><h2>What are you studying?</h2><p>Choose a category, then search for your course or state.</p></div><div class="menu" id="courseCategories"><button class="card" onclick="openCourseCategory('classes')"><h2>Classes</h2><p>${classCount} classes · University and custom courses</p></button><button class="card" onclick="openCourseCategory('certifications')"><h2>Certifications</h2><p>${certCount} study programs · Includes FAA Part 107 drone prep and CAP</p></button><button class="card" onclick="openCourseCategory('driving')"><h2>Driving Tests</h2><p>All 50 states and DC · National foundations available everywhere · ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdiction-specific partial courses</p></button></div>`;
   if(rejectedCustom.size){
     const notice=document.createElement('p');notice.setAttribute('role','alert');
@@ -481,7 +508,7 @@ endQuiz=function(){legacyEndQuiz();if(certTrack()){const p=view.querySelector('.
 const legacyQid=qid;
 qid=function(q){return q.sourceId ? q.topic+'|'+q.sourceId : legacyQid(q);};
 const legacyRecordMiss=recordMiss;
-recordMiss=function(q){legacyRecordMiss(q);const m=(S.missed||[]).find(m=>m.id===qid(q));if(m&&q.sourceId)Object.assign(m,{sourceId:q.sourceId,objectives:q.objectives,refs:q.refs});};
+recordMiss=function(q,lastPick){legacyRecordMiss(q,lastPick);const m=(S.missed||[]).find(m=>m.id===qid(q));if(m&&q.sourceId)Object.assign(m,{sourceId:q.sourceId,objectives:q.objectives,refs:q.refs});};
 // Export a self-contained app without saved progress, uploaded documents or API keys.
 const basePristine=getPristine;
 getPristine=function(){
@@ -510,6 +537,11 @@ getPristine=function(){
     feature.textContent=install.toString()+';'+install.name+'();';
     d.body.append(feature);
   }
+  if(typeof installLibraryTools==='function'){
+    const feature=d.createElement('script');
+    feature.textContent=installLibraryTools.toString()+';installLibraryTools();';
+    d.body.append(feature);
+  }
   if(typeof installCourseTransfer==='function'){
     const feature=d.createElement('script');
     feature.textContent=installCourseTransfer.toString()+';installCourseTransfer();';
@@ -536,11 +568,17 @@ document.body.appendChild(studyUpgradesScript);
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const version=['study-wellness.js','progress-tools.js'].includes(feature)?'20261202practice':feature==='navigation-tour.js'?'20261202history':'';
+  const versions={'study-wellness.js':'20261202practice','progress-tools.js':'20261202library','navigation-tour.js':'20261202history'};
+  const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
 }
 const transferScript=document.createElement('script');
 transferScript.async=false;
-transferScript.src='courses/course-transfer.js?v=20261202practice';
+transferScript.src='courses/course-transfer.js?v=20261202library';
 document.body.appendChild(transferScript);
+
+const libraryScript=document.createElement('script');
+libraryScript.async=false;
+libraryScript.src='courses/library-tools.js?v=20261202library';
+document.body.appendChild(libraryScript);

@@ -17,6 +17,7 @@ async function checkCourseTransfer(browser){
       window.transferFixture={course:CC,first,second,card,reading:track.readingPlan[0].id};
       S.stats[first]={r:7,t:10};
       S.stats[second]={r:2,t:4};
+      recordMiss({topic:first,prompt:'<b>Original question</b>',answer:'Yes',choices:['Yes','No'],why:'Review the lesson.',viz:'<svg></svg>'},'No');
       S.done={[doneKey(first,0)]:1};
       S.cards={[card]:4};
       S.readingPlans={[CC]:{[window.transferFixture.reading]:true}};
@@ -33,11 +34,22 @@ async function checkCourseTransfer(browser){
     const file=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
     assert.equal(file.course,fixture.course);
     assert.equal(file.set,undefined);
+    assert.equal(file.schema,'studygoat-course-progress-v3');
+    assert.equal(file.missed[0].prompt,'Original question');
+    assert.equal(file.missed[0].lastPick,'No');
+    assert.equal(file.missed[0].diagramMissing,true);
+    await source.getByLabel('Include saved mistakes as text').uncheck();
+    const [withoutMistakes]=await Promise.all([
+      source.waitForEvent('download'),
+      source.getByRole('button',{name:'Download course progress'}).click()
+    ]);
+    assert.deepEqual(JSON.parse(fs.readFileSync(await withoutMistakes.path(),'utf8')).missed,[]);
 
     await target.goto(url);
     await target.waitForFunction(()=>window.courseTransfer);
     await target.evaluate(({first,card,course})=>{
       S.stats={sort:{r:3,t:3},[first]:{r:4,t:6}};
+      recordMiss({topic:first,prompt:'Existing question',answer:'True',choices:['True','False'],why:'Retain this question.'});
       S.cards={[card]:2};
       S.exams=[{d:'2026-12-02',r:8,n:10,c:course}];
       save();
@@ -56,6 +68,7 @@ async function checkCourseTransfer(browser){
     await target.getByText(/Progress changed since the preview/).waitFor();
     await apply.click();
     await target.getByText(/^Imported Security/).waitFor();
+    assert.deepEqual(await target.evaluate(()=>S.missed.map(q=>q.prompt)),['Existing question','Original question']);
     await target.getByText('Older answer totals kept',{exact:true}).click();
     await target.getByText(/5\/7 from this computer/).waitFor();
     const kept=await target.evaluate(({course,first,second,card,reading})=>({
@@ -87,7 +100,9 @@ async function checkCourseTransfer(browser){
     // Two devices share one answer and each has made a separate attempt.
     const shared='a'.repeat(32),fromSource='b'.repeat(32),onTarget='c'.repeat(32);
     const {first,second}=fixture;
-    const log={...file,attempts:{[first]:{[shared]:1,[fromSource]:0}}};
+    const suspect='<img src=x onerror=window.transferCodeRan=true> text';
+    const log={...file,attempts:{[first]:{[shared]:1,[fromSource]:0}},
+      missed:[...file.missed,{...file.missed[0],id:first+'|new-question',prompt:suspect}]};
     await target.evaluate(({first,shared,onTarget})=>{
       S.answerAttempts={[first]:{[shared]:1,[onTarget]:1}};
       S.stats[first]={r:9,t:12};
@@ -99,6 +114,7 @@ async function checkCourseTransfer(browser){
     await target.getByText(/^Imported Security/).waitFor();
     const result=await target.evaluate(first=>[S.stats[first],Object.keys(S.answerAttempts[first]).sort()],first);
     assert.deepEqual(result,[{r:9,t:13},[shared,fromSource,onTarget]]);
+    assert.equal(await target.evaluate(first=>S.missed.find(q=>q.id===first+'|new-question').prompt.startsWith('&lt;img'),first),true);
     await preview(log);
     await apply.click();
     await target.getByText(/already contains the progress/).waitFor();
@@ -109,7 +125,8 @@ async function checkCourseTransfer(browser){
     await apply.click();
     await target.getByText(/already contains the progress/).waitFor();
     await target.getByText('1 new answer attempt added · 1 already saved').waitFor();
-    await target.getByRole('button',{name:'Close',exact:true}).click();
+    await target.mouse.click(1,10);
+    await target.getByRole('dialog',{name:'Transfer course progress'}).waitFor({state:'hidden'});
     await target.reload();
     await target.waitForFunction(()=>window.courseTransfer);
     await target.getByRole('button',{name:'Transfer course progress'}).click();
@@ -120,6 +137,8 @@ async function checkCourseTransfer(browser){
     await target.getByText(/^Undid the last import for Security/).waitFor();
     assert.deepEqual(await target.evaluate(first=>S.stats[first],first),{r:9,t:12});
     assert.deepEqual(await target.evaluate(()=>S.stats.sort),{r:4,t:4});
+    assert.equal(await target.evaluate(first=>S.missed.some(q=>q.id===first+'|new-question'),first),false);
+    assert.equal(await target.evaluate(()=>S.missed.length),2);
     assert.equal(await undo.isVisible(),false);
     await preview(log);
     await apply.click();
@@ -249,6 +268,74 @@ async function checkReminderShortcuts(browser){
     await page.getByRole('button',{name:'Test reminder'}).click();
     await page.locator('#wellnessBanner').getByRole('button',{name:'Review flashcards'}).click();
     await page.getByRole('heading',{name:/Recall Sprint/}).waitFor();
+  }finally{await page.close();}
+}
+
+async function checkLibrary(browser){
+  const page=await browser.newPage({viewport:{width:1040,height:840}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.libraryTools);
+    await page.evaluate(()=>{
+      CUSTOM.courses.umyclass={code:'TEST 101',name:'Test class'};
+      CUSTOM.topics.umytopic={course:'umyclass',name:'Test topic',notes:['original custom note']};
+      CUSTOM.batches['umyclass-0']={course:'umyclass',notes:['original upload']};
+      registerCustom();saveCustom();
+      S.stats.sort={r:1,t:2};S.stats.umytopic={r:1,t:1};
+      S.done[doneKey('sort',0)]=1;save();menu();
+    });
+    await page.getByRole('button',{name:'Settings'}).click();
+    await page.getByText('Storage and course data',{exact:true}).click();
+    await page.getByText(/^Standalone app: about/).waitFor();
+    await page.getByText(/^StudyGOAT browser data: about/).waitFor();
+    await page.getByText(/^TEST 101 · Test class — .* saved here/).waitFor();
+    await page.getByRole('button',{name:'Close settings'}).click();
+
+    await page.locator('#courseCategories button').filter({hasText:'Classes'}).click();
+    const library=page.getByRole('dialog',{name:'Organize Classes'});
+    const courseCards=page.locator('#categoryCourses > [data-library-course]');
+    const initial=await courseCards.evaluateAll(nodes=>nodes.map(node=>node.dataset.libraryCourse));
+    await page.getByRole('button',{name:'Organize courses'}).click();
+    await library.getByRole('button',{name:/Move CS 315 .* later/}).click();
+    await library.getByLabel('Layout').selectOption('list');
+    await library.getByRole('button',{name:/Hide CS 315/}).click();
+    await page.mouse.click(2,10);
+    await library.waitFor({state:'hidden'});
+    assert.equal(await courseCards.filter({hasText:'CS 315'}).count(),0);
+    assert.equal(await page.locator('#categoryCourses.library-list').count(),1);
+
+    await page.reload();
+    await page.waitForFunction(()=>window.libraryTools);
+    await page.evaluate(()=>openCourseCategory('classes'));
+    await page.getByRole('button',{name:'Organize courses'}).click();
+    await library.getByRole('button',{name:/Show CS 315/}).click();
+    let order=await courseCards.evaluateAll(nodes=>nodes.map(node=>node.dataset.libraryCourse));
+    assert.deepEqual(order.slice(0,2),[initial[1],initial[0]]);
+    const progress=library.getByRole('button',{name:/Clear saved progress for CS 315/});
+    page.once('dialog',dialog=>dialog.dismiss());
+    await progress.click();
+    assert.equal(await page.evaluate(()=>S.stats.sort.t),2);
+    page.once('dialog',dialog=>dialog.accept());
+    await progress.click();
+    assert.equal(await page.evaluate(()=>S.stats.sort),undefined);
+    assert.equal(await page.evaluate(()=>S.done[doneKey('sort',0)]),undefined);
+    assert.equal(await page.evaluate(()=>S.stats.umytopic.t),1);
+    assert.equal(await page.evaluate(()=>Boolean(LESSONS.sort.length)),true);
+    page.once('dialog',dialog=>dialog.accept());
+    await library.getByRole('button',{name:/Delete TEST 101/}).click();
+    assert.deepEqual(await page.evaluate(()=>[COURSES.umyclass,TOPICS.umytopic,S.stats.umytopic,CUSTOM.batches['umyclass-0']]),[undefined,undefined,undefined,undefined]);
+    await library.getByRole('button',{name:'Close',exact:true}).click();
+
+    await page.evaluate(()=>enterCourse('cs315'));
+    const topics=page.locator('[data-library-topic]');
+    order=await topics.evaluateAll(nodes=>nodes.map(node=>node.dataset.libraryTopic));
+    await page.getByRole('button',{name:'Organize topics'}).click();
+    const topicDialog=page.getByRole('dialog',{name:'Organize topics'});
+    await topicDialog.getByRole('button',{name:/Move .* later/}).first().click();
+    await topicDialog.getByLabel('Layout').selectOption('list');
+    await page.keyboard.press('Escape');
+    assert.deepEqual(await topics.evaluateAll(nodes=>nodes.slice(0,2).map(node=>node.dataset.libraryTopic)),[order[1],order[0]]);
+    assert.equal(await page.locator('.grid.library-list').count(),1);
   }finally{await page.close();}
 }
 
@@ -412,6 +499,7 @@ async function checkTutorAudio(browser){
     await checkQuizResume(browser);
     await checkPracticeTestResume(browser);
     await checkReminderShortcuts(browser);
+    await checkLibrary(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
