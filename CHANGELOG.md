@@ -2,8 +2,9 @@
 
 ## December 2, 2026
 
-Current build `2026.12.02.5`.
+Current build `2026.12.02.6`.
 
+- **CS 315 final review.** Adds worked lessons and questions on Huffman encoding, A*, B+ trees, and P vs. NP, plus merge sort, recursion, and BST tracing. The 25-question final review includes each exam-review area, and B-Trees is selected by default in Practice Test.
 - **Search.** Find classes, certifications, and driving prep from the main menu. Find options in dropdowns, including the course transfer picker, tutor topics, and reminder courses.
 - **Course organization and storage.** Reorder courses and topics, choose grid or list view, and hide included courses. See estimated browser data and app sizes in Settings. Clear a course’s saved progress or delete a custom class and its uploaded materials.
 - **Course transfer.** Export or import from the save badge. Keep completed lessons and share saved mistakes as text. Merge newer attempts by ID and compare older answer totals. See an import summary, download a pre-import copy, or undo the latest import while the course’s transferred progress is unchanged. Existing course material stays in place, and older transfer files still work.

@@ -565,6 +565,11 @@ getPristine=function(){
   const adapter=d.createElement('script');
   adapter.textContent=installStudyPrograms.toString()+';installStudyPrograms();';
   d.body.append(adapter);
+  if(typeof installCs315FinalReview==='function'){
+    const review=d.createElement('script');
+    review.textContent=installCs315FinalReview.toString()+';installCs315FinalReview();';
+    d.body.append(review);
+  }
   if(typeof installCs315ExamLab==='function'){
     const lab=d.createElement('script');
     lab.textContent=installCs315ExamLab.toString()+';installCs315ExamLab();';
@@ -606,9 +611,14 @@ menu();
 installStudyPrograms();
 
 // Course practice is loaded separately so the core adapter and course catalog stay unchanged.
+const cs315ReviewScript=document.createElement('script');
+cs315ReviewScript.async=false;
+cs315ReviewScript.src='courses/cs315-final-review.js?v=20261202final';
+document.body.appendChild(cs315ReviewScript);
+
 const cs315PracticeScript=document.createElement('script');
 cs315PracticeScript.async=false;
-cs315PracticeScript.src='courses/cs315-exam-lab.js';
+cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261202final';
 document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');

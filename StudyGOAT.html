@@ -187,9 +187,10 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.02.5</span></h3>
+      <h3>Version <span id="appVersion">2026.12.02.6</span></h3>
       <h4><time datetime="2026-12-02">December 2, 2026</time></h4>
       <ul>
+        <li><b>CS 315 final review.</b> Practice Huffman encoding, A* search, B+ trees, and P vs. NP. The cumulative review covers each final-review area.</li>
         <li><b>Find what you’re studying.</b> Search classes, certifications, and driving prep from the main menu. Use Search options by a dropdown to find a choice.</li>
         <li><b>Organize your study list.</b> Reorder courses and topics, switch between grid and list, or hide included courses. See storage estimates in Settings, clear saved progress, or delete a custom class.</li>
         <li><b>Transfer course progress.</b> Use the save badge to carry completed lessons, answer history, and optional saved mistakes. Matching answer IDs count once. Review older totals, see what was added, and undo the latest import if the course’s progress is unchanged.</li>
@@ -1791,7 +1792,7 @@ function saveQuiz(){
  try{localStorage.setItem(quizStorageKey(CC),JSON.stringify(quiz));}catch(e){}
 }
 function startQuiz(ids,pid,restart=false){
- ids=(ids||CT().filter(k=>k!=='btree')).filter(id=>inCourse(id)&&TOPICS[id].gens?.length);
+ ids=(ids||CT()).filter(id=>inCourse(id)&&TOPICS[id].gens?.length);
  if(!ids.length)ids=CT().filter(id=>TOPICS[id].gens?.length);
  if(!ids.length)return;
  const saved=!restart&&savedQuiz(CC);
@@ -1942,7 +1943,7 @@ function reviewMistakes(){screen='review';LS=null;quiz=null;activePrep=null;draw
 
 /* ---------- exam simulator ---------- */
 let EX=null;
-function examSetup(){screen='exam';LS=null;quiz=null;rev=null;cur=null;drawNav();const P=activePrep&&getPrep(activePrep);const pre=new Set(P?P.topics:CT().filter(k=>k!=='code'&&k!=='btree'));
+function examSetup(){screen='exam';LS=null;quiz=null;rev=null;cur=null;drawNav();const P=activePrep&&getPrep(activePrep);const pre=new Set(P?P.topics:CT().filter(k=>k!=='code'));
  view.innerHTML=prepBar()+`<div class="card"><h2>📝 Exam simulator</h2><p class="muted">Timed, no hints, no answers until the end. Just like a real quiz. Your results show a breakdown by topic, and every miss goes to your Mistakes deck.</p>
  <p style="margin:14px 0 6px"><b>Topics</b> <span class="hint">${P?'Pre-filled from '+esc(P.name)+'.':'Tap to include or remove.'}</span></p><div class="row" style="margin-top:0" id="exT">${CT().map(id=>[id,TOPICS[id]]).map(([id,t])=>`<span class="chip ${pre.has(id)?'sel':''}" data-id="${id}" onclick="this.classList.toggle('sel')">${esc(t.icon)} ${esc(t.name)}</span>`).join('')}</div>
  <div class="formrow" style="margin-top:14px"><label>Questions<select id="exN"><option>10</option><option selected>20</option><option>30</option></select></label><label>Time limit<select id="exM"><option value="10">10 min</option><option value="25" selected>25 min</option><option value="40">40 min</option><option value="0">No timer</option></select></label></div>
@@ -2480,7 +2481,7 @@ function beginPracticeTest(items,options){
  drawPracticeTest({v2:true,course:CC,id:newStudyId(),revision:0,items,i:0,ans:{},flag:{},
    n:items.length,start:now,end:options.m?now+options.m*60000:null,prep:activePrep,...options});
 }
-function examSetup(){if(EX?.timer)clearInterval(EX.timer);EX=null;screen='exam';LS=null;quiz=null;rev=null;cur=null;drawNav();const P=activePrep&&getPrep(activePrep);const pre=new Set(P?P.topics:CT().filter(k=>k!=='code'&&k!=='btree'));const last=(S.set&&S.set.ttypes)||['mc','tf','wr','match'];
+function examSetup(){if(EX?.timer)clearInterval(EX.timer);EX=null;screen='exam';LS=null;quiz=null;rev=null;cur=null;drawNav();const P=activePrep&&getPrep(activePrep);const pre=new Set(P?P.topics:CT().filter(k=>k!=='code'));const last=(S.set&&S.set.ttypes)||['mc','tf','wr','match'];
  const hist=(S.exams||[]).filter(e=>!e.c||e.c===CC).slice(-6);
  view.innerHTML=prepBar()+`<div class="card"><h2>📝 Practice Test</h2><p class="muted" style="margin-top:0">Build a test like the real one. Mix question types, set a timer, jump between questions, flag the ones you are unsure about, then get a full breakdown. A timed test keeps running if you leave or close it.</p><div class="row" id="testResume"></div>
  <p style="margin:14px 0 6px"><b>Topics</b> <span class="hint">${P?'Pre-filled from '+esc(P.name)+'.':'Tap to include or remove.'}</span></p><div class="row" style="margin-top:0" id="exT">${CT().map(id=>`<span class="chip ${pre.has(id)?'sel':''}" data-id="${id}" onclick="this.classList.toggle('sel')">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].short||TOPICS[id].name)}</span>`).join('')}</div>
@@ -2490,7 +2491,7 @@ function examSetup(){if(EX?.timer)clearInterval(EX.timer);EX=null;screen='exam';
  <div class="row"><label class="toggle"><input type="checkbox" id="exMis" ${(S.missed||[]).some(x=>inCourse(x.topic))?'checked':''}> Mix in questions from my Mistakes deck</label><label class="toggle"><input type="checkbox" id="exWk" checked> Ask more from my weak topics</label></div>
  <div class="row"><button class="primary big" onclick="startExam()">Start test</button><span id="exErr" class="bad"></span></div>
  ${hist.length?`<p class="hint">Recent tests: ${hist.map(e=>`${e.d}: <b>${Math.round(100*e.r/e.n)}%</b>`).join(' · ')}</p>`:''}</div>`;practiceTestResumeButton(document.getElementById('testResume'),CC);}
-function exWeak(){const ids=CT().filter(k=>k!=='code'&&k!=='btree').sort((a,b)=>(pct(a)??-1)-(pct(b)??-1)).slice(0,4);document.querySelectorAll('#exT .chip').forEach(c=>c.classList.toggle('sel',ids.includes(c.dataset.id)))}
+function exWeak(){const ids=CT().filter(k=>k!=='code').sort((a,b)=>(pct(a)??-1)-(pct(b)??-1)).slice(0,4);document.querySelectorAll('#exT .chip').forEach(c=>c.classList.toggle('sel',ids.includes(c.dataset.id)))}
 function mkItem(type,id,ids){
  if(type==='match'){const pool=shuffle(ids.flatMap(t=>(GLOSS[t]||[]).map(g=>[...g,t])));const seen=new Set(),pairs=[];for(const g of pool){if(seen.has(g[0])||seen.has(g[1]))continue;seen.add(g[0]);seen.add(g[1]);pairs.push(g);if(pairs.length===5)break}if(pairs.length<3)return mkItem('mc',id,ids);return{type,topic:pairs[0][2],pairs,order:shuffle(pairs.map((_,i)=>i)),pts:pairs.length}}
  if(type==='wr'){for(let k=0;k<10;k++){const q=genQ(id);if(q.typeable)return{type,topic:id,q,pts:1}}const G=GLOSS[id]||[];if(G.length){const[t,d]=pick(G);return{type,topic:id,q:{topic:id,prompt:`Type the term that matches: <b>${esc(d)}</b>`,viz:'',answer:esc(t),why:`<b>${esc(t)}</b>: ${esc(d)}`},term:true,pts:1}}return mkItem('mc',id,ids)}
@@ -2845,6 +2846,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202mainmenu"></script>
+<script src="courses/integration.js?v=20261202final"></script>
 </body>
 </html>

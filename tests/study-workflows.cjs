@@ -390,6 +390,27 @@ async function checkSearch(browser){
   }finally{await page.close();}
 }
 
+async function checkFinalReview(browser){
+  const page=await browser.newPage();
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315FinalReview&&window.cs315Lab&&window.studyUpgrades);
+    await page.evaluate(()=>enterCourse('cs315'));
+    for(const [id,title] of [['huffman','Huffman Encoding'],['astar','A* Shortest Path'],['bplus','B+ Trees'],['pvsnp','P vs. NP']]){
+      await page.locator('[data-library-topic="'+id+'"]').getByText(title,{exact:true}).waitFor();
+    }
+    await page.locator('[data-library-topic="huffman"]').getByRole('button',{name:'Learn'}).click();
+    await page.getByRole('heading',{name:'Build a Huffman tree from frequencies',level:3}).waitFor();
+    await page.getByText(/Merge D and C first/).waitFor();
+    await page.evaluate(()=>examSetup());
+    assert.deepEqual(await page.evaluate(()=>['btree','huffman','astar','bplus','pvsnp'].map(id=>
+      document.querySelector('#exT [data-id="'+id+'"]').classList.contains('sel'))),Array(5).fill(true));
+    const embedded=await page.evaluate(()=>getPristine());
+    assert(embedded.includes('function installCs315FinalReview'));
+    assert(embedded.indexOf('function installCs315FinalReview')<embedded.indexOf('function installCs315ExamLab'));
+  }finally{await page.close();}
+}
+
 async function checkTutorAudio(browser){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];
@@ -552,6 +573,7 @@ async function checkTutorAudio(browser){
     await checkReminderShortcuts(browser);
     await checkLibrary(browser);
     await checkSearch(browser);
+    await checkFinalReview(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
