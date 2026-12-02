@@ -12,9 +12,9 @@ Choose **Take a tour** from the main menu for a guided walkthrough that highligh
 
 ## Development approach and test libraries
 
-The developer's background in Civil Air Patrol (CAP), including prior completion of relevant professional development material, provided a familiar subject area for prototyping Quizlet-style study tools. Working with topics whose answers were already familiar made it easier to spot incorrect answer associations, misplaced questions, duplicate items, and category or subcategory mapping errors. The developer used AI-assisted iteration to diagnose and correct those issues rather than repeatedly hard-coding individual answer mappings.
+CAP study content offers a familiar subject area for checking Quizlet-style study tools. Reviewing question-to-answer links, duplicates and category placement here helps expose problems in the shared study workflow. Source checks and repeatable tests are still needed before treating any answer as reliable.
 
-The driving-preparation library provided a complementary test case: retrieving and organizing publicly available material, adapting question variations to different jurisdictions, correcting small content differences, and generating multiple practice tests from reusable data. Together, these libraries helped refine the study workflow before relying on it for personal coursework and subsequent certification preparation. This describes the developer's intended validation approach, not a verified chronology of every repository release or independent proof of answer accuracy.
+The driving-preparation library provides a broader test case for jurisdiction-specific variations, course search, content loading and progress tracking. Use these modules and synthetic fixtures for regression tests before changing shared study code. A passing test does not establish that every question is accurate.
 
 CAP study content is based on public references and original practice material; it does not reproduce controlled tests, grant official credit, or imply CAP approval. Prior familiarity with the subject is useful for spotting errors but is not a substitute for source checks.
 
