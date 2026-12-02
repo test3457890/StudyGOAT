@@ -4,6 +4,8 @@ Open **What’s new** at the bottom of the app or in **Settings** to see the ver
 
 StudyGOAT works in a browser on Windows, macOS and Linux. There is no `.exe`, `.msi` or package installer in the repository. You can [open the hosted app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) without downloading anything, install that page as a browser app, or download the complete repository for a local copy. Built-in lessons, cards and games need no AI key. The hosted app receives published updates; a downloaded copy stays at the version you saved.
 
+Use **Organize courses** in the class or certification list to move courses earlier or later, switch between grid and list, and hide or show courses. Select **Organize topics** inside a course to change its topic layout. In **Settings → Storage and course data**, see estimated sizes for the standalone app and the study data saved in that browser. The organizer can clear saved progress for an included course or delete a custom class and its uploads. Including a course in the app bundle takes space even when you hide it.
+
 ## Option A: Open the hosted app (easiest way to keep progress)
 
 1. Open [StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) in a normal Firefox, Chrome, or Edge window. Bookmark that exact address. Avoid private or incognito browsing if you want results to stay saved.
@@ -60,7 +62,7 @@ Open `StudyGOAT/StudyGOAT.html` to study. Later, finish your session, close Stud
 
 ## Moving or restoring progress
 
-Use the **This browser** save badge to transfer one class or certification between computers. Choose a course and download its JSON file. Open the same screen on the other computer, select the file, and check the preview before importing. Newer graded answers merge by unique ID, so you can import the same file again without duplicating those answers. The last import summary shows what was added and which older totals were kept. **Undo last import** is available while the imported course’s transferable progress is unchanged.
+Use the **This browser** save badge to transfer one class or certification between computers. Choose a course and download its JSON file. Open the same screen on the other computer, select the file, and check the preview before importing. Newer graded answers merge by unique ID, so you can import the same file again without duplicating those answers. The last import summary shows what was added and which older totals were kept. Select **Include saved mistakes as text** to take the questions, answer choices and explanations from your Mistakes deck. The receiving device keeps its existing lessons, custom materials and app files. **Undo last import** is available while the imported course’s transferable progress is unchanged.
 
 - Course files include answer totals, completed lessons, flashcard mastery, reading checks, and course practice-test scores. The receiving computer needs the matching course and lesson version.
 - Completed work is combined, and duplicate scores are skipped. When both computers have different answer totals for the same topic, choose which totals to keep. StudyGOAT never adds the two totals because some answers may be shared.

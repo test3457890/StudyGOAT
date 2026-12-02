@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.02.3 · December 2, 2026
+
+- Reorder courses and topics, choose grid or list layout, and hide included courses from the study list.
+- Show app and browser data estimates in Settings, with individual course breakdowns. Clear progress for included courses or delete custom classes and their uploaded material.
+- Optionally transfer saved wrong questions as text. The receiving copy merges matching course progress and keeps its own course materials. Older transfer files continue to work.
+- Close transfer, course organization, and update notes by clicking their backdrop.
+
 ## 2026.12.02.2 · December 2, 2026
 
 - Resume unfinished Practice Tests from the main menu or test setup. Answers, flags, and position save in the same browser. A timed test keeps counting down after you leave it.

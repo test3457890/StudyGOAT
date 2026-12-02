@@ -1,7 +1,8 @@
 /* Portable progress for one course. Shared history is never added twice. */
 function installCourseTransfer(){
   const legacySchema='studygoat-course-progress-v1';
-  const schema='studygoat-course-progress-v2';
+  const attemptSchema='studygoat-course-progress-v2';
+  const schema='studygoat-course-progress-v3';
   const progressKey='cs315trainer';
   const recoveryKey='studygoat-course-transfer-recovery-v1';
   const courseName=id=>COURSES[id].code+' — '+COURSES[id].name;
@@ -42,6 +43,26 @@ function installCourseTransfer(){
     return newCount;
   }
 
+  const missedId=(topic,id)=>typeof id==='string'&&id.startsWith(topic+'|')&&id.length<=1024;
+  const entities={amp:'&',lt:'<',gt:'>',quot:'"','#39':"'",nbsp:' '};
+  const portableText=(value,max)=>String(value??'').replace(/<[^>]+>/g,'')
+    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g,(_,key)=>entities[key]).replace(/\s+/g,' ').trim().slice(0,max);
+  function missedQuestions(state,topics){
+    const kept=new Map();
+    for(const question of state.missed||[]){
+      if(!topics.has(question.topic)||!missedId(question.topic,question.id)||kept.has(question.id))continue;
+      const {id,topic}=question;
+      const prompt=portableText(question.prompt,10000),answer=portableText(question.answer,6000);
+      const choices=Array.isArray(question.choices)?question.choices.map(choice=>portableText(choice,6000)):[];
+      if(prompt&&answer&&choices.length>=2&&choices.length<=12&&choices.includes(answer)){
+        kept.set(id,{id,topic,prompt,answer,choices,why:portableText(question.why,10000),typeable:question.typeable===true,
+          lastPick:typeof question.lastPick==='string'?question.lastPick.slice(0,1000):'',
+          diagramMissing:Boolean(question.diagramMissing||question.viz)});
+      }
+    }
+    return [...kept.values()].sort((a,b)=>a.id.localeCompare(b.id));
+  }
+
   function snapshot(course,state){
     const ids=topicIdsFor(course);
     const cards=cardsFor(ids).filter(card=>Number.isInteger(state.cards?.[card.id])&&
@@ -59,7 +80,7 @@ function installCourseTransfer(){
       if(validCounts(baseline)&&baseline.t)counts[id]=baseline;
     }
     return {
-      schema,course,counts,attempts,
+      schema,course,counts,attempts,missed:missedQuestions(state,new Set(ids)),
       lessons:ids.flatMap(id=>(LESSONS[id]||[]).flatMap((lesson,index)=>
         state.done?.[doneKey(id,index)]?[{topic:id,index,title:lesson.t}]:[])),
       cards:Object.fromEntries(cards.map(card=>[card.id,state.cards[card.id]]).sort(([a],[b])=>a.localeCompare(b))),
@@ -70,7 +91,7 @@ function installCourseTransfer(){
   }
 
   function validate(file){
-    if(!isRecord(file)||![schema,legacySchema].includes(file.schema)||typeof file.course!=='string'){
+    if(!isRecord(file)||![schema,attemptSchema,legacySchema].includes(file.schema)||typeof file.course!=='string'){
       throw Error('Choose a course progress JSON file exported from StudyGOAT.');
     }
     const {course,counts,lessons,cards,reading,scores}=file;
@@ -79,7 +100,21 @@ function installCourseTransfer(){
     }
     const ids=topicIdsFor(course),known=new Set(ids),knownCards=new Set(cardsFor(ids).map(card=>card.id));
     const knownReading=readingIdsFor(course);
-    const attempts=file.schema===schema?file.attempts:{};
+    const attempts=file.schema===legacySchema?{}:file.attempts;
+    const missed=file.schema===schema?file.missed:[];
+    const missedKeys=new Set();
+    const validText=(value,max)=>typeof value==='string'&&value.length<=max;
+    const validMissed=Array.isArray(missed)&&missed.every(q=>{
+      if(!known.has(q?.topic)||!missedId(q.topic,q.id)||missedKeys.has(q.id)||
+         !q.prompt||!validText(q.prompt,10000)||!q.answer||!validText(q.answer,6000)||
+         !validText(q.why,10000)||typeof q.typeable!=='boolean'||
+         q.lastPick!==undefined&&!validText(q.lastPick,1000)||
+         q.diagramMissing!==undefined&&typeof q.diagramMissing!=='boolean'||
+         !Array.isArray(q.choices)||q.choices.length<2||q.choices.length>12||
+         !q.choices.includes(q.answer)||!q.choices.every(choice=>validText(choice,6000)))return false;
+      missedKeys.add(q.id);
+      return true;
+    });
     const seen=new Set();
     const validAttempts=isRecord(attempts)&&Object.entries(attempts).every(([topic,history])=>
       known.has(topic)&&isRecord(history)&&Object.entries(history).every(([id,outcome])=>{
@@ -87,7 +122,7 @@ function installCourseTransfer(){
         seen.add(id);
         return true;
       }));
-    if(!validAttempts||!isRecord(counts)||!Object.entries(counts).every(([id,value])=>known.has(id)&&validCounts(value))||
+    if(!validMissed||!validAttempts||!isRecord(counts)||!Object.entries(counts).every(([id,value])=>known.has(id)&&validCounts(value))||
       !Array.isArray(lessons)||!lessons.every(lesson=>known.has(lesson?.topic)&&
         Number.isInteger(lesson.index)&&lesson.index>=0&&typeof lesson.title==='string'&&
         LESSONS[lesson.topic]?.[lesson.index]?.t===lesson.title)||
@@ -97,7 +132,8 @@ function installCourseTransfer(){
       !Array.isArray(scores)||scores.length>1000||!scores.every(validScore)){
       throw Error('Some data does not match this course. Use the same course version on both computers and export a fresh copy.');
     }
-    return {schema,course,counts,attempts,lessons,cards,reading,scores:scores.map(({d,r,n})=>({d,r,n}))};
+    return {schema,course,counts,attempts,missed:missed.map(({id,topic,prompt,answer,choices,why,typeable,lastPick='',diagramMissing=false})=>
+      ({id,topic,prompt,answer,choices,why,typeable,lastPick,diagramMissing})),lessons,cards,reading,scores:scores.map(({d,r,n})=>({d,r,n}))};
   }
 
   function conflicts(local,incoming){
@@ -135,6 +171,11 @@ function installCourseTransfer(){
       next.exams.push({...score,c:course});
       seen.add(key);
     }
+    const existingMisses=new Set((state.missed||[]).map(q=>q.id));
+    next.missed=(state.missed||[]).concat(incoming.missed.filter(q=>!existingMisses.has(q.id)).map(q=>({
+      id:q.id,topic:q.topic,prompt:esc(q.prompt),answer:esc(q.answer),choices:q.choices.map(esc),
+      why:esc(q.why),viz:'',typeable:q.typeable,lastPick:q.lastPick,diagramMissing:q.diagramMissing
+    })));
     return next;
   }
 
@@ -143,6 +184,7 @@ function installCourseTransfer(){
     return {
       added,alreadySaved:uniqueAttempts(incoming.attempts).size-added,
       older:conflicts(before,incoming).map(({id})=>({id,useFile,...after.counts[id]})),
+      missed:after.missed.length-before.missed.length,
       lessons:after.lessons.length-before.lessons.length,
       cards:Object.entries(after.cards).filter(([id,level])=>level>(before.cards[id]||0)).length,
       reading:after.reading.length-before.reading.length,
@@ -177,6 +219,9 @@ function installCourseTransfer(){
     const beforeScores=new Set(before.scores.map(scoreKey));
     const addedScores=new Set(after.scores.map(scoreKey).filter(key=>!beforeScores.has(key)));
     next.exams=(state.exams||[]).filter(score=>score.c!==course||!addedScores.has(scoreKey(score)));
+    const beforeMisses=new Set(before.missed.map(q=>q.id));
+    const addedMisses=new Set(after.missed.filter(q=>!beforeMisses.has(q.id)).map(q=>q.id));
+    next.missed=(state.missed||[]).filter(q=>!addedMisses.has(q.id));
     return next;
   }
 
@@ -215,10 +260,12 @@ function installCourseTransfer(){
   const dialog=document.createElement('dialog');
   dialog.className='transfer-dialog';
   dialog.setAttribute('aria-labelledby','transfer-title');
+  dialog.addEventListener('click',closeOnBackdrop);
   dialog.addEventListener('keydown',event=>event.stopPropagation());
   dialog.innerHTML='<div class="settings-head"><h2 id="transfer-title">Transfer course progress</h2><button type="button" id="transfer-close">Close</button></div>'+
-    '<p>Download one course on the first computer. On the other computer, open this screen and choose the file to preview it.</p>'+
+    '<p>Export progress from one computer and preview it on the other. The import adds to the matching course and leaves its lessons, uploads, and app files in place.</p>'+
     '<h3>Export</h3><label>Course<select id="transfer-course"></select></label>'+
+    '<label><input type="checkbox" id="transfer-include-misses" checked> Include saved mistakes as text</label>'+
     '<div class="row"><button type="button" id="transfer-download">Download course progress</button></div>'+
     '<h3>Import</h3><label>Course progress file <input id="transfer-file" type="file" accept=".json,application/json"></label>'+
     '<div id="transfer-preview" class="transfer-results" hidden></div>'+
@@ -248,7 +295,7 @@ function installCourseTransfer(){
     append(summary,'h3','Last import · '+courseName(log.before.course));
     append(summary,'p',report.added+' new answer '+(report.added===1?'attempt added':'attempts added')+' · '+report.alreadySaved+' already saved');
     append(summary,'p',report.lessons+' lessons added · '+report.cards+' flashcards updated · '+
-      report.reading+' reading checks added · '+report.scores+' test scores added');
+      report.reading+' reading checks added · '+report.scores+' test scores added · '+(report.missed||0)+' mistakes added');
     if(report.older.length){
       const details=append(summary,'details');append(details,'summary','Older answer totals kept');
       const list=append(details,'ul');
@@ -265,7 +312,7 @@ function installCourseTransfer(){
     const questions=uniqueAttempts(incoming.attempts).size+
       Object.values(incoming.counts).reduce((total,row)=>total+row.t,0);
     append(preview,'p',questions+' answers recorded · '+incoming.lessons.length+' lessons completed · '+
-      Object.keys(incoming.cards).length+' flashcards · '+incoming.reading.length+' reading checks · '+incoming.scores.length+' practice-test scores');
+      Object.keys(incoming.cards).length+' flashcards · '+incoming.reading.length+' reading checks · '+incoming.scores.length+' practice-test scores · '+incoming.missed.length+' saved mistakes');
     append(preview,'p',newAnswers+' new answer '+(newAnswers===1?'attempt':'attempts')+' with unique IDs. Previously imported attempts are counted once.');
     const overlap=conflicts(local,incoming);
     let useFile=null;
@@ -343,7 +390,11 @@ function installCourseTransfer(){
     }
   };
   element('transfer-download').onclick=()=>{
-    try{download(snapshot(select.value,latestProgress()),'progress');status.textContent='Course progress file downloaded.';}
+    try{
+      const file=snapshot(select.value,latestProgress());
+      if(!element('transfer-include-misses').checked)file.missed=[];
+      download(file,'progress');status.textContent='Course progress file downloaded.';
+    }
     catch(e){status.textContent='Could not export course progress from this browser.';}
   };
   recoveryButton.onclick=()=>{
@@ -358,7 +409,9 @@ function installCourseTransfer(){
       if(!log?.after)return renderSummary();
       const before=validate(log.before),after=validate(log.after);
       const active=latestProgress();
-      if(before.course!==after.course||!sameSnapshot(snapshot(before.course,active),log.after)){
+      const live=snapshot(before.course,active);
+      if(log.after.schema!==schema)before.missed=after.missed=live.missed;
+      if(before.course!==after.course||!sameSnapshot(live,after)){
         status.textContent='This course has changed since the import. Undo would remove newer progress. You can still download the pre-import copy.';
         return;
       }
@@ -380,6 +433,7 @@ function installCourseTransfer(){
       const option=append(select,'option',courseName(id));option.value=id;
     });
     if(COURSES[CC])select.value=CC;
+    element('transfer-include-misses').checked=true;
     renderSummary();
     dialog.showModal();
   }

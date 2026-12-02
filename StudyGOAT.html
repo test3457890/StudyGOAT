@@ -181,21 +181,31 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 <div class="footer"> Covers CS315 Lect 01 to 25. Shortcuts: 1 to 4 to answer, Enter for next, arrow keys in lessons.</div>
 <div class="release-footer"><button id="releaseNotesButton" type="button" onclick="openReleaseNotes()">What’s new</button></div>
 </div>
-<dialog id="settingsDialog" aria-label="Settings" onclose="restoreSettingsFocus()" onkeydown="event.stopPropagation()" onclick="settingsBackdropClick(event)"><div id="settingsContent"></div></dialog>
-<dialog id="releaseNotes" aria-labelledby="releaseNotesTitle" onkeydown="event.stopPropagation()">
+<dialog id="settingsDialog" aria-label="Settings" onclose="restoreSettingsFocus()" onkeydown="event.stopPropagation()" onclick="closeOnBackdrop(event)"><div id="settingsContent"></div></dialog>
+<dialog id="releaseNotes" aria-labelledby="releaseNotesTitle" onclick="closeOnBackdrop(event)" onkeydown="event.stopPropagation()">
   <div class="card">
     <div class="settings-head"><h2 id="releaseNotesTitle">What’s new in StudyGOAT</h2>
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.02.2</span></h3>
+      <h3>Version <span id="appVersion">2026.12.02.3</span></h3>
+      <p class="hint"><time datetime="2026-12-02">December 2, 2026</time></p>
+      <ul>
+        <li><b>Organize courses and topics.</b> Change the order, switch between grid and list, and hide included courses you don’t use.</li>
+        <li><b>Storage and course data.</b> See app and saved-data estimates in Settings. Clear saved progress or delete custom classes you no longer need.</li>
+        <li><b>Transfer saved mistakes.</b> Include missed questions as text alongside completed lessons and answer history. The receiving computer keeps its own course materials.</li>
+        <li><b>Close by clicking outside.</b> Click the backdrop to close transfer, organization, and update notes.</li>
+      </ul>
+    </section>
+    <details>
+      <summary>Version 2026.12.02.2 · December 2, 2026</summary>
       <p class="hint"><time datetime="2026-12-02">December 2, 2026</time></p>
       <ul>
         <li><b>Resume practice tests.</b> Return to saved answers, flags, and your last question. Timed tests keep counting down after you leave.</li>
         <li><b>Import summary and undo.</b> See what changed and undo the last import before you add more progress to that course.</li>
         <li><b>Reminder shortcuts.</b> Open a quiz, flashcards, your next lesson, or Today. Test the reminder from Breaks.</li>
       </ul>
-    </section>
+    </details>
     <details>
       <summary>Version 2026.12.02.1 · December 2, 2026</summary>
       <p class="hint"><time datetime="2026-12-02">December 2, 2026</time> · First numbered release</p>
@@ -1744,13 +1754,18 @@ function openReleaseNotes(){releaseNotes.showModal()}
 let settingsReturnFocus=null,settingsPausedExam=null;
 function restoreSettingsFocus(){if(settingsPausedExam&&EX===settingsPausedExam.exam&&EX.end){EX.end+=Date.now()-settingsPausedExam.at;savePracticeTest();exTick()}settingsPausedExam=null;if(settingsReturnFocus&&settingsReturnFocus.isConnected)settingsReturnFocus.focus();settingsReturnFocus=null}
 function closeSettings(){if(settingsDialog.open)settingsDialog.close()}
-function settingsBackdropClick(e){if(e.target!==settingsDialog)return;const r=settingsDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSettings()}
+function closeOnBackdrop(event){
+ const dialog=event.currentTarget;
+ if(event.target!==dialog)return;
+ const bounds=dialog.getBoundingClientRect();
+ if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();
+}
 function settingsCard(){return settingsContent.querySelector('.card')}
 let cur=null,answered=false,nextFn=null,quiz=null,screen='home';
 
 function drawNav(){if(screen!=='exam'&&EX){if(EX.timer)clearInterval(EX.timer);EX=null}if(screen!=='review')rev=null;if(screen!=='play'&&typeof stopGames==='function')stopGames();setTitle();const m=(S.missed||[]).filter(x=>inCourse(x.topic)).length;if(screen==='menu'){nav.innerHTML=`<button class="on" onclick="menu()">🏠 Main menu</button><button onclick="settings()" aria-label="Settings">⚙️</button>`;return}nav.innerHTML=`<button onclick="menu()">🏠 Menu</button><button class="${screen==='home'?'on':''}" onclick="home()">${COURSES[CC].icon} Topics</button><button class="${screen==='learn'?'on':''}" onclick="learnHome()">📘 Learn</button><button class="${screen==='play'?'on':''}" onclick="playHub()">🎮 Play</button><button class="${screen==='prep'?'on':''}" onclick="prepHome()">📅 Quiz Prep</button><button class="primary ${screen==='quiz'?'on':''}" onclick="startQuiz()">🎯 Mixed Quiz</button><button class="${screen==='exam'?'on':''}" onclick="activePrep=null;examSetup()">📝 Exam</button><button class="${screen==='review'?'on':''}" onclick="reviewMistakes()">🔁 Mistakes${m?` <span class="badge">${m}</span>`:''}</button><button onclick="weakest()">💪 Weakest topic</button><button class="${screen==='settings'?'on':''}" onclick="settings()" aria-label="Settings">⚙️</button>`}
 function pct(id){const s=S.stats[id];return s&&s.t?Math.round(100*s.r/s.t):null}
-function home(){screen='home';quiz=null;cur=null;LS=null;activePrep=null;drawNav();view.innerHTML=`<div class="grid">${CT().map(id=>[id,TOPICS[id]]).map(([id,t])=>{const p=pct(id),s=S.stats[id];return `<div class="card topic"><div class="ic">${esc(t.icon)}</div><b>${esc(t.name)}</b><small>${esc(t.lec||'')}${t.lec?' · ':''}${s?`${s.r} / ${s.t} correct`:'Not started'}</small><div class="bar"><span style="width:${p||0}%"></span></div><div class="row" style="margin-top:4px"><button onclick="learn('${id}',0)">📘 Learn</button><button onclick="practice('${id}')">🎯 Practice</button></div></div>`}).join('')}</div>
+function home(){screen='home';quiz=null;cur=null;LS=null;activePrep=null;drawNav();view.innerHTML=`<div class="grid">${CT().map(id=>[id,TOPICS[id]]).map(([id,t])=>{const p=pct(id),s=S.stats[id];return `<div class="card topic" data-library-topic="${id}"><div class="ic">${esc(t.icon)}</div><b>${esc(t.name)}</b><small>${esc(t.lec||'')}${t.lec?' · ':''}${s?`${s.r} / ${s.t} correct`:'Not started'}</small><div class="bar"><span style="width:${p||0}%"></span></div><div class="row" style="margin-top:4px"><button onclick="learn('${id}',0)">📘 Learn</button><button onclick="practice('${id}')">🎯 Practice</button></div></div>`}).join('')}</div>
 `}
 function practice(id,gen){screen='topic';LS=null;quiz=null;drawNav();const t=TOPICS[id];
  view.innerHTML=prepBar()+`<div class="split"><div class="card notes"><span class="tag">Cheat sheet</span><h2>${esc(t.icon)} ${esc(t.name)}</h2><ul>${t.notes.map(n=>`<li>${n}</li>`).join('')}</ul>${resHTML(id,false)}</div><div class="card" id="qc"></div></div>`;
@@ -1858,7 +1873,7 @@ function hintFor(a){a=String(a);return a.startsWith('[')?'[1, 2, 3]':a.startsWit
 let rev=null;
 function show(q,next,head){cur=q;answered=false;nextFn=next;q._typed=q._typed??wantTyped(q);const qc=document.getElementById('qc');const t=TOPICS[q.topic];
  const top=head||(quiz?`<div class="hint">Question ${quiz.i+1} of ${quiz.order.length}</div><div class="prog"><span style="width:${quiz.i*10}%"></span></div>`:'');
- qc.innerHTML=`${top}<span class="tag">${esc(t.icon)} ${esc(t.name)}</span><div class="prompt">${q.prompt}</div>${q.viz?`<div class="viz">${q.viz}</div>`:''}
+ qc.innerHTML=`${top}<span class="tag">${esc(t.icon)} ${esc(t.name)}</span><div class="prompt">${q.prompt}</div>${q.diagramMissing?'<p class="hint">This question was transferred as text. Its original diagram is on the source device.</p>':''}${q.viz?`<div class="viz">${q.viz}</div>`:''}
  ${q._typed?`<div class="typed"><input id="tin" autocomplete="off" spellcheck="false" placeholder="Type your answer, like ${hintFor(q.answer)}"><button class="primary" onclick="answerTyped()">Check</button></div><div class="hint">Separate items with commas or spaces. Brackets are optional.</div>`
  :`<div class="choices">${q.choices.map((c,i)=>`<button data-i="${i}" onclick="answer(${i})"><span class="k">${i+1}.</span> ${c}</button>`).join('')}</div>`}
   <div class="fb" id="fb"></div><div class="row"><button id="unknownBtn" onclick="answerUnknown()">🤷 I don't know</button><button class="primary" id="nx" style="display:none" onclick="nextFn()">Next →</button><button id="lessonBtn" style="display:none" onclick="learn('${q.topic}',0)">📘 Review the lesson</button><button onclick="askTutorQ()">🧑‍🏫 Ask the tutor</button></div>`;
@@ -1868,7 +1883,14 @@ function answer(i){if(answered||!cur||cur._typed)return;const c=cur.choices[i];c
 function answerTyped(){if(answered||!cur)return;const v=document.getElementById('tin').value.trim();if(!v)return;const ok=sameA(v,cur.answer);const ti=document.getElementById('tin');ti.disabled=true;ti.classList.add(ok?'okIn':'badIn');finish(ok,v)}
 function answerUnknown(){if(answered||!cur)return;if(cur._typed){const ti=document.getElementById('tin');if(ti)ti.disabled=true}else document.querySelectorAll('#qc .choices button').forEach(b=>{b.disabled=true;if(cur.choices[+b.dataset.i]===cur.answer)b.classList.add('right')});finish(false,"I don't know",true)}
 function qid(q){return q.topic+'|'+q.prompt.length+'|'+q.answer+'|'+(q.viz||'').length}
-function recordMiss(q){S.missed=S.missed||[];const id=qid(q);if(S.missed.some(m=>m.id===id))return;S.missed.push({id,topic:q.topic,prompt:q.prompt,viz:q.viz,choices:q.choices,answer:q.answer,why:q.why,typeable:q.typeable});if(S.missed.length>150)S.missed.shift()}
+function recordMiss(q,lastPick){
+ S.missed=S.missed||[];
+ const id=qid(q),previous=S.missed.find(m=>m.id===id);
+ if(previous){if(typeof lastPick==='string')previous.lastPick=lastPick.slice(0,1000);return}
+ S.missed.push({id,topic:q.topic,prompt:q.prompt,viz:q.viz,choices:q.choices,answer:q.answer,why:q.why,
+   typeable:q.typeable,lastPick:typeof lastPick==='string'?lastPick.slice(0,1000):undefined});
+ if(S.missed.length>150)S.missed.shift();
+}
 function bumpDay(){const today=new Date().toLocaleDateString('en-CA');const goal=(S.set&&S.set.goal)||15;if(!S.day||S.day.d!==today)S.day={d:today,n:0};S.day.n++;
  window.studyWellness?.recordStudy?.();
  if(S.day.n===goal){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.dstreak=S.lastGoal===y?(S.dstreak||0)+1:S.lastGoal===today?(S.dstreak||1):1;S.lastGoal=today;toast(`🔥 Daily goal done! ${S.dstreak} day streak.`)}}
@@ -1889,7 +1911,7 @@ function finish(ok,pick,unknown,restoredBonus){
   recordAnswerAttempt(cur.topic,ok);
   if(ok){S.streak++;S.best=Math.max(S.best,S.streak);S.xp+=10+bonus}else S.streak=0;
   bumpDay();
-  if(rev){if(ok)S.missed=(S.missed||[]).filter(m=>m.id!==cur.id);rev.res.push(ok)}else if(!ok)recordMiss(cur);
+  if(rev){if(ok)S.missed=(S.missed||[]).filter(m=>m.id!==cur.id);rev.res.push(ok)}else if(!ok)recordMiss(cur,cur._typed?pick:stripH(pick));
   if(quiz){quiz.res.push({t:cur.topic,ok});quiz.feedback={ok,pick,unknown,bonus};}
   save();if(quiz)saveQuiz();hud();
  }else if(cur._typed){
@@ -1900,6 +1922,10 @@ function finish(ok,pick,unknown,restoredBonus){
   if(choice===cur.answer)button.classList.add('right');else if(!ok&&!unknown&&choice===pick)button.classList.add('wrong');
  });
   const fb=document.getElementById('fb');fb.className='fb show';fb.innerHTML=`<div class="verdict ${ok?'good':'bad'}">${ok?'Correct! +'+(10+bonus)+' XP':(unknown?'I don\'t know. The answer is: ':(cur._typed?`Not quite. You typed "${esc(pick)}". The answer is: `:'Not quite. The answer is: '))+cur.answer}</div><div>${cur.why}</div>${!ok&&!rev?'<div class="hint" style="margin-top:6px">Saved to your 🔁 Mistakes deck and Flashcards review.</div>':''}${rev&&ok?'<div class="hint" style="margin-top:6px">Removed from your Mistakes deck. ✓</div>':''}`;
+  if(rev&&cur.lastPick){
+   const prior=document.createElement('p');prior.className='hint';
+   prior.textContent='Your previous missed answer: '+cur.lastPick;fb.append(prior);
+  }
   document.getElementById('unknownBtn').disabled=true;
  const nx=document.getElementById('nx');nx.style.display='';document.getElementById('lessonBtn').style.display=ok?'none':'';nx.focus()}
 document.addEventListener('keydown',e=>{if(!cur||screen==='learn'||screen==='exam')return;const inInput=document.activeElement&&document.activeElement.tagName==='INPUT';
@@ -2125,7 +2151,7 @@ function bzDraw(){const q=BZ.q,t=TOPICS[q.topic];view.innerHTML=prepBar()+backBa
 function bzPow(k){if(!BZ||BZ.locked||BZ.paused||!BZ.pw[k])return;BZ.pw[k]=0;if(k==='time'){BZ.left+=10;BZ.max+=10}if(k==='dbl')BZ.dbl=true;if(k==='half'){const wr=BZ.q.choices.map((c,i)=>i).filter(i=>BZ.q.choices[i]!==BZ.q.answer);shuffle(wr).slice(0,Math.min(2,BZ.q.choices.length-2)).forEach(i=>BZ.hidden.add(i))}const l=BZ.left,m=BZ.max;bzDraw();BZ.left=l;BZ.max=m}
 function bzAnswer(i){if(!BZ||BZ.locked||BZ.paused)return;if(i>=0&&BZ.hidden.has(i))return;BZ.locked=true;clearInterval(BZ.t);BZ.t=null;document.getElementById('bzPauseBtn').disabled=true;document.getElementById('bzUnknown').disabled=true;const q=BZ.q;const pickC=i===-2?"I don't know":i>=0?q.choices[i]:'(time ran out)';const ok=i>=0&&pickC===q.answer;
  const pts=ok?Math.round((500+500*Math.max(0,BZ.left)/BZ.max)*(1+0.1*Math.min(BZ.streak,5))*(BZ.dbl?2:1)):0;BZ.dbl=false;if(ok){BZ.streak++;BZ.score+=pts}else BZ.streak=0;
- recordAnswerAttempt(q.topic,ok);if(!ok)recordMiss(q);bumpDay();save();hud();BZ.res.push({q,pick:pickC,ok,pts});
+ recordAnswerAttempt(q.topic,ok);if(!ok)recordMiss(q,stripH(pickC));bumpDay();save();hud();BZ.res.push({q,pick:pickC,ok,pts});
  document.querySelectorAll('.bzc').forEach(b=>{const v=q.choices[+b.dataset.i];b.disabled=true;if(v===q.answer)b.classList.add('right');else if(+b.dataset.i===i)b.classList.add('wrong');else b.classList.add('dim')});
  document.getElementById('bzFb').innerHTML=i===-2?`<div class="fb show"><b>I don't know — saved to Mistakes and Flashcards review.</b><p><b>Answer:</b> ${esc(q.answer)}</p><div>${safeH(q.why||'')}</div><button class="primary" onclick="bzNext()">${BZ.i+1>=BZ.n?'See results':'Next question'} →</button></div>`:`<div class="bzfb ${ok?'good':'bad'}">${ok?`+${pts}${BZ.streak>1?` 🔥 streak ×${BZ.streak}`:''}`:i<0?'⏰ Time\'s up!':'✗ Not quite'}</div>`;BZ.i++;if(i!==-2)BZ.nx=setTimeout(bzNext,ok?1100:2000)}
 function bzEnd(){clearInterval(BZ.t);const r=BZ.res.filter(x=>x.ok).length;const B=bests();const nb=BZ.score>(B.blitz||0);if(nb)B.blitz=BZ.score;S.xp+=Math.round(BZ.score/100);save();hud();if(nb||r===BZ.n)confetti();
@@ -2156,7 +2182,7 @@ document.addEventListener('keydown',e=>{if(screen!=='play'||!MODE)return;
 function courseStats(c){const ids=Object.keys(TOPICS).filter(id=>TOPICS[id].course===c);let r=0,t=0,ld=0,lt=0;S.done=S.done||{};for(const id of ids){const s=S.stats[id];if(s){r+=s.r;t+=s.t}(LESSONS[id]||[]).forEach((_,i)=>{lt++;if(S.done[doneKey(id,i)])ld++})}
  const preps=(S.preps||[]).filter(p=>(p.course||'cs315')===c&&p.date&&daysLeft(p.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));return{ids,acc:t?Math.round(100*r/t):null,ans:t,lp:lt?Math.round(100*ld/lt):0,ld,lt,next:preps[0],miss:(S.missed||[]).filter(m=>TOPICS[m.topic]&&TOPICS[m.topic].course===c).length}}
 function menu(){screen='menu';LS=null;quiz=null;cur=null;activePrep=null;drawNav();
- view.innerHTML=`<div class="menu">${Object.entries(COURSES).map(([c,C])=>{const st=courseStats(c);return `<div class="card course" style="border-top:5px solid ${C.color}" onclick="enterCourse('${c}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')enterCourse('${c}')">
+ view.innerHTML=`<div class="menu">${Object.entries(COURSES).map(([c,C])=>{const st=courseStats(c);return `<div class="card course" data-library-course="${c}" style="border-top:5px solid ${C.color}" onclick="enterCourse('${c}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')enterCourse('${c}')">
   <div class="cicon">${C.icon}</div><div class="ccode">${esc(C.code)}</div><h2>${esc(C.name)}</h2><div class="muted">${esc(C.prof)} · ${st.ids.length} topics · ${st.lt} lessons</div>
   <div class="kpis"><div><b>${st.lp}%</b><span>lessons done</span></div><div><b>${st.acc===null?'-':st.acc+'%'}</b><span>accuracy (${st.ans} answered)</span></div><div><b>${st.miss}</b><span>in Mistakes deck</span></div></div>
   ${st.next?`<div class="prepbar" style="margin:14px 0 0"><span>📅 Next: <b>${esc(st.next.name)}</b> · ${dueText(st.next)}</span></div>`:''}
@@ -2351,7 +2377,7 @@ home=function(){_home();const C=COURSES[CC];const strip=document.createElement('
  strip.innerHTML=`<button onclick="resources()">🎬 <b>Videos & code</b><span>Watch and ${C.lang==='Python'?'run':'copy'} code for every topic</span></button><button onclick="tutor()">${C.kind==='math'?'🧮':'🧑‍🏫'} <b>${C.kind==='math'?'Math tutor':'Coding teacher'}</b><span>${C.kind==='math'?'Step by step help, Python checks':'Learn and debug in '+esc(C.lang||'code')}</span></button><button onclick="examSetup()">📝 <b>Practice test</b><span>Multiple choice, true/false, written, matching</span></button><button onclick="agent()">✨ <b>AI Builder</b><span>Ask for more questions, flashcards, lessons</span></button><button onclick="builder(CC)">📤 <b>Add class docs</b><span>Upload new slides, build new study areas</span></button>`;
  view.prepend(strip)};
 function menu(){screen='menu';LS=null;quiz=null;cur=null;activePrep=null;drawNav();const cs=Object.keys(COURSES);
- view.innerHTML=`<div class="menu">${cs.map(c=>{const C=COURSES[c];const st=courseStats(c);return `<div class="card course" style="border-top:5px solid ${C.color}" onclick="enterCourse('${c}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')enterCourse('${c}')">
+ view.innerHTML=`<div class="menu">${cs.map(c=>{const C=COURSES[c];const st=courseStats(c);return `<div class="card course" data-library-course="${c}" style="border-top:5px solid ${C.color}" onclick="enterCourse('${c}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')enterCourse('${c}')">
   <div class="cicon">${C.icon}</div><div class="ccode">${esc(C.code)} <span class="kindtag">${KIND_LBL[C.kind]||''}${C.lang?' · '+esc(C.lang):''}</span></div><h2>${esc(C.name)}</h2><div class="muted">${esc(C.prof)} · ${st.ids.length} topics · ${st.lt} lessons</div>
   <div class="kpis"><div><b>${st.lp}%</b><span>lessons done</span></div><div><b>${st.acc===null?'-':st.acc+'%'}</b><span>accuracy (${st.ans} answered)</span></div><div><b>${st.miss}</b><span>in Mistakes deck</span></div></div>
   ${st.next?`<div class="prepbar" style="margin:14px 0 0"><span>📅 Next: <b>${esc(st.next.name)}</b> · ${dueText(st.next)}</span></div>`:''}
@@ -2512,7 +2538,7 @@ function exSubmit(timeUp){if(!EX||!EX.v2)return;if(EX.timer)clearInterval(EX.tim
  }
 const R=EX.items.map((it,k)=>Object.assign({it},gradeItem(it,EX.ans[k],EX.unknown?.[k])));
  let got=0,pts=0;const byT={},byY={};for(const r of R){got+=r.got;pts+=r.it.pts;for(const[bag,key]of[[byT,r.it.topic],[byY,r.it.type]]){const b=bag[key]||(bag[key]={r:0,t:0});b.r+=r.got;b.t+=r.it.pts}
-  if(r.it.type!=='match'){recordAnswerAttempt(r.it.topic,r.got);if(r.got){S.xp+=10}else if(r.it.q&&r.it.q.choices)recordMiss(Object.assign({},r.it.q,{topic:r.it.topic}));bumpDay()}}
+  if(r.it.type!=='match'){recordAnswerAttempt(r.it.topic,r.got);if(r.got){S.xp+=10}else if(r.it.q&&r.it.q.choices)recordMiss(Object.assign({},r.it.q,{topic:r.it.topic}),stripH(r.your));bumpDay()}}
  const pc=Math.round(100*got/pts);const grade=pc>=90?'A':pc>=80?'B':pc>=70?'C':pc>=60?'D':'F';S.exams=S.exams||[];S.exams.push({d:new Date().toLocaleDateString('en-CA'),r:got,n:pts,c:CC});if(S.exams.length>30)S.exams.shift();save();hud();
  const mins=Math.round((Math.min(Date.now(),EX.end??Infinity)-EX.start)/60000);const ids=EX.ids,types=EX.types;const missed=R.filter(r=>r.got<r.it.pts).map(r=>r.it);LASTMISS=missed;
  if(EX.id&&draft?.id===EX.id){
@@ -2753,7 +2779,9 @@ async function bBuild(all){if(BLD.busy||!AI)return;const cid=BLD.cid,C=COURSES[c
    catch(e){if(e&&e.code==='cancelled')throw e;P(`⚠️ ${esc(t.name)} failed: ${aiErr(e)}`)}}
   bs.forEach(b=>{b.built=true;b.ts=Date.now()});saveCustom(bs.map(b=>'cb-'+cid+'-'+b.n));P(`<b class="good">🎉 Done! Built ${done} study areas.</b> <button class="primary" onclick="enterCourse('${cid}')">Open ${esc(C.code)} →</button>`)}
  catch(e){P(`<span class="bad">${aiErr(e)}</span> Anything already built is saved. You can press build again to finish.`)}BLD.busy=false;BLD.ctl=null;const sb=view.querySelector('.ready .row');if(sb)sb.remove()}
-function bDelCourse(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to delete the class and its study areas';return}const cid=BLD.cid;const keys=['cc-'+cid];
+function bDelCourse(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to delete the class and its study areas';return}const cid=BLD.cid;
+ if(window.libraryTools){try{window.libraryTools.clearCourse(cid,true);menu();}catch(e){b.textContent=e.message;}return}
+ const keys=['cc-'+cid];
  for(const id of Object.keys(CUSTOM.topics))if(CUSTOM.topics[id].course===cid){delete CUSTOM.topics[id];delete TOPICS[id];keys.push('ct-'+id)}for(const k of Object.keys(CUSTOM.batches))if(CUSTOM.batches[k].course===cid){delete CUSTOM.batches[k];keys.push('cb-'+k)}
  delete CUSTOM.courses[cid];delete COURSES[cid];saveCustom(keys);CC='cs315';BLD.cid=null;menu()}
 /*V2-BUILD-END*/
@@ -2817,6 +2845,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202practice"></script>
+<script src="courses/integration.js?v=20261202library"></script>
 </body>
 </html>
