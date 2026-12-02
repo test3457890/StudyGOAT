@@ -171,7 +171,7 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 <div class="app">
 <header>
   <div><h1 id="ttl">Study Trainer</h1><div class="muted" id="sub">Learn each topic step by step, then practice with questions generated fresh every time.</div></div>
-  <div class="stats"><div class="pill">XP<b id="xp">0</b></div><div class="pill">Today<b id="today">0</b></div><div class="pill">🔥 Days<b id="dstreak">0</b></div><div class="pill">Accuracy<b id="acc">-</b></div><div class="pill" id="cloudPill">☁️<b id="cloudTxt">…</b></div></div>
+  <div class="stats"><div class="pill">XP<b id="xp">0</b></div><div class="pill">Today<b id="today">0</b></div><div class="pill">🔥 Days<b id="dstreak">0</b></div><div class="pill">Accuracy<b id="acc">-</b></div><button type="button" class="pill" id="cloudPill" aria-label="Transfer course progress" aria-describedby="cloudTxt" onclick="window.courseTransfer?.open()">☁️<b id="cloudTxt">…</b></button></div>
 </header>
 <nav id="nav"></nav>
 <main id="view"></main>
@@ -2075,7 +2075,7 @@ const BAG=k=>({cc:CUSTOM.courses,ct:CUSTOM.topics,cb:CUSTOM.batches,cx:CUSTOM.ex
 try{const c=JSON.parse(localStorage.getItem('sg_custom')||'null');if(c)CUSTOM=Object.assign(CUSTOM,c)}catch(e){}CUSTOM.extra=CUSTOM.extra||{};
 function setCloud(st){cloudState=st;const el=document.getElementById('cloudTxt');if(!el)return;el.textContent={ok:'Synced',saving:'Syncing…',local:'This browser',blocked:'Save unavailable',err:'Retrying',load:'Loading…'}[st]||st;
  const p=document.getElementById('cloudPill');
- if(p)p.title=st==='blocked'?'Browser saving is unavailable. Keep a progress backup from Settings.':st==='ok'?'Progress is saved in this browser and synced to your connected account.':'StudyGOAT saves as you study. Reopen it at the same address in this browser, or use a Settings backup to move your progress.'}
+ if(p)p.title=st==='blocked'?'Browser saving is unavailable. Keep a progress backup from Settings.':st==='ok'?'Progress is saved in this browser and synced to your connected account. Select this badge to transfer one course.':'StudyGOAT saves as you study in this browser. Select this badge to transfer one course.'}
 function save(){
  S.ts=Date.now();
  try{localStorage.setItem('cs315trainer',JSON.stringify(S));if(cloudState==='blocked')setCloud('local');}
@@ -2612,6 +2612,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202sessions"></script>
+<script src="courses/integration.js?v=20261202coursefiles"></script>
 </body>
 </html>

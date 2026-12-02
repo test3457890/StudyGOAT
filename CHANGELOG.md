@@ -1,5 +1,10 @@
 # Changelog
 
+## December 2, 2026: transfer a course between devices
+
+- Made the saving badge open course progress export and import.
+- Added a comparison for overlapping answer counts, plus an exportable copy of the receiving computer’s progress before an import.
+
 ## December 2, 2026: study sessions, accessibility, and reminders
 
 - Added read-aloud to practice-test questions, answer explanations, and saved Test Review entries.
