@@ -1,6 +1,6 @@
 # StudyGOAT screenshots
 
-Captured from the app with a fresh browser profile and built-in study material. The phone image uses a narrow browser viewport.
+Captured from the current app with a fresh browser profile and built-in study material. The phone image uses a narrow browser viewport. No personal study data is shown.
 
 Select an image to open it at full size.
 
@@ -41,6 +41,10 @@ Select an image to open it at full size.
 | Recall Sprint | Audio recall playlist |
 | --- | --- |
 | [![Recall Sprint](recall-sprint.png)](recall-sprint.png) | [![Audio recall playlist](audio-recall-playlist.png)](audio-recall-playlist.png) |
+
+| “I don't know” saves a quiz miss for review | Blitz paused without showing the question |
+| --- | --- |
+| [![Quiz unknown answer and review](quiz-unknown-review.png)](quiz-unknown-review.png) | [![Blitz pause screen](blitz-pause.png)](blitz-pause.png) |
 
 | Exam builder | Feedback form |
 | --- | --- |

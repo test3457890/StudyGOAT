@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 
 (async()=>{
-  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
   const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('file://'+path.resolve('StudyGOAT.html'));
@@ -20,6 +20,7 @@ const assert=require('node:assert/strict');
   await capture('guide-today',()=>window.studySuite.dashboard());
   await capture('guide-study-breaks',()=>window.studyWellness.open());
   await capture('guide-progress-backup',()=>settings());
+  await page.evaluate(()=>closeSettings());
   await capture('guide-games',()=>playHub());
   await capture('guide-generated-tree',()=>window.studySuite.startTraversal('tree'));
   await capture('daily-review',()=>window.studySuite.dashboard());
@@ -30,6 +31,8 @@ const assert=require('node:assert/strict');
   await capture('feedback-form',()=>window.studySuite.feedback());
   await capture('recall-sprint',()=>window.studyUpgrades.startRecall(CT()));
   await capture('guided-lesson-updated',()=>{enterCourse('cpsc222');learn('dm_sets',0);});
+  await capture('quiz-unknown-review',()=>{enterCourse('cs315');practice('sort');answerUnknown();});
+  await capture('blitz-pause',()=>{startBlitz(['sort']);bzPause();});
   await page.evaluate(()=>{S.suiteGames={played:3,correct:2};save();});
   await page.reload();
   await page.waitForFunction(()=>window.studySuite&&window.progressTools);
