@@ -2404,6 +2404,7 @@ async function tutorSend(){
  if(!chat.turns.length)lg.innerHTML='';
  chat.turns.push({role:'user',content:msg});
  rememberTutor();
+ window.studyWellness?.recordStudy?.();
  lg.insertAdjacentHTML('beforeend',`<div class="tmsg me"><p>${esc(msg).replace(/\n/g,'<br>')}</p></div><div class="tmsg ai"><p class="hint">Thinking…</p></div>`);
  lg.scrollTop=lg.scrollHeight;
  const bubble=lg.lastElementChild,controller=new AbortController();

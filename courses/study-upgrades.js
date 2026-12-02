@@ -29,6 +29,7 @@ function installStudyUpgrades() {
     if(!speechAvailable())return;
     text=clean(text);
     if(!text)return;
+    window.studyWellness?.recordStudy?.();
     const chunks=fullReply?replyChunks(text):[text.slice(0,5000)];
     const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===S.set?.speechVoice);
     const rate=Number(S.set?.speechRate)||1;
