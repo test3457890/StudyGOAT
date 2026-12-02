@@ -40,6 +40,12 @@ StudyGOAT works in a browser on Windows, macOS and Linux. There is no `.exe`, `.
 
 The hosted URL, the local `file:` page and `localhost` are separate browser storage locations. Moving between them requires the backup and restore steps below.
 
+## Choose a goat icon
+
+Open **Settings → Goat icon** and select a goat. The choice updates StudyGOAT's mascot and browser icon, and it is saved for the next session. Open StudyGOAT windows at the same address in the same browser profile share the choice.
+
+For a Windows shortcut you created yourself, right-click the shortcut and choose **Properties → Shortcut → Change Icon**. Browse to StudyGOAT's `assets` folder and select `goat-classic.ico`, `goat-logo.ico`, `goat-gold.ico`, or `goat-alpine.ico`. Windows stores this shortcut icon separately. To match a new goat selection, change the shortcut icon again.
+
 ## One-click updates for a Windows Git checkout
 
 If you want an update button, install [Git for Windows](https://git-scm.com/download/win) and clone the repository once into a permanent folder:

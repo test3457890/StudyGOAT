@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudyGOAT</title>
-<link rel="icon" type="image/png" href="assets/studygoat-icon.png">
+<link id="studygoat-favicon" rel="icon" type="image/png" href="assets/studygoat-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#101827;--panel:#18243a;--line:#385072;--text:#eef5ff;--muted:#a9bad4;--blue:#62b6ff;--green:#54d88b;--red:#ff7185;--gold:#ffd166}
@@ -17,6 +17,10 @@ h1{margin:0;font-size:clamp(24px,4.5vw,40px);display:flex;align-items:center;fle
 .title-brand{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap}
 .brand-home{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;font-size:1em;line-height:1}
 .brand-home:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.goat-icon{position:relative;display:inline-grid;place-items:center;width:1.25em;height:1.25em;line-height:1;vertical-align:middle}
+.goat-icon[data-goat="logo"]::after{content:"";position:absolute;inset:0;border-radius:22%;background:center/cover no-repeat url("assets/studygoat-icon.png")}
+.goat-icon[data-goat="gold"]{border-radius:50%;background:#ffc94d;box-shadow:inset 0 0 0 1px #9d6200}
+.goat-icon[data-goat="alpine"]{border-radius:28%;background:#b8eaff;box-shadow:inset 0 0 0 1px #437ea3}
 h2{margin:0 0 10px}
 .muted{color:var(--muted)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;max-width:100%}
@@ -150,6 +154,13 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 #settingsDialog .card{margin:0;border:0;border-radius:0}
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .settings-head h2{margin:0}
+.goat-picker{margin:16px 0 0;padding:0;border:0;min-inline-size:0}
+.goat-picker legend{padding:0;margin-bottom:8px;font-weight:700}
+.goat-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}
+.goat-option{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.goat-option:has(input:checked){border-color:var(--blue)}
+.goat-option input{margin:0;accent-color:var(--blue)}
+.goat-option .goat-icon{flex:none;font-size:1.25em}
 /*V2CSS*/.cbadge{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:1.5em;padding:0 .35em;border-radius:.4em;background:color-mix(in srgb,var(--cb) 22%,transparent);border:1.5px solid var(--cb);color:var(--cb);font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:.85em;line-height:1;vertical-align:middle}.cicon .cbadge{font-size:30px;height:1.6em;min-width:2.4em;border-width:2.5px}.kindtag{font-size:12px;font-weight:600;color:var(--muted);margin-left:6px}.quickrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}.quickrow button{text-align:left;padding:14px 16px;border-radius:14px;display:flex;flex-direction:column;gap:4px;font-size:16px}.quickrow button span{font-size:13px;color:var(--muted);font-weight:500}.card.warn{border-left:5px solid #f6c445}.filebtn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#1d2f4d;cursor:pointer;font-weight:700}.filebtn input{display:none}.tutbtn{margin-top:12px;width:100%}.res .vidbox li a{font-weight:700}.runwrap{margin-bottom:10px}.pyout{margin-top:8px;border-color:#54d88b;max-height:300px;overflow:auto}.exbar{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px}.exbar button{min-width:36px;padding:5px 7px;font-size:13px;border-radius:8px}.exbar button.done{background:#21406b;border-color:#62b6ff}.exbar button.cur{outline:2px solid #fff}.exbar button.flag{border-color:#f6c445;box-shadow:inset 0 -3px 0 #f6c445}.tfclaim{margin:12px 0;padding:12px 14px;border-radius:10px;background:#1b2c48;border-left:4px solid #62b6ff;font-size:1.05em}.choices.two{grid-template-columns:1fr 1fr}.mgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;margin-top:10px}.mrow{display:flex;align-items:center;gap:10px;margin:8px 0}.mrow select{width:64px}.mdef{padding:8px 10px;margin:6px 0;background:#13213a;border:1px solid var(--line);border-radius:8px}.score{display:flex;gap:18px;align-items:center}.grade{font-size:44px;font-weight:900;width:80px;height:80px;border-radius:18px;display:flex;align-items:center;justify-content:center;border:3px solid}.gA{color:#54d88b}.gB{color:#62b6ff}.gC{color:#f6c445}.gD{color:#ff9f5a}.gF{color:#ff6b6b}.split2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.lbar{display:flex;height:12px;border-radius:8px;background:#1b2c48;overflow:hidden;margin-top:10px}.lbar .lm{background:#54d88b}.lbar .lf{background:#f6c445}.tlog{max-height:58vh;overflow:auto;margin:14px 0;display:flex;flex-direction:column;gap:10px;padding-right:4px}.tmsg{padding:10px 14px;border-radius:14px;max-width:92%;line-height:1.55}.tmsg.me{align-self:flex-end;background:#21406b}.tmsg.ai{align-self:flex-start;background:#13213a;border:1px solid var(--line)}.tmsg p{margin:6px 0}.tmsg ul,.tmsg ol{margin:6px 0;padding-left:22px}.tmsg h4{margin:10px 0 4px}.tmsg a{color:#7cc4ff}.tin textarea{width:100%;min-height:70px}.trrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.steps3 li{margin:6px 0}.brow{padding:10px 0;border-bottom:1px solid var(--line)}.drop{display:flex;gap:12px;align-items:center;padding:18px;border:2px dashed var(--line);border-radius:14px;margin-top:8px}.drop.over{border-color:#62b6ff;background:#13213a}.flist{columns:2;font-size:14px}.blog{margin-top:12px;max-height:260px;overflow:auto}.blog>div{margin:3px 0}.card.ready{border-left:5px solid #54d88b;margin-top:16px}#cloudPill{cursor:help}.card p a,.warn a{color:#7cc4ff}.rules li{margin:4px 0}/*V2CSS-END*/
 .card{min-width:0;overflow-wrap:anywhere}
 @media(max-width:420px){.menu,.grid,.split2{grid-template-columns:minmax(0,1fr)}.card{padding:16px}.score{flex-wrap:wrap}}
@@ -1644,7 +1655,48 @@ const COURSES={cs315:{code:'CS 315',name:'Data Structures & Analysis of Algorith
 let CC=S.course&&COURSES[S.course]?S.course:'cs315';
 const CT=()=>Object.keys(TOPICS).filter(id=>TOPICS[id].course===CC);
 const inCourse=id=>TOPICS[id]&&TOPICS[id].course===CC;
-function titleBrand(){return '<span class="title-brand"><button class="brand-home" type="button" onclick="menu()" aria-label="Go to main menu" title="Go to main menu">🐐</button><span>StudyGOAT</span></span>'}
+const GOAT_ICONS=[
+  ['classic','Classic goat'],
+  ['logo','StudyGOAT logo'],
+  ['gold','Golden goat'],
+  ['alpine','Alpine goat']
+];
+const GOAT_EMOJI='🐐';
+function selectedGoatIcon(){
+  return GOAT_ICONS.find(([id])=>id===S.set?.goatIcon)?.[0]||GOAT_ICONS[0][0];
+}
+function goatIconHTML(id){
+  const followSetting=id===undefined;
+  return '<span class="goat-icon" data-goat="'+(id??selectedGoatIcon())+'"'+
+    (followSetting?' data-current-goat':'')+' aria-hidden="true">'+GOAT_EMOJI+'</span>';
+}
+function updateGoatFavicon(id){
+  const icon=document.getElementById('studygoat-favicon');
+  if(icon.dataset.goat===id)return;
+  if(id==='logo'){
+    icon.href='assets/studygoat-icon.png';
+  }else{
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=64;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    if(id==='gold'||id==='alpine'){
+      ctx.fillStyle=id==='gold'?'#ffc94d':'#b8eaff';
+      ctx.beginPath();
+      ctx.roundRect(2,2,60,60,id==='gold'?30:17);
+      ctx.fill();
+    }
+    ctx.font='49px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(GOAT_EMOJI,32,34);
+    icon.href=canvas.toDataURL('image/png');
+  }
+  icon.dataset.goat=id;
+}
+function titleBrand(){
+  return '<span class="title-brand"><button class="brand-home" type="button" onclick="menu()" aria-label="Go to main menu" title="Go to main menu">'+goatIconHTML()+'</button><span>StudyGOAT</span></span>';
+}
 function setTitle(){const c=COURSES[CC];const t=document.getElementById('ttl'),u=document.getElementById('sub');if(screen==='menu'){t.innerHTML=titleBrand();u.textContent='Every class, one place. Learn it, play it, ace it.'}else{t.innerHTML=`${titleBrand()}<span class="crs">${c.icon}<span>${esc(c.code)}</span></span>`;u.textContent=c.name+' · '+c.prof}const f=document.querySelector('.footer');if(f)f.textContent=screen==='menu'?'Progress saves in this browser between sessions. Use Settings for a backup.':c.foot+' Shortcuts: 1 to 4 to answer, Enter for next, arrow keys in lessons.'}
 function save(){try{localStorage.setItem('cs315trainer',JSON.stringify(S))}catch(e){}}
 function hud(){document.getElementById('xp').textContent=S.xp;const td=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');const g=(S.set&&S.set.goal)||15;const n=S.day&&S.day.d===td?S.day.n:0;const te=document.getElementById('today');te.textContent=n+' / '+g;te.className=n>=g?'good':'';document.getElementById('dstreak').textContent=(S.lastGoal===td||S.lastGoal===y)?(S.dstreak||0):0;let r=0,t=0;for(const k in S.stats){r+=S.stats[k].r;t+=S.stats[k].t}document.getElementById('acc').textContent=t?Math.round(100*r/t)+'%':'-'}
@@ -1780,9 +1832,39 @@ function cheatSheet(ids,title){screen='cheat';LS=null;quiz=null;cur=null;drawNav
 function copyCheat(btn){const t=document.getElementById('cs').innerText.replace(/📋 Copy as text\n?/,'');navigator.clipboard.writeText(t).then(()=>{btn.textContent='✓ Copied'},()=>{btn.textContent='Copy blocked: select the text instead'})}
 
 /* ---------- settings, readability, export ---------- */
-function applySet(){const s=S.set||{};const r=document.documentElement;r.style.setProperty('--fs',(s.fs||17)+'px');r.style.setProperty('--ff',{sys:'system-ui,"Segoe UI",sans-serif',atk:'"Atkinson Hyperlegible",system-ui,sans-serif',lex:'"Lexend",system-ui,sans-serif'}[s.ff||'sys']);document.body.classList.toggle('spaced',!!s.sp)}
+function applySet(){
+  const s=S.set||{};
+  const root=document.documentElement;
+  root.style.setProperty('--fs',(s.fs||17)+'px');
+  root.style.setProperty('--ff',{sys:'system-ui,"Segoe UI",sans-serif',atk:'"Atkinson Hyperlegible",system-ui,sans-serif',lex:'"Lexend",system-ui,sans-serif'}[s.ff||'sys']);
+  document.body.classList.toggle('spaced',!!s.sp);
+  applyGoatIcon();
+}
+function applyGoatIcon(){
+  const goat=selectedGoatIcon();
+  document.querySelectorAll('[data-current-goat]').forEach(icon=>{icon.dataset.goat=goat});
+  updateGoatFavicon(goat);
+  const radio=document.getElementById('goat-icon-'+goat);
+  if(radio)radio.checked=true;
+}
+window.addEventListener('storage',event=>{
+  if(event.storageArea!==localStorage||(event.key!=='cs315trainer'&&event.key!==null))return;
+  let goat;
+  try{goat=JSON.parse(localStorage.getItem('cs315trainer')||'null')?.set?.goatIcon}
+  catch{return}
+  if(goat===S.set?.goatIcon)return;
+  if(goat===undefined){
+    if(S.set)delete S.set.goatIcon;
+  }else{
+    (S.set||(S.set={})).goatIcon=goat;
+  }
+  applyGoatIcon();
+});
 function settings(){const opening=!settingsDialog.open;if(opening){settingsReturnFocus=document.activeElement;settingsPausedExam=screen==='exam'&&EX&&EX.end?{exam:EX,at:Date.now()}:null;if(MODE==='blitz'&&BZ&&!BZ.locked)bzPause()}const s=S.set||(S.set={});
  settingsContent.innerHTML=`<div class="card"><div class="settings-head"><h2 id="settingsHeading">⚙️ Settings</h2><button type="button" onclick="closeSettings()" aria-label="Close settings">✕ Close</button></div>
+ <fieldset class="goat-picker"><legend>Goat icon</legend><div class="goat-options">${GOAT_ICONS.map(([id,label])=>`
+   <label class="goat-option"><input type="radio" id="goat-icon-${id}" name="goat-icon" value="${id}" ${id===selectedGoatIcon()?'checked':''} onchange="setS('goatIcon',this.value)">${goatIconHTML(id)}<span>${label}</span></label>
+ `).join('')}</div></fieldset>
  <h3>📖 Readability</h3><div class="formrow"><label>Font<select id="sFf" onchange="setS('ff',this.value)"><option value="sys">Standard</option><option value="atk">Atkinson Hyperlegible (very clear letters)</option><option value="lex">Lexend (easy reading)</option></select></label>
  <label>Text size: <b id="fsv">${s.fs||17}px</b><input type="range" min="15" max="23" value="${s.fs||17}" oninput="document.getElementById('fsv').textContent=this.value+'px';setS('fs',+this.value)"></label></div>
  <label class="toggle" style="margin-top:12px"><input type="checkbox" ${s.sp?'checked':''} onchange="setS('sp',this.checked)"> Extra letter and line spacing</label>
@@ -1844,7 +1926,22 @@ document.addEventListener('keydown',e=>{if(!LS||screen!=='learn'||!document.getE
 let MODE=null,FC=null,MT=null,BZ=null,LT=null,PLAYIDS=null;
 function stopGames(){if(MT&&MT.timer)clearInterval(MT.timer);if(BZ&&BZ.t)clearInterval(BZ.t);if(LT&&LT.t)clearInterval(LT.t);if(BZ&&BZ.nx)clearTimeout(BZ.nx);MT=null;BZ=null;LT=null;FC=null;MODE=null}
 function bests(){S.bests=S.bests||{};return S.bests[CC]||(S.bests[CC]={})}
-function confetti(){const em=['🎉','⭐','🐐','✨','🔥','🏆'];for(let i=0;i<34;i++){const d=document.createElement('div');d.className='conf';d.textContent=pick(em);d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*0.6+'s';d.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function confetti(){
+  const pieces=['🎉','⭐',GOAT_EMOJI,'✨','🔥','🏆'];
+  for(let i=0;i<34;i++){
+    const piece=document.createElement('div');
+    piece.className='conf';
+    piece.setAttribute('aria-hidden','true');
+    const symbol=pick(pieces);
+    if(symbol===GOAT_EMOJI)piece.innerHTML=goatIconHTML();
+    else piece.textContent=symbol;
+    piece.style.left=Math.random()*100+'vw';
+    piece.style.animationDelay=Math.random()*0.6+'s';
+    piece.style.fontSize=(18+Math.random()*22)+'px';
+    document.body.appendChild(piece);
+    setTimeout(()=>piece.remove(),3200);
+  }
+}
 function gIds(ids){ids=(ids||[]).filter(inCourse);return ids.length?ids:CT()}
 function playHub(ids){stopGames();screen='play';LS=null;quiz=null;cur=null;drawNav();const P=activePrep&&getPrep(activePrep);ids=gIds(ids||PLAYIDS||(P?P.topics:CT()));PLAYIDS=ids;const B=bests();S.cards=S.cards||{};const deck=cardsFor(ids);const mastered=deck.filter(c=>(S.cards[c.id]||0)>=3).length;const reviewCount=flashReviewDeck(ids).filter(c=>c.missed||(S.reviewCards||{})[c.id]).length;
  view.innerHTML=prepBar()+`<div class="card"><h2>🎮 Play</h2><p class="muted" style="margin-top:0">Pick the topics for your deck, then pick a mode. Everything counts toward your daily goal.</p>
@@ -1873,7 +1970,7 @@ function fcFlip(){if(FC.unknown)return;const e=document.querySelector('.fc');if(
 function fcUnknown(){if(!FC||FC.unknown)return;markCardForReview(FC.deck[FC.i]);FC.unknown=true;fcDraw();document.querySelector('#fcUnknownNext button')?.focus()}
 function fcContinueUnknown(){if(!FC||!FC.unknown)return;FC.unknown=false;fcRate(false)}
 function fcRate(k){if(!FC||FC.unknown)return;const c=FC.deck[FC.i];const b=S.cards[c.id]||0;S.cards[c.id]=k?Math.min(5,b+1):0;if(k){FC.know++;S.xp+=2;if(S.reviewCards)delete S.reviewCards[c.id];if(c.missed)S.missed=(S.missed||[]).filter(m=>'m|'+m.id!==c.id)}else{FC.learn.push(c);markCardForReview(c)}bumpDay();save();hud();FC.i++;if(FC.i<FC.deck.length)return fcDraw();
- const all=FC.know===FC.deck.length;if(all)confetti();view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>${all?'🐐 Perfect round!':'🃏 Round done'}</h2><p>✅ Knew ${FC.know} · 😕 Still learning ${FC.learn.length}</p><p class="hint">Cards you know move up a mastery level (●). Three or more dots counts as mastered. Cards you miss drop back to zero and show up first next time.</p>
+ const all=FC.know===FC.deck.length;if(all)confetti();view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>${all?goatIconHTML()+' Perfect round!':'🃏 Round done'}</h2><p>✅ Knew ${FC.know} · 😕 Still learning ${FC.learn.length}</p><p class="hint">Cards you know move up a mastery level (●). Three or more dots counts as mastered. Cards you miss drop back to zero and show up first next time.</p>
  <div class="row">${FC.learn.length?'<button class="primary" onclick="fcAgain()">🔁 Study the 😕 cards again</button>':''}<button onclick="startFlash(PLAYIDS)">New round</button><button onclick="startMatch(PLAYIDS)">🧩 Try Match</button></div></div>`;MODE=null}
 function fcAgain(){const d=shuffle(FC.learn);FC={ids:FC.ids,deck:d,i:0,flip:false,unknown:false,know:0,learn:[]};MODE='fc';fcDraw()}
 
@@ -1928,7 +2025,7 @@ function ltUnknown(){if(!LT||LT.locked||LT.unknownAt)return;LT.unknownAt=Date.no
 function ltContinueUnknown(){if(!LT||!LT.unknownAt)return;LT.end+=Date.now()-LT.unknownAt;LT.unknownAt=null;if(LT.end<=Date.now())return ltEnd();ltNext()}
 function ltEnd(){if(!LT)return;clearInterval(LT.t);const B=bests();const nb=LT.score>(B.light||0);if(nb)B.light=LT.score;S.xp+=LT.score*2;save();hud();if(nb)confetti();const miss=[...new Map(LT.miss.map(c=>[c.id,c])).values()];
  view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>🌩️ Lightning: ${LT.score} points ${nb?'🏆 New best!':''}</h2><p>Longest streak: ${LT.top} · Best: ${B.light||0} · +${LT.score*2} XP <span class="hint">(5+ in a row scores double)</span></p>
- ${miss.length?`<h3>Review these</h3>${miss.map(c=>`<div class="ltmiss"><b>${esc(c.front)}</b><br>${esc(c.back)}</div>`).join('')}`:'<p>No mistakes! 🐐</p>'}
+ ${miss.length?`<h3>Review these</h3>${miss.map(c=>`<div class="ltmiss"><b>${esc(c.front)}</b><br>${esc(c.back)}</div>`).join('')}`:`<p>No mistakes! ${goatIconHTML()}</p>`}
  <div class="row"><button class="primary" onclick="startLightning(PLAYIDS)">Play again</button><button onclick="startFlash(PLAYIDS)">🃏 Flashcards</button></div></div>`;MODE=null;LT=null}
 document.addEventListener('keydown',e=>{if(screen!=='play'||!MODE)return;
  if(MODE==='fc'){if(FC?.unknown)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();fcFlip()}else if(e.key==='ArrowRight')fcRate(true);else if(e.key==='ArrowLeft')fcRate(false)}
