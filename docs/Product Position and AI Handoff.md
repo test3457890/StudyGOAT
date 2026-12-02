@@ -51,3 +51,7 @@ Sources: [Quizlet Learn](https://help.quizlet.com/hc/en-us/articles/360030986971
 - Practice testing and distributed practice have strong evidence across many contexts: [Dunlosky et al. review](https://www.psychologicalscience.org/journals/pspi/1529100612453266/).
 - Browser speech synthesis exposes voices, rate, pause and stop, but voice availability varies: [MDN Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API).
 - New UI code uses existing globals and dynamic script order. A Node smoke check exercises state transitions, but the CI browser suite verifies hosted app behavior in Chromium; separate Firefox, Edge, Safari and assistive technology checks remain open.
+
+## Development validation approach
+
+CAP content can serve as a familiar-content test case for incorrect answers, question associations and category issues. Driving modules provide a wider public-source test case for jurisdiction-specific variations, reusable question data and multiple practice tests. Prefer these modules and synthetic fixtures when investigating shared study-engine defects. Keep academic and certification content and personal progress intact unless a specific, verified correction is required. Exercise question identifiers, answer mapping, shuffle behavior, category selection and duplicate prevention with regression tests; familiarity and AI-assisted review alone do not establish correctness. Use isolated browser profiles and backups for testing because shared application code can affect other modules.

@@ -67,7 +67,7 @@ Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 origi
 ## Implemented and checked
 
 - [x] Original classes, source models and existing saved-progress keys preserved.
-- [x] The discrete mathematics module (CPSC 222 in the current app) includes eight FSM topics, 16 lessons, 64 questions and turnstile/DFA/keypad tools.
+- [x] The discrete mathematics module includes eight FSM topics, 16 lessons, 64 questions and turnstile/DFA/keypad tools.
 - [x] All 35 Technician groups have two guided lessons. Every one of the 409 pool items appears once in the item walkthroughs with an original explanation.
 - [x] Technician retains the unchanged official pool, diagrams, corrections, missed-question review and 35-group practice exams.
 - [x] Security+ has 28 objective routes and four fictional exercises: access review, log triage, network allowlist and account baseline.
