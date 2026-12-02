@@ -1902,7 +1902,7 @@ function resources(){screen='learn';LS=null;activePrep=null;cur=null;quiz=null;d
 /*RES-END*/
 function learnHome(){screen='learn';LS=null;activePrep=null;cur=null;quiz=null;drawNav();S.done=S.done||{};
  view.innerHTML=`<div class="card"><h2>📘 Learning path</h2><p class="muted">Work top to bottom. Each lesson has a recipe, common mistakes, and a step-by-step walkthrough. Turn on <b>Predict mode</b> to guess each step before you see it. A ✓ means you finished that walkthrough.</p><div class="row" style="margin:0 0 14px"><button onclick="cheatSheet()">📄 Cheat sheet: all topics</button><button onclick="resources()">${CC==='cs315'?'💻':'🐍'} Code & videos: all topics</button></div>
- <div class="path">${CT().filter(id=>LESSONS[id]).map(id=>[id,LESSONS[id]]).map(([id,ls])=>`<div class="pathrow"><span class="ic">${esc(TOPICS[id].icon)}</span><b style="min-width:200px">${esc(TOPICS[id].name)}</b>${ls.map((l,i)=>`<span class="chip ${S.done[doneKey(id,i)]?'done':''}" onclick="learn('${id}',${i})">${S.done[doneKey(id,i)]?'✓ ':''}${l.t}</span>`).join('')}</div>`).join('')}</div></div>`}
+ <div class="path">${CT().filter(id=>LESSONS[id]).map(id=>[id,LESSONS[id]]).map(([id,ls])=>`<div class="pathrow"><span class="ic">${esc(TOPICS[id].icon)}</span><b style="min-width:200px">${esc(TOPICS[id].name)}</b>${ls.map((l,i)=>`<button type="button" class="chip ${S.done[doneKey(id,i)]?'done':''}" onclick="learn('${id}',${i})">${S.done[doneKey(id,i)]?'✓ ':''}${l.t}</button>`).join('')}</div>`).join('')}</div></div>`}
 function learn(id,li){screen='learn';cur=null;quiz=null;drawNav();S.done=S.done||{};const T=TOPICS[id],L=LESSONS[id][li];const pred=LS?LS.predict:false;LS={id,li,steps:[],i:0,ans:{},predict:pred};
  view.innerHTML=prepBar()+`<div class="ltabs">${LESSONS[id].map((l,i)=>`<button class="${i===li?'on':''} ${S.done[doneKey(id,i)]?'done':''}" onclick="learn('${id}',${i})">${l.t}</button>`).join('')}</div>
  <div class="split"><div class="card notes"><span class="tag">${esc(T.icon)} ${esc(T.name)}</span><h2>${L.t}</h2><h3>💡 Big idea</h3><ul>${L.idea.map(x=>`<li>${x}</li>`).join('')}</ul><h3>🧭 How to do it</h3><ol>${L.recipe.map(x=>`<li>${x}</li>`).join('')}</ol><h3>⚠️ Common mistakes</h3><ul>${L.oops.map(x=>`<li>${x}</li>`).join('')}</ul>${L.eli?`<button class="elib" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'🧸 Hide the simple version':'🧸 Explain it differently'">🧸 Explain it differently</button><div class="eli">${L.eli}</div>`:''}${resHTML(id,false)}</div>
@@ -2547,6 +2547,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202programspacing"></script>
+<script src="courses/integration.js?v=20261202firsttour"></script>
 </body>
 </html>

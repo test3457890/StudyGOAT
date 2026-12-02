@@ -399,7 +399,6 @@ menu=function(){
 const legacyLearnHome=learnHome;
 learnHome=function(){legacyLearnHome();if(certTrack()){
   const b=view.querySelector('[onclick="resources()"]');if(b)b.textContent='Sources & coverage';
-  view.querySelectorAll('.path .chip').forEach(el=>{el.setAttribute('role','button');el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};});
 }};
 const legacyResources=resources;
 resources=function(){if(certTrack())return certSources();return legacyResources();};
@@ -531,6 +530,6 @@ document.body.appendChild(studyUpgradesScript);
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  script.src='courses/'+feature;
+  script.src='courses/'+feature+(feature==='navigation-tour.js'?'?v=20261202firsttour':'');
   document.body.appendChild(script);
 }

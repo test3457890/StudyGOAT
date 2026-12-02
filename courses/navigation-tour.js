@@ -6,17 +6,19 @@ function installNavigationTour(){
     .nav-group{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
     .nav-group-label{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;min-width:76px;padding-top:13px}
     .nav-group-buttons{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
-    .tour-target{position:relative;z-index:10001;outline:4px solid var(--gold)!important;outline-offset:4px;box-shadow:0 0 0 8px #ffd16644!important}
-    .tour-panel{position:fixed;z-index:10002;right:16px;bottom:16px;width:min(390px,calc(100vw - 32px));padding:18px;border:2px solid var(--gold);border-radius:16px;background:#18243a;box-shadow:0 12px 36px #0009;color:var(--text);pointer-events:none}
-    .tour-panel button{pointer-events:auto}
-    .tour-panel h2{font-size:20px;margin:4px 0 8px}.tour-panel p{margin:4px 0 12px}.tour-panel .row{margin-top:8px}
-    @media(max-width:600px){.nav-group{display:block}.nav-group-label{display:block;padding:0 0 6px}.tour-panel{left:10px;right:10px;bottom:10px;width:calc(100vw - 20px)}}`;
+    .tour-target{outline:2px solid var(--gold);outline-offset:4px}
+    .tour-panel{padding:16px 18px;border:1px solid var(--gold);border-radius:14px;background:var(--panel);scroll-margin:12px}
+    #view>.tour-panel{margin-bottom:16px}
+    #view>.card:has(+.tour-panel+#courseCategories){display:none}
+    .tour-panel h2{font-size:20px;margin:4px 0 6px}
+    .tour-panel p{margin:0 0 10px}
+    @media(max-width:600px){.nav-group{display:block}.nav-group-label{display:block;padding:0 0 6px}}`;
   document.head.appendChild(style);
 
   const groups=[['Navigate',[]],['Learn & create',[]],['Practice & review',[]],['Plan & tools',[]]];
   function classify(button){
     const label=button.getAttribute('aria-label')||button.textContent.trim();
-    if(/Main menu|^.* Menu$|Topics/.test(label))return 0;
+    if(/Main menu|^.* Menu$|Topics|Take a tour/.test(label))return 0;
     if(/Learn|Videos|tutor|teacher|AI Builder|Play|Add docs|Upload & build/.test(label))return 1;
     if(/Quiz Prep|Mixed Quiz|Practice Test|Mistakes|Test Review|exam practice|Build exam/.test(label))return 2;
     return 3;
@@ -54,46 +56,103 @@ function installNavigationTour(){
   const previousNav=drawNav;
   drawNav=function(){previousNav.apply(this,arguments);organize()};
 
-  const steps=[
-    {selector:'#courseCategories button:first-child',title:'Choose a category',body:'Click Classes to see the courses available to you.'},
-    {selector:'#categoryCourses .course:first-child',title:'Open a course',body:'Click a course card to open its topics and study tools.'},
-    {selector:'#nav [data-tour="learn"]',title:'Learn a topic',body:'Click Learn to find step-by-step lessons.'},
-    {selector:'#nav [data-tour="play"]',title:'Practice by playing',body:'Click Play to see flashcards and study games.'},
-    {selector:'#nav [data-tour="today"]',title:'See what is due',body:'Click Today for reviews, mistakes and a study plan.'},
-    {selector:'#nav [data-tour="settings"]',title:'Keep your progress',body:'Click Settings to check browser saving and download a backup.'},
-    {selector:'#settingsDialog [aria-label="Close settings"]',title:'Return to your study session',body:'Close Settings to continue exactly where you left off.'},
-    {selector:'.brand-home',title:'Back to the main menu',body:'Click the goat at the top to return to the course categories.'}
-  ];
-  let active=false,index=0,target=null,panel=null;
-  function stopTour(){
-    active=false;if(target)target.classList.remove('tour-target');target=null;
-    if(panel)panel.remove();panel=null;
-    document.removeEventListener('click',onAction,true);document.removeEventListener('keydown',onKey,true);
+  let panel=null, current=null, opener=null;
+  const observer=new MutationObserver(showStep);
+
+  function getStep(){
+    const firstSection=[...view.children].find(element=>element!==panel);
+    const categories=view.querySelector('#courseCategories');
+    if(categories)return {
+      index:0,anchor:categories,title:'Choose what to study',
+      body:'Choose Classes, Certifications, or Driving Tests. The tour will follow your choice.'
+    };
+    if(view.querySelector('#categoryCourses'))return {
+      index:1,anchor:firstSection,target:view.querySelector('#courseSearch'),title:'Find your course',
+      body:'Search by name or course code, then open any course card.'
+    };
+    if(screen==='driving')return {
+      index:1,anchor:firstSection,target:view.querySelector('#stateSearch'),title:'Find your driving course',
+      body:'Search by state or district, then open its driving prep or the shared national course.'
+    };
+    if(screen==='home'){
+      const learnButton=nav.querySelector('[data-tour="learn"]');
+      if(learnButton&&CT().some(id=>LESSONS[id]?.length))return {
+        index:2,anchor:learnButton.closest('.nav-group'),target:learnButton,title:'Find the lessons',
+        body:'Choose Learn to see the lessons available for this course.'
+      };
+      return {
+        index:4,anchor:firstSection,title:'You’re ready to study',
+        body:'Choose a topic on this page to start practicing.'
+      };
+    }
+    if(screen==='learn'&&LS)return {
+      index:4,anchor:firstSection,title:'Your first lesson is ready',
+      body:'Work through the example, then choose Practice this to try a question. Today shows what to review when you come back.'
+    };
+    if(screen==='learn'&&view.querySelector('.path'))return {
+      index:3,anchor:firstSection,title:'Open your first lesson',
+      body:'Pick any lesson in the learning path. Start with a topic you want to understand better.'
+    };
+    if(screen==='topic'&&cur)return {
+      index:4,anchor:firstSection,title:'Your first practice question is ready',
+      body:'Try the question or choose I don’t know to see the explanation.'
+    };
+    return null;
+  }
+  function stopTour(restoreFocus=true){
+    if(!panel)return;
+    observer.disconnect();
+    current?.target?.classList.remove('tour-target');
+    panel.remove();
+    panel=null;
+    current=null;
+    document.removeEventListener('keydown',onKey);
+    if(restoreFocus){
+      const next=opener?.isConnected?opener:(view.querySelector('h2')||view.querySelector('button'));
+      if(next?.matches('h2'))next.tabIndex=-1;
+      next?.focus();
+    }
+    opener=null;
   }
   function showStep(){
-    if(!active)return;
-    if(target)target.classList.remove('tour-target');
-    target=document.querySelector(steps[index].selector);
-    if(!target){setTimeout(showStep,100);return}
-    (target.closest('#settingsDialog')?settingsDialog:document.body).appendChild(panel);
-    target.classList.add('tour-target');target.scrollIntoView({block:'center',behavior:'instant'});
-    panel.replaceChildren();
-    const count=document.createElement('div');count.className='hint';count.textContent=`Step ${index+1} of ${steps.length}`;panel.appendChild(count);
-    const heading=document.createElement('h2');heading.textContent=steps[index].title;panel.appendChild(heading);
-    const body=document.createElement('p');body.textContent=steps[index].body;panel.appendChild(body);
-    const row=document.createElement('div');row.className='row';panel.appendChild(row);
-    const skip=document.createElement('button');skip.type='button';skip.textContent='End tour';skip.onclick=stopTour;row.appendChild(skip);
-    if(index===steps.length-1){const finish=document.createElement('span');finish.className='hint';finish.textContent='Click the highlighted goat to finish.';row.appendChild(finish)}
+    if(!panel)return;
+    const step=getStep();
+    if(!step?.anchor){stopTour(false);return}
+    if(panel.isConnected&&current?.index===step.index&&current.anchor===step.anchor&&current.target===step.target)return;
+    current?.target?.classList.remove('tour-target');
+    current=step;
+    step.target?.classList.add('tour-target');
+    step.anchor.before(panel);
+    const count=panel.querySelector('#tour-progress');
+    const heading=panel.querySelector('h2');
+    const finish=step.index===4;
+    count.textContent=finish?'Quick tour complete':'Quick tour · Step '+(step.index+1)+' of 4';
+    heading.textContent=step.title;
+    panel.querySelector('#tour-instructions').textContent=step.body;
+    panel.querySelector('button').textContent=finish?'Start studying':'End tour';
+    heading.focus({preventScroll:true});
+    panel.scrollIntoView({block:'nearest',behavior:'instant'});
   }
-  function advance(){if(!active)return;if(index===steps.length-1){stopTour();return}index++;setTimeout(showStep,50)}
-  function onAction(event){if(active&&target&&(event.target===target||target.contains(event.target)))advance()}
-  function onKey(event){if(active&&target&&(event.key==='Enter'||event.key===' ')&&(event.target===target||target.contains(event.target)))advance()}
-  function startTour(){
-    stopTour();if(screen!=='menu')menu();
-    active=true;index=0;panel=document.createElement('aside');panel.className='tour-panel';panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');document.body.appendChild(panel);
-    document.addEventListener('click',onAction,true);document.addEventListener('keydown',onKey,true);showStep();
+  function onKey(event){
+    if(event.key!=='Escape'||settingsDialog.open)return;
+    event.preventDefault();
+    stopTour();
   }
-  window.studyTour={start:startTour,stop:stopTour,get step(){return active?index:-1}};
+  function startTour(event){
+    stopTour(false);
+    if(!view.querySelector('#courseCategories'))menu();
+    opener=event?.currentTarget;
+    panel=document.createElement('aside');
+    panel.className='tour-panel';
+    panel.setAttribute('aria-label','StudyGOAT tour');
+    panel.innerHTML='<div id="tour-progress" class="hint"></div><h2 tabindex="-1" aria-describedby="tour-progress tour-instructions"></h2><p id="tour-instructions"></p><button type="button"></button>';
+    panel.querySelector('button').onclick=()=>stopTour();
+    observer.observe(view,{childList:true});
+    observer.observe(nav,{childList:true});
+    document.addEventListener('keydown',onKey);
+    showStep();
+  }
+  window.studyTour={start:startTour,stop:stopTour,get step(){return current?.index??-1}};
   menu();
 }
 installNavigationTour();

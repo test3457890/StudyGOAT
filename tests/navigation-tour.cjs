@@ -12,25 +12,42 @@ const path = require('node:path');
     await page.waitForFunction(() => !!window.studyTour);
     assert.equal(await page.getByRole('button', { name: 'Take a tour' }).count(), 1);
 
-    await page.getByRole('button', { name: 'Take a tour' }).click();
-    for (const [step, selector] of [
-      [0, '#courseCategories button:first-child'],
-      [1, '#categoryCourses .course:first-child'],
-      [2, '#nav [data-tour="learn"]'],
-      [3, '#nav [data-tour="play"]'],
-      [4, '#nav [data-tour="today"]'],
-      [5, '#nav [data-tour="settings"]'],
-      [6, '#settingsDialog [aria-label="Close settings"]'],
-      [7, '.brand-home'],
-    ]) {
-      await page.waitForFunction(expected => window.studyTour.step === expected, step);
-      await page.locator(selector + '.tour-target').waitFor();
-      assert.equal(await page.locator(selector + '.tour-target').count(), 1, `Step ${step} highlights its target`);
-      if(step===0)await page.screenshot({ path: '../studygoat-tour.png' });
-      await page.locator(selector).click();
-    }
-    await page.waitForFunction(() => window.studyTour.step === -1);
-    assert.equal(await page.locator('#courseCategories').count(), 1);
+    const tour = page.getByRole('complementary', { name: 'StudyGOAT tour' });
+    const openTour = () => page.getByRole('button', { name: 'Take a tour' }).click();
+    await openTour();
+    await tour.getByRole('heading', { name: 'Choose what to study' }).waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Choose what to study');
+    assert.equal(await page.getByRole('heading', { name: 'What are you studying?' }).count(), 0);
+    await page.getByRole('button', { name: /^Classes 3 classes/ }).press('Enter');
+    await tour.getByRole('heading', { name: 'Find your course' }).waitFor();
+    await page.locator('#courseSearch').fill('CPSC 222');
+    await page.getByRole('button', { name: /^Open CPSC 222/ }).click();
+    await tour.getByRole('heading', { name: 'Find the lessons' }).waitFor();
+    await page.locator('#nav [data-tour="learn"]').press('Space');
+    await tour.getByRole('heading', { name: 'Open your first lesson' }).waitFor();
+    await page.locator('.path button').first().press('Enter');
+    await tour.getByRole('heading', { name: 'Your first lesson is ready' }).waitFor();
+    const lesson = await page.evaluate(() => ({ id: LS.id, index: LS.li }));
+    await tour.getByRole('button', { name: 'Start studying' }).click();
+    assert.equal(await page.evaluate(() => window.studyTour.step), -1);
+    assert.deepEqual(await page.evaluate(() => ({ id: LS.id, index: LS.li })), lesson);
+    assert.equal(await page.locator('#lc').isVisible(), true);
+    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#view .notes h2')), true);
+
+    await page.getByRole('button', { name: 'Go to main menu' }).click();
+    await openTour();
+    await page.getByRole('button', { name: /^Certifications 5 study programs/ }).click();
+    await tour.getByRole('heading', { name: 'Find your course' }).waitFor();
+    await page.getByRole('button', { name: 'Back to categories' }).click();
+    await tour.getByRole('heading', { name: 'Choose what to study' }).waitFor();
+    await page.getByRole('button', { name: /^Certifications 5 study programs/ }).click();
+    await page.getByRole('button', { name: /^Open FAA Part 107/ }).click();
+    await tour.getByRole('heading', { name: 'Find the lessons' }).waitFor();
+    assert.equal(await page.evaluate(() => CC), 'faa107');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => window.studyTour.step), -1);
+    assert.equal(await page.locator('.tour-target').count(), 0);
+    await page.getByRole('button', { name: 'Go to main menu' }).click();
 
     await page.getByRole('button', { name: /Upload & build/ }).click();
     const groups = page.locator('.builder-group');
@@ -57,8 +74,16 @@ const path = require('node:path');
     await mobile.goto('file://' + path.resolve('StudyGOAT.html'));
     await mobile.waitForFunction(() => !!window.studyTour);
     await mobile.getByRole('button', { name: 'Take a tour' }).click();
-    await mobile.locator('#courseCategories button:first-child.tour-target').click();
-    await mobile.waitForFunction(() => window.studyTour.step === 1);
+    await mobile.getByRole('button', { name: /^Driving Tests All 50 states/ }).click();
+    const mobileTour = mobile.getByRole('complementary', { name: 'StudyGOAT tour' });
+    await mobileTour.getByRole('heading', { name: 'Find your driving course' }).waitFor();
+    await mobile.getByRole('searchbox', { name: 'Search states' }).fill('WA');
+    await mobile.getByRole('button', { name: 'Open Washington driving prep' }).click();
+    await mobileTour.getByRole('heading', { name: 'Find the lessons' }).waitFor();
+    await mobile.locator('#nav [data-tour="learn"]').click();
+    await mobileTour.getByRole('heading', { name: 'Open your first lesson' }).waitFor();
+    await mobile.locator('.path button').first().click();
+    await mobileTour.getByRole('heading', { name: 'Your first lesson is ready' }).waitFor();
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, 'Mobile tour does not overflow');
     await mobile.close();
     assert.deepEqual(errors, []);
