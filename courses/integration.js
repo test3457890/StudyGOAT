@@ -199,7 +199,7 @@ home = function() {
   if(CC==='faa107')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="chartLab()">Open synthetic chart lab</button></div>');
   if(CC==='faa107')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="faaAcsOpen()">Browse detailed ACS knowledge codes</button><button onclick="practice(\'faa107_chart59\')">Practice published Figure 59</button><p>Published test chart practice is historical and not for navigation.</p></div>');
   if(CC==='technician')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="technicianPoolOpen()">Study all 409 NCVEC questions</button><p>All 35 groups now have guided lessons. Complete public-domain question pool, diagrams and 409 original explanations. Separate 35-question practice exams and saved missed-question review.</p></div>');
-  view.insertAdjacentHTML('afterbegin', certNotice()+`<div class="row"><button onclick="certSources()">${certTrack().curriculum?'All 16 chapters & coverage':'Sources & coverage'}</button><button onclick="examSetup()">Practice test</button></div>`);
+  view.insertAdjacentHTML('afterbegin', certNotice()+`<div class="row program-home-actions"><button onclick="certSources()">${certTrack().curriculum?'All 16 chapters & coverage':'Sources & coverage'}</button><button onclick="examSetup()">Practice test</button></div>`);
 };
 function certNotice() {
   const t=certTrack();

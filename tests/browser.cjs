@@ -30,6 +30,23 @@ await page.locator('#stateSearch').fill('Kansas');assert.equal(await page.locato
 await page.locator('#stateSearch').fill('no such state');assert.equal(await page.locator('#drivingState option').count(),0);assert.match(await page.locator('#stateSearchStatus').innerText(),/No states/);
 await page.locator('#stateSearch').fill('');assert.equal(await page.locator('#drivingState option').count(),51);
 
+const desktopViewport=page.viewportSize();
+for(const width of [desktopViewport.width,390]){
+ await page.setViewportSize({width,height:desktopViewport.height});
+ const gaps=await page.evaluate(ids=>ids.map(id=>{
+  enterCourse(id);
+  const actions=view.querySelector(':scope > .program-home-actions');
+  const topics=view.querySelector(':scope > .grid');
+  const gap=(before,after)=>after.getBoundingClientRect().top-before.getBoundingClientRect().bottom;
+  return {id,afterActions:gap(actions,actions.nextElementSibling),beforeTopics:gap(topics.previousElementSibling,topics)};
+ }),tracks);
+ for(const {id,afterActions,beforeTopics} of gaps){
+  assert(afterActions>=16,`${id} needs space below its course actions at ${width}px`);
+  assert(beforeTopics>=16,`${id} needs space above its topics at ${width}px`);
+ }
+}
+await page.setViewportSize(desktopViewport);
+
 for(const id of ['cs315','cpsc222',...tracks]){
  await page.evaluate(id=>enterCourse(id),id);assert(await page.locator('.topic').count()>0,id);
  await page.evaluate(()=>practice(CT()[0]));await page.evaluate(()=>{if(cur._typed){document.getElementById('tin').value=cur.answer;answerTyped();}else answer(cur.choices.indexOf(cur.answer));});assert.match(await page.locator('#fb').innerText(),/Correct/);
