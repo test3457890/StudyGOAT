@@ -7,11 +7,59 @@ function installProgressTools(){
       const ok=localStorage.getItem(key)===value;localStorage.removeItem(key);return ok;}
     catch(e){return false;}
   };
+  const lessonKey='studygoat-last-lesson-v1';
+  const tutorKey=course=>'studygoat-tutor-v1:'+course;
+  function readLocal(key){
+    try{return JSON.parse(localStorage.getItem(key)||'null');}
+    catch(e){return null;}
+  }
+  function writeLocal(key,data){
+    try{localStorage.setItem(key,JSON.stringify(data));}
+    catch(e){}
+  }
+  function rememberLesson(){
+    if(!LS)return;
+    const {id,li,i}=LS;
+    window.studyWellness?.recordStudy?.();
+    const previous=readLocal(lessonKey);
+    if(previous?.id===id&&previous.li===li&&previous.i===i)return;
+    writeLocal(lessonKey,{id,li,i});
+  }
+  function addResumeLesson(){
+    const intro=view.querySelector('#courseCategories')?.previousElementSibling;
+    if(!intro||intro.querySelector('.resume-lesson'))return;
+    const last=readLocal(lessonKey);
+    const topic=typeof last?.id==='string'&&Object.hasOwn(TOPICS,last.id)&&TOPICS[last.id];
+    const lesson=topic&&Number.isInteger(last.li)&&LESSONS[last.id]?.[last.li];
+    if(!lesson||!COURSES[topic.course]||!Number.isInteger(last.i)||last.i<0)return;
+    const resume=button(intro,'Resume lesson: '+lesson.t,()=>{
+      enterCourse(topic.course);
+      learn(last.id,last.li);
+      LS.i=Math.min(last.i,LS.steps.length-1);
+      drawStep();
+    });
+    resume.className='primary resume-lesson';
+  }
+  function loadTutor(course){
+    const chat=readLocal(tutorKey(course));
+    if(!Array.isArray(chat?.turns))return null;
+    return {...chat,turns:chat.turns.slice(-14).filter(turn=>
+      (turn?.role==='user'||turn?.role==='assistant')&&typeof turn.content==='string')};
+  }
+  function rememberTutor({course,topic,mode,deep,turns}){
+    writeLocal(tutorKey(course),{topic,mode,deep,turns:turns.slice(-14).map(turn=>({
+      role:turn.role,content:turn.content.slice(0,16000)
+    }))});
+  }
+  const baseMenu=menu;
+  menu=function(){baseMenu.apply(this,arguments);addResumeLesson();};
+  if(screen==='menu')addResumeLesson();
+  if(typeof cloudState!=='undefined'&&cloudState==='local'&&!testStorage())setCloud('blocked');
   const baseSettings=settings;
   settings=function(){
     baseSettings();const c=settingsCard();if(!c)return;
     const h=make('h3',c,'💾 Progress backup and restore');
-    const text=make('p',c,'StudyGOAT saves results in this browser as you answer. Closing and reopening the same app address in the same browser keeps that progress. Download a backup before switching devices, moving a local file, or clearing browser data.');
+    const text=make('p',c,'StudyGOAT saves results and settings as you study. Reopen the same app address in the same browser to resume your last lesson or reopen your latest tutor chat for the course. Use a progress backup before moving to another browser or device.');
     text.className='hint';
     const status=make('p',c);status.setAttribute('role','status');
     status.textContent=testStorage()?'Browser save check passed on this page.':'Browser saving is unavailable here. Keep a backup and use a regular browser window.';
@@ -43,6 +91,6 @@ function installProgressTools(){
     const result=make('p',c);result.id='progressRestoreResult';result.setAttribute('role','status');
     make('p',c,'The restore button replaces current progress. Export a backup of what you have before restoring another file. The backup stays on your device until you share it.').className='hint';
   };
-  window.progressTools={testStorage};
+  window.progressTools={testStorage,rememberLesson,loadTutor,rememberTutor};
 }
 installProgressTools();

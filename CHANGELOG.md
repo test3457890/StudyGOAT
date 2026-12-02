@@ -1,8 +1,21 @@
-# November 13, 2026: selected lighting, weighted practice and aerospace
+# Changelog
+
+## December 2, 2026: study sessions, accessibility, and reminders
+
+- Added read-aloud to practice-test questions, answer explanations, and saved Test Review entries.
+- Added local lesson resuming and saved Coding Teacher and Math Tutor chats. Updated the save indicator and backup guidance.
+- Added an optional daily reminder that waits for the learner’s chosen delay and checks for study activity. Browser alerts are opt-in. The calendar export supports alerts when StudyGOAT is closed.
+
+## December 2, 2026: icon picker, course layout, and onboarding
+
+- Added a goat icon picker, synchronized in-app mascots and browser icons, and bundled Windows shortcut icons.
+- Added spacing to the shared certification and driving course pages.
+- Reworked the first-time tour to follow Classes, Certifications, or Driving Tests and end in the learner’s chosen lesson.
+- Added read-aloud to Coding Teacher and Math Tutor replies.
+
+## November 13, 2026: selected lighting, weighted practice and aerospace
 
 Added 100 state-specific selected lighting lessons and 200 questions across 50 states. Added weighted Security+ (90) and Part 107 (60) multiple-choice practice with area results and optional timers. Added seven CAP aerospace foundation banks (14 lessons, 56 questions). Repaired Georgia and Ohio manual destinations. Full curriculum and independent review gaps remain explicit.
-
-# Changelog
 
 ## November 13, 2026: guided study depth and saved official-reading paths
 

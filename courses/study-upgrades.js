@@ -2,7 +2,7 @@
 function installStudyUpgrades() {
   const style=document.createElement('style');
   style.textContent='.split:has(#lc){grid-template-columns:minmax(240px,32%) minmax(0,1fr)}#lc{min-width:0}#lc .row{gap:9px}#lc .stepbox{min-height:0;margin:16px 0}.study-step-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.study-step-head h3{font-size:20px;margin:0}.study-audio{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.study-audio select{width:auto;max-width:180px}.study-audio button,.study-audio select{min-height:42px}.study-step-content{max-width:70ch}.study-recall-answer{font-size:1.2rem;padding:14px;border-left:4px solid var(--green);background:#203555;border-radius:8px;margin:14px 0}.study-recall-prompt{font-size:1.3rem;line-height:1.55;max-width:70ch}.study-due{color:var(--muted);font-size:14px}.study-audio-status{font-size:13px;color:var(--muted)}@media(max-width:820px){.split:has(#lc){grid-template-columns:1fr}}@media(max-width:600px){#lc .row button{flex:1 1 44%}.study-audio button{flex:1 1 auto}}';
-  style.textContent+='.tmsg .tutor-audio{margin:10px 0 0}';
+  style.textContent+='.tmsg .study-audio{margin:10px 0 0}';
   document.head.appendChild(style);
   let playback=null,recall=null;
   const speechAvailable=()=>typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
@@ -29,6 +29,7 @@ function installStudyUpgrades() {
     if(!speechAvailable())return;
     text=clean(text);
     if(!text)return;
+    window.studyWellness?.recordStudy?.();
     const chunks=fullReply?replyChunks(text):[text.slice(0,5000)];
     const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===S.set?.speechVoice);
     const rate=Number(S.set?.speechRate)||1;
@@ -56,12 +57,13 @@ function installStudyUpgrades() {
     status.textContent='Reading. Use Pause or Stop.';
     speakNext();
   }
-  function control(parent,readText,label,{reply=false}={}){
+  function control(parent,readText,label,{groupLabel}={}){
+    const compact=!!groupLabel;
     const bar=document.createElement('div');
-    bar.className=reply?'study-audio tutor-audio':'study-audio';
-    if(reply){
+    bar.className='study-audio';
+    if(groupLabel){
       bar.setAttribute('role','group');
-      bar.setAttribute('aria-label','Reply playback');
+      bar.setAttribute('aria-label',groupLabel);
     }
     parent.appendChild(bar);
     if(!speechAvailable()){
@@ -74,8 +76,8 @@ function installStudyUpgrades() {
     const status=document.createElement('span');
     status.className='study-audio-status';
     status.setAttribute('role','status');
-    status.textContent=reply?'':'Audio is optional and starts when you press Read.';
-    const read=()=>talk(readText(),status,reply);
+    status.textContent=compact?'':'Audio is optional and starts when you press Read.';
+    const read=()=>talk(readText(),status,compact);
     const ownsPlayback=()=>playback?.status===status;
     const add=(name,action)=>{
       const button=document.createElement('button');
@@ -95,8 +97,8 @@ function installStudyUpgrades() {
         status.textContent='Paused.';
       }
     });
-    add('Stop',()=>{if(!reply||ownsPlayback())stop();});
-    if(!reply){
+    add('Stop',()=>{if(!compact||ownsPlayback())stop();});
+    if(!compact){
       const speed=document.createElement('select');
       speed.setAttribute('aria-label','Reading speed');
       [0.75,1,1.25,1.5].forEach(v=>{const o=document.createElement('option');o.value=String(v);o.textContent=v+'× speed';speed.appendChild(o);});
@@ -116,20 +118,27 @@ function installStudyUpgrades() {
     }
     bar.appendChild(status);
   }
+  function speechText(element){
+    const content=element.cloneNode(true);
+    content.querySelectorAll('.cbar,.pyout,button').forEach(node=>node.remove());
+    content.querySelectorAll('br,p,h4,li,pre').forEach(node=>node.after(' '));
+    return content.textContent;
+  }
+  function questionSpeech(prompt){
+    return [prompt.textContent,...Array.from(
+      prompt.parentElement.querySelectorAll('.choices button,.tfclaim,.mrow b,.mdef'),element=>element.textContent
+    )].join('. ');
+  }
   function addTutorReply(reply){
     if(!reply.textContent.trim())return;
-    control(reply.parentElement,()=>{
-      const content=reply.cloneNode(true);
-      content.querySelectorAll('.cbar,.pyout').forEach(element=>element.remove());
-      content.querySelectorAll('br,p,h4,li,pre').forEach(element=>element.after(' '));
-      return content.textContent;
-    },'Read aloud',{reply:true});
+    control(reply.parentElement,()=>speechText(reply),'Read aloud',{groupLabel:'Reply playback'});
   }
   const baseNav=drawNav;
   drawNav=function(){stop();baseNav();};
   const baseStep=drawStep;
   drawStep=function(){
     stop();baseStep();const lc=document.getElementById('lc');if(!lc||!LS)return;
+    window.progressTools?.rememberLesson?.();
     const title=LESSONS[LS.id]?.[LS.li]?.t||TOPICS[LS.id]?.name||'Lesson';
     const head=document.createElement('div');head.className='study-step-head';
     const h=document.createElement('h3');h.textContent=title;head.appendChild(h);
@@ -146,7 +155,39 @@ function installStudyUpgrades() {
     control(bar,()=>{const visible=lc.querySelector('.stepbox')||lc.querySelector('.askbox');return title+'. '+(visible?.textContent||'');},'Read this step');
   };
   const baseShow=show;
-  show=function(){stop();baseShow.apply(this,arguments);const qc=document.getElementById('qc');if(qc)control(qc,()=>qc.querySelector('.prompt')?.textContent||'','Read question');};
+  show=function(){
+    stop();baseShow.apply(this,arguments);
+    const qc=document.getElementById('qc'),prompt=qc?.querySelector('.prompt');
+    if(prompt)control(qc,()=>questionSpeech(prompt),'Read question');
+  };
+  const baseFinish=finish;
+  finish=function(){
+    stop();
+    baseFinish.apply(this,arguments);
+    const feedback=document.getElementById('fb');
+    if(!feedback?.textContent.trim())return;
+    const controls=document.createElement('div');
+    feedback.after(controls);
+    control(controls,()=>speechText(feedback),'Read explanation',{groupLabel:'Explanation playback'});
+  };
+  const baseExamDraw=exDraw;
+  exDraw=function(){
+    stop();
+    baseExamDraw.apply(this,arguments);
+    const question=view.querySelector('#qc .prompt');
+    if(!question)return;
+    const controls=document.createElement('div');
+    question.after(controls);
+    control(controls,()=>questionSpeech(question),'Read test question',{groupLabel:'Practice test playback'});
+  };
+  const baseReviewOpen=trOpen;
+  trOpen=function(){
+    baseReviewOpen.apply(this,arguments);
+    view.querySelectorAll('.trq').forEach(card=>{
+      const parts=card.querySelectorAll('.prompt,:scope > p,.stepbox');
+      control(card,()=>Array.from(parts,speechText).join(' '),'Read review',{groupLabel:'Test review playback'});
+    });
+  };
   const baseFlash=fcDraw;
   fcDraw=function(){stop();baseFlash();const card=view.querySelector('.fcwrap');if(card)control(card,()=>card.querySelector(card.querySelector('.fc.flipped')?'.fc-back .fc-text':'.fc-front .fc-text')?.textContent||'','Read card');};
   const baseLearnShow=lrnShow;

@@ -14,7 +14,7 @@ class El {
 const view=new El('main'),nav=new El('nav'),head=new El('head');
 const ctx={document:{head,createElement:tag=>new El(tag)},window:{},view,nav,console,
   S:{set:{}},CC:'cs315',screen:'home',LS:null,TOPICS:{a:{name:'Big O'}},LESSONS:{},
-  drawNav(){},drawStep(){},show(){},fcDraw(){},lrnShow(){},playHub(){},
+  drawNav(){},drawStep(){},show(){},finish(){},exDraw(){},trOpen(){},fcDraw(){},lrnShow(){},playHub(){},
   stopGames(){},save(){ctx.saved=(ctx.saved||0)+1;},hud(){},bumpDay(){},
   gIds:ids=>ids||['a'],cardsFor:()=>[{id:'c1',topic:'a',front:'What is O(1)?',back:'Constant time'}],
   stripH:x=>x,plIds:()=>['a']};

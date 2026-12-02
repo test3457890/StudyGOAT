@@ -34,7 +34,7 @@ function installNavigationTour(){
   function organize(){
     const global=screen==='menu'||screen==='builder'&&!BLD.cid||screen==='treview'&&TRV.global||screen==='driving';
     const allButtons=[...nav.children].filter(e=>e.tagName==='BUTTON');
-    const buttons=allButtons.filter(button=>!global||/Main menu|Upload & build|Test Review|Settings/.test(button.getAttribute('aria-label')||button.textContent));
+    const buttons=allButtons.filter(button=>!global||/Main menu|Upload & build|Test Review|Settings|Breaks/.test(button.getAttribute('aria-label')||button.textContent));
     for(const button of allButtons)if(!buttons.includes(button))button.remove();
     if(!buttons.length)return;
     if(screen==='menu'){
