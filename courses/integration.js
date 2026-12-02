@@ -509,6 +509,11 @@ getPristine=function(){
     feature.textContent=install.toString()+';'+install.name+'();';
     d.body.append(feature);
   }
+  if(typeof installCourseTransfer==='function'){
+    const feature=d.createElement('script');
+    feature.textContent=installCourseTransfer.toString()+';installCourseTransfer();';
+    d.body.append(feature);
+  }
   return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
 };
 Object.assign(window,{faaAcsOpen,faaAcsFilter,technicianPoolOpen,technicianPoolExamStart,technicianPoolExamFinish,technicianPoolFilter,technicianPoolStart,technicianPoolAnswer,technicianPoolNext,securityLab,checkSecurityLab,chartLab,checkChartLab,studyRoute,toggleRoute,startRoutePractice,startPoolGroup,fsmLab,fsmEvent,fsmReset,fsmRecognize,keypadRecognize,certSources,startCertExam,startChapterPractice,startObjectivePractice,accessReviewLab,checkAccessReview,drivingDirectory,openDrivingState,openCourseCategory,filterDrivingStates});
@@ -534,3 +539,7 @@ for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','e
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
 }
+const transferScript=document.createElement('script');
+transferScript.async=false;
+transferScript.src='courses/course-transfer.js?v=20261202coursefiles';
+document.body.appendChild(transferScript);

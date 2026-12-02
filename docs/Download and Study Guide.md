@@ -58,6 +58,14 @@ Open `StudyGOAT/StudyGOAT.html` to study. Later, finish your session, close Stud
 
 ## Moving or restoring progress
 
+Use the **This browser** save badge to transfer one class or certification between computers. Choose a course and download its JSON file. Open the same screen on the other computer, select the file, and check the preview before importing.
+
+- Course files include answer totals, completed lessons, flashcard mastery, reading checks, and course practice-test scores. The receiving computer needs the matching course and lesson version.
+- Completed work is combined, and duplicate scores are skipped. When both computers have different answer totals for the same topic, choose which totals to keep. StudyGOAT never adds the two totals because some answers may be shared.
+- After an import, **Download pre-import copy** saves the earlier course progress from the receiving browser. Use a full progress backup for broader data such as your Mistakes deck, XP, streaks, and settings.
+
+For a full progress backup, use the Settings flow below.
+
 1. In your current StudyGOAT copy, open **Settings → Download my progress (.json)**. Keep the downloaded file private; it contains your results and notes. You can also use **Show my progress code** for a copy-and-paste backup.
 2. Open the new copy. In **Settings**, select the JSON file under **Choose a StudyGOAT backup**, then choose **Restore backup and replace current progress**. This replaces results in the new browser, so back them up first if they matter.
 3. Reopen **Today** and check your due count and recent results. The hosted site and `localhost` are separate browser origins, so they need a manual backup and restore when you move between them.

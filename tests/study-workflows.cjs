@@ -3,6 +3,90 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 
+async function checkCourseTransfer(browser){
+  const url='file://'+path.resolve('StudyGOAT.html');
+  const source=await browser.newPage({acceptDownloads:true});
+  const target=await browser.newPage({acceptDownloads:true,viewport:{width:390,height:844}});
+  try{
+    await source.goto(url);
+    await source.waitForFunction(()=>window.courseTransfer);
+    await source.evaluate(()=>{
+      enterCourse('security701');
+      const track=STUDYGOAT_CATALOG.tracks.find(track=>track.id===CC);
+      const [first,second]=CT(),card=cardsFor([first])[0].id;
+      window.transferFixture={course:CC,first,second,card,reading:track.readingPlan[0].id};
+      S.stats[first]={r:7,t:10};
+      S.stats[second]={r:2,t:4};
+      S.done={[doneKey(first,0)]:1};
+      S.cards={[card]:4};
+      S.readingPlans={[CC]:{[window.transferFixture.reading]:true}};
+      S.exams=[{d:'2026-12-02',r:8,n:10,c:CC}];
+      S.set={goatIcon:'gold'};
+      save();
+    });
+    const fixture=await source.evaluate(()=>transferFixture);
+    await source.getByRole('button',{name:'Transfer course progress'}).click();
+    const [download]=await Promise.all([
+      source.waitForEvent('download'),
+      source.getByRole('button',{name:'Download course progress'}).click()
+    ]);
+    const file=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+    assert.equal(file.course,fixture.course);
+    assert.equal(file.set,undefined);
+
+    await target.goto(url);
+    await target.waitForFunction(()=>window.courseTransfer);
+    await target.evaluate(({first,card,course})=>{
+      S.stats={sort:{r:3,t:3},[first]:{r:4,t:6}};
+      S.cards={[card]:2};
+      S.exams=[{d:'2026-12-02',r:8,n:10,c:course}];
+      save();
+    },fixture);
+    await target.getByRole('button',{name:'Transfer course progress'}).click();
+    const input=target.getByLabel('Course progress file');
+    const preview=async data=>{
+      await input.setInputFiles({name:'course.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+    };
+    const apply=target.getByRole('button',{name:'Import this course'});
+    await preview(file);
+    await target.getByText('Answer counts differ for 1 topic').waitFor();
+    assert.equal(await target.evaluate(({second})=>S.stats[second],fixture),undefined);
+    await target.evaluate(({first})=>{S.stats[first]={r:5,t:7};save();},fixture);
+    await apply.click();
+    await target.getByText(/Progress changed since the preview/).waitFor();
+    await apply.click();
+    await target.getByText(/^Imported Security/).waitFor();
+    const kept=await target.evaluate(({course,first,second,card,reading})=>({
+      first:S.stats[first],second:S.stats[second],other:S.stats.sort,
+      lesson:S.done[doneKey(first,0)],card:S.cards[card],reading:S.readingPlans[course][reading],scores:S.exams.length
+    }),fixture);
+    assert.deepEqual(kept,{first:{r:5,t:7},second:{r:2,t:4},other:{r:3,t:3},lesson:1,card:4,reading:true,scores:1});
+
+    await preview(file);
+    await apply.click();
+    await target.getByText(/already contains the progress/).waitFor();
+    const [recovery]=await Promise.all([
+      target.waitForEvent('download'),
+      target.getByRole('button',{name:'Download pre-import copy'}).click()
+    ]);
+    const earlier=JSON.parse(fs.readFileSync(await recovery.path(),'utf8'));
+    assert.deepEqual(earlier.counts[fixture.first],{r:5,t:7});
+    assert.equal(earlier.counts[fixture.second],undefined);
+
+    await preview(file);
+    await target.getByRole('radio',{name:/Use the file’s counts/}).check();
+    await apply.click();
+    await target.getByText(/^Imported Security/).waitFor();
+    assert.deepEqual(await target.evaluate(({first})=>S.stats[first],fixture),{r:7,t:10});
+    await preview({...file,counts:{...file.counts,sort:{r:5,t:8}}});
+    await target.getByText(/Some data does not match this course/).waitFor();
+    assert.equal(await apply.isVisible(),false);
+  }finally{
+    await source.close();
+    await target.close();
+  }
+}
+
 async function checkTutorAudio(browser){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];
@@ -159,6 +243,7 @@ async function checkTutorAudio(browser){
     assert.equal(await page.evaluate(()=>getPristine().includes('function installCise320')),true);
     assert.deepEqual(errors,[]);
     await checkTutorAudio(browser);
+    await checkCourseTransfer(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
