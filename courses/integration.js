@@ -524,7 +524,7 @@ document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
 studyUpgradesScript.async=false;
-studyUpgradesScript.src='courses/study-upgrades.js';
+studyUpgradesScript.src='courses/study-upgrades.js?v=20261202tutorspeech';
 document.body.appendChild(studyUpgradesScript);
 
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){

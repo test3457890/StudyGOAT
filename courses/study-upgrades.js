@@ -2,47 +2,128 @@
 function installStudyUpgrades() {
   const style=document.createElement('style');
   style.textContent='.split:has(#lc){grid-template-columns:minmax(240px,32%) minmax(0,1fr)}#lc{min-width:0}#lc .row{gap:9px}#lc .stepbox{min-height:0;margin:16px 0}.study-step-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.study-step-head h3{font-size:20px;margin:0}.study-audio{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.study-audio select{width:auto;max-width:180px}.study-audio button,.study-audio select{min-height:42px}.study-step-content{max-width:70ch}.study-recall-answer{font-size:1.2rem;padding:14px;border-left:4px solid var(--green);background:#203555;border-radius:8px;margin:14px 0}.study-recall-prompt{font-size:1.3rem;line-height:1.55;max-width:70ch}.study-due{color:var(--muted);font-size:14px}.study-audio-status{font-size:13px;color:var(--muted)}@media(max-width:820px){.split:has(#lc){grid-template-columns:1fr}}@media(max-width:600px){#lc .row button{flex:1 1 44%}.study-audio button{flex:1 1 auto}}';
+  style.textContent+='.tmsg .tutor-audio{margin:10px 0 0}';
   document.head.appendChild(style);
-  let utterance=null,scope='',recall=null;
+  let playback=null,recall=null;
   const speechAvailable=()=>typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
-  const stop=()=>{if(speechAvailable())speechSynthesis.cancel();utterance=null;scope='';};
+  function stop(){
+    const previous=playback;
+    playback=null;
+    if(speechAvailable())speechSynthesis.cancel();
+    if(previous)previous.status.textContent='Audio stopped.';
+  }
   const clean=(s)=>String(s||'').replace(/\s+/g,' ').trim();
   const plain=(s)=>clean(stripH(String(s||'')));
-  function talk(text,where) {
-    if(!speechAvailable())return;
-    text=clean(text);if(!text)return;
-    stop();scope=where;utterance=new SpeechSynthesisUtterance(text.slice(0,5000));
-    utterance.lang='en-US';
-    utterance.rate=Number(S.set?.speechRate)||1;
-    const choice=S.set?.speechVoice;
-    const voices=speechSynthesis.getVoices();
-    if(choice){const voice=voices.find(v=>v.voiceURI===choice);if(voice)utterance.voice=voice;}
-    const status=document.getElementById('studyAudioStatus');
-    if(status)status.textContent='Reading. Use Pause or Stop.';
-    utterance.onend=utterance.onerror=()=>{const current=document.getElementById('studyAudioStatus');if(current)current.textContent='Audio stopped.';utterance=null;scope='';};
-    speechSynthesis.speak(utterance);
-  }
-  function control(parent,readText,label) {
-    const bar=document.createElement('div');bar.className='study-audio';parent.appendChild(bar);
-    if(!speechAvailable()) {const msg=document.createElement('span');msg.className='hint';msg.textContent='Read aloud is unavailable in this browser.';bar.appendChild(msg);return;}
-    const add=(name,action)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',action);bar.appendChild(b);return b;};
-    add('🔊 '+label,()=>talk(readText(),label));
-    add('Pause / Resume',()=>{if(speechSynthesis.paused)speechSynthesis.resume();else if(speechSynthesis.speaking)speechSynthesis.pause();});
-    add('Stop',stop);
-    const speed=document.createElement('select');speed.setAttribute('aria-label','Reading speed');
-    [0.75,1,1.25,1.5].forEach(v=>{const o=document.createElement('option');o.value=String(v);o.textContent=v+'× speed';speed.appendChild(o);});
-    speed.value=String(S.set?.speechRate||1);
-    speed.addEventListener('change',()=>{S.set=S.set||{};S.set.speechRate=Number(speed.value);save();if(speechSynthesis.speaking||speechSynthesis.paused)talk(readText(),label);});
-    bar.appendChild(speed);
-    const voices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
-    if(voices.length>1){const select=document.createElement('select');select.setAttribute('aria-label','Reading voice');
-      const def=document.createElement('option');def.value='';def.textContent='Default voice';select.appendChild(def);
-      voices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name;select.appendChild(o);});
-      select.value=S.set?.speechVoice||'';
-      select.addEventListener('change',()=>{S.set=S.set||{};S.set.speechVoice=select.value;save();if(speechSynthesis.speaking||speechSynthesis.paused)talk(readText(),label);});
-      bar.appendChild(select);
+  function replyChunks(text){
+    const chunks=[];
+    while(text.length>220){
+      const boundary=text.lastIndexOf(' ',220);
+      const end=boundary>0?boundary:220;
+      chunks.push(text.slice(0,end));
+      text=text.slice(end).trimStart();
     }
-    const status=document.createElement('span');status.id='studyAudioStatus';status.className='study-audio-status';status.setAttribute('role','status');status.textContent='Audio is optional and starts when you press Read.';bar.appendChild(status);
+    if(text)chunks.push(text);
+    return chunks;
+  }
+  function talk(text,status,fullReply){
+    if(!speechAvailable())return;
+    text=clean(text);
+    if(!text)return;
+    const chunks=fullReply?replyChunks(text):[text.slice(0,5000)];
+    const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===S.set?.speechVoice);
+    const rate=Number(S.set?.speechRate)||1;
+    stop();
+    const reading={status,utterance:null};
+    playback=reading;
+    let index=0;
+    function finish(message){
+      if(playback!==reading)return;
+      playback=null;
+      status.textContent=message;
+    }
+    function speakNext(){
+      if(playback!==reading)return;
+      if(index===chunks.length){finish('Finished reading.');return;}
+      const utterance=new SpeechSynthesisUtterance(chunks[index++]);
+      reading.utterance=utterance;
+      utterance.lang='en-US';
+      utterance.rate=rate;
+      if(voice)utterance.voice=voice;
+      utterance.onend=speakNext;
+      utterance.onerror=()=>finish('Audio could not play. Try Read again.');
+      speechSynthesis.speak(utterance);
+    }
+    status.textContent='Reading. Use Pause or Stop.';
+    speakNext();
+  }
+  function control(parent,readText,label,{reply=false}={}){
+    const bar=document.createElement('div');
+    bar.className=reply?'study-audio tutor-audio':'study-audio';
+    if(reply){
+      bar.setAttribute('role','group');
+      bar.setAttribute('aria-label','Reply playback');
+    }
+    parent.appendChild(bar);
+    if(!speechAvailable()){
+      const msg=document.createElement('span');
+      msg.className='hint';
+      msg.textContent='Read aloud is unavailable in this browser.';
+      bar.appendChild(msg);
+      return;
+    }
+    const status=document.createElement('span');
+    status.className='study-audio-status';
+    status.setAttribute('role','status');
+    status.textContent=reply?'':'Audio is optional and starts when you press Read.';
+    const read=()=>talk(readText(),status,reply);
+    const ownsPlayback=()=>playback?.status===status;
+    const add=(name,action)=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=name;
+      button.addEventListener('click',action);
+      bar.appendChild(button);
+    };
+    add('🔊 '+label,read);
+    add('Pause / Resume',()=>{
+      if(!ownsPlayback())return;
+      if(speechSynthesis.paused){
+        speechSynthesis.resume();
+        status.textContent='Reading. Use Pause or Stop.';
+      }else if(speechSynthesis.speaking){
+        speechSynthesis.pause();
+        status.textContent='Paused.';
+      }
+    });
+    add('Stop',()=>{if(!reply||ownsPlayback())stop();});
+    if(!reply){
+      const speed=document.createElement('select');
+      speed.setAttribute('aria-label','Reading speed');
+      [0.75,1,1.25,1.5].forEach(v=>{const o=document.createElement('option');o.value=String(v);o.textContent=v+'× speed';speed.appendChild(o);});
+      speed.value=String(S.set?.speechRate||1);
+      speed.addEventListener('change',()=>{S.set=S.set||{};S.set.speechRate=Number(speed.value);save();if(ownsPlayback())read();});
+      bar.appendChild(speed);
+      const voices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
+      if(voices.length>1){
+        const select=document.createElement('select');
+        select.setAttribute('aria-label','Reading voice');
+        const def=document.createElement('option');def.value='';def.textContent='Default voice';select.appendChild(def);
+        voices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name;select.appendChild(o);});
+        select.value=S.set?.speechVoice||'';
+        select.addEventListener('change',()=>{S.set=S.set||{};S.set.speechVoice=select.value;save();if(ownsPlayback())read();});
+        bar.appendChild(select);
+      }
+    }
+    bar.appendChild(status);
+  }
+  function addTutorReply(reply){
+    if(!reply.textContent.trim())return;
+    control(reply.parentElement,()=>{
+      const content=reply.cloneNode(true);
+      content.querySelectorAll('.cbar,.pyout').forEach(element=>element.remove());
+      content.querySelectorAll('br,p,h4,li,pre').forEach(element=>element.after(' '));
+      return content.textContent;
+    },'Read aloud',{reply:true});
   }
   const baseNav=drawNav;
   drawNav=function(){stop();baseNav();};
@@ -117,6 +198,6 @@ function installStudyUpgrades() {
     const tile=document.createElement('div');tile.className='card game';games.appendChild(tile);
     const btn=document.createElement('button');btn.style.cssText='display:block;width:100%;text-align:left;background:transparent;padding:0';btn.innerHTML='<span class="gicon">🧠</span><h3>Recall Sprint</h3><p>Answer from memory, reveal, and review missed cards again. Correct cards return on later days.</p>';btn.onclick=()=>startRecall(plIds());tile.appendChild(btn);
   };
-  window.studyUpgrades={startRecall,stop};
+  window.studyUpgrades={startRecall,stop,addTutorReply};
 }
 installStudyUpgrades();
