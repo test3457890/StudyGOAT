@@ -2,7 +2,7 @@
 
 ## December 2, 2026
 
-Current build `2026.12.02.4`.
+Current build `2026.12.02.5`.
 
 - **Search.** Find classes, certifications, and driving prep from the main menu. Find options in dropdowns, including the course transfer picker, tutor topics, and reminder courses.
 - **Course organization and storage.** Reorder courses and topics, choose grid or list view, and hide included courses. See estimated browser data and app sizes in Settings. Clear a course’s saved progress or delete a custom class and its uploaded materials.
@@ -10,7 +10,7 @@ Current build `2026.12.02.4`.
 - **Save and resume.** Return to recent tutor chats, your last lesson, unfinished mixed and Quiz Prep quizzes, and saved practice tests. Tests retain answers, flags, and question position. Timed tests keep counting down after leaving.
 - **Study reminders.** Choose weekdays, wait for study activity, snooze for ten minutes, and pick the course and activity a reminder opens. Test in-app and enabled browser alerts from Breaks, or export the schedule to a calendar.
 - **Read aloud.** Listen to lesson steps, Coding Teacher and Math Tutor replies, practice-test questions, feedback, and saved Test Review entries.
-- **Navigation and appearance.** Pick a goat icon for the app, browser, and bundled Windows shortcuts. Follow the first-time tour to a lesson. Click outside transfer, organization, update notes, or Settings to close them. Certification and driving pages have more spacing. The numbered **What’s new** log is available from Settings and the footer, including in the offline copy.
+- **Navigation and appearance.** Pick a goat icon for the app, browser, and bundled Windows shortcuts. Follow the first-time tour to a lesson. Click outside transfer, organization, update notes, or Settings to close them. Certification and driving pages have more spacing. Open the numbered **What’s new** log from the main menu, including in the offline copy.
 
 ## November 13, 2026: selected lighting, weighted practice and aerospace
 

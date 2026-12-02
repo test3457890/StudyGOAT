@@ -179,7 +179,6 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 <nav id="nav"></nav>
 <main id="view"></main>
 <div class="footer"> Covers CS315 Lect 01 to 25. Shortcuts: 1 to 4 to answer, Enter for next, arrow keys in lessons.</div>
-<div class="release-footer"><button id="releaseNotesButton" type="button" onclick="openReleaseNotes()">What’s new</button></div>
 </div>
 <dialog id="settingsDialog" aria-label="Settings" onclose="restoreSettingsFocus()" onkeydown="event.stopPropagation()" onclick="closeOnBackdrop(event)"><div id="settingsContent"></div></dialog>
 <dialog id="releaseNotes" aria-labelledby="releaseNotesTitle" onclick="closeOnBackdrop(event)" onkeydown="event.stopPropagation()">
@@ -188,7 +187,7 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.02.4</span></h3>
+      <h3>Version <span id="appVersion">2026.12.02.5</span></h3>
       <h4><time datetime="2026-12-02">December 2, 2026</time></h4>
       <ul>
         <li><b>Find what you’re studying.</b> Search classes, certifications, and driving prep from the main menu. Use Search options by a dropdown to find a choice.</li>
@@ -197,7 +196,7 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
         <li><b>Save and resume.</b> Pick up unfinished quizzes, practice tests, your last lesson, or recent tutor chats. Timed practice tests keep counting down when you leave.</li>
         <li><b>Study reminders.</b> Choose days, wait for study activity, snooze, test an alert, or choose which activity it opens. Export your schedule for calendar alerts.</li>
         <li><b>Read aloud.</b> Listen to lesson steps, tutor replies, practice-test questions, answer explanations, and saved Test Review entries.</li>
-        <li><b>Navigation and accessibility.</b> Take a guided tour, choose a goat icon, and click outside dialogs to close them. Certification and driving pages have more space between sections.</li>
+        <li><b>Navigation and accessibility.</b> Take a guided tour, choose a goat icon, and click outside dialogs to close them. Certification and driving pages have more space between sections. Open What’s new from the main menu.</li>
       </ul>
     </section>
     <details>
@@ -1732,8 +1731,17 @@ function save(){try{localStorage.setItem('cs315trainer',JSON.stringify(S))}catch
 function hud(){document.getElementById('xp').textContent=S.xp;const td=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');const g=(S.set&&S.set.goal)||15;const n=S.day&&S.day.d===td?S.day.n:0;const te=document.getElementById('today');te.textContent=n+' / '+g;te.className=n>=g?'good':'';document.getElementById('dstreak').textContent=(S.lastGoal===td||S.lastGoal===y)?(S.dstreak||0):0;let r=0,t=0;for(const k in S.stats){r+=S.stats[k].r;t+=S.stats[k].t}document.getElementById('acc').textContent=t?Math.round(100*r/t)+'%':'-'}
 const view=document.getElementById('view'),nav=document.getElementById('nav'),settingsDialog=document.getElementById('settingsDialog'),settingsContent=document.getElementById('settingsContent');
 const releaseNotes=document.getElementById('releaseNotes');
-document.getElementById('releaseNotesButton').textContent+=' · '+document.getElementById('appVersion').textContent;
-function openReleaseNotes(){releaseNotes.showModal()}
+function addReleaseNotesButton(){
+ const footer=document.createElement('div');
+ footer.className='release-footer';
+ const button=document.createElement('button');
+ button.type='button';
+ button.id='releaseNotesButton';
+ button.textContent='What’s new · '+document.getElementById('appVersion').textContent;
+ button.onclick=()=>releaseNotes.showModal();
+ footer.append(button);
+ view.append(footer);
+}
 let settingsReturnFocus=null,settingsPausedExam=null;
 function restoreSettingsFocus(){if(settingsPausedExam&&EX===settingsPausedExam.exam&&EX.end){EX.end+=Date.now()-settingsPausedExam.at;savePracticeTest();exTick()}settingsPausedExam=null;if(settingsReturnFocus&&settingsReturnFocus.isConnected)settingsReturnFocus.focus();settingsReturnFocus=null}
 function closeSettings(){if(settingsDialog.open)settingsDialog.close()}
@@ -1999,7 +2007,6 @@ window.addEventListener('storage',event=>{
 });
 function settings(){const opening=!settingsDialog.open;if(opening){settingsReturnFocus=document.activeElement;settingsPausedExam=screen==='exam'&&EX&&EX.end?{exam:EX,at:Date.now()}:null;if(MODE==='blitz'&&BZ&&!BZ.locked)bzPause()}const s=S.set||(S.set={});
  settingsContent.innerHTML=`<div class="card"><div class="settings-head"><h2 id="settingsHeading">⚙️ Settings</h2><button type="button" onclick="closeSettings()" aria-label="Close settings">✕ Close</button></div>
- <div class="row"><button type="button" onclick="openReleaseNotes()">What’s new</button></div>
  <fieldset class="goat-picker"><legend>Goat icon</legend><div class="goat-options">${GOAT_ICONS.map(([id,label])=>`
    <label class="goat-option"><input type="radio" id="goat-icon-${id}" name="goat-icon" value="${id}" ${id===selectedGoatIcon()?'checked':''} onchange="setS('goatIcon',this.value)">${goatIconHTML(id)}<span>${label}</span></label>
  `).join('')}</div></fieldset>
@@ -2376,6 +2383,7 @@ function menu(){screen='menu';LS=null;quiz=null;cur=null;activePrep=null;drawNav
   <div class="row"><button class="primary big">Open ${esc(C.code)} →</button></div></div>`}).join('')}
   <div class="card course add" onclick="builder()" role="button" tabindex="0"><div class="cicon">➕</div><h2>Add another class</h2><p class="muted">Upload your class documents (up to 15 at a time, 12 batches). The AI reads each batch, then asks if you are ready to build. You get lessons, flashcards, games, tests and a tutor.</p><div class="row"><button class="primary big">📤 Upload & build</button></div></div>
   <div class="card course add" onclick="testReview(true)" role="button" tabindex="0"><div class="cicon">📄</div><h2>Test Review</h2><p class="muted">Upload a graded test (photo or PDF) or type in what you missed. You get explanations and practice on exactly those questions.</p><div class="row"><button class="primary big">Review a test →</button></div></div></div>`;
+ addReleaseNotesButton();
  if(rejectedCustom.size){const notice=document.createElement('p');notice.setAttribute('role','alert');notice.textContent=rejectedCustom.size+' restored study area(s) have invalid identifiers and were kept in the backup but could not be opened. Review the source before rebuilding them.';view.prepend(notice)}}
 function enterCourse(c){CC=c;S.course=c;save();home()}
 
@@ -2837,6 +2845,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202search"></script>
+<script src="courses/integration.js?v=20261202mainmenu"></script>
 </body>
 </html>
