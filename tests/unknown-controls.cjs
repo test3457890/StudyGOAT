@@ -95,6 +95,19 @@ const path=require('node:path');
     await page.locator('#poolQuestion details').first().locator('summary').click();
     assert.match(await page.locator('#poolQuestion details').first().innerText(),/Your answer: I don't know/);
 
+    await page.evaluate(()=>{enterCourse('security701');securityLab(window.STUDYGOAT_CATALOG.securityLabs[0].id);});
+    await page.locator('#labChoice_0').locator('xpath=..').getByRole('button',{name:/I don't know/}).click();
+    assert.match(await page.locator('#labChoice_0').locator('xpath=..').innerText(),/Answer:/);
+    await page.evaluate(()=>checkSecurityLab(window.STUDYGOAT_CATALOG.securityLabs[0].id));
+    assert.match(await page.locator('#securityLabFeedback').innerText(),/I don't know/);
+    await page.evaluate(()=>accessReviewLab());
+    await page.getByRole('button',{name:/I don't know.*correct access/}).click();
+    assert.match(await page.locator('#accessReviewFeedback').innerText(),/Former contractor: inactive/);
+    await page.evaluate(()=>{enterCourse('faa107');chartLab();});
+    await page.locator('#chartChoice_0 + button').click();
+    await page.evaluate(()=>checkChartLab());
+    assert.match(await page.locator('#chartLabFeedback').innerText(),/I don't know/);
+
     assert.deepEqual(errors,[]);
     console.log('PASS: unknown controls, pause, answer reveal, scoring, saved review, and separate exam flows');
   }finally{await browser.close();}
