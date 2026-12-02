@@ -1778,6 +1778,7 @@ function answerUnknown(){if(answered||!cur)return;if(cur._typed){const ti=docume
 function qid(q){return q.topic+'|'+q.prompt.length+'|'+q.answer+'|'+(q.viz||'').length}
 function recordMiss(q){S.missed=S.missed||[];const id=qid(q);if(S.missed.some(m=>m.id===id))return;S.missed.push({id,topic:q.topic,prompt:q.prompt,viz:q.viz,choices:q.choices,answer:q.answer,why:q.why,typeable:q.typeable});if(S.missed.length>150)S.missed.shift()}
 function bumpDay(){const today=new Date().toLocaleDateString('en-CA');const goal=(S.set&&S.set.goal)||15;if(!S.day||S.day.d!==today)S.day={d:today,n:0};S.day.n++;
+ window.studyWellness?.recordStudy?.();
  if(S.day.n===goal){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.dstreak=S.lastGoal===y?(S.dstreak||0)+1:S.lastGoal===today?(S.dstreak||1):1;S.lastGoal=today;toast(`🔥 Daily goal done! ${S.dstreak} day streak.`)}}
 function finish(ok,pick,unknown){answered=true;const st=S.stats[cur.topic]||(S.stats[cur.topic]={r:0,t:0});st.t++;const bonus=Math.min(S.streak+1,10);
  if(ok){st.r++;S.streak++;S.best=Math.max(S.best,S.streak);S.xp+=10+bonus}else S.streak=0;bumpDay();
@@ -1786,6 +1787,7 @@ function finish(ok,pick,unknown){answered=true;const st=S.stats[cur.topic]||(S.s
   document.getElementById('unknownBtn').disabled=true;
  const nx=document.getElementById('nx');nx.style.display='';document.getElementById('lessonBtn').style.display=ok?'none':'';nx.focus()}
 document.addEventListener('keydown',e=>{if(!cur||screen==='learn'||screen==='exam')return;const inInput=document.activeElement&&document.activeElement.tagName==='INPUT';
+ if(document.activeElement?.closest('.study-audio'))return;
  if(!answered&&cur._typed&&e.key==='Enter'&&inInput){e.preventDefault();answerTyped();return}if(inInput&&!answered)return;
  if(!answered&&!cur._typed&&/^[1-4]$/.test(e.key)&&+e.key<=cur.choices.length){answer(+e.key-1)}else if(answered&&e.key==='Enter'&&document.activeElement.id!=='nx'){e.preventDefault();nextFn()}});
 function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
@@ -2071,9 +2073,15 @@ let DB=null,BASE=null,OWNER=false,cloudState='local',cloudBusy=false,cloudDirty=
 let CUSTOM={courses:{},topics:{},batches:{},extra:{}};
 const BAG=k=>({cc:CUSTOM.courses,ct:CUSTOM.topics,cb:CUSTOM.batches,cx:CUSTOM.extra})[k]||null;
 try{const c=JSON.parse(localStorage.getItem('sg_custom')||'null');if(c)CUSTOM=Object.assign(CUSTOM,c)}catch(e){}CUSTOM.extra=CUSTOM.extra||{};
-function setCloud(st){cloudState=st;const el=document.getElementById('cloudTxt');if(!el)return;el.textContent={ok:'Synced',saving:'Saving…',local:'This device',err:'Retrying',load:'Loading…'}[st]||st;
- const p=document.getElementById('cloudPill');if(p)p.title=st==='ok'||st==='saving'?'Progress is saved to your Claude account and follows you to any device.':'Progress is saved in this browser. Open StudyGOAT inside Claude to sync it to your account.'}
-function save(){S.ts=Date.now();try{localStorage.setItem('cs315trainer',JSON.stringify(S))}catch(e){}queueCloud('progress')}
+function setCloud(st){cloudState=st;const el=document.getElementById('cloudTxt');if(!el)return;el.textContent={ok:'Synced',saving:'Syncing…',local:'This browser',blocked:'Save unavailable',err:'Retrying',load:'Loading…'}[st]||st;
+ const p=document.getElementById('cloudPill');
+ if(p)p.title=st==='blocked'?'Browser saving is unavailable. Keep a progress backup from Settings.':st==='ok'?'Progress is saved in this browser and synced to your connected account.':'StudyGOAT saves as you study. Reopen it at the same address in this browser, or use a Settings backup to move your progress.'}
+function save(){
+ S.ts=Date.now();
+ try{localStorage.setItem('cs315trainer',JSON.stringify(S));if(cloudState==='blocked')setCloud('local');}
+ catch(e){if(cloudState==='local')setCloud('blocked');}
+ queueCloud('progress');
+}
 function saveCustom(keys){try{localStorage.setItem('sg_custom',JSON.stringify(CUSTOM))}catch(e){}(keys||[]).forEach(k=>queueCloud(k))}
 function queueCloud(k){if(!DB)return;cloudDirty.add(k);clearTimeout(cloudT);cloudT=setTimeout(flushCloud,2000)}
 function packKey(k){if(k==='progress'){const o=JSON.parse(JSON.stringify(S));let s=JSON.stringify(o);if(s.length>200000&&o.missed){o.missed=o.missed.map(m=>Object.assign({},m,{viz:''}));s=JSON.stringify(o)}if(s.length>200000&&o.missed){o.missed=o.missed.slice(-40);s=JSON.stringify(o)}return{ts:S.ts||Date.now(),data:s}}
@@ -2364,23 +2372,74 @@ Mode: ${TMODES[TUT.mode][1]}
 ${T?`Current topic: ${T.name}. Class cheat sheet for it:\n- ${T.notes.map(stripH).join('\n- ')}`:`Topics in this class: ${CT().map(id=>TOPICS[id].name).join(', ')}.`}
 ${T&&CODE[TUT.topic]?`Reference ${CODE[TUT.topic].lang} code from the class for this topic:\n${CODE[TUT.topic].src.slice(0,2500)}`:''}
 Stay on this class. If the student is stuck, go smaller and more concrete.`}
-function tutor(topic,prefill){if(topic&&TOPICS[topic]&&TOPICS[topic].course!==CC){CC=TOPICS[topic].course}if(TUT.course!==CC){TUT={topic:null,mode:'explain',turns:[],ctl:null,deep:false,course:CC}}if(topic!==undefined&&topic!==TUT.topic){TUT.topic=topic||null;TUT.turns=[]}
+function rememberTutor(){window.progressTools?.rememberTutor?.(TUT)}
+function resetTutor(topic=TUT.topic){
+ TUT.ctl?.abort();
+ TUT={...TUT,topic,turns:[],ctl:null};
+ rememberTutor();
+}
+function tutor(topic,prefill){
+ if(topic&&TOPICS[topic]&&TOPICS[topic].course!==CC)CC=TOPICS[topic].course;
+ if(TUT.course!==CC){
+  TUT.ctl?.abort();
+  const saved=window.progressTools?.loadTutor?.(CC);
+  TUT={topic:inCourse(saved?.topic)?saved.topic:null,mode:Object.hasOwn(TMODES,saved?.mode)?saved.mode:'explain',turns:saved?.turns||[],ctl:null,deep:saved?.deep===true,course:CC};
+ }
+ if(topic!==undefined&&topic!==TUT.topic)resetTutor(topic||null);
  screen='tutor';LS=null;quiz=null;cur=null;drawNav();const C=COURSES[CC];const math=C.kind==='math';
- view.innerHTML=`<div class="card tutor"><div class="row" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">${math?'🧮 Math tutor':'🧑‍🏫 Coding teacher'} <span class="hint">${esc(C.code)}${C.lang?' · '+esc(C.lang):''}</span></h2><button onclick="TUT.turns=[];tutor()">🧹 New chat</button></div>
- <div class="formrow" style="margin-top:10px"><label>Topic<select onchange="TUT.topic=this.value||null;TUT.turns=[];tutor()"><option value="">Any topic</option>${CT().map(id=>`<option value="${id}" ${TUT.topic===id?'selected':''}>${esc(TOPICS[id].name)}</option>`).join('')}</select></label>
- <label>Answer depth<select onchange="TUT.deep=this.value==='1'"><option value="0" ${TUT.deep?'':'selected'}>Fast (uses less)</option><option value="1" ${TUT.deep?'selected':''}>Deeper thinking</option></select></label></div>
- <div class="row">${Object.entries(TMODES).map(([k,[l]])=>`<span class="chip ${TUT.mode===k?'sel':''}" onclick="TUT.mode='${k}';document.querySelectorAll('.tutor .chip').forEach(c=>c.classList.toggle('sel',c.dataset.k==='${k}'))" data-k="${k}">${l}</span>`).join('')}</div>
+ view.innerHTML=`<div class="card tutor"><div class="row" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">${math?'🧮 Math tutor':'🧑‍🏫 Coding teacher'} <span class="hint">${esc(C.code)}${C.lang?' · '+esc(C.lang):''}</span></h2><button onclick="resetTutor();tutor()">🧹 New chat</button></div>
+ <p class="hint">Recent chats save in this browser. New chat clears the saved conversation for this course.</p>
+ <div class="formrow" style="margin-top:10px"><label>Topic<select onchange="resetTutor(this.value||null);tutor()"><option value="">Any topic</option>${CT().map(id=>`<option value="${id}" ${TUT.topic===id?'selected':''}>${esc(TOPICS[id].name)}</option>`).join('')}</select></label>
+ <label>Answer depth<select onchange="TUT.deep=this.value==='1';rememberTutor()"><option value="0" ${TUT.deep?'':'selected'}>Fast (uses less)</option><option value="1" ${TUT.deep?'selected':''}>Deeper thinking</option></select></label></div>
+ <div class="row">${Object.entries(TMODES).map(([k,[l]])=>`<span class="chip ${TUT.mode===k?'sel':''}" onclick="TUT.mode='${k}';rememberTutor();document.querySelectorAll('.tutor .chip').forEach(c=>c.classList.toggle('sel',c.dataset.k==='${k}'))" data-k="${k}">${l}</span>`).join('')}</div>
  <div id="tlog" class="tlog">${TUT.turns.length?'':`<div class="tmsg ai"><p>Hi! Pick a topic and a mode, then ask anything. Try:</p><ul>${(math?['Explain the contrapositive with an example','Quiz me on equivalence relations','Check my induction proof','Show me Warshall step by step']:['Explain how a linked list insert works in C','Quiz me on AVL rotations','Check my queue code','Trace this recursion for n = 4']).map(x=>`<li><a href="#" onclick="event.preventDefault();document.getElementById('tin2').value=this.textContent">${x}</a></li>`).join('')}</ul></div>`}${TUT.turns.map(t=>`<div class="tmsg ${t.role==='user'?'me':'ai'}">${t.role==='user'?`<p>${esc(t.content).replace(/\n/g,'<br>')}</p>`:tutorReplyHTML(t.content,C.lang)}</div>`).join('')}</div>
  <div class="tin"><textarea id="tin2" rows="3" placeholder="${math?'Ask a question or paste your work…':'Ask a question or paste your code…'}"></textarea><div class="row" style="margin-top:6px"><button class="primary" id="tsend" onclick="tutorSend()">Send</button><button id="tstop" style="display:none" onclick="TUT.ctl&&TUT.ctl.abort()">■ Stop</button><span class="hint">Enter sends · Shift+Enter for a new line</span></div></div>
  ${C.lang==='Python'?`<details class="codebox"><summary>🐍 Python scratchpad (runs right here)</summary><div class="runwrap"><div class="cbar"><button class="cpy" onclick="runBlock(this)">▶ Run</button></div><pre class="code" contenteditable="true" spellcheck="false"># type Python here, then press Run\nA = {1, 2, 3}\nB = {3, 4}\nprint(A | B, A & B)</pre><pre class="pyout code" style="display:none"></pre></div></details>`:''}</div>`;
  const ta=document.getElementById('tin2');ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();tutorSend()}};if(prefill){ta.value=prefill;if(AI)tutorSend()}else ta.focus();const lg=document.getElementById('tlog');lg.querySelectorAll('.tutor-reply').forEach(reply=>window.studyUpgrades?.addTutorReply?.(reply));lg.scrollTop=lg.scrollHeight;if(!AI)view.insertAdjacentHTML('afterbegin',noAI())}
-async function tutorSend(){const ta=document.getElementById('tin2');const msg=ta.value.trim();if(!msg||TUT.ctl)return;if(!AI){return}ta.value='';TUT.turns.push({role:'user',content:msg});const lg=document.getElementById('tlog');
- if(!TUT.turns.slice(0,-1).length)lg.innerHTML='';lg.insertAdjacentHTML('beforeend',`<div class="tmsg me"><p>${esc(msg).replace(/\n/g,'<br>')}</p></div><div class="tmsg ai" id="tcur"><p class="hint">Thinking…</p></div>`);lg.scrollTop=lg.scrollHeight;
- const el=document.getElementById('tcur');el.removeAttribute('id');TUT.ctl=new AbortController();document.getElementById('tsend').disabled=true;document.getElementById('tstop').style.display='';const lang=COURSES[CC].lang;
- const hist=TUT.turns.slice(-14);if(hist[0].role!=='user')hist.shift();
- try{const{text}=await AI([{role:'user',content:tutorRules()},...hist],{cache:false,signal:TUT.ctl.signal,modelTier:TUT.deep?'default':'quick',onText:({text})=>{el.innerHTML=mdLite(text,lang);lg.scrollTop=lg.scrollHeight}});TUT.turns.push({role:'assistant',content:text});renderTutorReply(el,text,lang)}
- catch(e){if(e&&e.text){TUT.turns.push({role:'assistant',content:e.text});renderTutorReply(el,e.text,lang);el.insertAdjacentHTML('beforeend',`<p class="hint">${aiErr(e)}</p>`)}else el.innerHTML=`<p class="bad">${aiErr(e)}</p>`}
- TUT.ctl=null;lg.scrollTop=lg.scrollHeight;const s=document.getElementById('tsend');if(s){s.disabled=false;document.getElementById('tstop').style.display='none';document.getElementById('tin2').focus()}}
+async function tutorSend(){
+ const ta=document.getElementById('tin2'),msg=ta.value.trim();
+ if(!msg||TUT.ctl||!AI)return;
+ ta.value='';
+ const chat=TUT,lg=document.getElementById('tlog'),lang=COURSES[CC].lang;
+ if(!chat.turns.length)lg.innerHTML='';
+ chat.turns.push({role:'user',content:msg});
+ rememberTutor();
+ lg.insertAdjacentHTML('beforeend',`<div class="tmsg me"><p>${esc(msg).replace(/\n/g,'<br>')}</p></div><div class="tmsg ai"><p class="hint">Thinking…</p></div>`);
+ lg.scrollTop=lg.scrollHeight;
+ const bubble=lg.lastElementChild,controller=new AbortController();
+ chat.ctl=controller;
+ document.getElementById('tsend').disabled=true;
+ document.getElementById('tstop').style.display='';
+ const hist=chat.turns.slice(-14);
+ if(hist[0].role!=='user')hist.shift();
+ const current=()=>TUT===chat&&chat.ctl===controller;
+ const addReply=text=>{
+  chat.turns.push({role:'assistant',content:text});
+  rememberTutor();
+  renderTutorReply(bubble,text,lang);
+ };
+ try{
+  const {text}=await AI([{role:'user',content:tutorRules()},...hist],{
+   cache:false,signal:controller.signal,modelTier:chat.deep?'default':'quick',
+   onText:({text})=>{if(current()){bubble.innerHTML=mdLite(text,lang);lg.scrollTop=lg.scrollHeight}}
+  });
+  if(current())addReply(text);
+ }catch(e){
+  if(!current())return;
+  if(e?.text){addReply(e.text);bubble.insertAdjacentHTML('beforeend',`<p class="hint">${aiErr(e)}</p>`);}
+  else bubble.innerHTML=`<p class="bad">${aiErr(e)}</p>`;
+ }finally{
+  if(current()){
+   chat.ctl=null;
+   if(lg.isConnected){
+    lg.scrollTop=lg.scrollHeight;
+    document.getElementById('tsend').disabled=false;
+    document.getElementById('tstop').style.display='none';
+    ta.focus();
+   }
+  }
+ }
+}
 function askTutorQ(){if(!cur)return;const t=cur.topic;const txt=`Help me with this practice question.\nQuestion: ${stripH(cur.prompt)}\nChoices: ${(cur.choices||[]).map(stripH).join(' | ')}\nCorrect answer: ${stripH(cur.answer)}\nExplain why it is right, step by step, and what the trap is.`;tutor(t,txt)}
 
 /* ---------- Test Review ---------- */
@@ -2552,6 +2611,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202tutorspeech"></script>
+<script src="courses/integration.js?v=20261202sessions"></script>
 </body>
 </html>

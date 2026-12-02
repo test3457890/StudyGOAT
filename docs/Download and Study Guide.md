@@ -21,11 +21,11 @@ StudyGOAT works in a browser on Windows, macOS and Linux. There is no `.exe`, `.
 
    [![Generated tree challenge with an accessible diagram](screenshots/guide-generated-tree.png)](screenshots/guide-generated-tree.png)
 
-5. Choose **Breaks** to set a focus block and a break. A timer can be paused, and its state is saved. A daily time creates an in-page reminder while StudyGOAT is open. If the browser allows it on the hosted HTTPS site, you may opt into system notifications while the page is open. To get an alert after closing StudyGOAT, download the calendar reminder file and import it into your calendar, then check your calendar's own alert settings.
+5. In **Breaks**, set a focus timer or choose a daily study time. Turn on **Remind me only if I haven’t studied** and choose how long to wait after that time. StudyGOAT skips the alert if you’ve studied during that window or have a focus timer running. **Enable browser notifications** asks for permission to show system alerts while the app is open. For alerts after closing StudyGOAT, import the daily calendar reminder into a calendar with alerts.
 
    [![Breaks and reminders in StudyGOAT](screenshots/guide-study-breaks.png)](screenshots/guide-study-breaks.png)
 
-6. Your answers, scores, missed questions, game sessions and settings save as you work. Return to the **same bookmarked address in the same browser** after shutting down your computer. In **Settings**, use **Check browser saving** and **Download my progress (.json)** to keep a private backup.
+6. Your answers, scores, missed questions, game sessions and settings save as you work. Return to the **same bookmarked address in the same browser** and select **Resume lesson** to return to the last walkthrough step. Coding Teacher and Math Tutor reopen the latest chat for the course. The resume shortcut and tutor transcript are stored in that browser. In **Settings**, use **Check browser saving** and **Download my progress (.json)** to keep a private backup of your study progress.
 
    [![Progress backup and restore in Settings](screenshots/guide-progress-backup.png)](screenshots/guide-progress-backup.png)
 

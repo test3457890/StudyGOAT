@@ -21,7 +21,7 @@ async function checkTutorAudio(browser){
     }});
   });
   await page.goto('file://'+path.resolve('StudyGOAT.html'));
-  await page.waitForFunction(()=>window.studyUpgrades);
+  await page.waitForFunction(()=>window.studyUpgrades&&window.progressTools);
   await page.evaluate(()=>{
     enterCourse('cs315');
     S.set={...S.set,speechRate:1.25,speechVoice:'test-voice'};
@@ -65,10 +65,42 @@ async function checkTutorAudio(browser){
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   await page.evaluate(()=>tutor());
   assert.equal(await read.count(),2,'Existing replies keep the playback controls');
+  await page.reload();
+  await page.waitForFunction(()=>window.studyUpgrades&&window.progressTools);
+  await page.evaluate(()=>tutor());
+  assert.equal(await read.count(),2,'Tutor replies return after closing or reloading the app');
+  assert.equal(await page.evaluate(()=>AI),null,'Opening saved replies does not require an AI connection');
   await read.first().click();
   await page.getByRole('button',{name:/New chat/}).click();
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   assert.equal(await read.count(),0);
+  await page.reload();
+  await page.waitForFunction(()=>window.studyUpgrades&&window.progressTools);
+  await page.evaluate(()=>tutor());
+  assert.equal(await read.count(),0,'New chat clears the saved transcript');
+  await page.evaluate(()=>{enterCourse('cs315');learn('sort',0);stepGo(1);});
+  assert.equal(await page.evaluate(()=>LS.i),1);
+  await page.reload();
+  await page.getByRole('button',{name:/Resume lesson/}).click();
+  assert.equal(await page.evaluate(()=>LS.i),1,'The last lesson resumes at its saved step');
+
+  await page.evaluate(()=>{practice('sort');answerUnknown();});
+  await page.getByRole('button',{name:'Read explanation'}).press('Enter');
+  assert.equal(await page.evaluate(()=>answered),true,'Reading the explanation must not advance the question');
+  assert(await page.evaluate(()=>speechSynthesis.current?.text.includes('The answer is')));
+  await page.evaluate(()=>examSetup());
+  await page.getByRole('button',{name:'Start test',exact:true}).click();
+  await page.getByRole('button',{name:'Read test question'}).click();
+  assert(await page.evaluate(()=>speechSynthesis.current?.text.trim().length>0));
+  assert.equal(await page.evaluate(()=>speechSynthesis.current.text.includes('Correct answer:')),false);
+  await page.evaluate(()=>{
+    S.reviews=[{id:'audio',name:'Audio test',course:'cs315',d:'Test day',items:[
+      {topic:'sort',q:'When is insertion sort useful?',your:'Never',correct:'On nearly sorted data',why:'It has fewer moves.',practice:[]}
+    ]}];
+    trOpen('audio');
+  });
+  await page.getByRole('button',{name:'Read review'}).click();
+  assert(await page.evaluate(()=>speechSynthesis.current?.text.includes('It has fewer moves.')));
   assert.deepEqual(errors,[]);
   await page.close();
 }
@@ -103,7 +135,7 @@ async function checkTutorAudio(browser){
     await page.getByRole('combobox',{name:'Recall pause'}).selectOption('5');
     await page.reload();
     assert.equal(await page.evaluate(()=>S.audioPlaylist.pauseSeconds),5);
-    await page.evaluate(()=>window.studyWellness.open());
+    await page.getByRole('button',{name:/Breaks/}).click();
     await page.getByRole('button',{name:'Start focus'}).click();
     await page.evaluate(()=>{S.wellness.endsAt=Date.now()-1;window.studyWellness.check();});
     assert.equal(await page.evaluate(()=>S.wellness.phase),'break');

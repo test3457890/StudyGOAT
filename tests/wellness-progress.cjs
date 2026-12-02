@@ -14,22 +14,49 @@ class El{
 }
 function find(root,fn){if(fn(root))return root;for(const x of root.children){const y=find(x,fn);if(y)return y;}return null;}
 const data=new Map(),view=new El('main'),nav=new El('nav'),head=new El('head');
+let now=new Date(2026,11,2,18,0).getTime();
+class TestDate extends Date{
+  constructor(...args){super(...(args.length?args:[now]));}
+  static now(){return now;}
+}
+const notices=[];
+class TestNotification{
+  static permission='granted';
+  constructor(title,options){notices.push(options.body);}
+}
 const ctx={document:{head,createElement:t=>new El(t),getElementById:id=>find(view,e=>e.id===id)||find(nav,e=>e.id===id)},
   window:{isSecureContext:false},view,settingsContent:view,settingsCard:()=>view.querySelector('.card'),nav,console,setInterval:()=>0,setTimeout:()=>0,
+  Date:TestDate,Notification:TestNotification,
   localStorage:{setItem:(k,v)=>data.set(k,v),getItem:k=>data.get(k)||null,removeItem:k=>data.delete(k)},
   S:{xp:5,stats:{}},screen:'menu',LS:null,quiz:null,cur:null,activePrep:null,
-  drawNav(){},settings(){const c=new El('div');c.className='card';view.replaceChildren();view.appendChild(c);},
+  drawNav(){},menu(){},settings(){const c=new El('div');c.className='card';view.replaceChildren();view.appendChild(c);},
   save(){data.set('cs315trainer',JSON.stringify(ctx.S));},applySet(){},hud(){}};
 vm.createContext(ctx);
 for(const name of ['study-wellness','progress-tools'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../courses/'+name+'.js'),'utf8'),ctx);
 ctx.window.studyWellness.open();
 find(view,x=>x.textContent==='Start focus').onclick();
 assert.equal(ctx.S.wellness.phase,'focus');
-ctx.S.wellness.endsAt=Date.now()-10;ctx.window.studyWellness.check();
+ctx.S.wellness.endsAt=now-10;ctx.window.studyWellness.check();
 assert.equal(ctx.S.wellness.phase,'break');
 assert.equal(ctx.S.wellness.completedFocus,1);
-ctx.S.wellness.endsAt=Date.now()-10;ctx.window.studyWellness.check();
+ctx.S.wellness.endsAt=now-10;ctx.window.studyWellness.check();
 assert.equal(ctx.S.wellness.phase,'idle');
+ctx.window.isSecureContext=true;
+Object.assign(ctx.S.wellness,{daily:'18:00',onlyIfIdle:true,reminderDelay:15,notify:true});
+ctx.window.studyWellness.check();
+assert.equal(notices.length,0,'Wait through the selected grace period');
+now+=16*60000;
+ctx.window.studyWellness.check();
+ctx.window.studyWellness.check();
+assert.equal(notices.length,1,'Remind once if no study activity followed the scheduled time');
+now=new Date(2026,11,3,18,5).getTime();
+ctx.window.studyWellness.recordStudy();
+now+=11*60000;
+ctx.window.studyWellness.check();
+assert.equal(notices.length,1,'Skip the reminder after a study action during the scheduled window');
+now=new Date(2026,11,4,22,0).getTime();
+ctx.window.studyWellness.check();
+assert.equal(notices.length,1,'Skip missed inactivity alerts after the study window has passed');
 ctx.settings();
 assert.equal(ctx.window.progressTools.testStorage(),true);
 assert.ok(find(view,e=>e.textContent.includes('Browser save check passed')));
