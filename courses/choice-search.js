@@ -72,7 +72,7 @@ function installChoiceSearch(){
     return copy.textContent.trim()||'dropdown';
   }
   function decorate(select){
-    if(!select.isConnected||select.multiple||select.size>1||select.closest('.mrow,#securityCaseLab')||
+    if(!select.isConnected||select.multiple||select.size>1||select.closest('.mrow,[data-answer-choice]')||
        select.id==='drivingState')return;
     const show=!select.disabled&&select.options.length>1;
     const added=decorated.get(select);
@@ -113,6 +113,7 @@ function installChoiceSearch(){
       }
     }
     selects.forEach(decorate);
+    if(dialog.open&&!active?.select.isConnected)dialog.close();
   });
   observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden']});
   window.choiceSearch={ready:true};
