@@ -529,17 +529,17 @@ document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
 studyUpgradesScript.async=false;
-studyUpgradesScript.src='courses/study-upgrades.js?v=20261202sessions';
+studyUpgradesScript.src='courses/study-upgrades.js?v=20261202history';
 document.body.appendChild(studyUpgradesScript);
 
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const version=['study-wellness.js','progress-tools.js','navigation-tour.js'].includes(feature)?'20261202sessions':'';
+  const version=['study-wellness.js','progress-tools.js','navigation-tour.js'].includes(feature)?'20261202history':'';
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
 }
 const transferScript=document.createElement('script');
 transferScript.async=false;
-transferScript.src='courses/course-transfer.js?v=20261202coursefiles';
+transferScript.src='courses/course-transfer.js?v=20261202history';
 document.body.appendChild(transferScript);

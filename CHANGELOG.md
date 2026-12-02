@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.02.1 · December 2, 2026
+
+- Added **What’s new** to the StudyGOAT footer and Settings. The in-app log shows the installed version and works in the offline copy.
+- Restore unfinished mixed and Quiz Prep quizzes, including feedback on the last submitted answer.
+- Choose reminder days and snooze study alerts for 10 minutes. Calendar exports follow the selected days.
+- Combine graded answers by unique ID when transferring course progress. Older answer totals retain the import comparison.
+- Started date-based version numbering with this release, which includes the course transfer, study-session, and accessibility updates listed below.
+
 ## December 2, 2026: transfer a course between devices
 
 - Made the saving badge open course progress export and import.

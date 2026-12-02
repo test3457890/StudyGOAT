@@ -40,6 +40,20 @@ function installProgressTools(){
     });
     resume.className='primary resume-lesson';
   }
+  function addResumeQuizzes(){
+    const intro=view.querySelector('#courseCategories')?.previousElementSibling;
+    if(!intro)return;
+    for(const course of Object.keys(COURSES)){
+      const checkpoint=savedQuiz(course);
+      if(!checkpoint)continue;
+      const resume=button(intro,'Resume quiz · '+COURSES[course].code+' · Q'+(checkpoint.i+1)+' of '+checkpoint.order.length,()=>{
+        enterCourse(course);
+        const current=savedQuiz(course);
+        if(current)drawQuiz(current);
+      });
+      resume.className='primary resume-quiz';
+    }
+  }
   function loadTutor(course){
     const chat=readLocal(tutorKey(course));
     if(!Array.isArray(chat?.turns))return null;
@@ -52,14 +66,14 @@ function installProgressTools(){
     }))});
   }
   const baseMenu=menu;
-  menu=function(){baseMenu.apply(this,arguments);addResumeLesson();};
-  if(screen==='menu')addResumeLesson();
+  menu=function(){baseMenu.apply(this,arguments);addResumeLesson();addResumeQuizzes();};
+  if(screen==='menu'){addResumeLesson();addResumeQuizzes();}
   if(typeof cloudState!=='undefined'&&cloudState==='local'&&!testStorage())setCloud('blocked');
   const baseSettings=settings;
   settings=function(){
     baseSettings();const c=settingsCard();if(!c)return;
     const h=make('h3',c,'💾 Progress backup and restore');
-    const text=make('p',c,'StudyGOAT saves results and settings as you study. Reopen the same app address in the same browser to resume your last lesson or reopen your latest tutor chat for the course. Use a progress backup before moving to another browser or device.');
+    const text=make('p',c,'StudyGOAT saves results and settings as you study. Reopen the same app address in the same browser to resume unfinished quizzes or your last lesson, or reopen your latest tutor chat for the course. Use a progress backup before moving to another browser or device.');
     text.className='hint';
     const status=make('p',c);status.setAttribute('role','status');
     status.textContent=testStorage()?'Browser save check passed on this page.':'Browser saving is unavailable here. Keep a backup and use a regular browser window.';

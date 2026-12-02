@@ -81,10 +81,63 @@ async function checkCourseTransfer(browser){
     await preview({...file,counts:{...file.counts,sort:{r:5,t:8}}});
     await target.getByText(/Some data does not match this course/).waitFor();
     assert.equal(await apply.isVisible(),false);
+
+    // Two devices share one answer and each has made a separate attempt.
+    const shared='a'.repeat(32),fromSource='b'.repeat(32),onTarget='c'.repeat(32);
+    const {first,second}=fixture;
+    const log={...file,attempts:{[first]:{[shared]:1,[fromSource]:0}}};
+    await target.evaluate(({first,shared,onTarget})=>{
+      S.answerAttempts={[first]:{[shared]:1,[onTarget]:1}};
+      S.stats[first]={r:9,t:12};
+      save();
+    },{first,shared,onTarget});
+    await preview(log);
+    await target.getByText(/^1 new answer attempt with/).waitFor();
+    await apply.click();
+    await target.getByText(/^Imported Security/).waitFor();
+    const result=await target.evaluate(first=>[S.stats[first],Object.keys(S.answerAttempts[first]).sort()],first);
+    assert.deepEqual(result,[{r:9,t:13},[shared,fromSource,onTarget]]);
+    await preview(log);
+    await apply.click();
+    await target.getByText(/already contains the progress/).waitFor();
+    await preview({...log,attempts:{[second]:{[shared]:0}}});
+    await target.getByText(/answer ID that conflicts/).waitFor();
+    assert.equal(await apply.isVisible(),false);
+    await preview({...file,schema:'studygoat-course-progress-v1',attempts:undefined});
+    await apply.click();
+    await target.getByText(/already contains the progress/).waitFor();
   }finally{
     await source.close();
     await target.close();
   }
+}
+
+async function checkQuizResume(browser){
+  const page=await browser.newPage();
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.progressTools);
+    await page.evaluate(()=>{enterCourse('cs315');startQuiz(['sort']);});
+    const prompt=await page.locator('#qc .prompt').innerText();
+    await page.getByRole('button',{name:"I don't know"}).click();
+    await page.reload();
+    await page.waitForFunction(()=>window.progressTools);
+    const resume=page.getByRole('button',{name:/Resume quiz/});
+    await resume.click();
+    assert.equal(await page.locator('#qc .prompt').innerText(),prompt);
+    assert.match(await page.locator('#fb').innerText(),/I don't know/);
+    await page.getByRole('button',{name:/Read explanation/}).waitFor();
+    assert.deepEqual(await page.evaluate(()=>[S.stats.sort.t,Object.keys(S.answerAttempts.sort).length]),[1,1]);
+    await page.getByRole('button',{name:/Next →/}).click();
+    for(let i=1;i<10;i++){
+      await page.getByRole('button',{name:"I don't know"}).click();
+      await page.getByRole('button',{name:/Next →/}).click();
+    }
+    await page.getByRole('heading',{name:'Quiz done: 0 / 10'}).waitFor();
+    await page.evaluate(()=>menu());
+    assert.equal(await resume.count(),0);
+    assert.deepEqual(await page.evaluate(()=>[S.stats.sort.t,Object.keys(S.answerAttempts.sort).length]),[10,10]);
+  }finally{await page.close();}
 }
 
 async function checkTutorAudio(browser){
@@ -244,6 +297,7 @@ async function checkTutorAudio(browser){
     assert.deepEqual(errors,[]);
     await checkTutorAudio(browser);
     await checkCourseTransfer(browser);
+    await checkQuizResume(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

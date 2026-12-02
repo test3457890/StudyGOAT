@@ -1,5 +1,7 @@
 # Download and use StudyGOAT
 
+Open **What’s new** at the bottom of the app or in **Settings** to see the version you’re using and its release notes. Resume an unfinished mixed or Quiz Prep quiz from **Main menu** in the same browser. Starting with the first numbered release, versions use the date and a same-day release number, such as `2026.12.02.1`.
+
 StudyGOAT works in a browser on Windows, macOS and Linux. There is no `.exe`, `.msi` or package installer in the repository. You can [open the hosted app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) without downloading anything, install that page as a browser app, or download the complete repository for a local copy. Built-in lessons, cards and games need no AI key. The hosted app receives published updates; a downloaded copy stays at the version you saved.
 
 ## Option A: Open the hosted app (easiest way to keep progress)
@@ -21,7 +23,7 @@ StudyGOAT works in a browser on Windows, macOS and Linux. There is no `.exe`, `.
 
    [![Generated tree challenge with an accessible diagram](screenshots/guide-generated-tree.png)](screenshots/guide-generated-tree.png)
 
-5. In **Breaks**, set a focus timer or choose a daily study time. Turn on **Remind me only if I haven’t studied** and choose how long to wait after that time. StudyGOAT skips the alert if you’ve studied during that window or have a focus timer running. **Enable browser notifications** asks for permission to show system alerts while the app is open. For alerts after closing StudyGOAT, import the daily calendar reminder into a calendar with alerts.
+5. In **Breaks**, set a focus timer or choose a study time and one or more reminder days. Turn on **Remind me only if I haven’t studied** and choose how long to wait after that time. StudyGOAT skips the alert if you’ve studied during that window or have a focus timer running. Use **Snooze 10 minutes** on an in-app reminder to postpone it. **Enable browser notifications** asks for permission to show system alerts while the app is open. For alerts after closing StudyGOAT, import the calendar reminder into a calendar with alerts.
 
    [![Breaks and reminders in StudyGOAT](screenshots/guide-study-breaks.png)](screenshots/guide-study-breaks.png)
 
@@ -58,7 +60,7 @@ Open `StudyGOAT/StudyGOAT.html` to study. Later, finish your session, close Stud
 
 ## Moving or restoring progress
 
-Use the **This browser** save badge to transfer one class or certification between computers. Choose a course and download its JSON file. Open the same screen on the other computer, select the file, and check the preview before importing.
+Use the **This browser** save badge to transfer one class or certification between computers. Choose a course and download its JSON file. Open the same screen on the other computer, select the file, and check the preview before importing. Newer graded answers merge by unique ID, so you can import the same file again without duplicating those answers.
 
 - Course files include answer totals, completed lessons, flashcard mastery, reading checks, and course practice-test scores. The receiving computer needs the matching course and lesson version.
 - Completed work is combined, and duplicate scores are skipped. When both computers have different answer totals for the same topic, choose which totals to keep. StudyGOAT never adds the two totals because some answers may be shared.
@@ -72,6 +74,6 @@ For a full progress backup, use the Settings flow below.
 
 ## What notifications can and cannot do
 
-An ordinary page can show reminders and browser notifications while it remains open and permission is granted. It cannot promise a notification after every browser tab and the computer are closed. The downloadable daily calendar file offers a separate reminder after import into a compatible calendar. Audio uses browser voices; results and feedback remain local unless you choose to export or share them.
+An ordinary page can show reminders and browser notifications while it remains open and permission is granted. It cannot promise a notification after every browser tab and the computer are closed. The downloadable calendar file offers a separate reminder after import into a compatible calendar. Audio uses browser voices; results and feedback remain local unless you choose to export or share them.
 
 For maintainers: see [Product Position and AI Handoff](Product%20Position%20and%20AI%20Handoff.md). For screenshots of the other modes, see [the gallery](screenshots/README.md).
