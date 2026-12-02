@@ -1,6 +1,6 @@
 # Download and use StudyGOAT
 
-Open **What’s new** at the bottom of the app or in **Settings** to see the version you’re using and its release notes. Resume an unfinished mixed quiz, Quiz Prep quiz, or Practice Test from **Main menu** in the same browser. Timed Practice Tests keep counting down after you leave. If time expires, reopening the saved test grades the answers you entered. Starting with the first numbered release, versions use the date and a same-day release number, such as `2026.12.02.1`.
+Open **What’s new** at the bottom of the **Main menu** to see the version you’re using and its release notes. Resume an unfinished mixed quiz, Quiz Prep quiz, or Practice Test from **Main menu** in the same browser. Timed Practice Tests keep counting down after you leave. If time expires, reopening the saved test grades the answers you entered. Starting with the first numbered release, versions use the date and a same-day release number, such as `2026.12.02.1`.
 
 StudyGOAT works in a browser on Windows, macOS and Linux. There is no `.exe`, `.msi` or package installer in the repository. You can [open the hosted app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) without downloading anything, install that page as a browser app, or download the complete repository for a local copy. Built-in lessons, cards and games need no AI key. The hosted app receives published updates; a downloaded copy stays at the version you saved.
 
