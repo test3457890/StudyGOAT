@@ -5,7 +5,8 @@ const path=require('node:path');
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{
-  const page=await browser.newPage({viewport:{width:1100,height:800}});
+  const context=await browser.newContext({viewport:{width:1100,height:800}});
+  const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('file://'+path.resolve('StudyGOAT.html'));
   await page.waitForFunction(()=>window.progressTools);
@@ -54,6 +55,22 @@ const path=require('node:path');
   await page.waitForFunction(()=>!settingsDialog.open);
   await page.evaluate(()=>{menu();window.scrollTo(0,200)});
   assert(await page.evaluate(()=>scrollY>0),'The page still scrolls with hidden scrollbar tracks');
+  const otherWindow=await page.context().newPage();
+  await otherWindow.goto(page.url());
+  const headerGoat=page.locator('#ttl [data-current-goat]');
+  const tourGoat=page.getByRole('button',{name:'Take a tour'}).locator('[data-current-goat]');
+  assert.equal(await headerGoat.getAttribute('data-goat'),'classic');
+  await page.getByRole('button',{name:'Settings'}).click();
+  await page.getByRole('radio',{name:'Golden goat'}).check();
+  assert.equal(await headerGoat.getAttribute('data-goat'),'gold');
+  assert.equal(await tourGoat.getAttribute('data-goat'),'gold');
+  assert.equal(await page.locator('#studygoat-favicon').getAttribute('data-goat'),'gold');
+  await otherWindow.waitForFunction(()=>document.querySelector('#ttl [data-current-goat]')?.dataset.goat==='gold');
+  await page.reload();
+  assert.equal(await headerGoat.getAttribute('data-goat'),'gold');
+  await page.getByRole('button',{name:'Settings'}).click();
+  assert(await page.getByRole('radio',{name:'Golden goat'}).isChecked());
+  await otherWindow.close();
   assert.deepEqual(errors,[]);
   console.log('Settings backdrop, hidden scrollbars, and study session preservation passed');
  }finally{await browser.close()}

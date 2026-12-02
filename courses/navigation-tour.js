@@ -36,7 +36,11 @@ function installNavigationTour(){
     for(const button of allButtons)if(!buttons.includes(button))button.remove();
     if(!buttons.length)return;
     if(screen==='menu'){
-      const tour=document.createElement('button');tour.type='button';tour.textContent='🐐 Take a tour';tour.onclick=startTour;buttons.push(tour);
+      const tour=document.createElement('button');
+      tour.type='button';
+      tour.innerHTML=goatIconHTML()+' Take a tour';
+      tour.onclick=startTour;
+      buttons.push(tour);
     }
     nav.classList.add('nav-organized');
     for(const group of groups)group[1].length=0;
