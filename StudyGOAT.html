@@ -2440,9 +2440,10 @@ function drawPracticeTest(session){
  activePrep=EX.prep&&getPrep(EX.prep)?EX.prep:null;
  screen='exam';LS=null;quiz=null;cur=null;rev=null;drawNav();
  view.innerHTML=prepBar()+'<div class="card" id="qc"></div>';
- if(EX.chapter){
+ if(EX.notice){
   const notice=document.createElement('p');
-  notice.textContent=EX.chapter;
+  if(EX.noticeId)notice.id=EX.noticeId;
+  notice.textContent=EX.notice;
   view.prepend(notice);
  }
  if(EX.end)EX.timer=setInterval(exTick,1000);

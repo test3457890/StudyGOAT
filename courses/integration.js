@@ -262,8 +262,9 @@ function startRoutePractice(index){
   const t=certTrack(),r=t?.readingPlan?.[index];if(!r)return;
   const entries=t.topics.filter(p=>r.topics.includes(p.id)).flatMap(p=>p.bank.map(b=>({p,b})));
   if(!entries.length)return;
-  runCertEntries(shuffle(entries).slice(0,10),0);
-  view.insertAdjacentHTML('afterbegin',`<p id="routePracticeScope">${esc(r.title)}: selected lesson practice. This does not test every official reading objective.</p>`);
+  runCertEntries(shuffle(entries).slice(0,10),0,{
+    noticeId:'routePracticeScope',notice:r.title+': selected lesson practice. This does not test every official reading objective.'
+  });
 }
 function startPoolGroup(group){
   if(CC!=='technician'||!CERT.technicianPool.groups.includes(group))return;
@@ -308,8 +309,9 @@ function startObjectivePractice(id){
   const t=certTrack(),objective=t?.objectiveMap?.find(o=>o.id===id);if(!objective)return;
   const entries=shuffle(t.topics.flatMap(p=>p.bank.filter(b=>b.objectives.includes(id)).map(b=>({p,b})))).slice(0,10);
   if(!entries.length)return;
-  runCertEntries(entries,0);
-  view.insertAdjacentHTML('afterbegin',`<p id="objectivePracticeScope">Objective ${esc(id)}: ${esc(objective.title)}. Selected practice only, not complete objective coverage.</p>`);
+  runCertEntries(entries,0,{
+    noticeId:'objectivePracticeScope',notice:'Objective '+id+': '+objective.title+'. Selected practice only.'
+  });
 }
 function accessReviewLab(){
   if(CC!=='security701')return;
@@ -453,7 +455,7 @@ function startCertExam(){
 function startChapterPractice(number){
   const t=certTrack(),chapter=t?.curriculum?.find(c=>c.chapter===number);if(!chapter)return;
   const entries=shuffle(t.topics.filter(p=>chapter.topics.includes(p.id)).flatMap(p=>p.bank.map(b=>({p,b})))).slice(0,10);
-  runCertEntries(entries,0,{chapter:'Chapter '+chapter.chapter+': '+chapter.title+'. Selected practice only.'});
+  runCertEntries(entries,0,{notice:'Chapter '+chapter.chapter+': '+chapter.title+'. Selected practice only.'});
 }
 function runCertEntries(entries,m,options={}){
   if(!confirmPracticeTestReplacement())return;

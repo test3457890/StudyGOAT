@@ -181,6 +181,9 @@ async function checkPracticeTestResume(browser){
     await page.getByRole('button',{name:'Save and leave'}).click();
     assert.equal(await page.evaluate(()=>EX),null);
     await page.getByRole('button',{name:/^Resume test ·/}).waitFor();
+    page.once('dialog',dialog=>dialog.dismiss());
+    await page.getByRole('button',{name:'Start test',exact:true}).click();
+    assert.equal(await page.evaluate(()=>savedPracticeTest(CC).id),snapshot.id);
     await page.reload();
     await page.waitForFunction(()=>window.progressTools);
     await page.getByRole('button',{name:/^Resume test ·/}).click();
