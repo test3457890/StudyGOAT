@@ -141,6 +141,9 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 .lt-term{font-size:30px;font-weight:800;text-align:center;margin:22px 0 6px}.lt-def{font-size:21px;text-align:center;background:#203555;border-radius:14px;padding:18px;margin:8px auto 14px;max-width:640px}.lt.flashg{box-shadow:0 0 0 4px var(--green)}.lt.flashr{box-shadow:0 0 0 4px var(--red)}.ltmiss{border-top:1px solid var(--line);padding:8px 0}
 .conf{position:fixed;top:-40px;z-index:20;pointer-events:none;animation:fall 2.6s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
 .footer{font-size:12px;color:#8094b2;margin-top:24px}
+/* Hide scrollbar tracks without disabling mouse, touch, or keyboard scrolling. */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none}
 #settingsDialog{width:min(900px,calc(100vw - 24px));max-width:900px;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:#18243a;color:var(--text);box-shadow:0 20px 70px #000b;overflow:auto}
 #settingsDialog::backdrop{background:#030915bb}
 #settingsDialog .card{margin:0;border:0;border-radius:0}
@@ -161,7 +164,7 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 <main id="view"></main>
 <div class="footer"> Covers CS315 Lect 01 to 25. Shortcuts: 1 to 4 to answer, Enter for next, arrow keys in lessons.</div>
 </div>
-<dialog id="settingsDialog" aria-label="Settings" onclose="restoreSettingsFocus()" onkeydown="event.stopPropagation()"><div id="settingsContent"></div></dialog>
+<dialog id="settingsDialog" aria-label="Settings" onclose="restoreSettingsFocus()" onkeydown="event.stopPropagation()" onclick="settingsBackdropClick(event)"><div id="settingsContent"></div></dialog>
 <script type="text/plain" id="sg-build-spec">
 STUDYGOAT BUILD SPEC v2
 This block is read by the in-app builder AI and by any AI (like Claude) that edits this file later.
@@ -1645,6 +1648,7 @@ const view=document.getElementById('view'),nav=document.getElementById('nav'),se
 let settingsReturnFocus=null,settingsPausedExam=null;
 function restoreSettingsFocus(){if(settingsPausedExam&&EX===settingsPausedExam.exam&&EX.end){EX.end+=Date.now()-settingsPausedExam.at;exTick()}settingsPausedExam=null;if(settingsReturnFocus&&settingsReturnFocus.isConnected)settingsReturnFocus.focus();settingsReturnFocus=null}
 function closeSettings(){if(settingsDialog.open)settingsDialog.close()}
+function settingsBackdropClick(e){if(e.target!==settingsDialog)return;const r=settingsDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSettings()}
 function settingsCard(){return settingsContent.querySelector('.card')}
 let cur=null,answered=false,nextFn=null,quiz=null,screen='home';
 
