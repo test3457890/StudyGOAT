@@ -3,6 +3,76 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 
+async function checkTutorAudio(browser){
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.addInitScript(()=>{
+    window.spoken=[];
+    window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
+    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+      speaking:false,paused:false,current:null,
+      getVoices(){return [{voiceURI:'test-voice',lang:'en-US',name:'Test voice'}];},
+      speak(utterance){this.current=utterance;this.speaking=true;spoken.push(utterance);},
+      cancel(){this.current=null;this.speaking=false;this.paused=false;},
+      pause(){this.paused=true;},
+      resume(){this.paused=false;},
+      finish(){const current=this.current;this.cancel();current?.onend();}
+    }});
+  });
+  await page.goto('file://'+path.resolve('StudyGOAT.html'));
+  await page.waitForFunction(()=>window.studyUpgrades);
+  await page.evaluate(()=>{
+    enterCourse('cs315');
+    S.set={...S.set,speechRate:1.25,speechVoice:'test-voice'};
+    AI=(_,options)=>{
+      options.onText({text:'Working on the reply'});
+      return new Promise(resolve=>{window.completeReply=text=>resolve({text});});
+    };
+    tutor();
+  });
+  const ask=page.locator('#tin2');
+  const read=page.getByRole('button',{name:'Read aloud'});
+  await ask.fill('How does a stack work?');
+  await page.getByRole('button',{name:'Send',exact:true}).click();
+  assert.equal(await read.count(),0,'An in-progress reply cannot be read');
+  await page.evaluate(()=>completeReply('**Stacks** put the newest item on top.\n\n```c\npush(5);\n```\n\n'+
+    'The next operation checks the top item. '.repeat(140)+'End of the reply.'));
+  await read.waitFor();
+  assert.equal(await page.evaluate(()=>spoken.length),0,'A reply does not play by itself');
+  await read.click();
+  await page.getByRole('button',{name:'Pause / Resume'}).click();
+  assert.equal(await page.evaluate(()=>speechSynthesis.paused),true);
+  await page.getByRole('button',{name:'Pause / Resume'}).click();
+  assert.equal(await page.evaluate(()=>speechSynthesis.paused),false);
+  const played=await page.evaluate(()=>{
+    while(speechSynthesis.current)speechSynthesis.finish();
+    return {text:spoken.map(u=>u.text).join(' '),rate:spoken[0].rate,voice:spoken[0].voice.voiceURI};
+  });
+  assert.match(played.text,/Stacks put the newest item on top\. push\(5\);/);
+  assert.match(played.text,/End of the reply\.$/);
+  assert.doesNotMatch(played.text,/Copy|```|\*\*/);
+  assert.equal(played.rate,1.25);
+  assert.equal(played.voice,'test-voice');
+  await ask.fill('What about pop?');
+  await page.getByRole('button',{name:'Send',exact:true}).click();
+  await page.evaluate(()=>completeReply('Pop removes the top item.'));
+  await read.nth(1).waitFor();
+  assert.equal(await read.count(),2);
+  await read.last().click();
+  assert.equal(await page.evaluate(()=>spoken.at(-1).text),'Pop removes the top item.');
+  await page.getByRole('group',{name:'Reply playback'}).last().getByRole('button',{name:'Stop',exact:true}).click();
+  assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
+  await page.evaluate(()=>tutor());
+  assert.equal(await read.count(),2,'Existing replies keep the playback controls');
+  await read.first().click();
+  await page.getByRole('button',{name:/New chat/}).click();
+  assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
+  assert.equal(await read.count(),0);
+  assert.deepEqual(errors,[]);
+  await page.close();
+}
+
 (async()=>{
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
   try{
@@ -56,6 +126,7 @@ const path=require('node:path');
     assert.match(await page.locator('#view').innerText(),/Ethics, authorization and scope/);
     assert.equal(await page.evaluate(()=>getPristine().includes('function installCise320')),true);
     assert.deepEqual(errors,[]);
+    await checkTutorAudio(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
