@@ -127,6 +127,7 @@ section.cs{border-top:1px solid var(--line);padding:10px 0}section.cs h3{margin:
 @media print{body{background:#fff;color:#000}header,nav,.footer,.noprint,.prepbar{display:none}.card{border:0;box-shadow:none;background:#fff}.hint{color:#444}}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
 #view>.card+.menu,#view>.menu+.card,#view>.card+.card{margin-top:18px}
+#view>.program-home-actions+.card,#view:has(>.program-home-actions)>.grid{margin-top:16px}
 .builder-groups{display:grid;gap:10px;margin-top:12px}.builder-group{border:1px solid var(--line);border-radius:12px;padding:12px}.builder-group summary{cursor:pointer;font-weight:800}.builder-group .row{margin-top:12px}
 .card.course{cursor:pointer;transition:transform .12s}.card.course:hover{transform:translateY(-3px)}.card.course.add{cursor:default;border:2px dashed var(--line);background:transparent;box-shadow:none}.card.course.add:hover{transform:none}
 .cicon{font-size:46px}.ccode{font-weight:800;color:var(--gold);letter-spacing:.06em;margin-top:6px}.card.course h2{margin:4px 0 6px}
@@ -2546,6 +2547,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261123faadetail"></script>
+<script src="courses/integration.js?v=20261202programspacing"></script>
 </body>
 </html>
