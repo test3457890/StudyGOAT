@@ -9,7 +9,7 @@ function installProgressTools(){
   };
   const baseSettings=settings;
   settings=function(){
-    baseSettings();const c=view.querySelector('.card');if(!c)return;
+    baseSettings();const c=settingsCard();if(!c)return;
     const h=make('h3',c,'💾 Progress backup and restore');
     const text=make('p',c,'StudyGOAT saves results in this browser as you answer. Closing and reopening the same app address in the same browser keeps that progress. Download a backup before switching devices, moving a local file, or clearing browser data.');
     text.className='hint';
@@ -36,7 +36,7 @@ function installProgressTools(){
           if(!persisted||persisted.xp!==S.xp||!persisted.stats)throw Error('Could not verify restored progress');}
         catch(e){S=original;save();throw e;}
         applySet();hud();settings();
-        const result=view.querySelector('#progressRestoreResult');if(result)result.textContent='Backup restored. Your previous browser progress was replaced.';
+        const result=settingsContent.querySelector('#progressRestoreResult');if(result)result.textContent='Backup restored. Your previous browser progress was replaced.';
       }catch(e){status.textContent='Could not restore this backup. Your current progress was kept. Check the file and browser storage.';}
     });
     restore.className='primary';

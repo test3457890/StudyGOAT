@@ -15,7 +15,7 @@ class El{
 function find(root,fn){if(fn(root))return root;for(const x of root.children){const y=find(x,fn);if(y)return y;}return null;}
 const data=new Map(),view=new El('main'),nav=new El('nav'),head=new El('head');
 const ctx={document:{head,createElement:t=>new El(t),getElementById:id=>find(view,e=>e.id===id)||find(nav,e=>e.id===id)},
-  window:{isSecureContext:false},view,nav,console,setInterval:()=>0,setTimeout:()=>0,
+  window:{isSecureContext:false},view,settingsContent:view,settingsCard:()=>view.querySelector('.card'),nav,console,setInterval:()=>0,setTimeout:()=>0,
   localStorage:{setItem:(k,v)=>data.set(k,v),getItem:k=>data.get(k)||null,removeItem:k=>data.delete(k)},
   S:{xp:5,stats:{}},screen:'menu',LS:null,quiz:null,cur:null,activePrep:null,
   drawNav(){},settings(){const c=new El('div');c.className='card';view.replaceChildren();view.appendChild(c);},
