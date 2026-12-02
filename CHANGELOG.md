@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.02.2 · December 2, 2026
+
+- Resume unfinished Practice Tests from the main menu or test setup. Answers, flags, and position save in the same browser. A timed test keeps counting down after you leave it.
+- See how many answers were added or already saved after a course import. Undo the most recent import while that course’s transferred progress is unchanged.
+- Choose which course and study activity a reminder opens. Use Test reminder in Breaks to check the in-app banner and enabled desktop notifications.
+
 ## 2026.12.02.1 · December 2, 2026
 
 - Added **What’s new** to the StudyGOAT footer and Settings. The in-app log shows the installed version and works in the offline copy.

@@ -188,7 +188,16 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.02.1</span></h3>
+      <h3>Version <span id="appVersion">2026.12.02.2</span></h3>
+      <p class="hint"><time datetime="2026-12-02">December 2, 2026</time></p>
+      <ul>
+        <li><b>Resume practice tests.</b> Return to saved answers, flags, and your last question. Timed tests keep counting down after you leave.</li>
+        <li><b>Import summary and undo.</b> See what changed and undo the last import before you add more progress to that course.</li>
+        <li><b>Reminder shortcuts.</b> Open a quiz, flashcards, your next lesson, or Today. Test the reminder from Breaks.</li>
+      </ul>
+    </section>
+    <details>
+      <summary>Version 2026.12.02.1 · December 2, 2026</summary>
       <p class="hint"><time datetime="2026-12-02">December 2, 2026</time> · First numbered release</p>
       <ul>
         <li><b>Course transfer.</b> Use the save badge to export one course, merge new answer attempts by ID, compare older totals, and download a pre-import copy.</li>
@@ -197,7 +206,7 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
         <li><b>Study reminders.</b> Choose days and a time, wait for study activity, or snooze a reminder for 10 minutes. Export the schedule for calendar alerts.</li>
         <li><b>Getting started.</b> The new tour follows your chosen course, the goat icon is selectable, and certification and driving pages have more space between sections.</li>
       </ul>
-    </section>
+    </details>
     <details>
       <summary>Earlier updates · November 2026</summary>
       <p>Added selected driving prep for all 50 states and DC, expanded certification lessons and practice, and added saved reading paths.</p>
@@ -1733,13 +1742,13 @@ const releaseNotes=document.getElementById('releaseNotes');
 document.getElementById('releaseNotesButton').textContent+=' · '+document.getElementById('appVersion').textContent;
 function openReleaseNotes(){releaseNotes.showModal()}
 let settingsReturnFocus=null,settingsPausedExam=null;
-function restoreSettingsFocus(){if(settingsPausedExam&&EX===settingsPausedExam.exam&&EX.end){EX.end+=Date.now()-settingsPausedExam.at;exTick()}settingsPausedExam=null;if(settingsReturnFocus&&settingsReturnFocus.isConnected)settingsReturnFocus.focus();settingsReturnFocus=null}
+function restoreSettingsFocus(){if(settingsPausedExam&&EX===settingsPausedExam.exam&&EX.end){EX.end+=Date.now()-settingsPausedExam.at;savePracticeTest();exTick()}settingsPausedExam=null;if(settingsReturnFocus&&settingsReturnFocus.isConnected)settingsReturnFocus.focus();settingsReturnFocus=null}
 function closeSettings(){if(settingsDialog.open)settingsDialog.close()}
 function settingsBackdropClick(e){if(e.target!==settingsDialog)return;const r=settingsDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSettings()}
 function settingsCard(){return settingsContent.querySelector('.card')}
 let cur=null,answered=false,nextFn=null,quiz=null,screen='home';
 
-function drawNav(){if(screen!=='exam'&&EX&&EX.timer){clearInterval(EX.timer);EX=null}if(screen!=='review')rev=null;if(screen!=='play'&&typeof stopGames==='function')stopGames();setTitle();const m=(S.missed||[]).filter(x=>inCourse(x.topic)).length;if(screen==='menu'){nav.innerHTML=`<button class="on" onclick="menu()">🏠 Main menu</button><button onclick="settings()" aria-label="Settings">⚙️</button>`;return}nav.innerHTML=`<button onclick="menu()">🏠 Menu</button><button class="${screen==='home'?'on':''}" onclick="home()">${COURSES[CC].icon} Topics</button><button class="${screen==='learn'?'on':''}" onclick="learnHome()">📘 Learn</button><button class="${screen==='play'?'on':''}" onclick="playHub()">🎮 Play</button><button class="${screen==='prep'?'on':''}" onclick="prepHome()">📅 Quiz Prep</button><button class="primary ${screen==='quiz'?'on':''}" onclick="startQuiz()">🎯 Mixed Quiz</button><button class="${screen==='exam'?'on':''}" onclick="activePrep=null;examSetup()">📝 Exam</button><button class="${screen==='review'?'on':''}" onclick="reviewMistakes()">🔁 Mistakes${m?` <span class="badge">${m}</span>`:''}</button><button onclick="weakest()">💪 Weakest topic</button><button class="${screen==='settings'?'on':''}" onclick="settings()" aria-label="Settings">⚙️</button>`}
+function drawNav(){if(screen!=='exam'&&EX){if(EX.timer)clearInterval(EX.timer);EX=null}if(screen!=='review')rev=null;if(screen!=='play'&&typeof stopGames==='function')stopGames();setTitle();const m=(S.missed||[]).filter(x=>inCourse(x.topic)).length;if(screen==='menu'){nav.innerHTML=`<button class="on" onclick="menu()">🏠 Main menu</button><button onclick="settings()" aria-label="Settings">⚙️</button>`;return}nav.innerHTML=`<button onclick="menu()">🏠 Menu</button><button class="${screen==='home'?'on':''}" onclick="home()">${COURSES[CC].icon} Topics</button><button class="${screen==='learn'?'on':''}" onclick="learnHome()">📘 Learn</button><button class="${screen==='play'?'on':''}" onclick="playHub()">🎮 Play</button><button class="${screen==='prep'?'on':''}" onclick="prepHome()">📅 Quiz Prep</button><button class="primary ${screen==='quiz'?'on':''}" onclick="startQuiz()">🎯 Mixed Quiz</button><button class="${screen==='exam'?'on':''}" onclick="activePrep=null;examSetup()">📝 Exam</button><button class="${screen==='review'?'on':''}" onclick="reviewMistakes()">🔁 Mistakes${m?` <span class="badge">${m}</span>`:''}</button><button onclick="weakest()">💪 Weakest topic</button><button class="${screen==='settings'?'on':''}" onclick="settings()" aria-label="Settings">⚙️</button>`}
 function pct(id){const s=S.stats[id];return s&&s.t?Math.round(100*s.r/s.t):null}
 function home(){screen='home';quiz=null;cur=null;LS=null;activePrep=null;drawNav();view.innerHTML=`<div class="grid">${CT().map(id=>[id,TOPICS[id]]).map(([id,t])=>{const p=pct(id),s=S.stats[id];return `<div class="card topic"><div class="ic">${esc(t.icon)}</div><b>${esc(t.name)}</b><small>${esc(t.lec||'')}${t.lec?' · ':''}${s?`${s.r} / ${s.t} correct`:'Not started'}</small><div class="bar"><span style="width:${p||0}%"></span></div><div class="row" style="margin-top:4px"><button onclick="learn('${id}',0)">📘 Learn</button><button onclick="practice('${id}')">🎯 Practice</button></div></div>`}).join('')}</div>
 `}
@@ -1863,13 +1872,15 @@ function recordMiss(q){S.missed=S.missed||[];const id=qid(q);if(S.missed.some(m=
 function bumpDay(){const today=new Date().toLocaleDateString('en-CA');const goal=(S.set&&S.set.goal)||15;if(!S.day||S.day.d!==today)S.day={d:today,n:0};S.day.n++;
  window.studyWellness?.recordStudy?.();
  if(S.day.n===goal){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.dstreak=S.lastGoal===y?(S.dstreak||0)+1:S.lastGoal===today?(S.dstreak||1):1;S.lastGoal=today;toast(`🔥 Daily goal done! ${S.dstreak} day streak.`)}}
+function newStudyId(){
+ return crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
 function recordAnswerAttempt(topic,correct){
  const st=S.stats[topic]||(S.stats[topic]={r:0,t:0});
  st.t++;if(correct)st.r++;
  const history=S.answerAttempts||(S.answerAttempts={});
  const attempts=history[topic]||(history[topic]={});
- const id=crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join('');
- attempts[id]=correct?1:0;
+ attempts[newStudyId()]=correct?1:0;
 }
 function finish(ok,pick,unknown,restoredBonus){
  answered=true;
@@ -2328,7 +2339,7 @@ function resources(){screen='videos';LS=null;activePrep=null;cur=null;quiz=null;
  view.innerHTML=`<div class="card"><h2>🎬 Videos & ${C.lang?esc(C.lang)+' code':'resources'}</h2><p class="muted">Every topic: videos to watch, plus real ${esc(C.lang||'')} code you can copy${C.lang==='Python'?' or run right here':''}.</p><div class="row" style="margin-top:0">${ids.map(id=>`<button onclick="document.getElementById('r_${id}').scrollIntoView({behavior:'smooth'})">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].short||TOPICS[id].name)}</button>`).join('')}</div></div>`+ids.map(id=>{const T=TOPICS[id];return `<div class="card" id="r_${id}"><h3 style="margin-top:0">${esc(T.icon)} ${esc(T.name)}</h3>${resHTML(id,false)}</div>`}).join('');window.scrollTo(0,0)}
 
 /* ---------- nav, home, menu ---------- */
-function drawNav(){if(screen!=='exam'&&EX&&EX.timer){clearInterval(EX.timer);EX=null}if(screen!=='review')rev=null;if(screen!=='play'&&typeof stopGames==='function')stopGames();if(screen!=='tutor'&&TUT.ctl){try{TUT.ctl.abort()}catch(e){}}setTitle();const m=(S.missed||[]).filter(x=>inCourse(x.topic)).length;
+function drawNav(){if(screen!=='exam'&&EX){if(EX.timer)clearInterval(EX.timer);EX=null}if(screen!=='review')rev=null;if(screen!=='play'&&typeof stopGames==='function')stopGames();if(screen!=='tutor'&&TUT.ctl){try{TUT.ctl.abort()}catch(e){}}setTitle();const m=(S.missed||[]).filter(x=>inCourse(x.topic)).length;
  if(screen==='menu'||screen==='builder'&&!BLD.cid||screen==='treview'&&TRV.global){nav.innerHTML=`<button class="${screen==='menu'?'on':''}" onclick="menu()">🏠 Main menu</button><button class="${screen==='builder'?'on':''}" onclick="builder()">📤 Upload & build</button><button class="${screen==='treview'?'on':''}" onclick="testReview()">📄 Test Review</button><button onclick="settings()" aria-label="Settings">⚙️</button>`;return}
  const C=COURSES[CC];const B=(s,on,fn,txt,cls)=>`<button class="${cls||''} ${on?'on':''}" onclick="${fn}">${txt}</button>`;
  nav.innerHTML=B(0,0,'menu()','🏠 Menu')+B(0,screen==='home','home()',`${C.icon} Topics`)+B(0,screen==='learn','learnHome()','📘 Learn')+B(0,screen==='videos','resources()','🎬 Videos')+B(0,screen==='tutor','tutor()',C.kind==='math'?'🧮 Math tutor':'🧑‍🏫 Coding teacher')+B(0,screen==='agent','agent()','✨ AI Builder')+B(0,screen==='play','playHub()','🎮 Play')+B(0,screen==='prep','prepHome()','📅 Quiz Prep')+B(0,screen==='quiz','startQuiz()','🎯 Mixed Quiz','primary')+B(0,screen==='exam','activePrep=null;examSetup()','📝 Practice Test')+B(0,screen==='review','reviewMistakes()',`🔁 Mistakes${m?` <span class="badge">${m}</span>`:''}`)+B(0,screen==='treview','testReview()','📄 Test Review')+B(0,screen==='builder','builder(CC)','📤 Add docs')+`<button class="${screen==='settings'?'on':''}" onclick="settings()" aria-label="Settings">⚙️</button>`}
@@ -2365,16 +2376,93 @@ const allKeys=()=>[...Object.keys(CUSTOM.courses).map(k=>'cc-'+k),...Object.keys
 const TTYPES=[['mc','Multiple choice'],['tf','True / False'],['wr','Written (type it)'],['match','Matching']];
 function fuzzyEq(a,b){const n=s=>String(s).toLowerCase().replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').replace(/[^a-z0-9∅∞≤≥→↔∧∨¬∀∃]+/g,'');const x=n(a),y=n(b);if(!x)return false;if(x===y)return true;if(y.length<5)return false;
  const d=Array.from({length:x.length+1},(_,i)=>[i]);for(let j=1;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]<=(y.length>12?3:2)}
-function examSetup(){screen='exam';LS=null;quiz=null;rev=null;cur=null;drawNav();const P=activePrep&&getPrep(activePrep);const pre=new Set(P?P.topics:CT().filter(k=>k!=='code'&&k!=='btree'));const last=(S.set&&S.set.ttypes)||['mc','tf','wr','match'];
+const practiceTestKey=course=>'studygoat-practice-test-v1:'+course;
+function savedPracticeTest(course){
+ try{
+  const draft=JSON.parse(localStorage.getItem(practiceTestKey(course))||'null');
+  if(!draft?.v2||draft.course!==course||typeof draft.id!=='string'||!Number.isInteger(draft.revision)||
+     !Number.isFinite(draft.start)||draft.end!==null&&!Number.isFinite(draft.end)||
+     !Array.isArray(draft.items)||!draft.items.length||draft.items.length!==draft.n||
+     !Number.isInteger(draft.i)||draft.i<0||draft.i>=draft.n||!draft.ans||!draft.flag||
+     !draft.items.every(it=>it&&Object.hasOwn(TOPICS,it.topic)&&TOPICS[it.topic].course===course&&
+       (it.type==='match'?Array.isArray(it.pairs)&&Array.isArray(it.order):
+        ['mc','tf','wr'].includes(it.type)&&typeof it.q?.prompt==='string'&&
+        (it.type!=='mc'||Array.isArray(it.q.choices)))))return null;
+  return draft;
+ }catch(e){return null;}
+}
+function practiceTestStatus(){
+ const hint=document.getElementById('exSaveStatus');
+ if(!hint||!EX?.id)return;
+ const policy=EX.end?' The timer keeps running if you leave or close the test.':'';
+ hint.textContent=EX.saveIssue==='changed'?'This test changed in another window. Leave and reopen the saved test.':
+   EX.saveIssue==='storage'?'Browser storage could not save this test. Keep this window open.':
+   'Test saved in this browser.'+policy;
+}
+function savePracticeTest(){
+ if(!EX?.id)return;
+ try{
+  const current=savedPracticeTest(EX.course);
+  if(EX.revision&&(current?.id!==EX.id||current.revision!==EX.revision)){
+   EX.saveIssue='changed';
+  }else{
+   const {timer,saveIssue,...draft}=EX;
+   draft.revision++;
+   localStorage.setItem(practiceTestKey(draft.course),JSON.stringify(draft));
+   EX.revision=draft.revision;
+   EX.saveIssue='';
+  }
+ }catch(e){EX.saveIssue='storage';}
+ practiceTestStatus();
+}
+function practiceTestResumeButton(parent,course){
+ const draft=savedPracticeTest(course);
+ if(!draft)return;
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='primary resume-practice-test';
+ button.textContent=(draft.end&&draft.end<=Date.now()?'View expired test':'Resume test')+
+   ' · '+COURSES[course].code+' · Q'+(draft.i+1)+' of '+draft.n;
+ button.onclick=()=>{
+  if(CC!==course)enterCourse(course);
+  const current=savedPracticeTest(course);
+  if(current)drawPracticeTest(current);
+  else examSetup();
+ };
+ parent.append(button);
+}
+function confirmPracticeTestReplacement(){
+ return !savedPracticeTest(CC)||window.confirm('Replace this course’s unfinished practice test?');
+}
+function drawPracticeTest(session){
+ if(EX?.timer)clearInterval(EX.timer);
+ EX=session;EX.timer=null;
+ activePrep=EX.prep&&getPrep(EX.prep)?EX.prep:null;
+ screen='exam';LS=null;quiz=null;cur=null;rev=null;drawNav();
+ view.innerHTML=prepBar()+'<div class="card" id="qc"></div>';
+ if(EX.chapter){
+  const notice=document.createElement('p');
+  notice.textContent=EX.chapter;
+  view.prepend(notice);
+ }
+ if(EX.end)EX.timer=setInterval(exTick,1000);
+ exDraw();
+}
+function beginPracticeTest(items,options){
+ const now=Date.now();
+ drawPracticeTest({v2:true,course:CC,id:newStudyId(),revision:0,items,i:0,ans:{},flag:{},
+   n:items.length,start:now,end:options.m?now+options.m*60000:null,prep:activePrep,...options});
+}
+function examSetup(){if(EX?.timer)clearInterval(EX.timer);EX=null;screen='exam';LS=null;quiz=null;rev=null;cur=null;drawNav();const P=activePrep&&getPrep(activePrep);const pre=new Set(P?P.topics:CT().filter(k=>k!=='code'&&k!=='btree'));const last=(S.set&&S.set.ttypes)||['mc','tf','wr','match'];
  const hist=(S.exams||[]).filter(e=>!e.c||e.c===CC).slice(-6);
- view.innerHTML=prepBar()+`<div class="card"><h2>📝 Practice Test</h2><p class="muted" style="margin-top:0">Build a test like the real one. Mix question types, set a timer, jump between questions, flag the ones you are unsure about, then get a full breakdown.</p>
+ view.innerHTML=prepBar()+`<div class="card"><h2>📝 Practice Test</h2><p class="muted" style="margin-top:0">Build a test like the real one. Mix question types, set a timer, jump between questions, flag the ones you are unsure about, then get a full breakdown. A timed test keeps running if you leave or close it.</p><div class="row" id="testResume"></div>
  <p style="margin:14px 0 6px"><b>Topics</b> <span class="hint">${P?'Pre-filled from '+esc(P.name)+'.':'Tap to include or remove.'}</span></p><div class="row" style="margin-top:0" id="exT">${CT().map(id=>`<span class="chip ${pre.has(id)?'sel':''}" data-id="${id}" onclick="this.classList.toggle('sel')">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].short||TOPICS[id].name)}</span>`).join('')}</div>
  <div class="row"><button onclick="document.querySelectorAll('#exT .chip').forEach(c=>c.classList.add('sel'))">Select all</button><button onclick="exWeak()">💪 Pick my 4 weakest</button><button onclick="document.querySelectorAll('#exT .chip').forEach(c=>c.classList.remove('sel'))">Clear</button></div>
  <p style="margin:16px 0 6px"><b>Question types</b></p><div class="row" style="margin-top:0" id="exTy">${TTYPES.map(([k,l])=>`<span class="chip ${last.includes(k)?'sel':''}" data-k="${k}" onclick="this.classList.toggle('sel')">${l}</span>`).join('')}</div>
  <div class="formrow" style="margin-top:14px"><label>Questions<select id="exN"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>50</option></select></label><label>Time limit<select id="exM"><option value="10">10 min</option><option value="25" selected>25 min</option><option value="50">50 min</option><option value="75">75 min (full exam)</option><option value="0">No timer</option></select></label></div>
  <div class="row"><label class="toggle"><input type="checkbox" id="exMis" ${(S.missed||[]).some(x=>inCourse(x.topic))?'checked':''}> Mix in questions from my Mistakes deck</label><label class="toggle"><input type="checkbox" id="exWk" checked> Ask more from my weak topics</label></div>
  <div class="row"><button class="primary big" onclick="startExam()">Start test</button><span id="exErr" class="bad"></span></div>
- ${hist.length?`<p class="hint">Recent tests: ${hist.map(e=>`${e.d}: <b>${Math.round(100*e.r/e.n)}%</b>`).join(' · ')}</p>`:''}</div>`}
+ ${hist.length?`<p class="hint">Recent tests: ${hist.map(e=>`${e.d}: <b>${Math.round(100*e.r/e.n)}%</b>`).join(' · ')}</p>`:''}</div>`;practiceTestResumeButton(document.getElementById('testResume'),CC);}
 function exWeak(){const ids=CT().filter(k=>k!=='code'&&k!=='btree').sort((a,b)=>(pct(a)??-1)-(pct(b)??-1)).slice(0,4);document.querySelectorAll('#exT .chip').forEach(c=>c.classList.toggle('sel',ids.includes(c.dataset.id)))}
 function mkItem(type,id,ids){
  if(type==='match'){const pool=shuffle(ids.flatMap(t=>(GLOSS[t]||[]).map(g=>[...g,t])));const seen=new Set(),pairs=[];for(const g of pool){if(seen.has(g[0])||seen.has(g[1]))continue;seen.add(g[0]);seen.add(g[1]);pairs.push(g);if(pairs.length===5)break}if(pairs.length<3)return mkItem('mc',id,ids);return{type,topic:pairs[0][2],pairs,order:shuffle(pairs.map((_,i)=>i)),pts:pairs.length}}
@@ -2382,7 +2470,7 @@ function mkItem(type,id,ids){
  if(type==='tf'){const q=genQ(id);const wrong=q.choices.filter(c=>c!==q.answer);const truth=!wrong.length||Math.random()<0.5;return{type,topic:id,q,claim:truth?q.answer:pick(wrong),truth,pts:1}}
  return{type:'mc',topic:id,q:genQ(id),pts:1}}
 function startExam(){const ids=[...document.querySelectorAll('#exT .chip.sel')].map(c=>c.dataset.id);const types=[...document.querySelectorAll('#exTy .chip.sel')].map(c=>c.dataset.k);const err=document.getElementById('exErr');
- if(!ids.length){err.textContent='Pick at least one topic.';return}if(!types.length){err.textContent='Pick at least one question type.';return}S.set=S.set||{};S.set.ttypes=types;save();
+ if(!ids.length){err.textContent='Pick at least one topic.';return}if(!types.length){err.textContent='Pick at least one question type.';return}if(!confirmPracticeTestReplacement())return;S.set=S.set||{};S.set.ttypes=types;save();
  const n=+document.getElementById('exN').value,m=+document.getElementById('exM').value,wk=document.getElementById('exWk').checked,mis=document.getElementById('exMis').checked;
  const weight=id=>{const p=pct(id);return wk?(p===null?2:p<60?3:p<80?2:1):1};let bag=[];ids.forEach(id=>{for(let k=0;k<weight(id);k++)bag.push(id)});
  const items=[];const misPool=mis?shuffle((S.missed||[]).filter(x=>ids.includes(x.topic))).slice(0,Math.round(n*0.2)):[];
@@ -2391,22 +2479,21 @@ function startExam(){const ids=[...document.querySelectorAll('#exT .chip.sel')].
  while(items.length<n-nMatch){const id=pick(bag);items.push(mkItem(tq.length?tq[i++%tq.length]:'mc',id,ids))}
  for(let k=0;k<nMatch;k++)items.push(mkItem('match',pick(ids),ids));
  const ord=shuffle(items.filter(x=>x.type!=='match')).concat(items.filter(x=>x.type==='match'));
- EX={v2:true,items:ord,i:0,ans:{},flag:{},ids,types,n:ord.length,m,end:m?Date.now()+m*60000:null,start:Date.now(),timer:null};
- view.innerHTML=prepBar()+'<div class="card" id="qc"></div>';if(EX.end)EX.timer=setInterval(exTick,1000);exDraw()}
+ beginPracticeTest(ord,{ids,types,m});}
  function exTick(){if(settingsDialog.open||!EX||!EX.end)return;const left=EX.end-Date.now();const el=document.getElementById('exClock');if(el){const s=Math.max(0,Math.round(left/1000));el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;el.className=s<60?'bad':''}if(left<=0)exSubmit(true)}
 function exDraw(){const it=EX.items[EX.i],a=EX.ans[EX.i],unknown=!!EX.unknown?.[EX.i];const t=TOPICS[it.topic];const lbl=Object.fromEntries(TTYPES)[it.type];let body='';
   if(it.type==='mc')body=`<div class="prompt">${it.q.prompt}</div>${it.q.viz?`<div class="viz">${it.q.viz}</div>`:''}<div class="choices">${it.q.choices.map((c,k)=>`<button class="${a===k?'picked':''}" onclick="exSet(${k})" ${unknown?'disabled':''}><span class="k">${k+1}.</span> ${c}</button>`).join('')}</div>`;
   if(it.type==='tf')body=`<div class="prompt">${it.q.prompt}</div>${it.q.viz?`<div class="viz">${it.q.viz}</div>`:''}<div class="tfclaim">Claimed answer: <b>${it.claim}</b></div><div class="choices two"><button class="${a===true?'picked':''}" onclick="exSet(true)" ${unknown?'disabled':''}><span class="k">1.</span> True</button><button class="${a===false?'picked':''}" onclick="exSet(false)" ${unknown?'disabled':''}><span class="k">2.</span> False</button></div>`;
-  if(it.type==='wr')body=`<div class="prompt">${it.q.prompt}</div>${it.q.viz?`<div class="viz">${it.q.viz}</div>`:''}<div class="typed"><input id="tin" autocomplete="off" spellcheck="false" value="${unknown?'':esc(a||'')}" placeholder="Type your answer" oninput="EX.ans[EX.i]=this.value;exBar()" ${unknown?'disabled':''}></div><div class="hint">Small typos are OK on terms. Separate list items with commas or spaces.</div>`;
+  if(it.type==='wr')body=`<div class="prompt">${it.q.prompt}</div>${it.q.viz?`<div class="viz">${it.q.viz}</div>`:''}<div class="typed"><input id="tin" autocomplete="off" spellcheck="false" value="${unknown?'':esc(a||'')}" placeholder="Type your answer" oninput="EX.ans[EX.i]=this.value;savePracticeTest();exBar()" ${unknown?'disabled':''}></div><div class="hint">Small typos are OK on terms. Separate list items with commas or spaces.</div>`;
   if(it.type==='match'){const L='ABCDE';const ans=unknown?{}:a||{};body=`<div class="prompt">Match each term to its meaning.</div><div class="mgrid"><div>${it.pairs.map((p,k)=>`<div class="mrow"><select onchange="exMatch(${k},this.value)" ${unknown?'disabled':''}><option value="">-</option>${it.order.map((o,j)=>`<option value="${o}" ${ans[k]===o?'selected':''}>${L[j]}</option>`).join('')}</select> <b>${esc(p[0])}</b></div>`).join('')}</div><div>${it.order.map((o,j)=>`<div class="mdef"><b>${L[j]}.</b> ${esc(it.pairs[o][1])}</div>`).join('')}</div></div>`}
- document.getElementById('qc').innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><span class="hint">Question ${EX.i+1} of ${EX.n} · ${lbl}</span>${EX.end?'<span class="clock">⏱ <b id="exClock"></b></span>':''}</div><div class="exbar" id="exbar"></div>
+ document.getElementById('qc').innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><span class="hint">Question ${EX.i+1} of ${EX.n} · ${lbl}</span>${EX.end?'<span class="clock">⏱ <b id="exClock"></b></span>':''}</div><p id="exSaveStatus" class="hint"></p><div class="exbar" id="exbar"></div>
  <span class="tag">${esc(t.icon)} ${esc(t.name)}</span>${it.fromMiss?' <span class="tag">from Mistakes</span>':''}${body}
   ${unknown?`<div class="fb show"><b>I don't know — counted as missed and saved for review.</b><p><b>Correct answer:</b> ${it.type==='match'?it.pairs.map(p=>`<b>${esc(p[0])}</b>: ${esc(p[1])}`).join('<br>'):it.type==='tf'?(it.truth?'True':'False')+' · '+safeH(it.q.answer):safeH(it.q.answer)}</p>${it.q?.why?`<div>${safeH(it.q.why)}</div>`:''}</div>`:''}
-  <div class="row"><button onclick="exGo(-1)" ${EX.i?'':'disabled'}>← Back</button><button class="primary" onclick="exGo(1)">${EX.i===EX.n-1?'Review & submit':'Next →'}</button><button onclick="exUnknown()" ${unknown?'disabled':''}>🤷 I don't know</button><button onclick="EX.flag[EX.i]=!EX.flag[EX.i];exDraw()">${EX.flag[EX.i]?'🚩 Flagged':'🏳️ Flag'}</button><button onclick="exConfirm()">Submit test</button></div><div id="exConf"></div>`;
- exBar();exTick();const ti=document.getElementById('tin');if(ti){ti.focus();ti.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();exGo(1)}}}}
+  <div class="row"><button onclick="exGo(-1)" ${EX.i?'':'disabled'}>← Back</button><button class="primary" onclick="exGo(1)">${EX.i===EX.n-1?'Review & submit':'Next →'}</button><button onclick="exUnknown()" ${unknown?'disabled':''}>🤷 I don't know</button><button onclick="EX.flag[EX.i]=!EX.flag[EX.i];exDraw()">${EX.flag[EX.i]?'🚩 Flagged':'🏳️ Flag'}</button><button onclick="exConfirm()">Submit test</button><button onclick="examSetup()">Save and leave</button></div><div id="exConf"></div>`;
+ savePracticeTest();exBar();exTick();const ti=document.getElementById('tin');if(ti){ti.focus();ti.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();exGo(1)}}}}
 function exBar(){const b=document.getElementById('exbar');if(!b)return;b.innerHTML=EX.items.map((_,k)=>{const a=EX.ans[k];const done=a!==undefined&&a!==''&&!(typeof a==='object'&&a!==null&&!Object.keys(a).length);return `<button class="${k===EX.i?'cur':''} ${done?'done':''} ${EX.flag[k]?'flag':''}" onclick="EX.i=${k};exDraw()">${k+1}</button>`}).join('')}
 function exSet(v){if(EX.unknown?.[EX.i])return;EX.ans[EX.i]=v;exDraw()}
-function exMatch(k,v){if(EX.unknown?.[EX.i])return;const a=EX.ans[EX.i]||{};if(v==='')delete a[k];else a[k]=+v;EX.ans[EX.i]=a;exBar()}
+function exMatch(k,v){if(EX.unknown?.[EX.i])return;const a=EX.ans[EX.i]||{};if(v==='')delete a[k];else a[k]=+v;EX.ans[EX.i]=a;savePracticeTest();exBar()}
 function exUnknown(){if(!EX||EX.unknown?.[EX.i])return;const it=EX.items[EX.i];EX.unknown=EX.unknown||{};EX.unknown[EX.i]=true;EX.ans[EX.i]='__unknown__';if(it.type==='match')it.pairs.forEach(p=>markCardForReview({id:'g|'+p[2]+'|'+p[0]}));else if(it.q?.choices?.length)recordMiss(Object.assign({},it.q,{topic:it.topic}));else if(it.term)markCardForReview({id:'g|'+it.topic+'|'+stripH(it.q.answer)});save();exDraw()}
 function exGo(d){if(EX.i===EX.n-1&&d>0)return exConfirm();EX.i=Math.max(0,Math.min(EX.n-1,EX.i+d));exDraw()}
 function exConfirm(){const blank=EX.items.filter((_,k)=>EX.ans[k]===undefined||EX.ans[k]==='').length,fl=Object.values(EX.flag).filter(Boolean).length;
@@ -2417,18 +2504,29 @@ function gradeItem(it,a,unknown){if(unknown)return{got:0,your:"I don't know",rig
  if(it.type==='tf')return{got:a===it.truth?1:0,your:a===undefined?'(blank)':a?'True':'False',right:(it.truth?'True':'False')+(it.truth?'':` (the real answer is ${it.q.answer})`)};
  if(it.type==='wr'){const s=String(a||'').trim();const ok=!!s&&(sameA(s,it.q.answer)||fuzzyEq(s,it.q.answer));return{got:ok?1:0,your:s?esc(s):'(blank)',right:it.q.answer}}
  const ans=a||{};let got=0;it.pairs.forEach((p,k)=>{if(ans[k]===k)got++});return{got,your:`${got} of ${it.pairs.length} pairs right`,right:it.pairs.map(p=>`<b>${esc(p[0])}</b>: ${esc(p[1])}`).join('<br>')}}
-function exSubmit(timeUp){if(!EX||!EX.v2)return;if(EX.timer)clearInterval(EX.timer);const R=EX.items.map((it,k)=>Object.assign({it},gradeItem(it,EX.ans[k],EX.unknown?.[k])));
+function exSubmit(timeUp){if(!EX||!EX.v2)return;if(EX.timer)clearInterval(EX.timer);
+ const draft=EX.id&&savedPracticeTest(CC);
+ if(EX.id&&EX.revision&&(draft?.id!==EX.id||draft.revision!==EX.revision)){
+  EX.saveIssue='changed';practiceTestStatus();return;
+ }
+const R=EX.items.map((it,k)=>Object.assign({it},gradeItem(it,EX.ans[k],EX.unknown?.[k])));
  let got=0,pts=0;const byT={},byY={};for(const r of R){got+=r.got;pts+=r.it.pts;for(const[bag,key]of[[byT,r.it.topic],[byY,r.it.type]]){const b=bag[key]||(bag[key]={r:0,t:0});b.r+=r.got;b.t+=r.it.pts}
   if(r.it.type!=='match'){recordAnswerAttempt(r.it.topic,r.got);if(r.got){S.xp+=10}else if(r.it.q&&r.it.q.choices)recordMiss(Object.assign({},r.it.q,{topic:r.it.topic}));bumpDay()}}
  const pc=Math.round(100*got/pts);const grade=pc>=90?'A':pc>=80?'B':pc>=70?'C':pc>=60?'D':'F';S.exams=S.exams||[];S.exams.push({d:new Date().toLocaleDateString('en-CA'),r:got,n:pts,c:CC});if(S.exams.length>30)S.exams.shift();save();hud();
- const mins=Math.round((Date.now()-EX.start)/60000);const ids=EX.ids,types=EX.types;const missed=R.filter(r=>r.got<r.it.pts).map(r=>r.it);LASTMISS=missed;EX=null;
+ const mins=Math.round((Math.min(Date.now(),EX.end??Infinity)-EX.start)/60000);const ids=EX.ids,types=EX.types;const missed=R.filter(r=>r.got<r.it.pts).map(r=>r.it);LASTMISS=missed;
+ if(EX.id&&draft?.id===EX.id){
+  try{localStorage.removeItem(practiceTestKey(CC));}catch(e){}
+ }
+ EX=null;
  view.innerHTML=prepBar()+`<div class="card"><div class="score"><div class="grade g${grade}">${grade}</div><div><h2 style="margin:0">${got} / ${pts} points (${pc}%)</h2><p class="muted" style="margin:4px 0 0">${timeUp?'<b class="bad">Time ran out.</b> ':''}About ${mins} min. ${pc>=90?'Excellent. You are ready.':pc>=75?'Solid. Fix the weak spots below.':pc>=60?'Getting there. Study the red topics, then retake.':'Go back to the lessons for the red topics first.'}</p></div></div>
  <div class="split2"><div><h3>By topic</h3><table class="ht exam">${Object.entries(byT).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t).map(([id,b])=>`<tr><td style="text-align:left">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].short||TOPICS[id].name)}</td><td class="${b.r/b.t>=.75?'place':'taken'}">${b.r} / ${b.t}</td><td><button onclick="learn('${id}',0)">📘</button><button onclick="tutor('${id}')">🧑‍🏫</button></td></tr>`).join('')}</table></div>
  <div><h3>By question type</h3><table class="ht exam">${Object.entries(byY).map(([k,b])=>`<tr><td style="text-align:left">${Object.fromEntries(TTYPES)[k]}</td><td class="${b.r/b.t>=.75?'place':'taken'}">${b.r} / ${b.t}</td></tr>`).join('')}</table></div></div>
  <div class="row">${missed.length?`<button class="primary" onclick="retakeMissed()">🔁 Retake just the ${missed.length} I missed</button>`:''}<button onclick="examSetup()">New test</button><button onclick="home()">Back to topics</button></div>
  <h3 style="margin-top:20px">Every question</h3>${R.map((r,k)=>{const it=r.it,ok=r.got===it.pts;return `<details class="exq" ${ok?'':'open'}><summary>${ok?'<span class="good">✓</span>':'<span class="bad">✗</span>'} Q${k+1} · ${Object.fromEntries(TTYPES)[it.type]} · ${esc(TOPICS[it.topic].icon)} ${esc(TOPICS[it.topic].short||TOPICS[it.topic].name)}</summary>${it.type==='match'?'':`<div class="prompt">${it.q.prompt}</div>${it.q.viz?`<div class="viz">${it.q.viz}</div>`:''}`}${it.type==='tf'?`<p>Claimed answer: <b>${it.claim}</b></p>`:''}<p><b>Your answer:</b> ${r.your}</p><p><b>Correct:</b> ${r.right}</p>${it.q&&it.q.why?`<div>${it.q.why}</div>`:''}${ok?'':`<div class="row"><button onclick="tutorAbout(${k})">🧑‍🏫 Explain this one</button></div>`}</details>`}).join('')}</div>`;LASTR=R;drawNav();window.scrollTo(0,0)}
 let LASTMISS=[],LASTR=[];
-function retakeMissed(){const items=LASTMISS.map(it=>it.type==='mc'?Object.assign({},it,{q:Object.assign({},it.q,{choices:shuffle(it.q.choices)})}):it);EX={v2:true,items:shuffle(items),i:0,ans:{},flag:{},ids:[...new Set(items.map(i=>i.topic))],types:[],n:items.length,m:0,end:null,start:Date.now(),timer:null};screen='exam';drawNav();view.innerHTML=prepBar()+'<div class="card" id="qc"></div>';exDraw()}
+function retakeMissed(){if(!confirmPracticeTestReplacement())return;
+ const items=LASTMISS.map(it=>it.type==='mc'?{...it,q:{...it.q,choices:shuffle(it.q.choices)}}:it);
+ beginPracticeTest(shuffle(items),{ids:[...new Set(items.map(i=>i.topic))],types:[],m:0});}
 function tutorAbout(k){const r=LASTR[k];const it=r.it;const txt=it.type==='match'?'I got a matching question wrong. The correct pairs were: '+it.pairs.map(p=>p[0]+' = '+p[1]).join('; '):`I got this test question wrong.\nQuestion: ${stripH(it.q.prompt)}\n${it.type==='tf'?'Claimed answer: '+stripH(it.claim)+'\n':''}My answer: ${stripH(r.your)}\nCorrect answer: ${stripH(r.right)}\nExplain why, step by step, and give me one similar question to try.`;tutor(it.topic,txt)}
 
 /* ---------- Learn mode (adaptive, like Quizlet Learn) ---------- */
@@ -2718,6 +2816,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202history"></script>
+<script src="courses/integration.js?v=20261202practice"></script>
 </body>
 </html>

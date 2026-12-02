@@ -5,6 +5,8 @@ function installCourseTransfer(){
   const progressKey='cs315trainer';
   const recoveryKey='studygoat-course-transfer-recovery-v1';
   const courseName=id=>COURSES[id].code+' — '+COURSES[id].name;
+  const scoreKey=({d,r,n})=>JSON.stringify([d,r,n]);
+  const sameSnapshot=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const isRecord=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
   const validCounts=value=>isRecord(value)&&Number.isSafeInteger(value.r)&&
     Number.isSafeInteger(value.t)&&value.r>=0&&value.r<=value.t;
@@ -126,7 +128,6 @@ function installCourseTransfer(){
     for(const id of incoming.reading)checks[id]=true;
     if(incoming.reading.length)next.readingPlans[course]=checks;
     next.exams=Array.isArray(state.exams)?state.exams.slice():[];
-    const scoreKey=({d,r,n})=>JSON.stringify([d,r,n]);
     const seen=new Set(local.scores.map(scoreKey));
     for(const score of incoming.scores){
       const key=scoreKey(score);
@@ -135,6 +136,60 @@ function installCourseTransfer(){
       seen.add(key);
     }
     return next;
+  }
+
+  function importSummary(before,incoming,after,useFile){
+    const added=compareAttempts(before,incoming);
+    return {
+      added,alreadySaved:uniqueAttempts(incoming.attempts).size-added,
+      older:conflicts(before,incoming).map(({id})=>({id,useFile,...after.counts[id]})),
+      lessons:after.lessons.length-before.lessons.length,
+      cards:Object.entries(after.cards).filter(([id,level])=>level>(before.cards[id]||0)).length,
+      reading:after.reading.length-before.reading.length,
+      scores:after.scores.length-before.scores.length
+    };
+  }
+
+  function revertCourse(state,before,after){
+    const course=before.course;
+    const next={...state,stats:{...state.stats},answerAttempts:{...state.answerAttempts},
+      done:{...state.done},cards:{...state.cards},readingPlans:{...state.readingPlans}};
+    for(const id of new Set([...Object.keys(after.counts),...Object.keys(after.attempts)])){
+      const baseline=before.counts[id]||{r:0,t:0},logged=attemptTotals(before.attempts[id]);
+      if(baseline.t||logged.t)next.stats[id]={r:baseline.r+logged.r,t:baseline.t+logged.t};
+      else delete next.stats[id];
+      if(logged.t)next.answerAttempts[id]=before.attempts[id];
+      else delete next.answerAttempts[id];
+    }
+    const completed=new Set(before.lessons.map(({topic,index})=>doneKey(topic,index)));
+    for(const {topic,index} of after.lessons){
+      const key=doneKey(topic,index);
+      if(!completed.has(key))delete next.done[key];
+    }
+    for(const id of Object.keys(after.cards)){
+      if(Object.hasOwn(before.cards,id))next.cards[id]=before.cards[id];
+      else delete next.cards[id];
+    }
+    const checks={...next.readingPlans[course]},beforeChecks=new Set(before.reading);
+    for(const id of after.reading)if(!beforeChecks.has(id))delete checks[id];
+    if(Object.keys(checks).length)next.readingPlans[course]=checks;
+    else delete next.readingPlans[course];
+    const beforeScores=new Set(before.scores.map(scoreKey));
+    const addedScores=new Set(after.scores.map(scoreKey).filter(key=>!beforeScores.has(key)));
+    next.exams=(state.exams||[]).filter(score=>score.c!==course||!addedScores.has(scoreKey(score)));
+    return next;
+  }
+
+  function readRecovery(){
+    try{return JSON.parse(localStorage.getItem(recoveryKey)||'null');}catch(e){return null;}
+  }
+
+  function persistProgress(state){
+    state.ts=Math.max(Date.now(),Number(state.ts||0)+1);
+    localStorage.setItem(progressKey,JSON.stringify(state));
+    S=state;
+    queueCloud('progress');
+    hud();
   }
 
   function latestProgress(){
@@ -167,18 +222,40 @@ function installCourseTransfer(){
     '<div class="row"><button type="button" id="transfer-download">Download course progress</button></div>'+
     '<h3>Import</h3><label>Course progress file <input id="transfer-file" type="file" accept=".json,application/json"></label>'+
     '<div id="transfer-preview" class="transfer-results" hidden></div>'+
-    '<p id="transfer-status" role="status"></p><button type="button" id="transfer-recovery" hidden>Download pre-import copy</button>';
+    '<p id="transfer-status" role="status"></p><section id="transfer-summary" hidden></section>'+
+    '<div class="row"><button type="button" id="transfer-undo" hidden>Undo last import</button>'+
+    '<button type="button" id="transfer-recovery" hidden>Download pre-import copy</button></div>';
   document.body.appendChild(dialog);
 
   const element=id=>dialog.querySelector('#'+id);
   const select=element('transfer-course'),input=element('transfer-file');
   const preview=element('transfer-preview'),status=element('transfer-status'),recoveryButton=element('transfer-recovery');
+  const summary=element('transfer-summary'),undoButton=element('transfer-undo');
   let selection=0;
   function append(parent,tag,text){
     const node=document.createElement(tag);
     if(text!==undefined)node.textContent=text;
     parent.appendChild(node);
     return node;
+  }
+  function renderSummary(){
+    const log=readRecovery(),report=log?.summary;
+    recoveryButton.hidden=!log;
+    undoButton.hidden=!log?.after;
+    summary.hidden=!report;
+    summary.replaceChildren();
+    if(!report||!Object.hasOwn(COURSES,log.before?.course))return;
+    append(summary,'h3','Last import · '+courseName(log.before.course));
+    append(summary,'p',report.added+' new answer '+(report.added===1?'attempt added':'attempts added')+' · '+report.alreadySaved+' already saved');
+    append(summary,'p',report.lessons+' lessons added · '+report.cards+' flashcards updated · '+
+      report.reading+' reading checks added · '+report.scores+' test scores added');
+    if(report.older.length){
+      const details=append(summary,'details');append(details,'summary','Older answer totals kept');
+      const list=append(details,'ul');
+      for(const {id,useFile,r,t} of report.older)if(Object.hasOwn(TOPICS,id)){
+        append(list,'li',TOPICS[id].name+' · '+r+'/'+t+' from '+(useFile?'the imported file':'this computer'));
+      }
+    }
   }
   function renderPreview(incoming,local){
     preview.hidden=false;
@@ -215,27 +292,32 @@ function installCourseTransfer(){
       try{
         const active=latestProgress();
         const fresh=snapshot(incoming.course,active);
-        if(JSON.stringify(fresh)!==JSON.stringify(local)){
+        if(!sameSnapshot(fresh,local)){
           renderPreview(incoming,fresh);
           status.textContent='Progress changed since the preview. Review the updated comparison before importing.';
           return;
         }
-        const next=combine(active,fresh,incoming,useFile?.checked===true);
-        if(JSON.stringify(snapshot(incoming.course,next))===JSON.stringify(fresh)){
+        const useIncoming=useFile?.checked===true;
+        const next=combine(active,fresh,incoming,useIncoming);
+        const after=snapshot(incoming.course,next);
+        if(sameSnapshot(after,fresh)){
           status.textContent='This course already contains the progress from this file with the selected options.';
           preview.hidden=true;
           input.value='';
           return;
         }
-        next.ts=Date.now();
-        localStorage.setItem(recoveryKey,JSON.stringify(fresh));
-        localStorage.setItem(progressKey,JSON.stringify(next));
-        S=next;
-        queueCloud('progress');
-        hud();
+        const previous=localStorage.getItem(recoveryKey);
+        try{
+          localStorage.setItem(recoveryKey,JSON.stringify({before:fresh,after,summary:importSummary(fresh,incoming,after,useIncoming)}));
+          persistProgress(next);
+        }catch(e){
+          if(previous===null)localStorage.removeItem(recoveryKey);
+          else localStorage.setItem(recoveryKey,previous);
+          throw e;
+        }
         preview.hidden=true;
         input.value='';
-        recoveryButton.hidden=false;
+        renderSummary();
         status.textContent='Imported '+courseName(incoming.course)+'. A copy of this computer’s earlier progress is available below.';
       }catch(e){
         status.textContent='Could not save the import. The current progress was kept.';
@@ -266,9 +348,27 @@ function installCourseTransfer(){
   };
   recoveryButton.onclick=()=>{
     try{
-      const copy=JSON.parse(localStorage.getItem(recoveryKey)||'null');
-      if(copy)download(validate(copy),'before-import');
+      const log=readRecovery();
+      if(log)download(validate(log.before||log),'before-import');
     }catch(e){status.textContent='Could not export the earlier progress.';}
+  };
+  undoButton.onclick=()=>{
+    try{
+      const log=readRecovery();
+      if(!log?.after)return renderSummary();
+      const before=validate(log.before),after=validate(log.after);
+      const active=latestProgress();
+      if(before.course!==after.course||!sameSnapshot(snapshot(before.course,active),log.after)){
+        status.textContent='This course has changed since the import. Undo would remove newer progress. You can still download the pre-import copy.';
+        return;
+      }
+      persistProgress(revertCourse(active,before,after));
+      // Retain the pre-import download while removing the one-use undo.
+      localStorage.setItem(recoveryKey,JSON.stringify(before));
+      selection++;input.value='';preview.hidden=true;
+      renderSummary();
+      status.textContent='Undid the last import for '+courseName(before.course)+'.';
+    }catch(e){status.textContent='Could not undo the import. Check browser storage and try again.';}
   };
   element('transfer-close').onclick=()=>dialog.close();
   function open(){
@@ -280,8 +380,7 @@ function installCourseTransfer(){
       const option=append(select,'option',courseName(id));option.value=id;
     });
     if(COURSES[CC])select.value=CC;
-    try{recoveryButton.hidden=!localStorage.getItem(recoveryKey);}
-    catch(e){recoveryButton.hidden=true;}
+    renderSummary();
     dialog.showModal();
   }
   window.courseTransfer={open};

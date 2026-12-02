@@ -56,6 +56,8 @@ async function checkCourseTransfer(browser){
     await target.getByText(/Progress changed since the preview/).waitFor();
     await apply.click();
     await target.getByText(/^Imported Security/).waitFor();
+    await target.getByText('Older answer totals kept',{exact:true}).click();
+    await target.getByText(/5\/7 from this computer/).waitFor();
     const kept=await target.evaluate(({course,first,second,card,reading})=>({
       first:S.stats[first],second:S.stats[second],other:S.stats.sort,
       lesson:S.done[doneKey(first,0)],card:S.cards[card],reading:S.readingPlans[course][reading],scores:S.exams.length
@@ -106,6 +108,26 @@ async function checkCourseTransfer(browser){
     await preview({...file,schema:'studygoat-course-progress-v1',attempts:undefined});
     await apply.click();
     await target.getByText(/already contains the progress/).waitFor();
+    await target.getByText('1 new answer attempt added · 1 already saved').waitFor();
+    await target.getByRole('button',{name:'Close',exact:true}).click();
+    await target.reload();
+    await target.waitForFunction(()=>window.courseTransfer);
+    await target.getByRole('button',{name:'Transfer course progress'}).click();
+    await target.getByText('1 new answer attempt added · 1 already saved').waitFor();
+    await target.evaluate(()=>{recordAnswerAttempt('sort',true);save();});
+    const undo=target.getByRole('button',{name:'Undo last import'});
+    await undo.click();
+    await target.getByText(/^Undid the last import for Security/).waitFor();
+    assert.deepEqual(await target.evaluate(first=>S.stats[first],first),{r:9,t:12});
+    assert.deepEqual(await target.evaluate(()=>S.stats.sort),{r:4,t:4});
+    assert.equal(await undo.isVisible(),false);
+    await preview(log);
+    await apply.click();
+    await target.getByText(/^Imported Security/).waitFor();
+    await target.evaluate(first=>{recordAnswerAttempt(first,true);save();},first);
+    await undo.click();
+    await target.getByText(/Undo would remove newer progress/).waitFor();
+    assert.deepEqual(await target.evaluate(first=>S.stats[first],first),{r:10,t:14});
   }finally{
     await source.close();
     await target.close();
@@ -137,6 +159,93 @@ async function checkQuizResume(browser){
     await page.evaluate(()=>menu());
     assert.equal(await resume.count(),0);
     assert.deepEqual(await page.evaluate(()=>[S.stats.sort.t,Object.keys(S.answerAttempts.sort).length]),[10,10]);
+  }finally{await page.close();}
+}
+
+async function checkPracticeTestResume(browser){
+  const page=await browser.newPage();
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.progressTools);
+    await page.evaluate(()=>{enterCourse('cs315');examSetup();});
+    await page.locator('#exN').selectOption('10');
+    await page.evaluate(()=>document.querySelectorAll('#exT .chip').forEach(chip=>chip.classList.toggle('sel',chip.dataset.id==='sort')));
+    await page.getByRole('button',{name:'Start test',exact:true}).click();
+    const snapshot=await page.evaluate(()=>{
+      EX.i=EX.items.findIndex(it=>it.type==='wr');
+      exDraw();
+      return {end:EX.end,id:EX.id,index:EX.i,question:EX.items[EX.i].q.prompt};
+    });
+    await page.locator('#tin').fill('unfinished written answer');
+    await page.getByRole('button',{name:'Flag',exact:false}).click();
+    await page.getByRole('button',{name:'Save and leave'}).click();
+    assert.equal(await page.evaluate(()=>EX),null);
+    await page.getByRole('button',{name:/^Resume test ·/}).waitFor();
+    await page.reload();
+    await page.waitForFunction(()=>window.progressTools);
+    await page.getByRole('button',{name:/^Resume test ·/}).click();
+    assert.equal(await page.locator('#tin').inputValue(),'unfinished written answer');
+    assert.deepEqual(await page.evaluate(()=>({
+      end:EX.end,id:EX.id,index:EX.i,question:EX.items[EX.i].q.prompt
+    })),snapshot);
+    await page.getByRole('button',{name:'Flagged'}).waitFor();
+
+    await page.evaluate(()=>{
+      const draft=savedPracticeTest(CC);
+      draft.end=Date.now()-1000;
+      localStorage.setItem(practiceTestKey(CC),JSON.stringify(draft));
+    });
+    await page.reload();
+    await page.waitForFunction(()=>window.progressTools);
+    await page.getByRole('button',{name:/View expired test/}).click();
+    await page.getByText('Time ran out.').waitFor();
+    assert.equal(await page.evaluate(()=>(S.exams||[]).length),1);
+    assert.equal(await page.evaluate(()=>savedPracticeTest(CC)),null);
+    await page.reload();
+    await page.waitForFunction(()=>window.progressTools);
+    assert.equal(await page.getByRole('button',{name:/Resume test|View expired test/}).count(),0);
+
+    await page.evaluate(()=>{enterCourse('security701');examSetup();});
+    await page.locator('#certMode').selectOption('weighted');
+    await page.getByRole('button',{name:'Start practice',exact:true}).click();
+    await page.getByRole('button',{name:'Next →',exact:true}).click();
+    await page.reload();
+    await page.waitForFunction(()=>window.progressTools);
+    await page.getByRole('button',{name:/^Resume test ·/}).click();
+    assert.deepEqual(await page.evaluate(()=>[EX.i,EX.n,Boolean(EX.studyBlueprint)]),[1,90,true]);
+    await page.getByRole('button',{name:'Submit test',exact:true}).click();
+    await page.getByRole('button',{name:'Yes, grade it'}).click();
+    await page.getByRole('heading',{name:'Review by study area'}).waitFor();
+    assert.equal(await page.evaluate(()=>savedPracticeTest(CC)),null);
+  }finally{await page.close();}
+}
+
+async function checkReminderShortcuts(browser){
+  const page=await browser.newPage();
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.studyWellness&&window.progressTools);
+    await page.evaluate(()=>{enterCourse('cs315');startQuiz(['sort']);enterCourse('cpsc222');});
+    await page.getByRole('button',{name:/Breaks/}).click();
+    await page.getByLabel('Reminder course').selectOption('cs315');
+    await page.getByLabel('Reminder opens').selectOption('quiz');
+    await page.getByRole('button',{name:'Test reminder'}).click();
+    await page.getByText('This is a test study reminder.').waitFor();
+    await page.locator('#wellnessBanner').getByRole('button',{name:'Resume quiz'}).click();
+    assert.equal(await page.evaluate(()=>CC),'cs315');
+    assert.equal(await page.evaluate(()=>screen),'quiz');
+    assert.equal(await page.locator('#wellnessBanner').count(),0);
+    await page.getByRole('button',{name:/Breaks/}).click();
+    assert.equal(await page.getByLabel('Reminder opens').inputValue(),'quiz');
+    await page.getByLabel('Reminder opens').selectOption('lesson');
+    await page.getByRole('button',{name:'Test reminder'}).click();
+    await page.getByRole('button',{name:'Open next lesson'}).click();
+    assert.equal(await page.evaluate(()=>screen),'learn');
+    await page.getByRole('button',{name:/Breaks/}).click();
+    await page.getByLabel('Reminder opens').selectOption('cards');
+    await page.getByRole('button',{name:'Test reminder'}).click();
+    await page.locator('#wellnessBanner').getByRole('button',{name:'Review flashcards'}).click();
+    await page.getByRole('heading',{name:/Recall Sprint/}).waitFor();
   }finally{await page.close();}
 }
 
@@ -298,6 +407,8 @@ async function checkTutorAudio(browser){
     await checkTutorAudio(browser);
     await checkCourseTransfer(browser);
     await checkQuizResume(browser);
+    await checkPracticeTestResume(browser);
+    await checkReminderShortcuts(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

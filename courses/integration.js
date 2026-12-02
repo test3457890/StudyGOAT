@@ -433,7 +433,8 @@ const legacyExamSetup=examSetup;
 examSetup=function(){
   const t=certTrack();if(!t)return legacyExamSetup();
   screen='exam';LS=null;quiz=null;cur=null;rev=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);EX=null;drawNav();
-  view.innerHTML=certNotice()+`<div class="card"><h2>Practice test</h2><p>The short quiz samples selected curriculum without duplicate questions.</p>${t.practiceBlueprint?`<label>Practice format <select id="certMode" style="display:block;width:100%;max-width:100%;box-sizing:border-box"><option value="short">Short foundation quiz (${t.exam.count} questions)</option><option value="weighted">${esc(t.practiceBlueprint.title)}</option></select></label>${practiceBlueprintSummary(t)}`:''}<label>Practice timer (optional) <select id="certMinutes"><option value="0">Untimed</option><option value="10">10 minutes</option><option value="30">30 minutes</option>${t.practiceBlueprint?`<option value="${t.practiceBlueprint.suggestedMinutes}">${t.practiceBlueprint.suggestedMinutes} minutes</option>`:''}</select></label><p id="certPracticeError" role="alert"></p><div class="row"><button class="primary" onclick="startCertExam()">Start practice</button></div></div>`;
+  view.innerHTML=certNotice()+`<div class="card"><h2>Practice test</h2><p>The short quiz samples selected curriculum without duplicate questions.</p>${t.practiceBlueprint?`<label>Practice format <select id="certMode" style="display:block;width:100%;max-width:100%;box-sizing:border-box"><option value="short">Short foundation quiz (${t.exam.count} questions)</option><option value="weighted">${esc(t.practiceBlueprint.title)}</option></select></label>${practiceBlueprintSummary(t)}`:''}<p class="hint">Timed tests keep running if you leave or close them.</p><div class="row" id="testResume"></div><label>Practice timer (optional) <select id="certMinutes"><option value="0">Untimed</option><option value="10">10 minutes</option><option value="30">30 minutes</option>${t.practiceBlueprint?`<option value="${t.practiceBlueprint.suggestedMinutes}">${t.practiceBlueprint.suggestedMinutes} minutes</option>`:''}</select></label><p id="certPracticeError" role="alert"></p><div class="row"><button class="primary" onclick="startCertExam()">Start practice</button></div></div>`;
+  practiceTestResumeButton(document.getElementById('testResume'),CC);
 };
 function startCertExam(){
   const t=certTrack();if(!t)return;
@@ -447,27 +448,25 @@ function startCertExam(){
       else entries=shuffle(entries).slice(0,t.exam.count);
     }
   }catch(e){document.getElementById('certPracticeError').textContent=e.message;return;}
-  runCertEntries(entries,m);
-  if(weighted)EX.studyBlueprint=t.practiceBlueprint;
+  runCertEntries(entries,m,weighted?{studyBlueprint:t.practiceBlueprint}:{});
 }
 function startChapterPractice(number){
   const t=certTrack(),chapter=t?.curriculum?.find(c=>c.chapter===number);if(!chapter)return;
   const entries=shuffle(t.topics.filter(p=>chapter.topics.includes(p.id)).flatMap(p=>p.bank.map(b=>({p,b})))).slice(0,10);
-  runCertEntries(entries,0);
-  view.insertAdjacentHTML('afterbegin',`<p>Chapter ${chapter.chapter}: ${esc(chapter.title)}. Selected practice only, not a complete chapter examination.</p>`);
+  runCertEntries(entries,0,{chapter:'Chapter '+chapter.chapter+': '+chapter.title+'. Selected practice only.'});
 }
-function runCertEntries(entries,m){
-  if(EX?.timer)clearInterval(EX.timer);
-  screen='exam';LS=null;quiz=null;cur=null;rev=null;activePrep=null;drawNav();
+function runCertEntries(entries,m,options={}){
+  if(!confirmPracticeTestReplacement())return;
+  activePrep=null;
   const items=entries.map(({p,b})=>({type:'mc',topic:p.id,q:certQuestion(p,b),pts:1}));
-  EX={v2:true,items,i:0,ans:{},flag:{},ids:[...new Set(entries.map(e=>e.p.id))],types:['mc'],n:items.length,m,end:m?Date.now()+m*60000:null,start:Date.now(),timer:null};
-  view.innerHTML='<div class="card" id="qc"></div>';if(EX.end)EX.timer=setInterval(exTick,1000);exDraw();
+  beginPracticeTest(items,{ids:[...new Set(items.map(it=>it.topic))],types:['mc'],m,...options});
 }
 const legacySubmit=exSubmit;
 exSubmit=function(timeUp){
   const t=certTrack();if(!EX)return;
   const domainResults=t?practiceDomainResults(EX,t):'';
   legacySubmit(timeUp);
+  if(EX)return;
   if(domainResults)view.insertAdjacentHTML('beforeend',domainResults);
   if(t){
     const msg=view.querySelector('.score p');if(msg)msg.textContent=(timeUp?'Time ran out. ':'')+'Practice result only. This does not establish official exam readiness or certification.';
@@ -535,11 +534,11 @@ document.body.appendChild(studyUpgradesScript);
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const version=['study-wellness.js','progress-tools.js','navigation-tour.js'].includes(feature)?'20261202history':'';
+  const version=['study-wellness.js','progress-tools.js'].includes(feature)?'20261202practice':feature==='navigation-tour.js'?'20261202history':'';
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
 }
 const transferScript=document.createElement('script');
 transferScript.async=false;
-transferScript.src='courses/course-transfer.js?v=20261202history';
+transferScript.src='courses/course-transfer.js?v=20261202practice';
 document.body.appendChild(transferScript);
