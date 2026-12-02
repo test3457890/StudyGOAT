@@ -15,8 +15,31 @@ const ctx={document:{createElement:tag=>new El(tag)},view,nav,window:{},console,
   save(){saved++;store.value=JSON.stringify(ctx.S.cs315Lab);},
   drawNav(){nav.replaceChildren();},
   CC:'cs315',screen:'home',LS:null,quiz:null,cur:null,activePrep:null,
-  S:{}};
+  S:{},TOPICS:{},BANK:{},GLOSS:{},LESSONS:{},marked:[],
+  baseOf(id){return {bank:ctx.BANK[id],lessons:ctx.LESSONS[id],gens:ctx.TOPICS[id].gens};},
+  applyExtras(){},pick:items=>items[0],esc:String,
+  Q:(prompt,viz,answer,wrong,why)=>({prompt,viz,answer,wrong,why}),
+  step:(viz,text,ask)=>({viz,text,ask}),
+  askQ:(q,a,c)=>({q,a,c}),
+  markQuestionForReview(topic,id){ctx.marked.push({topic,id});}
+};
+for(const id of ['sort','avl','btree','recur']){
+  ctx.TOPICS[id]={course:'cs315',gens:[]};
+  ctx.BANK[id]=[];ctx.LESSONS[id]=[];
+}
 vm.createContext(ctx);
+vm.runInContext(readFileSync(path.join(__dirname,'../courses/cs315-final-review.js'),'utf8'),ctx);
+for(const topic of ['huffman','astar','bplus','pvsnp']){
+  assert.equal(ctx.TOPICS[topic].course,'cs315');
+  assert.equal(ctx.LESSONS[topic].length,2);
+  assert.ok(ctx.BANK[topic].length>=7);
+  assert.ok(ctx.GLOSS[topic].length>=4);
+  for(const row of ctx.BANK[topic])assert.equal(new Set(row.c).size,4);
+  for(const lesson of ctx.LESSONS[topic]){
+    assert.ok(lesson.make().some(frame=>frame.ask));
+    assert.match(lesson.gen().sourceId,new RegExp('^'+topic+'-final-'));
+  }
+}
 vm.runInContext(readFileSync(path.join(__dirname,'../courses/cs315-exam-lab.js'),'utf8'),ctx);
 assert.equal(typeof ctx.window.cs315Lab.home,'function');
 ctx.window.cs315Lab.home();
@@ -34,6 +57,17 @@ ctx.window.cs315Lab.home();
 view.children[0].children.find(x=>x.textContent==='Resume saved questions').onclick();
 assert.equal(ctx.S.cs315Lab.session.index,0);
 assert.ok(view.children[0].children.some(x=>x.textContent==='Next question'));
+const labels=new Set();
+for(let i=0;i<25;i++){
+  const round=view.children[0],session=ctx.S.cs315Lab.session;
+  labels.add(round.children.find(node=>node.textContent.startsWith('Question ')).textContent.split(' · ').at(-1));
+  if(session.selected[session.ids[session.index]]===undefined)round.children.find(node=>node.textContent.includes("I don't know")).onclick();
+  view.children[0].children.find(node=>['Next question','See results'].includes(node.textContent)).onclick();
+}
+for(const label of ['Big O','Linked lists','Stacks and queues','Recursion','Sorting','Hash tables','Trees','BST',
+  'Heaps','Huffman','Graph traversal','Minimum spanning trees','Shortest paths','A*','AVL trees','Skip lists','B-trees',
+  'B+ trees','P vs. NP'])assert.ok(labels.has(label),label+' is required in the cumulative final');
+assert.ok(ctx.marked.some(record=>record.topic==='pvsnp'));
 ctx.window.cs315Lab.home();
 view.children[0].children.find(x=>x.textContent==='Write C code').onclick();
 const select=view.children[0].children.find(x=>x.tag==='select');

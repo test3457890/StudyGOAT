@@ -37,6 +37,25 @@ function installCs315ExamLab() {
     ['Heaps','Left child at zero-based heap index i is…','2*i+1','2*i+2','Left and right child indices are 2i+1 and 2i+2.'],
     ['Sorting','Merge sort worst case is…','O(n log n)','O(n²)','Each of log n levels merges n elements.']
   ];
+  // Append new rows so saved question IDs still refer to the same questions.
+  rows.push(
+    ['Graph traversal','Which structure stores the frontier in BFS?','Queue','Stack','Process vertices in the order they were discovered.',[],'graph'],
+    ['Graph traversal','Which traversal goes down a branch before backtracking?','DFS','BFS','DFS uses a stack or the call stack to go deep.',[],'graph'],
+    ['Minimum spanning trees','Prim’s tree contains A and B. Edges to new vertices are B–C (4) and A–D (6). Which edge is added next?','B–C','A–D','Of the edges that leave the existing tree, take the one with lowest weight.',[],'graph'],
+    ['Minimum spanning trees','Kruskal has connected A–B and B–C. What should it do with A–C?','Skip it','Add it','A and C are already connected. Adding the edge would create a cycle.',[],'graph'],
+    ['Shortest paths','Dijkstra has tentative distances B = 5, C = 2, and D = 6. Which unfinished vertex is finalized next?','C','B','Finalize the unfinished vertex with the smallest distance from the start.',[],'graph'],
+    ['Shortest paths','The best distance to A is 3. An edge A → B costs 2. B currently has distance 9. What is its new distance?','5','9','Relaxing the edge gives 3 + 2 = 5, which is better than 9.',[],'graph'],
+    ...(window.cs315FinalReview?.labRows||[])
+  );
+  const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
+  for(const row of rows){
+    if(row[0]==='Big O')row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
+  }
+  const finalTopics=[
+    'Big O','Linked lists','Stacks and queues','Recursion','Sorting','Hash tables','Trees','BST','Heaps',
+    'Huffman','Graph traversal','Minimum spanning trees','Shortest paths','A*','AVL trees','Skip lists',
+    'B-trees','B+ trees','P vs. NP'
+  ];
   const snippets = [
     ['sum','Sum an array','Write int sum(int a[], int n) using one pass. Test an empty array and negative values.','One loop over n entries: O(n).','int sum(int a[], int n) {\n    int total=0;\n    for(int i=0;i<n;i++) total+=a[i];\n    return total;\n}'],
     ['search','Search a linked list','Write a function returning 1 when target is in a singly linked list, otherwise 0. Test empty, first, last, and missing.','Follow next until a match or NULL: O(n) worst case.','int contains(const Node *p, int target) {\n    while(p!=NULL) {\n        if(p->value==target) return 1;\n        p=p->next;\n    }\n    return 0;\n}'],
@@ -53,7 +72,7 @@ function installCs315ExamLab() {
   function homeLab() {
     shell();const p=state(),card=element('div',view);card.className='card';
     element('h2',card,'CPSC 315 · Fall 2026 exam practice');
-    element('p',card,'Practice based on your past quiz formats. Cumulative review draws from all covered topics. These are original study prompts.');
+    element('p',card,'Practice based on your past quiz formats. Cumulative review includes every final-review area. These are original study prompts.');
     element('p',card,Object.keys(p.answers).length+' distinct questions tried · '+p.attempts.length+' completed sessions. Answers and code drafts save in this browser and are included in Settings → Show my progress code.');
     button(card,'Cumulative final review (25)',()=>start('exam'));
     button(card,'Mixed five questions',()=>start('quiz'));
@@ -65,17 +84,26 @@ function installCs315ExamLab() {
     button(card,'Practice this topic',()=>{if(select.value)start('quiz',select.value);});
     element('p',card,'Rule → worked example → explain the answer. Use C coding practice to write functions in the style of your allowed cheat sheet.');
   }
-  function start(mode,topic) {
-    const pool=rows.map((r,i)=>i).filter(i=>!topic||rows[i][0]===topic);
-    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-    const ids=pool.slice(0,mode==='exam'?25:5),options={};
-    ids.forEach(id=>{options[id]=[0,1];if(rows[id][0]==='Big O'){
-      const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
-      const extra=bounds.filter(v=>v!==rows[id][2]&&v!==rows[id][3]).slice(0,2);
-      rows[id][5]=extra;options[id].push(2,3);
+  function shuffled(list) {
+    const items=list.slice();
+    for(let i=items.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [items[i],items[j]]=[items[j],items[i]];
     }
-    for(let i=options[id].length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[id][i],options[id][j]]=[options[id][j],options[id][i]];}
-    });
+    return items;
+  }
+  function start(mode,topic) {
+    const pool=shuffled(rows.map((row,id)=>id).filter(id=>!topic||rows[id][0]===topic));
+    let ids=pool.slice(0,5);
+    if(mode==='exam'){
+      const required=finalTopics.map(label=>pool.find(id=>rows[id][0]===label)).filter(id=>id!==undefined);
+      const included=new Set(required);
+      const extras=pool.filter(id=>!included.has(id)&&(finalTopics.includes(rows[id][0])||rows[id][0]==='Graphs'));
+      ids=shuffled(required.concat(extras.slice(0,25-required.length)));
+    }
+    const options=Object.fromEntries(ids.map(id=>[
+      id,shuffled(Array.from({length:2+(rows[id][5]?.length||0)},(_,index)=>index))
+    ]));
     state().session={mode,ids,options,index:0,selected:{},finished:false};save();drawQuestion();
   }
   function drawQuestion() {
@@ -94,7 +122,17 @@ function installCs315ExamLab() {
   function choose(i) {
     const p=state(),s=p.session,id=s.ids[s.index];if(s.selected[id]!==undefined)return;
     if(i< -1||i>=s.options[id].length)return;
-    s.selected[id]=i;p.answers[id]={correct:i>=0&&s.options[id][i]===0,attempts:(p.answers[id]?.attempts||0)+1,at:Date.now()};if(i<0){const topics={'Big O':'bigo','Sorting':'sort','Linked lists':'ll','Recursion':'ll','Trees':'avl','Huffman':'avl','Sets':'sets','Graphs':'graph','AVL trees':'avl','Skip lists':'skip','B-trees':'btree','Stacks and queues':'stack','Hash tables':'hash','Heaps':'heap'};markQuestionForReview(topics[rows[id][0]]||'bigo','cs315lab|'+id,rows[id][1],rows[id][2],rows[id][4]);}save();drawQuestion();
+    s.selected[id]=i;
+    const correct=i>=0&&s.options[id][i]===0;
+    p.answers[id]={correct,attempts:(p.answers[id]?.attempts||0)+1,at:Date.now()};
+    if(!correct){
+      const row=rows[id];
+      const topics={'Big O':'bigo','Sorting':'sort','Linked lists':'ll','Recursion':'recur','Trees':'tree',
+        'Huffman':'huffman','Sets':'sets','Graphs':'graph','AVL trees':'avl','Skip lists':'skip',
+        'B-trees':'btree','Stacks and queues':'stack','Hash tables':'hash','Heaps':'heap'};
+      markQuestionForReview(row[6]||topics[row[0]],'cs315lab|'+id,row[1],row[2],row[4]);
+    }
+    save();drawQuestion();
   }
   function finish() {
     const p=state(),s=p.session,score=s.ids.filter(id=>s.selected[id]!==undefined&&s.options[id][s.selected[id]]===0).length;s.finished=true;
