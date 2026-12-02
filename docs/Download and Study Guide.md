@@ -4,6 +4,8 @@ Open **What’s new** at the bottom of the app or in **Settings** to see the ver
 
 StudyGOAT works in a browser on Windows, macOS and Linux. There is no `.exe`, `.msi` or package installer in the repository. You can [open the hosted app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) without downloading anything, install that page as a browser app, or download the complete repository for a local copy. Built-in lessons, cards and games need no AI key. The hosted app receives published updates; a downloaded copy stays at the version you saved.
 
+Use **Search all courses** on the main menu to find a class, certification, or driving program by name or code. Select **Search options** beside a dropdown to find one of its choices.
+
 Use **Organize courses** in the class or certification list to move courses earlier or later, switch between grid and list, and hide or show courses. Select **Organize topics** inside a course to change its topic layout. In **Settings → Storage and course data**, see estimated sizes for the standalone app and the study data saved in that browser. The organizer can clear saved progress for an included course or delete a custom class and its uploads. Including a course in the app bundle takes space even when you hide it.
 
 ## Option A: Open the hosted app (easiest way to keep progress)

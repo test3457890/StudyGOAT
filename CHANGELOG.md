@@ -1,43 +1,16 @@
 # Changelog
 
-## 2026.12.02.3 · December 2, 2026
+## December 2, 2026
 
-- Reorder courses and topics, choose grid or list layout, and hide included courses from the study list.
-- Show app and browser data estimates in Settings, with individual course breakdowns. Clear progress for included courses or delete custom classes and their uploaded material.
-- Optionally transfer saved wrong questions as text. The receiving copy merges matching course progress and keeps its own course materials. Older transfer files continue to work.
-- Close transfer, course organization, and update notes by clicking their backdrop.
+Current build `2026.12.02.4`.
 
-## 2026.12.02.2 · December 2, 2026
-
-- Resume unfinished Practice Tests from the main menu or test setup. Answers, flags, and position save in the same browser. A timed test keeps counting down after you leave it.
-- See how many answers were added or already saved after a course import. Undo the most recent import while that course’s transferred progress is unchanged.
-- Choose which course and study activity a reminder opens. Use Test reminder in Breaks to check the in-app banner and enabled desktop notifications.
-
-## 2026.12.02.1 · December 2, 2026
-
-- Added **What’s new** to the StudyGOAT footer and Settings. The in-app log shows the installed version and works in the offline copy.
-- Restore unfinished mixed and Quiz Prep quizzes, including feedback on the last submitted answer.
-- Choose reminder days and snooze study alerts for 10 minutes. Calendar exports follow the selected days.
-- Combine graded answers by unique ID when transferring course progress. Older answer totals retain the import comparison.
-- Started date-based version numbering with this release, which includes the course transfer, study-session, and accessibility updates listed below.
-
-## December 2, 2026: transfer a course between devices
-
-- Made the saving badge open course progress export and import.
-- Added a comparison for overlapping answer counts, plus an exportable copy of the receiving computer’s progress before an import.
-
-## December 2, 2026: study sessions, accessibility, and reminders
-
-- Added read-aloud to practice-test questions, answer explanations, and saved Test Review entries.
-- Added local lesson resuming and saved Coding Teacher and Math Tutor chats. Updated the save indicator and backup guidance.
-- Added an optional daily reminder that waits for the learner’s chosen delay and checks for study activity. Browser alerts are opt-in. The calendar export supports alerts when StudyGOAT is closed.
-
-## December 2, 2026: icon picker, course layout, and onboarding
-
-- Added a goat icon picker, synchronized in-app mascots and browser icons, and bundled Windows shortcut icons.
-- Added spacing to the shared certification and driving course pages.
-- Reworked the first-time tour to follow Classes, Certifications, or Driving Tests and end in the learner’s chosen lesson.
-- Added read-aloud to Coding Teacher and Math Tutor replies.
+- **Search.** Find classes, certifications, and driving prep from the main menu. Find options in dropdowns, including the course transfer picker, tutor topics, and reminder courses.
+- **Course organization and storage.** Reorder courses and topics, choose grid or list view, and hide included courses. See estimated browser data and app sizes in Settings. Clear a course’s saved progress or delete a custom class and its uploaded materials.
+- **Course transfer.** Export or import from the save badge. Keep completed lessons and share saved mistakes as text. Merge newer attempts by ID and compare older answer totals. See an import summary, download a pre-import copy, or undo the latest import while the course’s transferred progress is unchanged. Existing course material stays in place, and older transfer files still work.
+- **Save and resume.** Return to recent tutor chats, your last lesson, unfinished mixed and Quiz Prep quizzes, and saved practice tests. Tests retain answers, flags, and question position. Timed tests keep counting down after leaving.
+- **Study reminders.** Choose weekdays, wait for study activity, snooze for ten minutes, and pick the course and activity a reminder opens. Test in-app and enabled browser alerts from Breaks, or export the schedule to a calendar.
+- **Read aloud.** Listen to lesson steps, Coding Teacher and Math Tutor replies, practice-test questions, feedback, and saved Test Review entries.
+- **Navigation and appearance.** Pick a goat icon for the app, browser, and bundled Windows shortcuts. Follow the first-time tour to a lesson. Click outside transfer, organization, update notes, or Settings to close them. Certification and driving pages have more spacing. The numbered **What’s new** log is available from Settings and the footer, including in the offline copy.
 
 ## November 13, 2026: selected lighting, weighted practice and aerospace
 

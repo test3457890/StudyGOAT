@@ -210,7 +210,7 @@ function certNotice() {
 function securityLab(id){
   if(CC!=='security701')return;const lab=CERT.securityLabs.find(l=>l.id===id);if(!lab)return;
   screen='securitylab';LS=null;cur=null;quiz=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);EX=null;drawNav();
-  view.innerHTML=`<div class="card" id="securityCaseLab"><button onclick="home()">Back to Security+</button><h2>${esc(lab.title)}</h2><p>${esc(lab.brief)}</p>${lab.cases.map((c,i)=>`<section><p>${esc(c.facts)}</p><label for="labChoice_${i}">Decision for case ${i+1}</label><select id="labChoice_${i}" style="display:block;width:100%;max-width:100%;box-sizing:border-box"><option value="">Choose a decision</option>${lab.choices.map((choice,j)=>`<option value="${j}">${esc(choice)}</option>`).join('')}</select></section>`).join('')}<button onclick="checkSecurityLab('${lab.id}')">Check decisions</button><button onclick="securityLab('${lab.id}')">Reset this lab</button><p id="securityLabScore" role="status" aria-live="polite"></p><div id="securityLabFeedback"></div><p>Fictional exercise for objectives ${esc(lab.objectives.join(', '))}. ${certRefs(lab.refs)}</p></div>`;
+  view.innerHTML=`<div class="card" id="securityCaseLab"><button onclick="home()">Back to Security+</button><h2>${esc(lab.title)}</h2><p>${esc(lab.brief)}</p>${lab.cases.map((c,i)=>`<section><p>${esc(c.facts)}</p><label for="labChoice_${i}">Decision for case ${i+1}</label><select data-answer-choice id="labChoice_${i}" style="display:block;width:100%;max-width:100%;box-sizing:border-box"><option value="">Choose a decision</option>${lab.choices.map((choice,j)=>`<option value="${j}">${esc(choice)}</option>`).join('')}</select></section>`).join('')}<button onclick="checkSecurityLab('${lab.id}')">Check decisions</button><button onclick="securityLab('${lab.id}')">Reset this lab</button><p id="securityLabScore" role="status" aria-live="polite"></p><div id="securityLabFeedback"></div><p>Fictional exercise for objectives ${esc(lab.objectives.join(', '))}. ${certRefs(lab.refs)}</p></div>`;
   lab.cases.forEach((c,i)=>{const field=document.getElementById('labChoice_'+i),button=document.createElement('button'),result=document.createElement('p');button.textContent="🤷 I don't know";button.type='button';result.setAttribute('role','status');field.closest('section').append(button,result);button.onclick=()=>{if(field.dataset.unknown)return;field.dataset.unknown='1';field.disabled=true;button.disabled=true;result.textContent="I don't know. Answer: "+c.answer+'. '+c.why;const topic=certTrack()?.topics.find(p=>/access|identity|risk/i.test(p.name))?.id||certTrack()?.topics[0]?.id;markQuestionForReview(topic,'securitylab|'+lab.id+'|'+i,c.facts,c.answer,c.why);};});
 }
 function checkSecurityLab(id){
@@ -225,7 +225,7 @@ function checkSecurityLab(id){
 }
 function chartLab(){
   if(CC!=='faa107')return;screen='chartlab';LS=null;cur=null;quiz=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);EX=null;drawNav();
-  view.innerHTML=`<div class="card"><button onclick="home()">Back to Part 107</button><h2>Synthetic chart altitude lab</h2><p>Fictional cross-section, not to scale. It teaches altitude references and supplies no operational authorization.</p><svg viewBox="0 0 600 360" style="width:100%;max-width:600px" role="img" aria-labelledby="chartTitle chartDesc"><title id="chartTitle">Class C shelf and obstacle altitude exercise</title><desc id="chartDesc">A Class C shelf labeled 40 over 15 extends from 1,500 feet MSL to 4,000 feet MSL. Terrain is 1,000 feet MSL. An obstacle top is 1,200 feet MSL, with height 200 feet AGL.</desc><rect x="32" y="64" width="536" height="166" fill="#d946ef" fill-opacity="0.12" stroke="#d946ef" stroke-width="3"/><text x="52" y="94" fill="currentColor" font-size="17">Class C shelf</text><text x="470" y="105" fill="#c026d3" font-size="25">40</text><line x1="464" y1="114" x2="512" y2="114" stroke="#c026d3" stroke-width="2"/><text x="470" y="143" fill="#c026d3" font-size="25">15</text><text x="52" y="199" fill="currentColor" font-size="16">Floor: read the lower number</text><line x1="32" y1="302" x2="568" y2="302" stroke="currentColor" stroke-width="3"/><text x="52" y="335" fill="currentColor" font-size="16">Terrain: 1,000 ft MSL</text><path d="M380 302 L400 259 L420 302" fill="none" stroke="currentColor" stroke-width="2"/><text x="340" y="249" fill="currentColor" font-size="16">Obstacle: 1200 (200)</text></svg><p>The 40/15 figures omit two zeros and use MSL. The obstacle's parenthesized figure is AGL.</p>${[['Floor of this Class C shelf',['1,500 ft MSL','150 ft AGL','4,000 ft MSL']],['Floor height above this terrain',['500 ft AGL','1,500 ft AGL','2,500 ft AGL']],['Obstacle height above its base',['200 ft AGL','1,200 ft AGL','1,000 ft AGL']]].map(([q,choices],i)=>`<label for="chartChoice_${i}">${q}</label><select id="chartChoice_${i}" style="display:block;width:100%;max-width:100%;box-sizing:border-box"><option value="">Choose an answer</option>${choices.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select>`).join('')}<button onclick="checkChartLab()">Check chart answers</button><button onclick="chartLab()">Reset chart lab</button><p id="chartLabScore" role="status" aria-live="polite"></p><div id="chartLabFeedback"></div><p>${certRefs([{source:'faacharts2026',section:'VFR: airspace'},{source:'faacharts2026',section:'VFR: obstacles'}])}</p></div>`;
+  view.innerHTML=`<div class="card"><button onclick="home()">Back to Part 107</button><h2>Synthetic chart altitude lab</h2><p>Fictional cross-section, not to scale. It teaches altitude references and supplies no operational authorization.</p><svg viewBox="0 0 600 360" style="width:100%;max-width:600px" role="img" aria-labelledby="chartTitle chartDesc"><title id="chartTitle">Class C shelf and obstacle altitude exercise</title><desc id="chartDesc">A Class C shelf labeled 40 over 15 extends from 1,500 feet MSL to 4,000 feet MSL. Terrain is 1,000 feet MSL. An obstacle top is 1,200 feet MSL, with height 200 feet AGL.</desc><rect x="32" y="64" width="536" height="166" fill="#d946ef" fill-opacity="0.12" stroke="#d946ef" stroke-width="3"/><text x="52" y="94" fill="currentColor" font-size="17">Class C shelf</text><text x="470" y="105" fill="#c026d3" font-size="25">40</text><line x1="464" y1="114" x2="512" y2="114" stroke="#c026d3" stroke-width="2"/><text x="470" y="143" fill="#c026d3" font-size="25">15</text><text x="52" y="199" fill="currentColor" font-size="16">Floor: read the lower number</text><line x1="32" y1="302" x2="568" y2="302" stroke="currentColor" stroke-width="3"/><text x="52" y="335" fill="currentColor" font-size="16">Terrain: 1,000 ft MSL</text><path d="M380 302 L400 259 L420 302" fill="none" stroke="currentColor" stroke-width="2"/><text x="340" y="249" fill="currentColor" font-size="16">Obstacle: 1200 (200)</text></svg><p>The 40/15 figures omit two zeros and use MSL. The obstacle's parenthesized figure is AGL.</p>${[['Floor of this Class C shelf',['1,500 ft MSL','150 ft AGL','4,000 ft MSL']],['Floor height above this terrain',['500 ft AGL','1,500 ft AGL','2,500 ft AGL']],['Obstacle height above its base',['200 ft AGL','1,200 ft AGL','1,000 ft AGL']]].map(([q,choices],i)=>`<label for="chartChoice_${i}">${q}</label><select data-answer-choice id="chartChoice_${i}" style="display:block;width:100%;max-width:100%;box-sizing:border-box"><option value="">Choose an answer</option>${choices.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select>`).join('')}<button onclick="checkChartLab()">Check chart answers</button><button onclick="chartLab()">Reset chart lab</button><p id="chartLabScore" role="status" aria-live="polite"></p><div id="chartLabFeedback"></div><p>${certRefs([{source:'faacharts2026',section:'VFR: airspace'},{source:'faacharts2026',section:'VFR: obstacles'}])}</p></div>`;
   const questions=['Floor of this Class C shelf','Floor height above this terrain','Obstacle height above its base'];
   const answers=['1,500 ft MSL','500 ft AGL','200 ft AGL'];
   const reasons=['15 x 100 = 1,500 feet MSL.','1,500 - 1,000 = 500 feet AGL above this terrain.','The parenthesized 200 is obstacle height above ground.'];
@@ -344,12 +344,12 @@ function certAchievements(t) {
 function certCurriculum(t) {
   return `<div class="card" id="chapterCoverage"><h2>Learn to Lead: all 16 chapters</h2><p>Every chapter has selected lessons and original practice. Partial means the chapter still has uncovered objectives. Study the complete official reading as well. Chapter practice uses only that chapter's available topics.</p>${[1,2,3,4].map(v=>`<h3>Volume ${v}</h3>${t.curriculum.filter(c=>c.volume===v).map(c=>`<section><h4>Chapter ${c.chapter}: ${esc(c.title)}</h4><p>${esc(c.status)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Read official chapter ${c.chapter}</a></p>${c.topics.map(id=>`<button onclick="learn('${id}',0)">Study ${esc(certTopic(id).name)}</button>`).join('')}<button onclick="startChapterPractice(${c.chapter})">Practice chapter ${c.chapter}</button></section>`).join('')}`).join('')}</div>`;
 }
-function drivingDirectory() {
+function drivingDirectory(code='US-AZ') {
   screen='driving';LS=null;quiz=null;cur=null;activePrep=null;drawNav();
   view.innerHTML=`<div class="card"><button onclick="menu()">Back to categories</button><h2>Driving Tests: all 50 states and DC</h2><label>Search states <input id="stateSearch" type="search" placeholder="State name or abbreviation" oninput="filterDrivingStates()"></label><p id="stateSearchStatus" role="status"></p><p>Choose your jurisdiction. National safety foundations are shared across all 50 states and DC. ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdictions have selected local lessons. National foundations do not verify your state manual, traffic laws or permit-test requirements.</p><label>State or district <select id="drivingState" style="display:block;width:100%;max-width:100%;box-sizing:border-box">${CERT.drivingJurisdictions.map(j=>`<option value="${j.code}">${esc(j.name)}: ${j.track?'state-specific partial course':'national foundations only'}</option>`).join('')}</select></label><button onclick="openDrivingState()">View availability</button><div id="drivingAvailability" aria-live="polite"></div><div class="row"><button onclick="menu()">Back to courses</button><button id="manageDrivingCourses">Organize driving courses</button></div></div>`;
   document.getElementById('manageDrivingCourses').onclick=()=>window.libraryTools?.open('driving',filterDrivingStates);
   filterDrivingStates();
-  document.getElementById('drivingState').value='US-AZ';openDrivingState();
+  document.getElementById('drivingState').value=code;openDrivingState();
 }
 function filterDrivingStates(){
   const query=document.getElementById('stateSearch').value.trim().toLocaleLowerCase();
@@ -398,9 +398,9 @@ function openCourseCategory(category,search=''){
   const grid=document.getElementById('categoryCourses'),input=document.getElementById('courseSearch');
   input.value=search;
   const update=()=>{
-    const query=input.value.trim().toLocaleLowerCase(),ids=[...kept.keys()];
+    const query=input.value,ids=[...kept.keys()];
     const order=window.libraryTools?.ordered(current,ids)||ids;
-    const matches=order.map(id=>kept.get(id)).filter(card=>card.textContent.toLocaleLowerCase().includes(query));
+    const matches=order.filter(id=>searchMatches(query,COURSES[id].code,COURSES[id].name,id)).map(id=>kept.get(id));
     grid.classList.toggle('library-list',window.libraryTools?.list(current)===true);
     grid.replaceChildren(...matches);
     document.getElementById('courseSearchStatus').textContent=matches.length?matches.length+' '+(matches.length===1?'course':'courses')+' found':'No courses match your search.';
@@ -412,13 +412,58 @@ function openCourseCategory(category,search=''){
   input.addEventListener('input',update);update();
   if(current==='classes')view.insertAdjacentHTML('beforeend','<div class="card"><h3>Class tools</h3><div class="row" style="margin-top:0"><button onclick="builder()">Upload & build a class</button><button onclick="testReview(true)">Review a graded test</button></div></div>');
 }
+function enableCourseSearch(){
+  const input=document.getElementById('allCourseSearch'),panel=document.getElementById('allCourseResults');
+  const grid=document.getElementById('allCourseMatches'),status=document.getElementById('allCourseStatus');
+  const tracks=new Map(CERT.tracks.map(track=>[track.id,track]));
+  const courses=Object.entries(COURSES).flatMap(([id,course])=>{
+    if(window.libraryTools?.hiddenCourse(id))return [];
+    const track=tracks.get(id),location=CERT.drivingJurisdictions.find(state=>state.track===id);
+    const group=track?.jurisdiction?'Driving Tests':track?'Certifications':'Classes';
+    return [{label:course.code+' · '+course.name,group,
+      terms:[id,course.code,course.name,group,location?.name||'',location?.code||''],
+      open:()=>enterCourse(id)}];
+  });
+  for(const state of CERT.drivingJurisdictions){
+    if(state.track)continue;
+    courses.push({label:state.name+' driving preparation',group:'Driving Tests',
+      terms:[state.name,state.code,'Driving Tests'],open:()=>drivingDirectory(state.code)});
+  }
+  courses.sort((left,right)=>left.label.localeCompare(right.label));
+  input.addEventListener('input',()=>{
+    const query=input.value.trim();
+    panel.hidden=!query;
+    grid.replaceChildren();
+    if(!query){status.textContent='';return;}
+    const matches=courses.filter(course=>searchMatches(query,...course.terms));
+    status.textContent=matches.length?matches.length+' '+(matches.length===1?'course':'courses')+' found.':'No courses match your search.';
+    for(const course of matches){
+      const button=document.createElement('button');
+      button.type='button';button.className='card';
+      const name=document.createElement('strong');name.textContent=course.label;
+      const group=document.createElement('span');group.textContent=course.group;group.className='hint';
+      button.append(name,document.createElement('br'),group);
+      button.onclick=course.open;grid.append(button);
+    }
+  });
+  input.addEventListener('keydown',event=>{
+    if(!input.value.trim()||!['Enter','ArrowDown'].includes(event.key))return;
+    event.preventDefault();
+    const first=grid.querySelector('button');
+    if(event.key==='Enter')first?.click();
+    else first?.focus();
+  });
+}
 menu=function(){
   screen='menu';LS=null;quiz=null;cur=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);drawNav();
   const classes=Object.keys(COURSES).filter(id=>!CERT.tracks.some(t=>t.id===id));
   const certifications=CERT.tracks.filter(t=>!t.jurisdiction).map(t=>t.id);
   const classCount=(window.libraryTools?.ordered('classes',classes)||classes).length;
   const certCount=(window.libraryTools?.ordered('certifications',certifications)||certifications).length;
-  view.innerHTML=`<div class="card"><h2>What are you studying?</h2><p>Choose a category, then search for your course or state.</p></div><div class="menu" id="courseCategories"><button class="card" onclick="openCourseCategory('classes')"><h2>Classes</h2><p>${classCount} classes · University and custom courses</p></button><button class="card" onclick="openCourseCategory('certifications')"><h2>Certifications</h2><p>${certCount} study programs · Includes FAA Part 107 drone prep and CAP</p></button><button class="card" onclick="openCourseCategory('driving')"><h2>Driving Tests</h2><p>All 50 states and DC · National foundations available everywhere · ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdiction-specific partial courses</p></button></div>`;
+  view.innerHTML=`<div class="card"><h2>What are you studying?</h2><label class="course-search-label">Search all courses <input id="allCourseSearch" type="search" autocomplete="off" placeholder="Course name, code, or state"></label></div><div class="menu" id="courseCategories"><button class="card" onclick="openCourseCategory('classes')"><h2>Classes</h2><p>${classCount} classes · University and custom courses</p></button><button class="card" onclick="openCourseCategory('certifications')"><h2>Certifications</h2><p>${certCount} study programs · Includes FAA Part 107 drone prep and CAP</p></button><button class="card" onclick="openCourseCategory('driving')"><h2>Driving Tests</h2><p>All 50 states and DC · National foundations available everywhere · ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdiction-specific partial courses</p></button></div>`;
+  document.getElementById('courseCategories').previousElementSibling.insertAdjacentHTML('beforeend','<section class="all-course-results" id="allCourseResults" aria-label="Course search results" hidden><p id="allCourseStatus" role="status"></p><div class="menu" id="allCourseMatches"></div></section>');
+  enableCourseSearch();
+
   if(rejectedCustom.size){
     const notice=document.createElement('p');notice.setAttribute('role','alert');
     notice.textContent=rejectedCustom.size+' restored study area(s) have invalid identifiers and were kept in the backup but could not be opened. Review the source before rebuilding them.';
@@ -547,6 +592,11 @@ getPristine=function(){
     feature.textContent=installCourseTransfer.toString()+';installCourseTransfer();';
     d.body.append(feature);
   }
+  if(typeof installChoiceSearch==='function'){
+    const feature=d.createElement('script');
+    feature.textContent=installChoiceSearch.toString()+';installChoiceSearch();';
+    d.body.append(feature);
+  }
   return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
 };
 Object.assign(window,{faaAcsOpen,faaAcsFilter,technicianPoolOpen,technicianPoolExamStart,technicianPoolExamFinish,technicianPoolFilter,technicianPoolStart,technicianPoolAnswer,technicianPoolNext,securityLab,checkSecurityLab,chartLab,checkChartLab,studyRoute,toggleRoute,startRoutePractice,startPoolGroup,fsmLab,fsmEvent,fsmReset,fsmRecognize,keypadRecognize,certSources,startCertExam,startChapterPractice,startObjectivePractice,accessReviewLab,checkAccessReview,drivingDirectory,openDrivingState,openCourseCategory,filterDrivingStates});
@@ -582,3 +632,8 @@ const libraryScript=document.createElement('script');
 libraryScript.async=false;
 libraryScript.src='courses/library-tools.js?v=20261202library';
 document.body.appendChild(libraryScript);
+
+const searchScript=document.createElement('script');
+searchScript.async=false;
+searchScript.src='courses/choice-search.js?v=20261202search';
+document.body.appendChild(searchScript);
