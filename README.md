@@ -24,7 +24,7 @@ The driving-preparation library also serves as a broad regression-testing surfac
 
 ## Screenshots
 
-Captured from the app with a fresh browser profile and built-in study material. The phone image uses a narrow browser viewport. [View all 26 screenshots](docs/screenshots/README.md).
+Captured from the current app with a fresh browser profile and built-in study material. The phone image uses a narrow browser viewport. [View all 28 screenshots](docs/screenshots/README.md).
 
 | Course library | Guided finite-state machine lesson |
 | --- | --- |
@@ -37,6 +37,10 @@ Captured from the app with a fresh browser profile and built-in study material. 
 | Today dashboard | Tree Traversal |
 | --- | --- |
 | [![Today dashboard](docs/screenshots/daily-review.png)](docs/screenshots/daily-review.png) | [![Tree Traversal](docs/screenshots/tree-traversal-game.png)](docs/screenshots/tree-traversal-game.png) |
+
+| “I don't know” answer review | Paused Blitz game |
+| --- | --- |
+| [![A missed quiz answer saved for review](docs/screenshots/quiz-unknown-review.png)](docs/screenshots/quiz-unknown-review.png) | [![Blitz timer paused](docs/screenshots/blitz-pause.png)](docs/screenshots/blitz-pause.png) |
 
 ## Ethical hacking and penetration testing
 
@@ -62,13 +66,19 @@ Use **Today** in a course for due cards, new cards, saved mistakes, weak topics,
 
 In **Play**, use **Tree Traversal**, **Graph Explorer**, and **Sorting Steps** to practice algorithm order, or **Audio Recall** to hear a question, recall the answer, then reveal it. After a missed question, choose a reason and optionally save a private note. **Feedback** lets you save product suggestions locally and download a JSON file to share intentionally. [Product position and AI handoff](docs/Product%20Position%20and%20AI%20Handoff.md) describes competitors, current features, known limits, and the next steps for maintainers.
 
-## Saved results, breaks, and reviewed practice\n\n**Settings** checks browser saving and downloads a private JSON backup that you can restore in another browser. Stay on the same hosted URL in the same regular browser for automatic saved progress across restarts. File URLs and private browsing can store results differently; follow the [guide](docs/Download%20and%20Study%20Guide.md) for reliable downloaded use.\n\n**Breaks** has saved focus and rest timers, an optional daily reminder while StudyGOAT is open, and an optional calendar file for reminders after closing it. Browser notifications need permission and an open compatible secure page. **Today** shows delayed self-graded recall and a time estimate based on the time spent on cards. Tree, graph and sorting challenges use generated examples checked against independent references. **Build exam** includes additional curated questions, listed written equivalents, and a labeled tree diagram. [Content reporting](docs/Content%20Review%20and%20Reporting.md) is opt-in.\n\n## Run locally
+## Saved results, breaks, and reviewed practice
 
-1. Download or clone the complete repository.
-2. Keep the `courses` folder beside `StudyGOAT.html`.
-3. Open `StudyGOAT.html` in a modern browser and select a course.
+**Settings** checks browser saving and downloads a private JSON backup that you can restore in another browser. Stay on the same hosted URL in the same regular browser for automatic saved progress across restarts. File URLs and private browsing can store results differently; follow the [guide](docs/Download%20and%20Study%20Guide.md) for reliable downloaded use.
 
-No server, account or AI key is needed for built-in study. `index.html` redirects to the app on static hosting. Downloading the HTML file alone no longer includes the new tracks.
+**Breaks** has saved focus and rest timers, an optional daily reminder while StudyGOAT is open, and an optional calendar file for reminders after closing it. Browser notifications need permission and an open compatible secure page. **Today** shows delayed self-graded recall and a time estimate based on the time spent on cards. Tree, graph and sorting challenges use generated examples checked against independent references. **Build exam** includes additional curated questions, listed written equivalents, and a labeled tree diagram. [Content reporting](docs/Content%20Review%20and%20Reporting.md) is opt-in.
+
+## Download and install
+
+StudyGOAT is a browser app, so the ZIP does not contain a Windows `.exe` installer. The easiest setup is to [open the hosted app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html); in Edge, choose **Apps → Install this site as an app** from the browser menu if you want a separate window and shortcut. The hosted copy receives published updates when reopened or refreshed.
+
+For an offline copy, use **Code → Download ZIP** on [GitHub](https://github.com/test3457890/StudyGOAT), extract the whole ZIP to a permanent folder, and open `StudyGOAT.html`. Keep its `courses` folder beside it. On Windows, right-click the ZIP and choose **Extract All**; on macOS or Linux, use the system archive extractor. There is no Node, Python, account, or AI key requirement for built-in study. Downloading just `StudyGOAT.html` leaves out the course scripts.
+
+For reliable progress in a downloaded copy, use the same browser and app address each time. [Step-by-step download, local server, backup, and update instructions](docs/Download%20and%20Study%20Guide.md) cover ZIP and Git installs. Back up progress in **Settings** before moving to a different browser, folder, or address. `index.html` redirects to the app on static hosting.
 
 ## Study program status
 
@@ -149,6 +159,7 @@ Technician includes all 409 NCVEC public-domain pool questions and three diagram
 - [Coverage and development roadmap](docs/wiki/Roadmap.md)
 - [Changelog](CHANGELOG.md)
 - [Developer guide](docs/wiki/Developer-Guide.md)
+- [Download and installation guide](docs/Download%20and%20Study%20Guide.md)
 - [Wiki source pages](docs/wiki)
 - [Publication status](docs/Publication%20Status.md)
 

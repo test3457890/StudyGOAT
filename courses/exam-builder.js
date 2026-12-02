@@ -97,6 +97,7 @@ function installExamBuilder(){
       if(!value.length){message.textContent='Enter or select an answer to continue.';return;}
       s.answers[q.id]=value;s.index++;store().session=s;save();drawQuestion();};
     btn(c,s.index===s.items.length-1?'Finish and review':'Save answer and continue',saveAnswer);
+    btn(c,"🤷 I don't know",()=>{s.unknown=s.unknown||{};s.unknown[q.id]=true;s.answers[q.id]=null;const answer=q.type==='typed'?q.answer:q.correct.map(i=>q.options[i]).join('; ');markQuestionForReview(q.topic,'blueprint|'+q.id,q.prompt,answer,q.why);s.index++;store().session=s;save();drawQuestion();});
     btn(c,'Skip this question',()=>{s.index++;store().session=s;save();drawQuestion();});
   }
   function isCorrect(q,answer,s){
@@ -118,7 +119,8 @@ function installExamBuilder(){
     answered.forEach(q=>{
       const a=s.answers[q.id],ok=isCorrect(q,a,s),details=el('details',c);if(!ok)details.open=true;
       el('summary',details,(ok?'✓ ':'Review · ')+(TOPICS[q.topic]?.name||q.topic)+' · '+q.prompt);
-      if(q.type==='typed'){el('p',details,'Your answer: '+(a||'Skipped')+'. Expected: '+q.answer+'.');}
+      if(q.type==='typed'){el('p',details,'Your answer: '+(s.unknown?.[q.id]?"I don't know":a||'Skipped')+'. Expected: '+q.answer+'.');}
+      else if(s.unknown?.[q.id])el('p',details,"Your answer: I don't know.");
       else q.options.forEach((choice,i)=>el('p',details,(q.correct.includes(i)?'✓ Correct choice: ':'')+(Array.isArray(a)&&a.includes(i)?'You selected: ':'')+choice));
       el('p',details,q.why);
       if(q.type==='typed'&&!ok&&typeof a==='string'&&a.trim()){

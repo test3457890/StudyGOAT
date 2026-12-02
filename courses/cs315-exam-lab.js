@@ -85,23 +85,25 @@ function installCs315ExamLab() {
     element('p',card,'Question '+(s.index+1)+' / '+s.ids.length+' · '+r[0]);
     element('h2',card,r[1]);const order=s.options[id];
     order.forEach((option,i)=>{const b=button(card,option<2?r[2+option]:r[5][option-2],()=>choose(i));b.disabled=choice!==undefined;});
+    const unknown=button(card,"🤷 I don't know",()=>choose(-1));unknown.disabled=choice!==undefined;
     const correct=choice!==undefined&&order[choice]===0;
-    const status=element('p',card,choice===undefined?'':s.mode==='exam'?'Answer recorded. Review the explanations at the end.':(correct?'Correct. ':'Review: '+r[2]+'. ')+r[4]);status.setAttribute('role','status');
+    const feedback=choice===undefined?'':s.mode==='exam'?(choice<0?"I don't know recorded as incorrect. Review the explanation at the end.":'Answer recorded. Review the explanations at the end.'):(correct?'Correct. ':choice<0?"I don't know. Answer: ":'Review: ')+r[2]+'. '+r[4];
+    const status=element('p',card,feedback);status.setAttribute('role','status');
     const next=button(card,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
   }
   function choose(i) {
     const p=state(),s=p.session,id=s.ids[s.index];if(s.selected[id]!==undefined)return;
-    if(i<0||i>=s.options[id].length)return;
-    s.selected[id]=i;p.answers[id]={correct:s.options[id][i]===0,attempts:(p.answers[id]?.attempts||0)+1,at:Date.now()};save();drawQuestion();
+    if(i< -1||i>=s.options[id].length)return;
+    s.selected[id]=i;p.answers[id]={correct:i>=0&&s.options[id][i]===0,attempts:(p.answers[id]?.attempts||0)+1,at:Date.now()};if(i<0){const topics={'Big O':'bigo','Sorting':'sort','Linked lists':'ll','Recursion':'ll','Trees':'avl','Huffman':'avl','Sets':'sets','Graphs':'graph','AVL trees':'avl','Skip lists':'skip','B-trees':'btree','Stacks and queues':'stack','Hash tables':'hash','Heaps':'heap'};markQuestionForReview(topics[rows[id][0]]||'bigo','cs315lab|'+id,rows[id][1],rows[id][2],rows[id][4]);}save();drawQuestion();
   }
   function finish() {
     const p=state(),s=p.session,score=s.ids.filter(id=>s.selected[id]!==undefined&&s.options[id][s.selected[id]]===0).length;s.finished=true;
     p.attempts.push({at:Date.now(),mode:s.mode,score,total:s.ids.length});p.attempts=p.attempts.slice(-30);save();shell();
     const card=element('div',view);card.className='card';element('h2',card,score+' / '+s.ids.length);
     button(card,'Back to practice',homeLab);
-    s.ids.forEach(id=>{const r=rows[id],d=element('details',card),option=s.selected[id]===undefined?-1:s.options[id][s.selected[id]],correct=option===0;if(!correct)d.open=true;
+    s.ids.forEach(id=>{const r=rows[id],d=element('details',card),option=s.selected[id]===undefined||s.selected[id]<0?-1:s.options[id][s.selected[id]],correct=option===0;if(!correct)d.open=true;
       element('summary',d,(correct?'Correct: ':'Review: ')+r[0]+' · '+r[1]);
-      element('p',d,'Your answer: '+(option<0?'Skipped':option<2?r[2+option]:r[5][option-2])+'. Correct: '+r[2]+'.');
+      element('p',d,'Your answer: '+(option<0?s.selected[id]===-1?"I don't know":'Skipped':option<2?r[2+option]:r[5][option-2])+'. Correct: '+r[2]+'.');
       element('p',d,r[4]);});
   }
   function codingHome() {

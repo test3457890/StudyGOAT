@@ -1,0 +1,42 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ try{
+  const page=await browser.newPage();
+  const calls=[];
+  await page.route('https://generativelanguage.googleapis.com/**',async route=>{
+   const url=route.request().url();calls.push(url);
+   const body=url.includes('/models?pageSize=')?{models:[
+    {name:'models/gemini-2.5-flash',supportedGenerationMethods:['generateContent']},
+    {name:'models/gemini-3.8-flash',supportedGenerationMethods:['generateContent']}
+   ]}:{candidates:[{content:{parts:[{text:'OK'}]}}]};
+   await route.fulfill({status:url.includes('/gemini-2.5-flash:')?404:200,contentType:'application/json',body:JSON.stringify(body)});
+  });
+  await page.goto('file://'+path.resolve('StudyGOAT.html'));
+  await page.evaluate(()=>{setGKey('test-key');settings();S.set.gModel='gemini-2.5-flash'});
+  await page.getByRole('button',{name:'Save & test key'}).click();
+  await page.waitForFunction(()=>document.getElementById('gMsg')?.textContent.includes('Gemini answered'));
+  assert.equal(await page.evaluate(()=>S.set.gModel),'gemini-3.8-flash');
+  assert.match(await page.locator('#gMsg').innerText(),/key and model work/);
+  assert.equal(calls.filter(x=>x.includes('/gemini-2.5-flash:')).length,1);
+  assert.equal(calls.filter(x=>x.includes('/gemini-3.8-flash:')).length,1);
+  assert.equal(await page.evaluate(()=>gemCall('Another question',{},false)),'OK');
+  assert.equal(calls.filter(x=>x.includes('/gemini-3.8-flash:')).length,2);
+  await page.close();
+
+  const unavailable=await browser.newPage();
+  await unavailable.route('https://generativelanguage.googleapis.com/**',async route=>{
+   const list=route.request().url().includes('/models?pageSize=');
+   await route.fulfill({status:list?200:404,contentType:'application/json',body:JSON.stringify(list?{models:[{name:'models/gemini-2.5-flash',supportedGenerationMethods:['generateContent']},{name:'models/gemini-3.8-flash',supportedGenerationMethods:['generateContent']}]}:{error:{message:'Model unavailable'}})});
+  });
+  await unavailable.goto('file://'+path.resolve('StudyGOAT.html'));
+  const result=await unavailable.evaluate(async()=>{setGKey('test-key');S.set={gModel:'gemini-2.5-flash'};try{await gemCall('Question',{},false);return'succeeded'}catch(e){return e.code}});
+  assert.equal(result,'gem_model');
+  assert.equal(await unavailable.evaluate(()=>S.set.gModel),'gemini-2.5-flash');
+  await unavailable.close();
+  console.log('Gemini model recovery and failure behavior passed');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

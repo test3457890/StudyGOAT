@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 
 (async()=>{
-  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
   try{
     const page=await browser.newPage({acceptDownloads:true});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -15,7 +15,7 @@ const path=require('node:path');
     await page.waitForFunction(()=>window.studyWellness&&window.progressTools);
     assert.equal(await page.evaluate(()=>S.suiteGames.played),7);
     await page.evaluate(()=>settings());
-    assert.match(await page.locator('#view').innerText(),/Browser save check passed/);
+    assert.match(await page.locator('#settingsDialog').innerText(),/Browser save check passed/);
     const [download]=await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('button',{name:'Download my progress (.json)'}).click()
@@ -24,10 +24,11 @@ const path=require('node:path');
     assert.equal(backup.schema,'studygoat-progress-v1');
     assert.equal(backup.progress.suiteGames.played,7);
     await page.evaluate(()=>{S.suiteGames.played=9;save();});
-    await page.locator('#view input[type="file"]').last().setInputFiles({name:'StudyGOAT Progress Backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+    await page.locator('#settingsDialog input[type="file"]').last().setInputFiles({name:'StudyGOAT Progress Backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
     await page.getByRole('button',{name:'Restore backup and replace current progress'}).click();
     await page.waitForFunction(()=>document.querySelector('#progressRestoreResult')?.textContent.includes('Backup restored'),null,{timeout:10000});
     assert.equal(await page.evaluate(()=>S.suiteGames.played),7);
+    await page.getByRole('button',{name:'Close settings'}).click();
     await page.evaluate(()=>window.studySuite.startPlaylist(CT()));
     await page.getByRole('combobox',{name:'Recall pause'}).selectOption('5');
     await page.reload();
