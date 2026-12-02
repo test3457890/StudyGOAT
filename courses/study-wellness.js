@@ -1,7 +1,7 @@
 /* Optional focus breaks and reminders. No background push or external data transfer. */
 function installStudyWellness(){
   const css=document.createElement('style');
-  css.textContent='.wellness-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.wellness-row label{display:flex;gap:8px;align-items:center}.wellness-row input{max-width:100px}.wellness-clock{font-size:clamp(2rem,5vw,3.5rem);font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800}.wellness-banner{padding:12px 16px;border:2px solid var(--gold);background:#203555;border-radius:12px;margin:12px 0}.wellness-banner button{margin-left:12px}.wellness-help{max-width:72ch}';
+  css.textContent='.wellness-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.wellness-row label{display:flex;gap:8px;align-items:center}.wellness-row input{max-width:100px}.wellness-row label{min-width:0}.wellness-row select{min-width:0;max-width:min(270px,55vw)}.wellness-clock{font-size:clamp(2rem,5vw,3.5rem);font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800}.wellness-banner{padding:12px 16px;border:2px solid var(--gold);background:#203555;border-radius:12px;margin:12px 0}.wellness-banner button{margin-left:12px}.wellness-help{max-width:72ch}';
   document.head.appendChild(css);
   const el=(tag,parent,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);parent.appendChild(e);return e;};
   const button=(parent,label,fn)=>{const b=el('button',parent,label);b.type='button';b.onclick=fn;return b;};
@@ -28,11 +28,30 @@ function installStudyWellness(){
     try{return Math.max(lastStudy,Number(localStorage.getItem(activityKey))||0);}catch(e){return lastStudy;}
   }
   function stillIdle(s,start){return studyActivity()<start&&s.phase!=='focus';}
+  const reminderDestinations={
+    today:'Today dashboard',quiz:'Unfinished quiz',cards:'Due flashcards',lesson:'Next lesson'
+  };
+  function reminderAction(s){
+    const destinations={
+      quiz:{label:'Resume quiz',run:()=>{
+        const draft=savedQuiz(CC);
+        if(draft)drawQuiz(draft);
+        else{window.studySuite?.dashboard();toast('There is no unfinished quiz for this course.');}
+      }},
+      cards:{label:'Review flashcards',run:()=>window.studyUpgrades?.startRecall(CT())},
+      lesson:{label:'Open next lesson',run:()=>window.progressTools?.nextLesson(CC)}
+    };
+    const target=Object.hasOwn(destinations,s.reminderDestination)?destinations[s.reminderDestination]:
+      {label:'Open Today',run:()=>window.studySuite?.dashboard()};
+    return {label:target.label,run:()=>{
+      if(s.reminderCourse&&Object.hasOwn(COURSES,s.reminderCourse)&&CC!==s.reminderCourse)enterCourse(s.reminderCourse);
+      target.run();
+    }};
+  }
   function remind(s,start,again=false){
-    const message=again?'Your study reminder is back. Ready for a short review?':
-      s.onlyIfIdle?'Your study time has started. Open StudyGOAT and try a short review.':
-      'Your study time is here. Open Today to review a few cards.';
-    announce(message,()=>setSnooze({until:Date.now()+10*60000,start,time:s.daily}));
+    const message=again?'Your study reminder is back. Ready to study?':
+      s.onlyIfIdle?'Your study time has started. Ready to study?':'Your study time is here.';
+    announce(message,{action:reminderAction(s),onSnooze:()=>setSnooze({until:Date.now()+10*60000,start,time:s.daily})});
   }
   function recordStudy(){
     lastStudy=Date.now();
@@ -64,16 +83,26 @@ function installStudyWellness(){
     if(s.onlyIfIdle&&(now-Number(start)>2*60*60000||!stillIdle(s,Number(start))))return;
     remind(s,Number(start));
   }
-  function announce(message,onSnooze){
+  function announce(message,{action,onSnooze,test=false}={}){
     let banner=document.getElementById('wellnessBanner');
-    if(!banner){banner=el('div',nav);banner.id='wellnessBanner';banner.className='wellness-banner';banner.setAttribute('role','status');}
+    if(!banner){
+      banner=document.createElement('div');
+      banner.id='wellnessBanner';banner.className='wellness-banner';banner.setAttribute('role','status');
+      nav.after(banner);
+    }
+    let notice;
+    const close=()=>{banner.remove();notice?.close();};
+    const open=()=>{close();action.run();};
     banner.replaceChildren();el('span',banner,message);
-    if(onSnooze)button(banner,'Snooze 10 minutes',()=>{onSnooze();banner.remove();});
-    button(banner,'Dismiss',()=>banner.remove());
+    if(action)button(banner,action.label,open);
+    if(onSnooze)button(banner,'Snooze 10 minutes',()=>{onSnooze();close();});
+    button(banner,'Dismiss',close);
     if(state().notify&&canNotify())try{
-      const notice=new Notification('StudyGOAT',{body:message,tag:onSnooze?'studygoat-study-reminder':'studygoat-wellness'});
-      notice.onclick=()=>{window.focus();notice.close();};
+      notice=new Notification('StudyGOAT',{body:message,tag:test?'studygoat-test-reminder':onSnooze?'studygoat-study-reminder':'studygoat-wellness'});
+      notice.onclick=()=>{window.focus();if(action)open();else close();};
+      return true;
     }catch(e){}
+    return false;
   }
   function check(){
     const s=state(),now=Date.now();
@@ -134,12 +163,31 @@ function installStudyWellness(){
     delay.value=String(s.reminderDelay||15);delay.disabled=!idle.checked;
     idle.onchange=()=>{s.onlyIfIdle=idle.checked;delay.disabled=!idle.checked;if(s.onlyIfIdle)s.reminderSeen='';save();check();};
     delay.onchange=()=>{s.reminderDelay=Math.min(60,Math.max(5,Number(delay.value)||15));delay.value=String(s.reminderDelay);save();};
+    const route=el('div',c);route.className='wellness-row';
+    const action=el('select',el('label',route,'Reminder opens'));
+    for(const [value,label] of Object.entries(reminderDestinations)){
+      el('option',action,label).value=value;
+    }
+    action.value=Object.hasOwn(reminderDestinations,s.reminderDestination)?s.reminderDestination:'today';
+    action.onchange=()=>{s.reminderDestination=action.value;save();};
+    const course=el('select',el('label',route,'Reminder course'));
+    el('option',course,'Most recent course').value='';
+    for(const [id,data] of Object.entries(COURSES)){
+      el('option',course,data.code+' · '+data.name).value=id;
+    }
+    course.value=s.reminderCourse&&Object.hasOwn(COURSES,s.reminderCourse)?s.reminderCourse:'';
+    course.onchange=()=>{s.reminderCourse=course.value;save();};
     const status=el('p',c);status.setAttribute('role','status');
     const notifications=button(c,s.notify?'Disable browser notifications':'Enable browser notifications',async()=>{
       if(s.notify){s.notify=false;save();notifications.textContent='Enable browser notifications';status.textContent='Browser notifications disabled.';return;}
       if(typeof Notification==='undefined'||!window.isSecureContext){status.textContent='Browser notifications need a supported secure page (HTTPS). In-page alerts still work.';return;}
       try{const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();s.notify=permission==='granted';save();if(s.notify)notifications.textContent='Disable browser notifications';status.textContent=s.notify?'Enabled while this page is open.':'Permission not granted; in-page reminders still work.';}
       catch(e){status.textContent='This browser could not enable notifications. In-page reminders still work.';}
+    });
+    button(c,'Test reminder',()=>{
+      const sent=announce('This is a test study reminder.',{action:reminderAction(s),test:true});
+      status.textContent=sent?'Test reminder shown here and sent to your browser notifications.':
+        'Test reminder shown here. Enable browser notifications to test a desktop alert.';
     });
     button(c,'Download a calendar reminder',()=>{
       if(!s.daily){status.textContent='Choose a study time first.';return;}
@@ -156,7 +204,7 @@ function installStudyWellness(){
       a.href=url;a.download='StudyGOAT Reminder.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
       status.textContent='Calendar reminder downloaded. Import it into your calendar and confirm its notification settings there.';
     });
-    el('p',c,'Browser reminders work while StudyGOAT is open. For reminders after closing StudyGOAT, import the calendar file into a calendar with alerts. Calendar reminders follow the days and time you select. Snooze and inactivity checks work in StudyGOAT.').className='hint';
+    el('p',c,'Browser reminders work while StudyGOAT is open. For reminders after closing StudyGOAT, import the calendar file into a calendar with alerts. Calendar reminders follow the days and time you select. Snooze, inactivity checks, and study shortcuts work in StudyGOAT.').className='hint';
     check();
   }
   const priorNav=drawNav;

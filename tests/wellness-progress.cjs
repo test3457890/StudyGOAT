@@ -5,6 +5,7 @@ const path=require('node:path');
 class El{
   constructor(tag){this.tag=tag;this.children=[];this.style={};this.value='';this.className='';}
   appendChild(e){this.children.push(e);return e;}
+  after(e){this.appendChild(e);}
   replaceChildren(){this.children=[];}
   setAttribute(){}
   remove(){}
@@ -23,12 +24,13 @@ const notices=[];
 class TestNotification{
   static permission='granted';
   constructor(title,options){notices.push(options.body);}
+  close(){}
 }
 const ctx={document:{head,createElement:t=>new El(t),getElementById:id=>find(view,e=>e.id===id)||find(nav,e=>e.id===id)},
   window:{isSecureContext:false},view,settingsContent:view,settingsCard:()=>view.querySelector('.card'),nav,console,setInterval:()=>0,setTimeout:()=>0,
   Date:TestDate,Notification:TestNotification,
   localStorage:{setItem:(k,v)=>data.set(k,v),getItem:k=>data.get(k)||null,removeItem:k=>data.delete(k)},
-  S:{xp:5,stats:{}},screen:'menu',LS:null,quiz:null,cur:null,activePrep:null,
+  S:{xp:5,stats:{}},COURSES:{cs315:{code:'CS315',name:'Data structures'}},CC:'cs315',screen:'menu',LS:null,quiz:null,cur:null,activePrep:null,
   drawNav(){},menu(){},settings(){const c=new El('div');c.className='card';view.replaceChildren();view.appendChild(c);},
   save(){data.set('cs315trainer',JSON.stringify(ctx.S));},applySet(){},hud(){}};
 vm.createContext(ctx);
@@ -77,6 +79,12 @@ ctx.window.studyWellness.recordStudy();
 now+=11*60000;
 ctx.window.studyWellness.check();
 assert.equal(notices.length,3,'Cancel a snoozed inactivity alert after study activity');
+ctx.window.studyWellness.open();
+const sentBeforeTest=data.get('studygoat-last-reminder-v1');
+find(view,e=>e.textContent==='Test reminder').onclick();
+assert.equal(notices.at(-1),'This is a test study reminder.');
+assert.equal(data.get('studygoat-last-reminder-v1'),sentBeforeTest,'A test does not consume the scheduled reminder');
+assert.ok(find(nav,e=>e.textContent==='Open Today'));
 ctx.settings();
 assert.equal(ctx.window.progressTools.testStorage(),true);
 assert.ok(find(view,e=>e.textContent.includes('Browser save check passed')));
