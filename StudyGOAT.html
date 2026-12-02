@@ -150,9 +150,12 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 /* Hide scrollbar tracks without disabling mouse, touch, or keyboard scrolling. */
 *{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none}
-#settingsDialog{width:min(900px,calc(100vw - 24px));max-width:900px;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:#18243a;color:var(--text);box-shadow:0 20px 70px #000b;overflow:auto}
-#settingsDialog::backdrop{background:#030915bb}
-#settingsDialog .card{margin:0;border:0;border-radius:0}
+#settingsDialog,#releaseNotes{width:min(900px,calc(100vw - 24px));max-width:900px;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:#18243a;color:var(--text);box-shadow:0 20px 70px #000b;overflow:auto}
+#settingsDialog::backdrop,#releaseNotes::backdrop{background:#030915bb}
+#settingsDialog .card,#releaseNotes .card{margin:0;border:0;border-radius:0}
+#releaseNotes{max-width:650px}
+#releaseNotes li+li{margin-top:8px}
+.release-footer{text-align:center;margin-top:10px}
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .settings-head h2{margin:0}
 .goat-picker{margin:16px 0 0;padding:0;border:0;min-inline-size:0}
@@ -176,8 +179,32 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 <nav id="nav"></nav>
 <main id="view"></main>
 <div class="footer"> Covers CS315 Lect 01 to 25. Shortcuts: 1 to 4 to answer, Enter for next, arrow keys in lessons.</div>
+<div class="release-footer"><button id="releaseNotesButton" type="button" onclick="openReleaseNotes()">What’s new</button></div>
 </div>
 <dialog id="settingsDialog" aria-label="Settings" onclose="restoreSettingsFocus()" onkeydown="event.stopPropagation()" onclick="settingsBackdropClick(event)"><div id="settingsContent"></div></dialog>
+<dialog id="releaseNotes" aria-labelledby="releaseNotesTitle" onkeydown="event.stopPropagation()">
+  <div class="card">
+    <div class="settings-head"><h2 id="releaseNotesTitle">What’s new in StudyGOAT</h2>
+      <form method="dialog"><button aria-label="Close update log">Close</button></form>
+    </div>
+    <section>
+      <h3>Version <span id="appVersion">2026.12.02.1</span></h3>
+      <p class="hint"><time datetime="2026-12-02">December 2, 2026</time> · First numbered release</p>
+      <ul>
+        <li><b>Course transfer.</b> Use the save badge to export one course, merge new answer attempts by ID, compare older totals, and download a pre-import copy.</li>
+        <li><b>Save and resume.</b> Resume an unfinished quiz or your last lesson and reopen recent Teacher chats in the same browser.</li>
+        <li><b>Read aloud.</b> Listen to Teacher replies, practice-test questions, answer explanations, and Test Review entries.</li>
+        <li><b>Study reminders.</b> Choose days and a time, wait for study activity, or snooze a reminder for 10 minutes. Export the schedule for calendar alerts.</li>
+        <li><b>Getting started.</b> The new tour follows your chosen course, the goat icon is selectable, and certification and driving pages have more space between sections.</li>
+      </ul>
+    </section>
+    <details>
+      <summary>Earlier updates · November 2026</summary>
+      <p>Added selected driving prep for all 50 states and DC, expanded certification lessons and practice, and added saved reading paths.</p>
+    </details>
+    <p><a href="https://github.com/test3457890/StudyGOAT/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog on GitHub</a></p>
+  </div>
+</dialog>
 <script type="text/plain" id="sg-build-spec">
 STUDYGOAT BUILD SPEC v2
 This block is read by the in-app builder AI and by any AI (like Claude) that edits this file later.
@@ -1702,6 +1729,9 @@ function setTitle(){const c=COURSES[CC];const t=document.getElementById('ttl'),u
 function save(){try{localStorage.setItem('cs315trainer',JSON.stringify(S))}catch(e){}}
 function hud(){document.getElementById('xp').textContent=S.xp;const td=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');const g=(S.set&&S.set.goal)||15;const n=S.day&&S.day.d===td?S.day.n:0;const te=document.getElementById('today');te.textContent=n+' / '+g;te.className=n>=g?'good':'';document.getElementById('dstreak').textContent=(S.lastGoal===td||S.lastGoal===y)?(S.dstreak||0):0;let r=0,t=0;for(const k in S.stats){r+=S.stats[k].r;t+=S.stats[k].t}document.getElementById('acc').textContent=t?Math.round(100*r/t)+'%':'-'}
 const view=document.getElementById('view'),nav=document.getElementById('nav'),settingsDialog=document.getElementById('settingsDialog'),settingsContent=document.getElementById('settingsContent');
+const releaseNotes=document.getElementById('releaseNotes');
+document.getElementById('releaseNotesButton').textContent+=' · '+document.getElementById('appVersion').textContent;
+function openReleaseNotes(){releaseNotes.showModal()}
 let settingsReturnFocus=null,settingsPausedExam=null;
 function restoreSettingsFocus(){if(settingsPausedExam&&EX===settingsPausedExam.exam&&EX.end){EX.end+=Date.now()-settingsPausedExam.at;exTick()}settingsPausedExam=null;if(settingsReturnFocus&&settingsReturnFocus.isConnected)settingsReturnFocus.focus();settingsReturnFocus=null}
 function closeSettings(){if(settingsDialog.open)settingsDialog.close()}
@@ -1718,12 +1748,65 @@ function practice(id,gen){screen='topic';LS=null;quiz=null;drawNav();const t=TOP
  const go=()=>{let q;if(gen){q=gen();q.topic=id}else q=genQ(id);show(q,go)};go()}
 function weakest(){activePrep=null;let best=null,bp=101;for(const id of CT()){if(id==='btree'||id==='code')continue;const p=pct(id);const v=p===null?-1:p;if(v<bp){bp=v;best=id}}practice(best)}
 const arrJS=ids=>'['+ids.map(i=>`'${i}'`).join(',')+']';
-function startQuiz(ids,pid){if(!pid)activePrep=null;screen=pid?'prep':'quiz';LS=null;drawNav();ids=ids||CT().filter(k=>k!=='btree');let order=[];while(order.length<10)order.push(...shuffle(ids));order=order.slice(0,10);quiz={order,i:0,res:[],ids,pid:pid||null};
- view.innerHTML=prepBar()+'<div class="card" id="qc"></div>';const go=()=>{if(quiz.i>=quiz.order.length)return endQuiz();show(genQ(quiz.order[quiz.i]),()=>{quiz.i++;go()})};go()}
-function endQuiz(){const q=quiz;const r=q.res.filter(x=>x.ok).length;const miss=[...new Set(q.res.filter(x=>!x.ok).map(x=>x.t))];const P=q.pid?getPrep(q.pid):null;
+const quizStorageKey=course=>'studygoat-quiz-v1:'+course;
+function savedQuiz(course){
+ try{
+  const q=JSON.parse(localStorage.getItem(quizStorageKey(course))||'null');
+  const topic=id=>Object.hasOwn(TOPICS,id)&&TOPICS[id].course===course;
+  if(!q||!Array.isArray(q.ids)||!q.ids.length||!q.ids.every(topic)||
+     !Array.isArray(q.order)||q.order.length!==10||!q.order.every(id=>q.ids.includes(id))||
+     !Number.isInteger(q.i)||q.i<0||q.i>=q.order.length||
+     !Array.isArray(q.res)||q.res.length!==q.i+(q.feedback?1:0)||
+     !q.res.every((r,i)=>r?.t===q.order[i]&&typeof r.ok==='boolean')||
+     q.question?.topic!==q.order[q.i]||typeof q.question.prompt!=='string'||
+     !Array.isArray(q.question.choices)||q.pid&&!getPrep(q.pid))return null;
+  return q;
+ }catch(e){return null;}
+}
+function saveQuiz(){
+ try{localStorage.setItem(quizStorageKey(CC),JSON.stringify(quiz));}catch(e){}
+}
+function startQuiz(ids,pid,restart=false){
+ ids=(ids||CT().filter(k=>k!=='btree')).filter(id=>inCourse(id)&&TOPICS[id].gens?.length);
+ if(!ids.length)ids=CT().filter(id=>TOPICS[id].gens?.length);
+ if(!ids.length)return;
+ const saved=!restart&&savedQuiz(CC);
+ if(saved){
+  if(saved.pid===(pid||null)&&saved.ids.length===ids.length&&ids.every(id=>saved.ids.includes(id)))return drawQuiz(saved);
+  screen='quiz';LS=null;quiz=null;cur=null;activePrep=null;drawNav();
+  view.innerHTML='<div class="card"><h2>Unfinished quiz</h2><p>Resume your saved quiz or replace it with a new one for this course.</p><div class="row"></div></div>';
+  const row=view.querySelector('.row');
+  for(const [label,action] of [['Resume quiz',()=>drawQuiz(saved)],['Start a new quiz',()=>startQuiz(ids,pid,true)]]){
+   const button=document.createElement('button');button.textContent=label;button.onclick=action;row.append(button);
+  }
+  return;
+ }
+ const order=[];
+ while(order.length<10)order.push(...shuffle(ids));
+ drawQuiz({order:order.slice(0,10),i:0,res:[],ids,pid:pid||null});
+}
+function drawQuiz(saved){
+ quiz=saved;activePrep=quiz.pid;screen=quiz.pid?'prep':'quiz';LS=null;drawNav();
+ view.innerHTML=prepBar()+'<div class="card" id="qc"></div>';
+ const go=()=>{
+  if(quiz.i>=quiz.order.length)return endQuiz();
+  quiz.question=quiz.question||genQ(quiz.order[quiz.i]);
+  show(quiz.question,()=>{
+   quiz.i++;quiz.question=null;quiz.feedback=null;go();
+  });
+  if(quiz.feedback){
+   const {ok,pick,unknown,bonus}=quiz.feedback;
+   if(cur._typed)document.getElementById('tin').value=unknown?'':pick;
+   finish(ok,pick,unknown,bonus);
+  }
+  saveQuiz();
+ };
+ go();
+}
+function endQuiz(){try{localStorage.removeItem(quizStorageKey(CC));}catch(e){}const q=quiz;const r=q.res.filter(x=>x.ok).length;const miss=[...new Set(q.res.filter(x=>!x.ok).map(x=>x.t))];const P=q.pid?getPrep(q.pid):null;
  if(P){(P.scores=P.scores||[]).push({r,n:q.res.length});if(P.scores.length>8)P.scores.shift();save()}
  view.innerHTML=prepBar()+`<div class="card"><h2>Quiz done: ${r} / ${q.res.length}</h2><p>${r>=9?'Excellent. You are ready.':r>=7?'Solid. Clean up the misses below.':'Keep going. Practice the topics below, then try again.'}</p>
- ${miss.length?`<p><b>Review these:</b></p><div class="row">${miss.map(id=>`<button onclick="practice('${id}')">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].name)}</button>`).join('')}</div>`:''}<div class="row"><button class="primary" onclick="startQuiz(${q.pid?arrJS(q.ids)+",'"+q.pid+"'":''})">New quiz</button><button onclick="${P?`openPrep('${P.id}')`:'home()'}">${P?'Back to '+esc(P.name):'Back to topics'}</button></div></div>`;quiz=null}
+ ${miss.length?`<p><b>Review these:</b></p><div class="row">${miss.map(id=>`<button onclick="practice('${id}')">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].name)}</button>`).join('')}</div>`:''}<div class="row"><button class="primary" onclick="startQuiz(${q.pid?arrJS(q.ids)+",'"+q.pid+"'":''})">New quiz</button><button onclick="${P?`openPrep('${P.id}')`:'home()'}">${P?'Back to '+esc(P.name):'Back to topics'}</button></div></div>`;quiz=null;cur=null}
 
 /* ---------- weekly quiz prep ---------- */
 let activePrep=null;
@@ -1764,7 +1847,7 @@ function sameA(t,a){const x=normA(t),y=normA(a);if(String(a).trim().startsWith('
 function wantTyped(q){const m=(S.set||{}).ans||'mix';return !!q.typeable&&(m==='type'||(m==='mix'&&Math.random()<0.4))}
 function hintFor(a){a=String(a);return a.startsWith('[')?'[1, 2, 3]':a.startsWith('{')?'{Apple, Red}':/,/.test(a)?'A, B, C':/ /.test(a)?'1 2 3':'a number or value'}
 let rev=null;
-function show(q,next,head){cur=q;answered=false;nextFn=next;q._typed=wantTyped(q);const qc=document.getElementById('qc');const t=TOPICS[q.topic];
+function show(q,next,head){cur=q;answered=false;nextFn=next;q._typed=q._typed??wantTyped(q);const qc=document.getElementById('qc');const t=TOPICS[q.topic];
  const top=head||(quiz?`<div class="hint">Question ${quiz.i+1} of ${quiz.order.length}</div><div class="prog"><span style="width:${quiz.i*10}%"></span></div>`:'');
  qc.innerHTML=`${top}<span class="tag">${esc(t.icon)} ${esc(t.name)}</span><div class="prompt">${q.prompt}</div>${q.viz?`<div class="viz">${q.viz}</div>`:''}
  ${q._typed?`<div class="typed"><input id="tin" autocomplete="off" spellcheck="false" placeholder="Type your answer, like ${hintFor(q.answer)}"><button class="primary" onclick="answerTyped()">Check</button></div><div class="hint">Separate items with commas or spaces. Brackets are optional.</div>`
@@ -1780,9 +1863,31 @@ function recordMiss(q){S.missed=S.missed||[];const id=qid(q);if(S.missed.some(m=
 function bumpDay(){const today=new Date().toLocaleDateString('en-CA');const goal=(S.set&&S.set.goal)||15;if(!S.day||S.day.d!==today)S.day={d:today,n:0};S.day.n++;
  window.studyWellness?.recordStudy?.();
  if(S.day.n===goal){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');S.dstreak=S.lastGoal===y?(S.dstreak||0)+1:S.lastGoal===today?(S.dstreak||1):1;S.lastGoal=today;toast(`🔥 Daily goal done! ${S.dstreak} day streak.`)}}
-function finish(ok,pick,unknown){answered=true;const st=S.stats[cur.topic]||(S.stats[cur.topic]={r:0,t:0});st.t++;const bonus=Math.min(S.streak+1,10);
- if(ok){st.r++;S.streak++;S.best=Math.max(S.best,S.streak);S.xp+=10+bonus}else S.streak=0;bumpDay();
- if(rev){if(ok)S.missed=(S.missed||[]).filter(m=>m.id!==cur.id);rev.res.push(ok)}else if(!ok)recordMiss(cur);save();hud();if(quiz)quiz.res.push({t:cur.topic,ok});
+function recordAnswerAttempt(topic,correct){
+ const st=S.stats[topic]||(S.stats[topic]={r:0,t:0});
+ st.t++;if(correct)st.r++;
+ const history=S.answerAttempts||(S.answerAttempts={});
+ const attempts=history[topic]||(history[topic]={});
+ const id=crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join('');
+ attempts[id]=correct?1:0;
+}
+function finish(ok,pick,unknown,restoredBonus){
+ answered=true;
+ const bonus=restoredBonus??Math.min(S.streak+1,10);
+ if(restoredBonus===undefined){
+  recordAnswerAttempt(cur.topic,ok);
+  if(ok){S.streak++;S.best=Math.max(S.best,S.streak);S.xp+=10+bonus}else S.streak=0;
+  bumpDay();
+  if(rev){if(ok)S.missed=(S.missed||[]).filter(m=>m.id!==cur.id);rev.res.push(ok)}else if(!ok)recordMiss(cur);
+  if(quiz){quiz.res.push({t:cur.topic,ok});quiz.feedback={ok,pick,unknown,bonus};}
+  save();if(quiz)saveQuiz();hud();
+ }else if(cur._typed){
+  const input=document.getElementById('tin');input.disabled=true;if(!unknown)input.classList.add(ok?'okIn':'badIn');
+ }else document.querySelectorAll('#qc .choices button').forEach(button=>{
+  button.disabled=true;
+  const choice=cur.choices[+button.dataset.i];
+  if(choice===cur.answer)button.classList.add('right');else if(!ok&&!unknown&&choice===pick)button.classList.add('wrong');
+ });
   const fb=document.getElementById('fb');fb.className='fb show';fb.innerHTML=`<div class="verdict ${ok?'good':'bad'}">${ok?'Correct! +'+(10+bonus)+' XP':(unknown?'I don\'t know. The answer is: ':(cur._typed?`Not quite. You typed "${esc(pick)}". The answer is: `:'Not quite. The answer is: '))+cur.answer}</div><div>${cur.why}</div>${!ok&&!rev?'<div class="hint" style="margin-top:6px">Saved to your 🔁 Mistakes deck and Flashcards review.</div>':''}${rev&&ok?'<div class="hint" style="margin-top:6px">Removed from your Mistakes deck. ✓</div>':''}`;
   document.getElementById('unknownBtn').disabled=true;
  const nx=document.getElementById('nx');nx.style.display='';document.getElementById('lessonBtn').style.display=ok?'none':'';nx.focus()}
@@ -1819,7 +1924,7 @@ function exRecord(){const q=EX.q;let pick,ok;if(q._typed){pick=(document.getElem
 function exNext(){exRecord();EX.i++;if(EX.i>=EX.n)return finishExam(false);exShow()}
 document.addEventListener('keydown',e=>{if(screen!=='exam'||!EX||!EX.q||EX.q._typed)return;if(/^[1-4]$/.test(e.key)&&+e.key<=EX.q.choices.length)exPick(+e.key-1);else if(e.key==='Enter')exNext()});
 function finishExam(timeUp){if(!EX)return;if(EX.timer)clearInterval(EX.timer);if(timeUp&&EX.res.length<EX.n&&EX.q){exRecord();EX.i++}const R=EX.res;for(let k=EX.res.length;k<EX.n;k++)R.push({q:{topic:EX.order[k],prompt:'(not reached)',answer:'-',why:'',viz:''},pick:'(time ran out)',ok:false,skip:true});
- const by={};for(const x of R){const b=by[x.q.topic]||(by[x.q.topic]={r:0,t:0});b.t++;if(x.ok)b.r++;if(!x.skip){const st=S.stats[x.q.topic]||(S.stats[x.q.topic]={r:0,t:0});st.t++;if(x.ok){st.r++;S.xp+=10}else recordMiss(x.q);bumpDay()}}
+ const by={};for(const x of R){const b=by[x.q.topic]||(by[x.q.topic]={r:0,t:0});b.t++;if(x.ok)b.r++;if(!x.skip){recordAnswerAttempt(x.q.topic,x.ok);if(x.ok){S.xp+=10}else recordMiss(x.q);bumpDay()}}
  const r=R.filter(x=>x.ok).length,pc=Math.round(100*r/R.length);S.exams=S.exams||[];S.exams.push({d:new Date().toLocaleDateString('en-CA'),r,n:R.length});if(S.exams.length>20)S.exams.shift();save();hud();
  const used=EX.end?Math.round((Date.now()-(EX.end-EX.m*60000))/60000):null;const ids=EX.ids;EX=null;cur=null;
  view.innerHTML=prepBar()+`<div class="card"><h2>📝 Exam results: ${r} / ${R.length} (${pc}%)</h2><p>${timeUp?'<b class="bad">Time ran out.</b> ':''}${used!==null?`Time used: about ${used} min. `:''}${pc>=90?'Excellent. You are ready.':pc>=75?'Solid. Fix the weak topics below.':pc>=60?'Getting there. Study the red topics, then retake.':'Go back to the lessons for the red topics first.'}</p>
@@ -1865,6 +1970,7 @@ window.addEventListener('storage',event=>{
 });
 function settings(){const opening=!settingsDialog.open;if(opening){settingsReturnFocus=document.activeElement;settingsPausedExam=screen==='exam'&&EX&&EX.end?{exam:EX,at:Date.now()}:null;if(MODE==='blitz'&&BZ&&!BZ.locked)bzPause()}const s=S.set||(S.set={});
  settingsContent.innerHTML=`<div class="card"><div class="settings-head"><h2 id="settingsHeading">⚙️ Settings</h2><button type="button" onclick="closeSettings()" aria-label="Close settings">✕ Close</button></div>
+ <div class="row"><button type="button" onclick="openReleaseNotes()">What’s new</button></div>
  <fieldset class="goat-picker"><legend>Goat icon</legend><div class="goat-options">${GOAT_ICONS.map(([id,label])=>`
    <label class="goat-option"><input type="radio" id="goat-icon-${id}" name="goat-icon" value="${id}" ${id===selectedGoatIcon()?'checked':''} onchange="setS('goatIcon',this.value)">${goatIconHTML(id)}<span>${label}</span></label>
  `).join('')}</div></fieldset>
@@ -2008,7 +2114,7 @@ function bzDraw(){const q=BZ.q,t=TOPICS[q.topic];view.innerHTML=prepBar()+backBa
 function bzPow(k){if(!BZ||BZ.locked||BZ.paused||!BZ.pw[k])return;BZ.pw[k]=0;if(k==='time'){BZ.left+=10;BZ.max+=10}if(k==='dbl')BZ.dbl=true;if(k==='half'){const wr=BZ.q.choices.map((c,i)=>i).filter(i=>BZ.q.choices[i]!==BZ.q.answer);shuffle(wr).slice(0,Math.min(2,BZ.q.choices.length-2)).forEach(i=>BZ.hidden.add(i))}const l=BZ.left,m=BZ.max;bzDraw();BZ.left=l;BZ.max=m}
 function bzAnswer(i){if(!BZ||BZ.locked||BZ.paused)return;if(i>=0&&BZ.hidden.has(i))return;BZ.locked=true;clearInterval(BZ.t);BZ.t=null;document.getElementById('bzPauseBtn').disabled=true;document.getElementById('bzUnknown').disabled=true;const q=BZ.q;const pickC=i===-2?"I don't know":i>=0?q.choices[i]:'(time ran out)';const ok=i>=0&&pickC===q.answer;
  const pts=ok?Math.round((500+500*Math.max(0,BZ.left)/BZ.max)*(1+0.1*Math.min(BZ.streak,5))*(BZ.dbl?2:1)):0;BZ.dbl=false;if(ok){BZ.streak++;BZ.score+=pts}else BZ.streak=0;
- const st=S.stats[q.topic]||(S.stats[q.topic]={r:0,t:0});st.t++;if(ok)st.r++;else recordMiss(q);bumpDay();save();hud();BZ.res.push({q,pick:pickC,ok,pts});
+ recordAnswerAttempt(q.topic,ok);if(!ok)recordMiss(q);bumpDay();save();hud();BZ.res.push({q,pick:pickC,ok,pts});
  document.querySelectorAll('.bzc').forEach(b=>{const v=q.choices[+b.dataset.i];b.disabled=true;if(v===q.answer)b.classList.add('right');else if(+b.dataset.i===i)b.classList.add('wrong');else b.classList.add('dim')});
  document.getElementById('bzFb').innerHTML=i===-2?`<div class="fb show"><b>I don't know — saved to Mistakes and Flashcards review.</b><p><b>Answer:</b> ${esc(q.answer)}</p><div>${safeH(q.why||'')}</div><button class="primary" onclick="bzNext()">${BZ.i+1>=BZ.n?'See results':'Next question'} →</button></div>`:`<div class="bzfb ${ok?'good':'bad'}">${ok?`+${pts}${BZ.streak>1?` 🔥 streak ×${BZ.streak}`:''}`:i<0?'⏰ Time\'s up!':'✗ Not quite'}</div>`;BZ.i++;if(i!==-2)BZ.nx=setTimeout(bzNext,ok?1100:2000)}
 function bzEnd(){clearInterval(BZ.t);const r=BZ.res.filter(x=>x.ok).length;const B=bests();const nb=BZ.score>(B.blitz||0);if(nb)B.blitz=BZ.score;S.xp+=Math.round(BZ.score/100);save();hud();if(nb||r===BZ.n)confetti();
@@ -2313,7 +2419,7 @@ function gradeItem(it,a,unknown){if(unknown)return{got:0,your:"I don't know",rig
  const ans=a||{};let got=0;it.pairs.forEach((p,k)=>{if(ans[k]===k)got++});return{got,your:`${got} of ${it.pairs.length} pairs right`,right:it.pairs.map(p=>`<b>${esc(p[0])}</b>: ${esc(p[1])}`).join('<br>')}}
 function exSubmit(timeUp){if(!EX||!EX.v2)return;if(EX.timer)clearInterval(EX.timer);const R=EX.items.map((it,k)=>Object.assign({it},gradeItem(it,EX.ans[k],EX.unknown?.[k])));
  let got=0,pts=0;const byT={},byY={};for(const r of R){got+=r.got;pts+=r.it.pts;for(const[bag,key]of[[byT,r.it.topic],[byY,r.it.type]]){const b=bag[key]||(bag[key]={r:0,t:0});b.r+=r.got;b.t+=r.it.pts}
-  if(r.it.type!=='match'){const st=S.stats[r.it.topic]||(S.stats[r.it.topic]={r:0,t:0});st.t++;if(r.got){st.r++;S.xp+=10}else if(r.it.q&&r.it.q.choices)recordMiss(Object.assign({},r.it.q,{topic:r.it.topic}));bumpDay()}}
+  if(r.it.type!=='match'){recordAnswerAttempt(r.it.topic,r.got);if(r.got){S.xp+=10}else if(r.it.q&&r.it.q.choices)recordMiss(Object.assign({},r.it.q,{topic:r.it.topic}));bumpDay()}}
  const pc=Math.round(100*got/pts);const grade=pc>=90?'A':pc>=80?'B':pc>=70?'C':pc>=60?'D':'F';S.exams=S.exams||[];S.exams.push({d:new Date().toLocaleDateString('en-CA'),r:got,n:pts,c:CC});if(S.exams.length>30)S.exams.shift();save();hud();
  const mins=Math.round((Date.now()-EX.start)/60000);const ids=EX.ids,types=EX.types;const missed=R.filter(r=>r.got<r.it.pts).map(r=>r.it);LASTMISS=missed;EX=null;
  view.innerHTML=prepBar()+`<div class="card"><div class="score"><div class="grade g${grade}">${grade}</div><div><h2 style="margin:0">${got} / ${pts} points (${pc}%)</h2><p class="muted" style="margin:4px 0 0">${timeUp?'<b class="bad">Time ran out.</b> ':''}About ${mins} min. ${pc>=90?'Excellent. You are ready.':pc>=75?'Solid. Fix the weak spots below.':pc>=60?'Getting there. Study the red topics, then retake.':'Go back to the lessons for the red topics first.'}</p></div></div>
@@ -2612,6 +2718,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202coursefiles"></script>
+<script src="courses/integration.js?v=20261202history"></script>
 </body>
 </html>

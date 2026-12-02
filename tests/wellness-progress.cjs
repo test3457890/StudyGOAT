@@ -57,6 +57,26 @@ assert.equal(notices.length,1,'Skip the reminder after a study action during the
 now=new Date(2026,11,4,22,0).getTime();
 ctx.window.studyWellness.check();
 assert.equal(notices.length,1,'Skip missed inactivity alerts after the study window has passed');
+Object.assign(ctx.S.wellness,{reminderDays:['MO','TU','WE','TH','FR']});
+now=new Date(2026,11,5,18,16).getTime(); // Saturday
+ctx.window.studyWellness.check();
+assert.equal(notices.length,1,'Skip a day outside the selected schedule');
+now=new Date(2026,11,7,18,16).getTime(); // Monday
+ctx.window.studyWellness.check();
+assert.equal(notices.length,2,'Send the reminder on a selected weekday');
+find(nav,e=>e.textContent==='Snooze 10 minutes').onclick();
+now+=9*60000;
+ctx.window.studyWellness.check();
+assert.equal(notices.length,2,'Wait for the whole snooze period');
+now+=60000;
+ctx.window.studyWellness.check();
+ctx.window.studyWellness.check();
+assert.equal(notices.length,3,'Repeat the reminder once after snooze');
+find(nav,e=>e.textContent==='Snooze 10 minutes').onclick();
+ctx.window.studyWellness.recordStudy();
+now+=11*60000;
+ctx.window.studyWellness.check();
+assert.equal(notices.length,3,'Cancel a snoozed inactivity alert after study activity');
 ctx.settings();
 assert.equal(ctx.window.progressTools.testStorage(),true);
 assert.ok(find(view,e=>e.textContent.includes('Browser save check passed')));

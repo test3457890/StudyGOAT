@@ -9,37 +9,69 @@ function installStudyWellness(){
   const today=()=>new Date().toLocaleDateString('en-CA');
   const canNotify=()=>typeof Notification!=='undefined'&&window.isSecureContext&&Notification.permission==='granted';
   const activityKey='studygoat-last-study-v1',reminderKey='studygoat-last-reminder-v1';
-  let lastStudy=0;
+  const snoozeKey='studygoat-reminder-snooze-v1';
+  const days=['SU','MO','TU','WE','TH','FR','SA'];
+  const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const selectedDays=s=>Array.isArray(s.reminderDays)?s.reminderDays:days;
+  let lastStudy=0,snooze=null;
+  function pendingSnooze(){
+    try{return JSON.parse(localStorage.getItem(snoozeKey)||'null');}catch(e){return snooze;}
+  }
+  function setSnooze(value){
+    snooze=value;
+    try{
+      if(value)localStorage.setItem(snoozeKey,JSON.stringify(value));
+      else localStorage.removeItem(snoozeKey);
+    }catch(e){}
+  }
+  function studyActivity(){
+    try{return Math.max(lastStudy,Number(localStorage.getItem(activityKey))||0);}catch(e){return lastStudy;}
+  }
+  function stillIdle(s,start){return studyActivity()<start&&s.phase!=='focus';}
+  function remind(s,start,again=false){
+    const message=again?'Your study reminder is back. Ready for a short review?':
+      s.onlyIfIdle?'Your study time has started. Open StudyGOAT and try a short review.':
+      'Your study time is here. Open Today to review a few cards.';
+    announce(message,()=>setSnooze({until:Date.now()+10*60000,start,time:s.daily}));
+  }
   function recordStudy(){
     lastStudy=Date.now();
     try{localStorage.setItem(activityKey,String(lastStudy));}catch(e){}
   }
   function checkReminder(s,now){
-    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(s.daily)||s.reminderSeen===today())return;
+    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(s.daily))return;
+    const pending=pendingSnooze();
+    if(pending&&pending.time===s.daily&&selectedDays(s).includes(days[new Date(pending.start).getDay()])){
+      if(!s.onlyIfIdle||stillIdle(s,pending.start)){
+        if(now<pending.until)return;
+        setSnooze(null);
+        if(now-pending.until<=2*60*60000){remind(s,pending.start,true);return;}
+      }else setSnooze(null);
+    }
+    if(!selectedDays(s).includes(days[new Date(now).getDay()])||s.reminderSeen===today())return;
     const [hour,minute]=s.daily.split(':').map(Number);
     const start=new Date(now);start.setHours(hour,minute,0,0);
     const delay=s.onlyIfIdle?Math.min(60,Math.max(5,Number(s.reminderDelay)||15)):0;
     if(now<Number(start)+delay*60000)return;
-    let activity=lastStudy,alreadySent=false;
+    let alreadySent=false;
     const key=today()+' '+s.daily;
     try{
-      activity=Math.max(activity,Number(localStorage.getItem(activityKey))||0);
       alreadySent=localStorage.getItem(reminderKey)===key;
       if(!alreadySent)localStorage.setItem(reminderKey,key);
     }catch(e){}
     s.reminderSeen=today();
     if(alreadySent)return;
-    if(s.onlyIfIdle){
-      if(now-Number(start)>2*60*60000||activity>=Number(start)||s.phase==='focus')return;
-      announce('Your study time has started. Open StudyGOAT and try a short review.');
-    }else announce('Your study time is here. Open Today to review a few cards.');
+    if(s.onlyIfIdle&&(now-Number(start)>2*60*60000||!stillIdle(s,Number(start))))return;
+    remind(s,Number(start));
   }
-  function announce(message){
+  function announce(message,onSnooze){
     let banner=document.getElementById('wellnessBanner');
     if(!banner){banner=el('div',nav);banner.id='wellnessBanner';banner.className='wellness-banner';banner.setAttribute('role','status');}
-    banner.replaceChildren();el('span',banner,message);button(banner,'Dismiss',()=>banner.remove());
+    banner.replaceChildren();el('span',banner,message);
+    if(onSnooze)button(banner,'Snooze 10 minutes',()=>{onSnooze();banner.remove();});
+    button(banner,'Dismiss',()=>banner.remove());
     if(state().notify&&canNotify())try{
-      const notice=new Notification('StudyGOAT',{body:message,tag:'studygoat-wellness'});
+      const notice=new Notification('StudyGOAT',{body:message,tag:onSnooze?'studygoat-study-reminder':'studygoat-wellness'});
       notice.onclick=()=>{window.focus();notice.close();};
     }catch(e){}
   }
@@ -76,11 +108,25 @@ function installStudyWellness(){
     el('p',c,'Focus blocks completed: '+(s.completedFocus||0)+'. If you close the tab, your timer state is saved; elapsed time is checked when you reopen StudyGOAT.').className='hint';
     el('h3',c,'Study reminders');
     const reminder=el('div',c);reminder.className='wellness-row';
-    const label=el('label',reminder,'Daily study time');const input=el('input',label);input.type='time';input.value=s.daily||'';input.setAttribute('aria-label','Daily study reminder time');
-    input.onchange=()=>{s.daily=input.value;const [h,m]=s.daily.split(':').map(Number),d=new Date();
+    const label=el('label',reminder,'Study time');const input=el('input',label);input.type='time';input.value=s.daily||'';input.setAttribute('aria-label','Study reminder time');
+    input.onchange=()=>{setSnooze(null);s.daily=input.value;const [h,m]=s.daily.split(':').map(Number),d=new Date();
       const passed=d.getHours()>h||d.getHours()===h&&d.getMinutes()>=m;
       s.reminderSeen=!s.onlyIfIdle&&passed?today():'';save();check();};
-    button(reminder,'Clear daily time',()=>{s.daily='';input.value='';save();});
+    button(reminder,'Clear study time',()=>{setSnooze(null);s.daily='';input.value='';save();});
+    const schedule=el('fieldset',c);
+    el('legend',schedule,'Reminder days');
+    const dayChoices=el('div',schedule);dayChoices.className='wellness-row';
+    const choices=[];
+    for(const day of ['MO','TU','WE','TH','FR','SA','SU']){
+      const label=el('label',dayChoices,weekdays[days.indexOf(day)]);
+      const checkbox=el('input',label);checkbox.type='checkbox';checkbox.value=day;
+      checkbox.checked=selectedDays(s).includes(day);
+      choices.push(checkbox);
+      checkbox.onchange=()=>{
+        s.reminderDays=choices.filter(choice=>choice.checked).map(choice=>choice.value);
+        setSnooze(null);save();check();
+      };
+    }
     const idleLabel=el('label',c,'Remind me only if I haven’t studied');idleLabel.className='toggle';
     const idle=el('input',idleLabel);idle.type='checkbox';idle.checked=!!s.onlyIfIdle;
     const delayLabel=el('label',reminder,'Minutes after study time');
@@ -95,17 +141,22 @@ function installStudyWellness(){
       try{const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();s.notify=permission==='granted';save();if(s.notify)notifications.textContent='Disable browser notifications';status.textContent=s.notify?'Enabled while this page is open.':'Permission not granted; in-page reminders still work.';}
       catch(e){status.textContent='This browser could not enable notifications. In-page reminders still work.';}
     });
-    button(c,'Download a daily calendar reminder',()=>{
-      if(!s.daily){status.textContent='Choose a daily study time first.';return;}
+    button(c,'Download a calendar reminder',()=>{
+      if(!s.daily){status.textContent='Choose a study time first.';return;}
+      const scheduled=selectedDays(s);
+      if(!scheduled.length){status.textContent='Choose at least one reminder day.';return;}
       const [hour,minute]=s.daily.split(':').map(Number);const d=new Date();d.setHours(hour,minute,0,0);
+      if(d.getTime()<Date.now())d.setDate(d.getDate()+1);
+      while(!scheduled.includes(days[d.getDay()]))d.setDate(d.getDate()+1);
+      const recurrence=scheduled.length===7?'FREQ=DAILY':'FREQ=WEEKLY;BYDAY='+scheduled.join(',');
       const date=d.getFullYear().toString()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
       const start=date+'T'+String(hour).padStart(2,'0')+String(minute).padStart(2,'0')+'00';
-      const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//StudyGOAT//Study Reminder//EN','BEGIN:VEVENT','UID:studygoat-daily-'+date+'@local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART:'+start,'DURATION:PT'+s.focus+'M','RRULE:FREQ=DAILY','SUMMARY:StudyGOAT daily review','DESCRIPTION:Open StudyGOAT and complete a short review.','BEGIN:VALARM','TRIGGER:-PT5M','ACTION:DISPLAY','DESCRIPTION:Time for a short StudyGOAT review','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+      const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//StudyGOAT//Study Reminder//EN','BEGIN:VEVENT','UID:studygoat-daily-'+date+'@local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART:'+start,'DURATION:PT'+s.focus+'M','RRULE:'+recurrence,'SUMMARY:StudyGOAT review','DESCRIPTION:Open StudyGOAT and complete a short review.','BEGIN:VALARM','TRIGGER:-PT5M','ACTION:DISPLAY','DESCRIPTION:Time for a short StudyGOAT review','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
       const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');
-      a.href=url;a.download='StudyGOAT Daily Reminder.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+      a.href=url;a.download='StudyGOAT Reminder.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
       status.textContent='Calendar reminder downloaded. Import it into your calendar and confirm its notification settings there.';
     });
-    el('p',c,'Browser reminders work while StudyGOAT is open. For reminders after closing StudyGOAT, import the calendar file into a calendar with alerts. Calendar reminders follow the schedule every day.').className='hint';
+    el('p',c,'Browser reminders work while StudyGOAT is open. For reminders after closing StudyGOAT, import the calendar file into a calendar with alerts. Calendar reminders follow the days and time you select. Snooze and inactivity checks work in StudyGOAT.').className='hint';
     check();
   }
   const priorNav=drawNav;

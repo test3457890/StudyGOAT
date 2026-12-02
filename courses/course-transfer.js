@@ -1,6 +1,7 @@
 /* Portable progress for one course. Shared history is never added twice. */
 function installCourseTransfer(){
-  const schema='studygoat-course-progress-v1';
+  const legacySchema='studygoat-course-progress-v1';
+  const schema='studygoat-course-progress-v2';
   const progressKey='cs315trainer';
   const recoveryKey='studygoat-course-transfer-recovery-v1';
   const courseName=id=>COURSES[id].code+' — '+COURSES[id].name;
@@ -14,14 +15,49 @@ function installCourseTransfer(){
     (window.STUDYGOAT_CATALOG?.tracks.find(track=>track.id===course)?.readingPlan||[]).map(item=>item.id)
   );
 
+  const validAttemptId=id=>/^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/.test(id);
+  function attemptTotals(attempts={}){
+    const values=Object.values(attempts);
+    return {r:values.reduce((sum,value)=>sum+value,0),t:values.length};
+  }
+  function uniqueAttempts(attempts){
+    const byId=new Map();
+    for(const [topic,history] of Object.entries(attempts)){
+      for(const [id,outcome] of Object.entries(history))byId.set(id,{topic,outcome});
+    }
+    return byId;
+  }
+  function compareAttempts(local,incoming){
+    const saved=uniqueAttempts(local.attempts);
+    let newCount=0;
+    for(const [id,entry] of uniqueAttempts(incoming.attempts)){
+      const existing=saved.get(id);
+      if(!existing)newCount++;
+      else if(existing.topic!==entry.topic||existing.outcome!==entry.outcome){
+        throw Error('This file contains an answer ID that conflicts with an answer already saved here. No progress was imported.');
+      }
+    }
+    return newCount;
+  }
+
   function snapshot(course,state){
     const ids=topicIdsFor(course);
     const cards=cardsFor(ids).filter(card=>Number.isInteger(state.cards?.[card.id])&&
       state.cards[card.id]>0&&state.cards[card.id]<=5);
+    const counts={},attempts={};
+    for(const id of ids){
+      const history=Object.entries(state.answerAttempts?.[id]||{})
+        .filter(([key,outcome])=>validAttemptId(key)&&(outcome===0||outcome===1))
+        .sort(([left],[right])=>left.localeCompare(right));
+      if(history.length)attempts[id]=Object.fromEntries(history);
+      const total=state.stats?.[id];
+      if(!validCounts(total))continue;
+      const logged=attemptTotals(attempts[id]);
+      const baseline={r:total.r-logged.r,t:total.t-logged.t};
+      if(validCounts(baseline)&&baseline.t)counts[id]=baseline;
+    }
     return {
-      schema,course,
-      counts:Object.fromEntries(ids.filter(id=>validCounts(state.stats?.[id])&&state.stats[id].t>0)
-        .map(id=>[id,{r:state.stats[id].r,t:state.stats[id].t}])),
+      schema,course,counts,attempts,
       lessons:ids.flatMap(id=>(LESSONS[id]||[]).flatMap((lesson,index)=>
         state.done?.[doneKey(id,index)]?[{topic:id,index,title:lesson.t}]:[])),
       cards:Object.fromEntries(cards.map(card=>[card.id,state.cards[card.id]]).sort(([a],[b])=>a.localeCompare(b))),
@@ -32,7 +68,7 @@ function installCourseTransfer(){
   }
 
   function validate(file){
-    if(!isRecord(file)||file.schema!==schema||typeof file.course!=='string'){
+    if(!isRecord(file)||![schema,legacySchema].includes(file.schema)||typeof file.course!=='string'){
       throw Error('Choose a course progress JSON file exported from StudyGOAT.');
     }
     const {course,counts,lessons,cards,reading,scores}=file;
@@ -41,7 +77,15 @@ function installCourseTransfer(){
     }
     const ids=topicIdsFor(course),known=new Set(ids),knownCards=new Set(cardsFor(ids).map(card=>card.id));
     const knownReading=readingIdsFor(course);
-    if(!isRecord(counts)||!Object.entries(counts).every(([id,value])=>known.has(id)&&validCounts(value))||
+    const attempts=file.schema===schema?file.attempts:{};
+    const seen=new Set();
+    const validAttempts=isRecord(attempts)&&Object.entries(attempts).every(([topic,history])=>
+      known.has(topic)&&isRecord(history)&&Object.entries(history).every(([id,outcome])=>{
+        if(!validAttemptId(id)||(outcome!==0&&outcome!==1)||seen.has(id))return false;
+        seen.add(id);
+        return true;
+      }));
+    if(!validAttempts||!isRecord(counts)||!Object.entries(counts).every(([id,value])=>known.has(id)&&validCounts(value))||
       !Array.isArray(lessons)||!lessons.every(lesson=>known.has(lesson?.topic)&&
         Number.isInteger(lesson.index)&&lesson.index>=0&&typeof lesson.title==='string'&&
         LESSONS[lesson.topic]?.[lesson.index]?.t===lesson.title)||
@@ -51,7 +95,7 @@ function installCourseTransfer(){
       !Array.isArray(scores)||scores.length>1000||!scores.every(validScore)){
       throw Error('Some data does not match this course. Use the same course version on both computers and export a fresh copy.');
     }
-    return {schema,course,counts,lessons,cards,reading,scores:scores.map(({d,r,n})=>({d,r,n}))};
+    return {schema,course,counts,attempts,lessons,cards,reading,scores:scores.map(({d,r,n})=>({d,r,n}))};
   }
 
   function conflicts(local,incoming){
@@ -63,9 +107,18 @@ function installCourseTransfer(){
 
   function combine(state,local,incoming,useFileCounts){
     const course=incoming.course;
-    const next={...state,stats:{...state.stats},done:{...state.done},cards:{...state.cards},readingPlans:{...state.readingPlans}};
-    for(const [id,entry] of Object.entries(incoming.counts)){
-      if(entry.t&&(!local.counts[id]?.t||useFileCounts))next.stats[id]={r:entry.r,t:entry.t};
+    compareAttempts(local,incoming);
+    const next={...state,stats:{...state.stats},answerAttempts:{...state.answerAttempts},
+      done:{...state.done},cards:{...state.cards},readingPlans:{...state.readingPlans}};
+    for(const id of new Set([...Object.keys(incoming.counts),...Object.keys(incoming.attempts)])){
+      const fromFile=incoming.counts[id],onDevice=local.counts[id];
+      const baseline=(fromFile?.t&&(!onDevice?.t||useFileCounts)?fromFile:onDevice)||{r:0,t:0};
+      const attempts={...local.attempts[id],...incoming.attempts[id]};
+      const logged=attemptTotals(attempts);
+      const total={r:baseline.r+logged.r,t:baseline.t+logged.t};
+      if(!validCounts(total))throw Error('The combined answer totals are too large.');
+      if(total.t)next.stats[id]=total;
+      if(logged.t)next.answerAttempts[id]=attempts;
     }
     for(const {topic,index} of incoming.lessons)next.done[doneKey(topic,index)]=1;
     for(const [id,level] of Object.entries(incoming.cards))next.cards[id]=Math.max(next.cards[id]||0,level);
@@ -131,9 +184,12 @@ function installCourseTransfer(){
     preview.hidden=false;
     preview.replaceChildren();
     append(preview,'h3',courseName(incoming.course));
-    const questions=Object.values(incoming.counts).reduce((total,row)=>total+row.t,0);
+    const newAnswers=compareAttempts(local,incoming);
+    const questions=uniqueAttempts(incoming.attempts).size+
+      Object.values(incoming.counts).reduce((total,row)=>total+row.t,0);
     append(preview,'p',questions+' answers recorded · '+incoming.lessons.length+' lessons completed · '+
       Object.keys(incoming.cards).length+' flashcards · '+incoming.reading.length+' reading checks · '+incoming.scores.length+' practice-test scores');
+    append(preview,'p',newAnswers+' new answer '+(newAnswers===1?'attempt':'attempts')+' with unique IDs. Previously imported attempts are counted once.');
     const overlap=conflicts(local,incoming);
     let useFile=null;
     if(overlap.length){
@@ -145,6 +201,7 @@ function installCourseTransfer(){
       useFile=append(append(choice,'label'),'input');
       useFile.type='radio';useFile.name='transfer-counts';
       useFile.parentElement.append(' Use the file’s counts for overlapping topics');
+      append(choice,'p','These older totals do not have individual answer IDs. Choose one total per overlapping topic. Newer attempts are combined separately.');
       const details=append(choice,'details');append(details,'summary','Compare topic counts');
       const list=append(details,'ul');
       overlap.forEach(({id,onDevice,fromFile})=>append(list,'li',
@@ -196,8 +253,11 @@ function installCourseTransfer(){
       if(request!==selection)return;
       renderPreview(incoming,snapshot(incoming.course,latestProgress()));
     }catch(e){
-      if(request===selection)status.textContent=e instanceof SyntaxError?
-        'This file could not be read as JSON. Export course progress from StudyGOAT and try again.':e.message;
+      if(request===selection){
+        preview.hidden=true;preview.replaceChildren();
+        status.textContent=e instanceof SyntaxError?
+          'This file could not be read as JSON. Export course progress from StudyGOAT and try again.':e.message;
+      }
     }
   };
   element('transfer-download').onclick=()=>{
