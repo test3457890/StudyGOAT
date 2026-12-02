@@ -249,8 +249,8 @@ async function checkReminderShortcuts(browser){
     await page.waitForFunction(()=>window.studyWellness&&window.progressTools);
     await page.evaluate(()=>{enterCourse('cs315');startQuiz(['sort']);enterCourse('cpsc222');});
     await page.getByRole('button',{name:/Breaks/}).click();
-    await page.getByLabel('Reminder course').selectOption('cs315');
-    await page.getByLabel('Reminder opens').selectOption('quiz');
+    await page.getByRole('combobox',{name:/^Reminder course\b/}).selectOption('cs315');
+    await page.getByRole('combobox',{name:/^Reminder opens\b/}).selectOption('quiz');
     await page.getByRole('button',{name:'Test reminder'}).click();
     await page.getByText('This is a test study reminder.').waitFor();
     await page.locator('#wellnessBanner').getByRole('button',{name:'Resume quiz'}).click();
@@ -258,13 +258,13 @@ async function checkReminderShortcuts(browser){
     assert.equal(await page.evaluate(()=>screen),'quiz');
     assert.equal(await page.locator('#wellnessBanner').count(),0);
     await page.getByRole('button',{name:/Breaks/}).click();
-    assert.equal(await page.getByLabel('Reminder opens').inputValue(),'quiz');
-    await page.getByLabel('Reminder opens').selectOption('lesson');
+    assert.equal(await page.getByRole('combobox',{name:/^Reminder opens\b/}).inputValue(),'quiz');
+    await page.getByRole('combobox',{name:/^Reminder opens\b/}).selectOption('lesson');
     await page.getByRole('button',{name:'Test reminder'}).click();
     await page.getByRole('button',{name:'Open next lesson'}).click();
     assert.equal(await page.evaluate(()=>screen),'learn');
     await page.getByRole('button',{name:/Breaks/}).click();
-    await page.getByLabel('Reminder opens').selectOption('cards');
+    await page.getByRole('combobox',{name:/^Reminder opens\b/}).selectOption('cards');
     await page.getByRole('button',{name:'Test reminder'}).click();
     await page.locator('#wellnessBanner').getByRole('button',{name:'Review flashcards'}).click();
     await page.getByRole('heading',{name:/Recall Sprint/}).waitFor();
@@ -297,7 +297,7 @@ async function checkLibrary(browser){
     const initial=await courseCards.evaluateAll(nodes=>nodes.map(node=>node.dataset.libraryCourse));
     await page.getByRole('button',{name:'Organize courses'}).click();
     await library.getByRole('button',{name:/Move CS 315 .* later/}).click();
-    await library.getByLabel('Layout').selectOption('list');
+    await library.getByRole('combobox',{name:/^Layout\b/}).selectOption('list');
     await library.getByRole('button',{name:/Hide CS 315/}).click();
     await page.mouse.click(2,10);
     await library.waitFor({state:'hidden'});
@@ -332,10 +332,61 @@ async function checkLibrary(browser){
     await page.getByRole('button',{name:'Organize topics'}).click();
     const topicDialog=page.getByRole('dialog',{name:'Organize topics'});
     await topicDialog.getByRole('button',{name:/Move .* later/}).first().click();
-    await topicDialog.getByLabel('Layout').selectOption('list');
+    await topicDialog.getByRole('combobox',{name:/^Layout\b/}).selectOption('list');
     await page.keyboard.press('Escape');
     assert.deepEqual(await topics.evaluateAll(nodes=>nodes.slice(0,2).map(node=>node.dataset.libraryTopic)),[order[1],order[0]]);
     assert.equal(await page.locator('.grid.library-list').count(),1);
+  }finally{await page.close();}
+}
+
+async function checkSearch(browser){
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.choiceSearch&&window.courseTransfer&&window.libraryTools);
+    const search=page.getByRole('searchbox',{name:'Search all courses'});
+    const matches=page.getByRole('region',{name:'Course search results'});
+    await search.fill('cpsc222');
+    await matches.getByRole('button',{name:/CPSC 222.*Classes/}).waitFor();
+    assert.equal(await matches.getByRole('button').count(),1);
+    await search.fill('security+');
+    await matches.getByRole('button',{name:/Security\+.*Certifications/}).waitFor();
+    await search.fill('AZ');
+    await matches.getByRole('button',{name:/Arizona Driving Prep.*Driving Tests/}).waitFor();
+    await search.fill('missing-course-content');
+    await matches.getByText('No courses match your search.').waitFor();
+    await search.fill('');
+    await matches.waitFor({state:'hidden'});
+    await page.locator('#courseCategories button').filter({hasText:'Classes'}).click();
+    await page.getByRole('searchbox',{name:'Search classes'}).fill('cs315');
+    assert.equal(await page.locator('#categoryCourses .course').count(),1);
+    await page.evaluate(()=>menu());
+
+    await page.getByRole('button',{name:'Transfer course progress'}).click();
+    const transfer=page.getByRole('dialog',{name:'Transfer course progress'});
+    const find=transfer.getByRole('button',{name:'Search options for Course',exact:true});
+    await find.click();
+    const choices=page.getByRole('dialog',{name:'Search options for Course',exact:true});
+    const option=choices.getByRole('searchbox',{name:'Find an option'});
+    await option.fill('no matching option');
+    await choices.getByText('No options match your search.').waitFor();
+    await page.keyboard.press('Escape');
+    await choices.waitFor({state:'hidden'});
+    assert.equal(await transfer.isVisible(),true);
+    assert.equal(await page.locator('#transfer-course').inputValue(),'cs315');
+    await find.click();
+    await option.fill('FAA Part107');
+    await choices.getByRole('button',{name:/FAA Part 107/}).waitFor();
+    await option.press('Enter');
+    assert.equal(await page.locator('#transfer-course').inputValue(),'faa107');
+    await transfer.getByRole('button',{name:'Close',exact:true}).click();
+
+    await page.evaluate(()=>{enterCourse('cs315');tutor();});
+    await page.getByRole('button',{name:'Search options for Topic',exact:true}).click();
+    await page.getByRole('searchbox',{name:'Find an option'}).fill('B trees');
+    await page.getByRole('dialog',{name:'Search options for Topic',exact:true}).getByRole('button',{name:'B-Trees',exact:true}).click();
+    assert.equal(await page.evaluate(()=>TUT.topic),'btree');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
   }finally{await page.close();}
 }
 
@@ -500,6 +551,7 @@ async function checkTutorAudio(browser){
     await checkPracticeTestResume(browser);
     await checkReminderShortcuts(browser);
     await checkLibrary(browser);
+    await checkSearch(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

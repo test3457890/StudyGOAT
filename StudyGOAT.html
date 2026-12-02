@@ -188,35 +188,18 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.02.3</span></h3>
-      <p class="hint"><time datetime="2026-12-02">December 2, 2026</time></p>
+      <h3>Version <span id="appVersion">2026.12.02.4</span></h3>
+      <h4><time datetime="2026-12-02">December 2, 2026</time></h4>
       <ul>
-        <li><b>Organize courses and topics.</b> Change the order, switch between grid and list, and hide included courses you don’t use.</li>
-        <li><b>Storage and course data.</b> See app and saved-data estimates in Settings. Clear saved progress or delete custom classes you no longer need.</li>
-        <li><b>Transfer saved mistakes.</b> Include missed questions as text alongside completed lessons and answer history. The receiving computer keeps its own course materials.</li>
-        <li><b>Close by clicking outside.</b> Click the backdrop to close transfer, organization, and update notes.</li>
+        <li><b>Find what you’re studying.</b> Search classes, certifications, and driving prep from the main menu. Use Search options by a dropdown to find a choice.</li>
+        <li><b>Organize your study list.</b> Reorder courses and topics, switch between grid and list, or hide included courses. See storage estimates in Settings, clear saved progress, or delete a custom class.</li>
+        <li><b>Transfer course progress.</b> Use the save badge to carry completed lessons, answer history, and optional saved mistakes. Matching answer IDs count once. Review older totals, see what was added, and undo the latest import if the course’s progress is unchanged.</li>
+        <li><b>Save and resume.</b> Pick up unfinished quizzes, practice tests, your last lesson, or recent tutor chats. Timed practice tests keep counting down when you leave.</li>
+        <li><b>Study reminders.</b> Choose days, wait for study activity, snooze, test an alert, or choose which activity it opens. Export your schedule for calendar alerts.</li>
+        <li><b>Read aloud.</b> Listen to lesson steps, tutor replies, practice-test questions, answer explanations, and saved Test Review entries.</li>
+        <li><b>Navigation and accessibility.</b> Take a guided tour, choose a goat icon, and click outside dialogs to close them. Certification and driving pages have more space between sections.</li>
       </ul>
     </section>
-    <details>
-      <summary>Version 2026.12.02.2 · December 2, 2026</summary>
-      <p class="hint"><time datetime="2026-12-02">December 2, 2026</time></p>
-      <ul>
-        <li><b>Resume practice tests.</b> Return to saved answers, flags, and your last question. Timed tests keep counting down after you leave.</li>
-        <li><b>Import summary and undo.</b> See what changed and undo the last import before you add more progress to that course.</li>
-        <li><b>Reminder shortcuts.</b> Open a quiz, flashcards, your next lesson, or Today. Test the reminder from Breaks.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>Version 2026.12.02.1 · December 2, 2026</summary>
-      <p class="hint"><time datetime="2026-12-02">December 2, 2026</time> · First numbered release</p>
-      <ul>
-        <li><b>Course transfer.</b> Use the save badge to export one course, merge new answer attempts by ID, compare older totals, and download a pre-import copy.</li>
-        <li><b>Save and resume.</b> Resume an unfinished quiz or your last lesson and reopen recent Teacher chats in the same browser.</li>
-        <li><b>Read aloud.</b> Listen to Teacher replies, practice-test questions, answer explanations, and Test Review entries.</li>
-        <li><b>Study reminders.</b> Choose days and a time, wait for study activity, or snooze a reminder for 10 minutes. Export the schedule for calendar alerts.</li>
-        <li><b>Getting started.</b> The new tour follows your chosen course, the goat icon is selectable, and certification and driving pages have more space between sections.</li>
-      </ul>
-    </details>
     <details>
       <summary>Earlier updates · November 2026</summary>
       <p>Added selected driving prep for all 50 states and DC, expanded certification lessons and practice, and added saved reading paths.</p>
@@ -1754,6 +1737,15 @@ function openReleaseNotes(){releaseNotes.showModal()}
 let settingsReturnFocus=null,settingsPausedExam=null;
 function restoreSettingsFocus(){if(settingsPausedExam&&EX===settingsPausedExam.exam&&EX.end){EX.end+=Date.now()-settingsPausedExam.at;savePracticeTest();exTick()}settingsPausedExam=null;if(settingsReturnFocus&&settingsReturnFocus.isConnected)settingsReturnFocus.focus();settingsReturnFocus=null}
 function closeSettings(){if(settingsDialog.open)settingsDialog.close()}
+function searchMatches(query,...fields){
+ const normalize=value=>String(value).normalize('NFKD').replace(/\p{M}/gu,'')
+  .toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const terms=normalize(query);
+ if(!terms)return !String(query).trim();
+ const values=fields.map(normalize),words=terms.split(' ');
+ return words.every(word=>values.some(value=>value.includes(word)))||
+  values.some(value=>value.replaceAll(' ','').includes(terms.replaceAll(' ','')));
+}
 function closeOnBackdrop(event){
  const dialog=event.currentTarget;
  if(event.target!==dialog)return;
@@ -2845,6 +2837,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202library"></script>
+<script src="courses/integration.js?v=20261202search"></script>
 </body>
 </html>
