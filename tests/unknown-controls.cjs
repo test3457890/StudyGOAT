@@ -1,0 +1,101 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+
+(async()=>{
+  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+  try{
+    const page=await browser.newPage();
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.examBuilder&&window.studyUpgrades&&window.studySuite&&window.cs315Lab);
+    await page.evaluate(()=>enterCourse('cs315'));
+
+    await page.evaluate(()=>practice('sort'));
+    await page.locator('#unknownBtn').click();
+    assert.match(await page.locator('#fb').innerText(),/I don't know.*answer is/i);
+    assert.ok(await page.evaluate(()=>S.missed.length>0));
+    assert.ok(await page.evaluate(()=>flashReviewDeck(['sort']).some(c=>c.missed)));
+
+    await page.evaluate(()=>startFlash(['sort']));
+    const flashId=await page.evaluate(()=>FC.deck[FC.i].id);
+    await page.getByRole('button',{name:/I don't know/}).click();
+    assert.ok(await page.locator('.fc.flipped').isVisible());
+    assert.ok(await page.evaluate(id=>!!S.reviewCards[id],flashId));
+    await page.getByRole('button',{name:'Next card'}).click();
+
+    await page.evaluate(()=>startBlitz(['sort']));
+    await page.locator('#bzPauseBtn').click();
+    const paused=await page.evaluate(()=>BZ.left);
+    await page.waitForTimeout(350);
+    assert.equal(await page.evaluate(()=>BZ.left),paused);
+    assert.equal(await page.locator('#bzPlay').isVisible(),false);
+    await page.locator('#bzPauseBtn').click();
+    await page.locator('#bzUnknown').click();
+    assert.equal(await page.evaluate(()=>BZ.res[0].pick),"I don't know");
+    assert.match(await page.locator('#bzFb').innerText(),/Answer:/);
+    await page.getByRole('button',{name:/Next question/}).click();
+
+    await page.evaluate(()=>startMatch(['sort','avl','sets']));
+    await page.locator('#mtUnknown').click();
+    assert.match(await page.locator('#mtFeedback').innerText(),/means/);
+    await page.getByRole('button',{name:'Continue'}).click();
+    assert.equal(await page.evaluate(()=>MT.done),1);
+
+    await page.evaluate(()=>startLightning(['sort','avl','sets']));
+    await page.getByRole('button',{name:/I don't know/}).click();
+    assert.ok(await page.evaluate(()=>LT.unknownAt>0));
+    assert.match(await page.locator('#ltFeedback').innerText(),/means/);
+    await page.getByRole('button',{name:'Continue'}).click();
+
+    await page.evaluate(()=>{examSetup();document.querySelectorAll('#exTy .chip').forEach(c=>c.classList.toggle('sel',c.dataset.k==='mc'));document.getElementById('exN').value='10';document.getElementById('exM').value='0';startExam();});
+    await page.getByRole('button',{name:/I don't know/}).click();
+    assert.equal(await page.evaluate(()=>EX.ans[0]),'__unknown__');
+    assert.ok(await page.evaluate(()=>!!EX.unknown[0]));
+    await page.evaluate(()=>exSet(0));
+    assert.equal(await page.evaluate(()=>EX.ans[0]),'__unknown__');
+    await page.evaluate(()=>exSubmit(false));
+    assert.match(await page.locator('#view').innerText(),/Your answer:\s*I don't know/);
+
+    await page.evaluate(()=>window.examBuilder.setup());
+    await page.getByRole('button',{name:'Start practice exam'}).click();
+    for(let i=0;i<5;i++)await page.getByRole('button',{name:/I don't know/}).click();
+    assert.ok(await page.evaluate(()=>Object.keys(S.studyReview||{}).some(id=>id.includes('blueprint'))));
+    assert.match(await page.locator('#view').innerText(),/Your answer: I don't know/);
+
+    await page.evaluate(()=>window.cs315Lab.home());
+    await page.getByRole('button',{name:'Mixed five questions'}).click();
+    await page.getByRole('button',{name:/I don't know/}).click();
+    assert.ok(await page.evaluate(()=>Object.values(S.cs315Lab.session.selected).includes(-1)));
+
+    await page.evaluate(()=>window.studyUpgrades.startRecall(['sort']));
+    await page.getByRole('button',{name:/I don't know/}).click();
+    assert.ok(await page.locator('.study-recall-answer').isVisible());
+    await page.getByRole('button',{name:'Next card'}).click();
+
+    await page.evaluate(()=>window.studySuite.startTraversal('tree'));
+    await page.getByRole('button',{name:/I don't know/}).click();
+    assert.match(await page.locator('.suite-feedback').innerText(),/Answer:/);
+    await page.evaluate(()=>window.studySuite.startSorting());
+    await page.getByRole('button',{name:/I don't know/}).click();
+    assert.match(await page.locator('.suite-feedback').innerText(),/Next:/);
+    await page.evaluate(()=>window.studySuite.startPlaylist(['sort']));
+    await page.getByRole('button',{name:/I don't know/}).click();
+    assert.ok(await page.locator('.suite-feedback').isVisible());
+
+    await page.evaluate(()=>{enterCourse('technician');technicianPoolOpen();technicianPoolStart();});
+    await page.locator('#poolUnknown').click();
+    assert.match(await page.locator('#poolFeedback').innerText(),/Published NCVEC answer/);
+    assert.ok(await page.evaluate(()=>Object.values(S.technicianPool.answers).some(q=>q.choice===null&&q.correct===false)));
+    await page.evaluate(()=>technicianPoolOpen());
+    await page.locator('#poolExam').click();
+    await page.locator('#poolUnknown').click();
+    assert.match(await page.locator('#poolFeedback').innerText(),/answer key will appear after submission/i);
+    await page.evaluate(()=>technicianPoolExamFinish());
+    await page.locator('#poolQuestion details').first().locator('summary').click();
+    assert.match(await page.locator('#poolQuestion details').first().innerText(),/Your answer: I don't know/);
+
+    assert.deepEqual(errors,[]);
+    console.log('PASS: unknown controls, pause, answer reveal, scoring, saved review, and separate exam flows');
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

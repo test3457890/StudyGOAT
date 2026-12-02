@@ -91,11 +91,13 @@ function installStudyUpgrades() {
     const draft=document.createElement('textarea');draft.setAttribute('aria-label','Your recall answer');draft.placeholder='Optional: type your answer here';draft.style.cssText='width:100%;min-height:88px';card.appendChild(draft);
     control(card,()=>prompt.textContent,'Read prompt');
     const reveal=document.createElement('button');reveal.className='primary';reveal.textContent='Reveal answer';card.appendChild(reveal);
+    const unknown=document.createElement('button');unknown.textContent="🤷 I don't know";card.appendChild(unknown);
     const answer=document.createElement('div');answer.className='study-recall-answer';answer.hidden=true;answer.textContent=plain(c.back);card.appendChild(answer);
     const result=document.createElement('div');result.className='row';card.appendChild(result);
-    reveal.onclick=()=>{recall.revealed=true;reveal.disabled=true;answer.hidden=false;
+    reveal.onclick=()=>{recall.revealed=true;reveal.disabled=true;unknown.disabled=true;answer.hidden=false;
       [['Try again',false],['I remembered it',true]].forEach(([label,ok])=>{const b=document.createElement('button');b.textContent=label;result.appendChild(b);b.onclick=()=>rate(c,ok);});
     };
+    unknown.onclick=()=>{if(recall.revealed)return;reveal.onclick();markCardForReview(c);result.replaceChildren();const next=document.createElement('button');next.textContent='Next card';next.className='primary';next.onclick=()=>rate(c,false);result.appendChild(next);};
   }
   function rate(c,ok){
     if(!recall?.revealed)return;recall.revealed=false;S.recall=S.recall||{};
