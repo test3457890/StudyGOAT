@@ -142,6 +142,7 @@ function installStudySuite() {
       feedback.hidden=false;feedback.textContent=(ok?'Correct. ':'Review: '+q.answer+'. ')+q.why;
       button(c,'Next challenge',nextTraversal);
     });input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check.click();}};
+    const unknown=button(c,"🤷 I don't know",()=>{if(!feedback.hidden)return;record(false);markQuestionForReview(active.kind==='tree'?'avl':'graph','suite|'+active.kind+'|'+active.seed+'|'+active.number,q.prompt,q.answer,q.why);active.number++;rememberGame();input.disabled=true;check.disabled=true;unknown.disabled=true;feedback.hidden=false;feedback.textContent="I don't know. Answer: "+q.answer+'. '+q.why;button(c,'Next challenge',nextTraversal);});
   }
   function startSorting(){active={kind:'sorting',number:0,correct:0,seed:Date.now()>>>0,course:CC};rememberGame();drawSorting();}
   function drawSorting(){
@@ -158,6 +159,7 @@ function installStudySuite() {
     options.forEach(value=>button(choiceBox,format(value),()=>{if(!fb.hidden)return;const ok=value.join(',')===step.correct.join(',');record(ok);if(ok)active.correct++;active.number++;rememberGame();fb.hidden=false;fb.textContent=(ok?'Correct. ':'Next: '+format(step.correct)+'. ')+step.why;choiceBox.querySelectorAll('button').forEach(b=>b.disabled=true);
       button(c,'Next step',drawSorting);
     }));
+    button(c,"🤷 I don't know",()=>{if(!fb.hidden)return;record(false);markQuestionForReview('sort','suite|sorting|'+active.seed+'|'+active.number,'Which state follows '+format(step.from)+'?',format(step.correct),step.why);active.number++;rememberGame();fb.hidden=false;fb.textContent="I don't know. Next: "+format(step.correct)+'. '+step.why;choiceBox.querySelectorAll('button').forEach(b=>b.disabled=true);button(c,'Next step',drawSorting);});
   }
   let playlist=null;
   function startPlaylist(ids,resume=false){
@@ -197,6 +199,7 @@ function installStudySuite() {
     const answer=one('div',c);answer.hidden=true;answer.className='suite-feedback';answer.textContent=plain(item.back);
     const showAnswer=()=>{if(!answer.hidden)return;answer.hidden=false;reveal.disabled=true;button(controls,'🔊 Read answer',()=>{status.textContent=say(item.back)?'Reading answer.':'Speech is unavailable here.';});};
     const reveal=button(controls,'Reveal answer',()=>{if(timer){clearTimeout(timer);timer=null;}showAnswer();});
+    button(controls,"🤷 I don't know",()=>{if(timer){clearTimeout(timer);timer=null;}stopAudio();markCardForReview(item);showAnswer();status.textContent='Saved to Flashcards review.';});
     button(controls,'Next card',()=>{playlist.i=(playlist.i+1)%playlist.deck.length;S.audioPlaylist.index=playlist.i;save();drawPlaylist();});
   }
   const basePlay=playHub;

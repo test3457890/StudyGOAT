@@ -96,22 +96,23 @@ function technicianPoolDraw(){
   if(session.mode!=='exam'&&session.index>=session.deck.length){out.innerHTML=`<div class="card"><h3>Selection complete</h3><p>${session.correct} correct out of ${session.deck.length} in this study selection. This is not an exam result.</p><button onclick="technicianPoolOpen()">Choose another selection</button></div>`;return;}
   if(session.mode==='exam'&&session.index>=session.deck.length){technicianPoolExamFinish();return;}
   const q=session.deck[session.index];session.answered=false;
-  out.innerHTML=`<div class="card"><p>Question ${session.index+1} of ${session.deck.length} · ${esc(q.id)} · Group ${esc(q.group)}</p><h3>${esc(q.q)}</h3>${technicianPoolFigure(q)}${session.mode==='exam'?'<p id="poolClock" role="timer"></p>':''}<div class="choices">${q.choices.map((c,i)=>`<button onclick="technicianPoolAnswer(${i})">${'ABCD'[i]}. ${esc(c)}</button>`).join('')}</div><div id="poolFeedback" role="status" aria-live="polite"></div><button id="poolNext" onclick="technicianPoolNext()" disabled>Next question</button><p class="hint">Use 1–4 or A–D to answer. ${session.mode==='exam'?'Answers are revealed after submission.':'Answer feedback stays visible until you choose Next question.'}</p>${session.mode==='exam'?'<button onclick="technicianPoolExamFinish()">Submit practice exam now</button>':''}</div>`;
+  out.innerHTML=`<div class="card"><p>Question ${session.index+1} of ${session.deck.length} · ${esc(q.id)} · Group ${esc(q.group)}</p><h3>${esc(q.q)}</h3>${technicianPoolFigure(q)}${session.mode==='exam'?'<p id="poolClock" role="timer"></p>':''}<div class="choices">${q.choices.map((c,i)=>`<button onclick="technicianPoolAnswer(${i})">${'ABCD'[i]}. ${esc(c)}</button>`).join('')}</div><div class="row"><button id="poolUnknown" onclick="technicianPoolAnswer(-1)">🤷 I don't know</button></div><div id="poolFeedback" role="status" aria-live="polite"></div><button id="poolNext" onclick="technicianPoolNext()" disabled>Next question</button><p class="hint">Use 1–4 or A–D to answer. ${session.mode==='exam'?'Answers are revealed after submission.':'Answer feedback stays visible until you choose Next question.'}</p>${session.mode==='exam'?'<button onclick="technicianPoolExamFinish()">Submit practice exam now</button>':''}</div>`;
   if(session.mode==='exam')technicianPoolExamTick();
 }
 function technicianPoolAnswer(index){
-  const session=poolSession;if(!session||session.finished||session.index>=session.deck.length||session.answered||!Number.isInteger(index)||index<0||index>3)return;
+  const session=poolSession;if(!session||session.finished||session.index>=session.deck.length||session.answered||!Number.isInteger(index)||index< -1||index>3)return;
   const q=session.deck[session.index];session.answered=true;
+  document.getElementById('poolUnknown').disabled=true;
   if(session.mode==='exam'){
     session.answers[q.id]=index;
     document.querySelectorAll('#poolQuestion .choices button').forEach((b,i)=>{b.disabled=true;b.setAttribute('aria-pressed',String(i===index));});
-    document.getElementById('poolFeedback').textContent='Answer recorded. The answer key will appear after submission.';
+    document.getElementById('poolFeedback').textContent=index<0?"I don't know recorded as incorrect. The answer key will appear after submission.":'Answer recorded. The answer key will appear after submission.';
     document.getElementById('poolNext').disabled=false;return;
   }
   const correct=index===q.answer;if(correct)session.correct++;
-  technicianPoolProgress()[q.id]={choice:index,correct,checked:new Date().toISOString()};save();
+  technicianPoolProgress()[q.id]={choice:index<0?null:index,correct,checked:new Date().toISOString()};save();
   document.querySelectorAll('#poolQuestion .choices button').forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('ok');else if(i===index)b.classList.add('bad');});
-  document.getElementById('poolFeedback').innerHTML=`<p>${correct?'Correct.':'Incorrect.'} Published NCVEC answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}`;
+  document.getElementById('poolFeedback').innerHTML=`<p>${correct?'Correct.':index<0?"I don't know — saved for review.":'Incorrect.'} Published NCVEC answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}`;
   document.getElementById('poolNext').disabled=false;
   const known=CERT.technicianPool.questions.filter(x=>technicianPoolProgress()[x.id]),missed=known.filter(x=>!technicianPoolProgress()[x.id].correct);
   document.getElementById('poolProgress').textContent=known.length+' distinct questions reviewed; '+missed.length+' currently missed. Saved in your StudyGOAT progress.';
@@ -149,11 +150,11 @@ function technicianPoolExamFinish(expired=false){
   const session=poolSession;if(!session||session.mode!=='exam'||session.finished||screen!=='technicianpool')return;
   session.finished=true;technicianPoolStopTimer();
   const p=CERT.technicianPool,answers=technicianPoolProgress();let correct=0;
-  for(const q of session.deck){const choice=session.answers[q.id],ok=choice===q.answer;if(ok)correct++;answers[q.id]={choice:choice??null,correct:ok,checked:new Date().toISOString()};}
+  for(const q of session.deck){const choice=session.answers[q.id],ok=choice===q.answer;if(ok)correct++;answers[q.id]={choice:choice>=0?choice:null,correct:ok,checked:new Date().toISOString()};}
   S.technicianPool.lastExam={correct,total:session.deck.length,passed:correct>=p.exam.passCount,expired,checked:new Date().toISOString()};save();
   const missed=p.questions.filter(q=>answers[q.id]?.correct===false).length;
   document.getElementById('poolProgress').textContent=p.questions.filter(q=>answers[q.id]).length+' distinct questions reviewed; '+missed+' currently missed. Saved in your StudyGOAT progress.';
-  document.getElementById('poolQuestion').innerHTML=`<div class="card"><h3>Practice exam complete</h3><p>${expired?'Study timer expired. ':''}${correct} correct out of ${session.deck.length}. ${correct>=p.exam.passCount?'Meets':'Below'} the 26-of-35 practice threshold.</p><p>Unanswered questions count as incorrect. This practice result does not award a license or predict an official examination result.</p><button onclick="technicianPoolOpen()">Choose study or another practice exam</button><h3>Answer review</h3>${session.deck.map(q=>`<details><summary>${esc(q.id)}: ${session.answers[q.id]===q.answer?'Correct':'Review needed'}</summary><p>${esc(q.q)}</p>${technicianPoolFigure(q)}<p>Your answer: ${Number.isInteger(session.answers[q.id])?'ABCD'[session.answers[q.id]]:'Unanswered'}. Published answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}</details>`).join('')}</div>`;
+  document.getElementById('poolQuestion').innerHTML=`<div class="card"><h3>Practice exam complete</h3><p>${expired?'Study timer expired. ':''}${correct} correct out of ${session.deck.length}. ${correct>=p.exam.passCount?'Meets':'Below'} the 26-of-35 practice threshold.</p><p>Unanswered questions count as incorrect. This practice result does not award a license or predict an official examination result.</p><button onclick="technicianPoolOpen()">Choose study or another practice exam</button><h3>Answer review</h3>${session.deck.map(q=>`<details><summary>${esc(q.id)}: ${session.answers[q.id]===q.answer?'Correct':'Review needed'}</summary><p>${esc(q.q)}</p>${technicianPoolFigure(q)}<p>Your answer: ${session.answers[q.id]===-1?"I don't know":Number.isInteger(session.answers[q.id])?'ABCD'[session.answers[q.id]]:'Unanswered'}. Published answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}</details>`).join('')}</div>`;
 }
 document.addEventListener('keydown',e=>{
   if(screen!=='technicianpool'||!poolSession||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')||e.altKey||e.ctrlKey||e.metaKey)return;
