@@ -38,6 +38,23 @@ const path=require('node:path');
   assert.equal(await unavailable.evaluate(()=>S.set.gModel),'gemini-2.5-flash');
   await unavailable.close();
 
+  const overloaded=await browser.newPage();
+  const attempts=[];
+  await overloaded.route('https://generativelanguage.googleapis.com/**',async route=>{
+   const url=route.request().url();attempts.push(url);
+   if(url.includes('/models?pageSize='))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({models:['gemini-2.5-flash','gemini-3.8-flash','gemini-3.5-flash'].map(name=>({name:'models/'+name,supportedGenerationMethods:['generateContent']}))})});
+   const status=url.includes('/gemini-2.5-flash:')?404:url.includes('/gemini-3.8-flash:')?503:200;
+   await route.fulfill({status,contentType:'application/json',body:JSON.stringify(status===200?{candidates:[{content:{parts:[{text:'OK'}]}}]}:{error:{message:'Unavailable'}})});
+  });
+  await overloaded.goto('file://'+path.resolve('StudyGOAT.html'));
+  await overloaded.evaluate(()=>{setGKey('test-key');S.set=S.set||{};S.set.gModel='gemini-2.5-flash';settings()});
+  await overloaded.getByRole('button',{name:'Save & test key'}).click();
+  await overloaded.waitForFunction(()=>document.getElementById('gMsg')?.textContent.includes('Gemini answered'));
+  assert.equal(await overloaded.evaluate(()=>S.set.gModel),'gemini-3.5-flash');
+  assert.equal(attempts.filter(x=>x.includes('/gemini-3.8-flash:')).length,2);
+  assert.equal(attempts.filter(x=>x.includes('/gemini-3.5-flash:')).length,1);
+  await overloaded.close();
+
   const limited=await browser.newPage();
   await limited.route('https://generativelanguage.googleapis.com/**',route=>route.fulfill({status:429,contentType:'application/json',body:JSON.stringify({error:{message:'Quota reached for test-key'}})}));
   await limited.goto('file://'+path.resolve('StudyGOAT.html'));
