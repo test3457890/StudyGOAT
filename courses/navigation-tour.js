@@ -57,6 +57,7 @@ function installNavigationTour(){
     {selector:'#nav [data-tour="play"]',title:'Practice by playing',body:'Click Play to see flashcards and study games.'},
     {selector:'#nav [data-tour="today"]',title:'See what is due',body:'Click Today for reviews, mistakes and a study plan.'},
     {selector:'#nav [data-tour="settings"]',title:'Keep your progress',body:'Click Settings to check browser saving and download a backup.'},
+    {selector:'#settingsDialog [aria-label="Close settings"]',title:'Return to your study session',body:'Close Settings to continue exactly where you left off.'},
     {selector:'.brand-home',title:'Back to the main menu',body:'Click the goat at the top to return to the course categories.'}
   ];
   let active=false,index=0,target=null,panel=null;
@@ -70,6 +71,7 @@ function installNavigationTour(){
     if(target)target.classList.remove('tour-target');
     target=document.querySelector(steps[index].selector);
     if(!target){setTimeout(showStep,100);return}
+    (target.closest('#settingsDialog')?settingsDialog:document.body).appendChild(panel);
     target.classList.add('tour-target');target.scrollIntoView({block:'center',behavior:'instant'});
     panel.replaceChildren();
     const count=document.createElement('div');count.className='hint';count.textContent=`Step ${index+1} of ${steps.length}`;panel.appendChild(count);

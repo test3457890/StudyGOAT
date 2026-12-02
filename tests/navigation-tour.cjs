@@ -20,7 +20,8 @@ const path = require('node:path');
       [3, '#nav [data-tour="play"]'],
       [4, '#nav [data-tour="today"]'],
       [5, '#nav [data-tour="settings"]'],
-      [6, '.brand-home'],
+      [6, '#settingsDialog [aria-label="Close settings"]'],
+      [7, '.brand-home'],
     ]) {
       await page.waitForFunction(expected => window.studyTour.step === expected, step);
       await page.locator(selector + '.tour-target').waitFor();
