@@ -405,6 +405,22 @@ async function checkFinalReview(browser){
     await page.evaluate(()=>examSetup());
     assert.deepEqual(await page.evaluate(()=>['btree','huffman','astar','bplus','pvsnp'].map(id=>
       document.querySelector('#exT [data-id="'+id+'"]').classList.contains('sel'))),Array(5).fill(true));
+    await page.getByRole('button',{name:/CPSC 315 exam practice/}).click();
+    await page.getByRole('button',{name:'Final Cram',exact:true}).click();
+    await page.getByRole('heading',{name:'CS 315 Final Cram'}).waitFor();
+    await page.getByRole('combobox',{name:/Focus on one final topic/}).selectOption('Huffman');
+    await page.getByRole('button',{name:'Start topic round'}).click();
+    const prompt=await page.locator('#view h2').innerText();
+    await page.getByRole('button',{name:/I don't know/}).click();
+    await page.getByText(/^I don't know. Answer:/).waitFor();
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>enterCourse('cs315'));
+    await page.getByRole('button',{name:/CPSC 315 exam practice/}).click();
+    await page.getByRole('button',{name:'Final Cram',exact:true}).click();
+    await page.getByRole('button',{name:'Resume Final Cram'}).click();
+    assert.equal(await page.locator('#view h2').innerText(),prompt);
+    await page.getByText(/^I don't know. Answer:/).waitFor();
     const embedded=await page.evaluate(()=>getPristine());
     assert(embedded.includes('function installCs315FinalReview'));
     assert(embedded.indexOf('function installCs315FinalReview')<embedded.indexOf('function installCs315ExamLab'));

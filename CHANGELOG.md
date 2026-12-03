@@ -2,9 +2,10 @@
 
 ## December 2, 2026
 
-Current build `2026.12.02.8`.
+Current build `2026.12.02.9`.
 
 - **Tutor resource links.** Ask Coding Teacher or Math Tutor for website links or videos. Replies support clickable websites, course videos, and labeled search links when needed, including in saved chats.
+- **CS 315 Final Cram.** Drill the final-review topics in short adaptive rounds, get immediate explanations, and retry missed questions. Cram progress saves separately from the cumulative practice test.
 - **CS 315 final review.** Adds worked lessons and questions on Huffman encoding, A*, B+ trees, and P vs. NP, plus merge sort, recursion, and BST tracing. The 25-question final review includes each exam-review area, and B-Trees is selected by default in Practice Test.
 - **Search.** Find classes, certifications, and driving prep from the main menu. Find options in dropdowns, including the course transfer picker, tutor topics, and reminder courses.
 - **Course organization and storage.** Reorder courses and topics, choose grid or list view, and hide included courses. See estimated browser data and app sizes in Settings. Clear a course’s saved progress or delete a custom class and its uploaded materials.

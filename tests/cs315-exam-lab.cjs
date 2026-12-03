@@ -78,4 +78,33 @@ textarea.value='int sum() {return 0;}';textarea.oninput();
 assert.equal(ctx.S.cs315Lab.drafts.sum,textarea.value);
 select.value='search';select.onchange();
 assert.ok(area.children.some(x=>x.textContent.includes('Follow next')));
-console.log('CPSC 315 quiz, resume, navigation, and draft smoke checks passed');
+ctx.window.cs315Lab.home();
+view.children[0].children.find(x=>x.textContent==='Cumulative final review (25)').onclick();
+const cumulative=ctx.S.cs315Lab.session;
+ctx.window.cs315Lab.home();
+view.children[0].children.find(x=>x.textContent==='Final Cram').onclick();
+view.children[0].children.find(x=>x.textContent==='Start focused round (12)').onclick();
+const cram=ctx.S.cs315Lab.cramSession;
+assert.equal(cram.ids.length,12);
+assert.equal(ctx.S.cs315Lab.session,cumulative);
+view.children[0].children.find(x=>x.textContent.includes("I don't know")).onclick();
+assert.ok(view.children[0].children.some(x=>x.textContent.startsWith("I don't know. Answer:")));
+const missed=cram.ids[0];
+view.children[0].children.find(x=>x.textContent==='Back to Final Cram').onclick();
+view.children[0].children.find(x=>x.textContent==='Resume Final Cram').onclick();
+assert.equal(cram.index,0);
+for(let i=0;i<12;i++){
+  const current=view.children[0],id=cram.ids[cram.index];
+  const label=current.children.find(node=>node.textContent.startsWith('Question ')).textContent.split(' · ').at(-1);
+  assert.notEqual(label,'Sets');
+  if(cram.selected[id]===undefined){
+    current.children.filter(x=>x.tag==='button')[1+cram.options[id].indexOf(0)].onclick();
+  }
+  view.children[0].children.find(node=>['Next question','See results'].includes(node.textContent)).onclick();
+}
+assert.ok(cram.finished);
+assert.equal(ctx.S.cs315Lab.attempts.at(-1).score,11);
+view.children[0].children.find(x=>x.textContent.startsWith('Retry this round')).onclick();
+assert.deepEqual(Array.from(ctx.S.cs315Lab.cramSession.ids),[missed]);
+assert.equal(ctx.S.cs315Lab.session,cumulative);
+console.log('CPSC 315 final cram, quiz, resume, navigation, and draft checks passed');
