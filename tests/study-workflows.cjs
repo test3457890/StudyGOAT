@@ -458,6 +458,56 @@ async function checkTutorVideos(browser){
   }finally{await page.close();}
 }
 
+async function checkTutorWebsites(browser){
+  const page=await browser.newPage();
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.tutorVideoLinks&&window.progressTools&&window.studyUpgrades);
+    await page.evaluate(()=>{
+      enterCourse('cpsc222');
+      AI=async()=>({text:window.tutorFixture});
+      tutor();
+    });
+    const ask=page.locator('#tin2');
+    const reply=page.locator('.tutor-reply').last();
+    async function send(question,answer){
+      await page.evaluate(text=>{window.tutorFixture=text;},answer);
+      await ask.fill(question);
+      await page.getByRole('button',{name:'Send',exact:true}).click();
+      await page.getByRole('button',{name:'Send',exact:true}).waitFor();
+      await page.waitForFunction(()=>!TUT.ctl);
+    }
+    await send('Can you give me websites about finite state machines? No videos.',
+      '[OpenDSA](https://opendsa-server.cs.vt.edu/) and https://docs.python.org/3/.\n\n'+
+      '[Bad protocol](javascript:alert(1)), [Local](https://127.0.0.1/), [Video](https://youtu.be/JU767SDMDvA).');
+    assert.equal(await reply.getByRole('link',{name:'OpenDSA'}).getAttribute('href'),'https://opendsa-server.cs.vt.edu/');
+    assert.equal(await reply.getByRole('link').count(),2);
+    assert.equal(await page.locator('.tutor-video-links').count(),0);
+    await send('Can you find some websites about set operations?',
+      'Try these website search terms:\n\n- **OpenDSA set operations examples**');
+    const search=page.getByRole('link',{name:'Search the web: OpenDSA set operations examples'});
+    assert.equal(new URL(await search.getAttribute('href')).searchParams.get('q'),'OpenDSA set operations examples');
+    assert.equal(await page.getByRole('link',{name:/Search YouTube/}).count(),0);
+    await send('Can you read this and explain a set intersection?',
+      'A set intersection contains shared elements. https://docs.python.org/3/');
+    assert.equal(await reply.getByRole('link').count(),0);
+    await page.reload();
+    await page.waitForFunction(()=>window.tutorVideoLinks&&window.progressTools);
+    await page.evaluate(()=>tutor());
+    await search.waitFor();
+
+    await page.evaluate(()=>{
+      enterCourse('cs315');
+      AI=async()=>({text:window.tutorFixture});
+      tutor();
+    });
+    await send('Can you recommend websites and videos for insertion sort?',
+      '[Reference](https://cs50.harvard.edu/)');
+    await page.getByRole('link',{name:'Reference',exact:true}).waitFor();
+    await page.getByRole('link',{name:'Insertion sort in 2 minutes',exact:true}).waitFor();
+  }finally{await page.close();}
+}
+
 async function checkTutorAudio(browser){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];
@@ -615,6 +665,7 @@ async function checkTutorAudio(browser){
     assert.deepEqual(errors,[]);
     await checkTutorAudio(browser);
     await checkTutorVideos(browser);
+    await checkTutorWebsites(browser);
     await checkCourseTransfer(browser);
     await checkQuizResume(browser);
     await checkPracticeTestResume(browser);

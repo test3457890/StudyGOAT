@@ -656,5 +656,5 @@ document.body.appendChild(searchScript);
 
 const tutorVideoScript=document.createElement('script');
 tutorVideoScript.async=false;
-tutorVideoScript.src='courses/tutor-video-links.js?v=20261202videos';
+tutorVideoScript.src='courses/tutor-video-links.js?v=20261202weblinks';
 document.body.appendChild(tutorVideoScript);

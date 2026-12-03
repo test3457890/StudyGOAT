@@ -187,10 +187,10 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.02.7</span></h3>
+      <h3>Version <span id="appVersion">2026.12.02.8</span></h3>
       <h4><time datetime="2026-12-02">December 2, 2026</time></h4>
       <ul>
-        <li><b>Tutor video links.</b> Open course videos and YouTube searches directly from the tutor’s replies, including saved chats.</li>
+        <li><b>Tutor resource links.</b> Ask for websites or videos in Coding Teacher and Math Tutor. Open links and searches from new or saved replies.</li>
         <li><b>CS 315 final review.</b> Practice Huffman encoding, A* search, B+ trees, and P vs. NP. The cumulative review covers each final-review area.</li>
         <li><b>Find what you’re studying.</b> Search classes, certifications, and driving prep from the main menu. Use Search options by a dropdown to find a choice.</li>
         <li><b>Organize your study list.</b> Reorder courses and topics, switch between grid and list, or hide included courses. See storage estimates in Settings, clear saved progress, or delete a custom class.</li>
@@ -2605,7 +2605,8 @@ Mode: ${TMODES[TUT.mode][1]}
 ${T?`Current topic: ${T.name}. Class cheat sheet for it:\n- ${T.notes.map(stripH).join('\n- ')}`:`Topics in this class: ${CT().map(id=>TOPICS[id].name).join(', ')}.`}
 ${T&&CODE[TUT.topic]?`Reference ${CODE[TUT.topic].lang} code from the class for this topic:\n${CODE[TUT.topic].src.slice(0,2500)}`:''}
 Stay on this class. If the student is stuck, go smaller and more concrete.
-For a video request, give up to three short, specific YouTube search phrases as a list. Use an exact video link only if it is given in the conversation or course material. StudyGOAT adds matching course videos and clickable searches.`}
+For a video request, give up to three short, specific YouTube search phrases as a list. Use an exact video link only if it is given in the conversation or course material. StudyGOAT adds matching course videos and clickable searches.
+For a request for websites, articles, or references, give short descriptions with exact HTTPS links in Markdown when you know the destination. When you are unsure of a page address, list a short web search phrase instead. Only suggest videos when the student asks for videos.`}
 function rememberTutor(){window.progressTools?.rememberTutor?.(TUT)}
 function resetTutor(topic=TUT.topic){
  TUT.ctl?.abort();
@@ -2852,6 +2853,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202videos"></script>
+<script src="courses/integration.js?v=20261202weblinks"></script>
 </body>
 </html>
