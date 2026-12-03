@@ -2,8 +2,9 @@
 
 ## December 3, 2026
 
-Current build `2026.12.03.1`.
+Current build `2026.12.03.2`.
 
+- Standardized spacing for buttons, searchable dropdowns, and adjacent panels. Added more room around exam builder options, reminder actions, driving setup, and study controls. Browser checks cover wide and narrow layouts.
 - Added space between buttons, the topic picker, and progress controls in CS 315 exam practice and Final Cram.
 
 ## December 2, 2026

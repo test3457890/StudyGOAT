@@ -178,18 +178,19 @@ function installStudyWellness(){
     course.value=s.reminderCourse&&Object.hasOwn(COURSES,s.reminderCourse)?s.reminderCourse:'';
     course.onchange=()=>{s.reminderCourse=course.value;save();};
     const status=el('p',c);status.setAttribute('role','status');
-    const notifications=button(c,s.notify?'Disable browser notifications':'Enable browser notifications',async()=>{
+    const delivery=el('div',c);delivery.className='row';
+    const notifications=button(delivery,s.notify?'Disable browser notifications':'Enable browser notifications',async()=>{
       if(s.notify){s.notify=false;save();notifications.textContent='Enable browser notifications';status.textContent='Browser notifications disabled.';return;}
       if(typeof Notification==='undefined'||!window.isSecureContext){status.textContent='Browser notifications need a supported secure page (HTTPS). In-page alerts still work.';return;}
       try{const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();s.notify=permission==='granted';save();if(s.notify)notifications.textContent='Disable browser notifications';status.textContent=s.notify?'Enabled while this page is open.':'Permission not granted; in-page reminders still work.';}
       catch(e){status.textContent='This browser could not enable notifications. In-page reminders still work.';}
     });
-    button(c,'Test reminder',()=>{
+    button(delivery,'Test reminder',()=>{
       const sent=announce('This is a test study reminder.',{action:reminderAction(s),test:true});
       status.textContent=sent?'Test reminder shown here and sent to your browser notifications.':
         'Test reminder shown here. Enable browser notifications to test a desktop alert.';
     });
-    button(c,'Download a calendar reminder',()=>{
+    button(delivery,'Download a calendar reminder',()=>{
       if(!s.daily){status.textContent='Choose a study time first.';return;}
       const scheduled=selectedDays(s);
       if(!scheduled.length){status.textContent='Choose at least one reminder day.';return;}
