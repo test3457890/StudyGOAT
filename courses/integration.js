@@ -603,6 +603,11 @@ getPristine=function(){
     feature.textContent=installChoiceSearch.toString()+';installChoiceSearch();';
     d.body.append(feature);
   }
+  if(typeof installTutorVideoLinks==='function'){
+    const feature=d.createElement('script');
+    feature.textContent=installTutorVideoLinks.toString()+';installTutorVideoLinks();';
+    d.body.append(feature);
+  }
   return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
 };
 Object.assign(window,{faaAcsOpen,faaAcsFilter,technicianPoolOpen,technicianPoolExamStart,technicianPoolExamFinish,technicianPoolFilter,technicianPoolStart,technicianPoolAnswer,technicianPoolNext,securityLab,checkSecurityLab,chartLab,checkChartLab,studyRoute,toggleRoute,startRoutePractice,startPoolGroup,fsmLab,fsmEvent,fsmReset,fsmRecognize,keypadRecognize,certSources,startCertExam,startChapterPractice,startObjectivePractice,accessReviewLab,checkAccessReview,drivingDirectory,openDrivingState,openCourseCategory,filterDrivingStates});
@@ -648,3 +653,8 @@ const searchScript=document.createElement('script');
 searchScript.async=false;
 searchScript.src='courses/choice-search.js?v=20261202search';
 document.body.appendChild(searchScript);
+
+const tutorVideoScript=document.createElement('script');
+tutorVideoScript.async=false;
+tutorVideoScript.src='courses/tutor-video-links.js?v=20261202videos';
+document.body.appendChild(tutorVideoScript);

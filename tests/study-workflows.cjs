@@ -411,6 +411,53 @@ async function checkFinalReview(browser){
   }finally{await page.close();}
 }
 
+async function checkTutorVideos(browser){
+  const page=await browser.newPage();
+  const original='Here are some video search terms you can use on YouTube:\n\n'+
+    '- **Insertion sort visualizer** (an animation)\n- **Insertion sort in C programming** (code step by step)\n'+
+    '- **Computerphile sorting algorithms** (a comparison)';
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.tutorVideoLinks&&window.progressTools&&window.studyUpgrades);
+    await page.evaluate(reply=>{
+      localStorage.setItem('studygoat-tutor-v1:cs315',JSON.stringify({turns:[
+        {role:'user',content:'can you find vidoes to teach me how to do this'},
+        {role:'assistant',content:reply}]}));
+      enterCourse('cs315');tutor();
+    },original);
+    const video=page.getByRole('link',{name:'Insertion sort in 2 minutes',exact:true});
+    assert.equal(await video.getAttribute('href'),'https://www.youtube.com/watch?v=JU767SDMDvA');
+    assert.equal(await page.getByRole('link',{name:'Insertion Sort in C (CodeChef)',exact:true}).getAttribute('href'),
+      'https://www.youtube.com/watch?v=QpmENH8tv2E');
+    const search=page.getByRole('link',{name:'Search YouTube: Insertion sort in C programming',exact:true});
+    assert.equal(new URL(await search.getAttribute('href')).searchParams.get('search_query'),'Insertion sort in C programming');
+    assert.equal(await search.getAttribute('target'),'_blank');
+    assert.equal(await search.getAttribute('rel'),'noopener noreferrer');
+    assert.equal(await page.getByRole('link',{name:/Bubble sort/}).count(),0);
+    await page.reload();
+    await page.waitForFunction(()=>window.tutorVideoLinks&&window.progressTools);
+    await page.evaluate(()=>tutor());
+    await video.waitFor();
+    await search.waitFor();
+    assert.equal(await page.evaluate(()=>AI),null,'Saved video links do not require a connected tutor');
+
+    await page.evaluate(()=>{
+      AI=async()=>({text:'[Walkthrough](https://youtu.be/JU767SDMDvA?t=30)\n\n'+
+        'Another clip is https://www.youtube.com/watch?v=DFG-XuyPYUQ.\n\n'+
+        '[Fake host](https://www.youtube.com.example.org/watch?v=JU767SDMDvA) and [unsafe](javascript:alert(1)).'});
+      tutor();
+    });
+    await page.locator('#tin2').fill('Can you recommend more insertion sort videos?');
+    await page.getByRole('button',{name:'Send',exact:true}).click();
+    const reply=page.locator('.tutor-reply').last();
+    assert.equal(await reply.getByRole('link',{name:'Walkthrough',exact:true}).getAttribute('href'),
+      'https://www.youtube.com/watch?v=JU767SDMDvA&t=30');
+    assert.equal(await reply.getByRole('link').count(),2,'Only recognized YouTube URLs become links');
+    assert.equal(await reply.getByRole('link',{name:'Fake host',exact:true}).count(),0);
+    assert.equal(await reply.getByRole('link',{name:'unsafe',exact:true}).count(),0);
+  }finally{await page.close();}
+}
+
 async function checkTutorAudio(browser){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];
@@ -567,6 +614,7 @@ async function checkTutorAudio(browser){
     assert.equal(await page.evaluate(()=>getPristine().includes('function installCise320')),true);
     assert.deepEqual(errors,[]);
     await checkTutorAudio(browser);
+    await checkTutorVideos(browser);
     await checkCourseTransfer(browser);
     await checkQuizResume(browser);
     await checkPracticeTestResume(browser);
