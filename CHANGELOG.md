@@ -1,8 +1,14 @@
 # Changelog
 
+## December 3, 2026
+
+Current build `2026.12.03.1`.
+
+- Added space between buttons, the topic picker, and progress controls in CS 315 exam practice and Final Cram.
+
 ## December 2, 2026
 
-Current build `2026.12.02.9`.
+Build `2026.12.02.9`.
 
 - **Tutor resource links.** Ask Coding Teacher or Math Tutor for website links or videos. Replies support clickable websites, course videos, and labeled search links when needed, including in saved chats.
 - **CS 315 Final Cram.** Drill the final-review topics in short adaptive rounds, get immediate explanations, and retry missed questions. Cram progress saves separately from the cumulative practice test.

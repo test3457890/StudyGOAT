@@ -79,15 +79,17 @@ function installCs315ExamLab() {
     element('h2',card,'CPSC 315 · Fall 2026 exam practice');
     element('p',card,'Practice based on your past quiz formats. Cumulative review includes every final-review area. These are original study prompts.');
     element('p',card,Object.keys(p.answers).length+' distinct questions tried · '+p.attempts.length+' completed sessions. Answers and code drafts save in this browser and are included in Settings → Show my progress code.');
-    button(card,'Final Cram',cramHome);
-    button(card,'Cumulative final review (25)',()=>start('exam'));
-    button(card,'Mixed five questions',()=>start('quiz'));
-    button(card,'Write C code',codingHome);
-    if(p.session&&!p.session.finished)button(card,'Resume saved questions',()=>resume('session'));
-    element('p',card,'Focus on a topic:');
-    const select=element('select',card);element('option',select,'Choose a topic').value='';
+    const actions=element('div',card);actions.className='row cs315-practice-actions';
+    button(actions,'Final Cram',cramHome);
+    button(actions,'Cumulative final review (25)',()=>start('exam'));
+    button(actions,'Mixed five questions',()=>start('quiz'));
+    button(actions,'Write C code',codingHome);
+    if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
+    const topics=element('div',card);topics.className='cs315-practice-topics';
+    const label=element('label',topics,'Focus on a topic');
+    const select=element('select',label);element('option',select,'Choose a topic').value='';
     [...new Set(rows.map(r=>r[0]))].forEach(t=>{element('option',select,t).value=t;});
-    button(card,'Practice this topic',()=>{if(select.value)start('quiz',select.value);});
+    button(topics,'Practice this topic',()=>{if(select.value)start('quiz',select.value);});
     element('p',card,'Rule → worked example → explain the answer. Use C coding practice to write functions in the style of your allowed cheat sheet.');
   }
   function shuffled(list) {
@@ -133,27 +135,29 @@ function installCs315ExamLab() {
   function cramHome(){
     shell();
     const p=state(),card=element('div',view);card.className='card';
-    button(card,'Back to exam practice',homeLab);
+    button(card,'Back to exam practice',homeLab).className='cs315-practice-back';
     element('h2',card,'CS 315 Final Cram');
     element('p',card,'Stick to your final-review list. Get an explanation after every answer, then revisit what you missed.');
     const missed=finalIds.filter(id=>need(id)===0);
     const practiced=[...finalRows.values()].filter(ids=>ids.some(id=>need(id)!==1)).length;
     element('p',card,practiced+' of '+finalRows.size+' review areas practiced · '+missed.length+' questions to retry');
+    const actions=element('div',card);actions.className='row cs315-practice-actions';
     if(p.cramSession&&!p.cramSession.finished){
-      button(card,'Resume Final Cram',()=>resume('cramSession'));
+      button(actions,'Resume Final Cram',()=>resume('cramSession'));
     }else{
-      button(card,'Start focused round (12)',cramRound);
-      if(missed.length)button(card,'Practice missed questions ('+missed.length+')',()=>begin('cram',oldestFirst(missed).slice(0,12)));
-      const label=element('label',card,'Focus on one final topic ');
+      button(actions,'Start focused round (12)',cramRound);
+      if(missed.length)button(actions,'Practice missed questions ('+missed.length+')',()=>begin('cram',oldestFirst(missed).slice(0,12)));
+      const topics=element('div',card);topics.className='cs315-practice-topics';
+      const label=element('label',topics,'Focus on one final topic');
       const select=element('select',label);
       for(const topic of finalRows.keys())element('option',select,topic).value=topic;
       select.value=finalRows.keys().next().value;
-      button(card,'Start topic round',()=>{
+      button(topics,'Start topic round',()=>{
         const ids=finalRows.get(select.value);
         if(ids)begin('cram',oldestFirst(ids).slice(0,5));
       });
     }
-    const detail=element('details',card);element('summary',detail,'Final-review progress');
+    const detail=element('details',card);detail.className='cs315-practice-progress';element('summary',detail,'Final-review progress');
     const list=element('ul',detail);
     for(const [topic,ids] of finalRows){
       const tried=ids.filter(id=>need(id)!==1),wrong=tried.filter(id=>need(id)===0).length;
