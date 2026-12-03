@@ -59,11 +59,13 @@ function installExamBuilder(){
     el('p',c,'Available in '+(COURSES[CC]?.code||'this course')+': '+counts.mc+' multiple choice · '+counts.multi+' select all · '+counts.typed+' written.').className='hint';
     const length=el('select',c);length.setAttribute('aria-label','Question count');
     [5,10,20].forEach(n=>{const o=el('option',length,n+' questions');o.value=String(n);});
+    const choices=el('div',c);choices.className='row exam-builder-types';
     const modes={};[['mc','Multiple choice'],['multi','Select all that apply'],['typed','Written / code tracing']].forEach(([kind,label])=>{
-      const l=el('label',c),box=el('input',l);box.type='checkbox';box.checked=counts[kind]>0;box.disabled=counts[kind]===0;modes[kind]=box;el('span',l,' '+label+'  ');
+      const l=el('label',choices),box=el('input',l);box.type='checkbox';box.checked=counts[kind]>0;box.disabled=counts[kind]===0;modes[kind]=box;el('span',l,' '+label+'  ');
     });
     const msg=el('p',c);msg.setAttribute('role','alert');
-    btn(c,'Start practice exam',()=>{const kinds=Object.keys(modes).filter(k=>modes[k].checked);
+    const actions=el('div',c);actions.className='row';
+    btn(actions,'Start practice exam',()=>{const kinds=Object.keys(modes).filter(k=>modes[k].checked);
       const candidates=available.filter(q=>kinds.includes(q.type));if(!candidates.length){msg.textContent='Select at least one available question type.';return;}
       const mixed=[];const byType={};kinds.forEach(k=>{byType[k]=shuffleCopy(candidates.filter(q=>q.type===k));});
       while(mixed.length<Number(length.value)&&kinds.some(k=>byType[k].length)){
@@ -72,7 +74,7 @@ function installExamBuilder(){
       session={course:CC,items:mixed.map(q=>q.id),index:0,answers:{},submitted:false,started:Date.now()};
       store().session=session;save();drawQuestion();
     });
-    if(store().session&&!store().session.submitted&&store().session.course===CC)btn(c,'Resume saved exam',()=>{session=store().session;drawQuestion();});
+    if(store().session&&!store().session.submitted&&store().session.course===CC)btn(actions,'Resume saved exam',()=>{session=store().session;drawQuestion();});
   }
   function current(){const p=pool(),s=session||store().session;return p.find(q=>q.id===s?.items[s?.index]);}
   function drawQuestion(){
@@ -96,9 +98,10 @@ function installExamBuilder(){
     const saveAnswer=()=>{const value=q.type==='typed'?input.value.trim():controls.flatMap((box,i)=>box.checked?[i]:[]);
       if(!value.length){message.textContent='Enter or select an answer to continue.';return;}
       s.answers[q.id]=value;s.index++;store().session=s;save();drawQuestion();};
-    btn(c,s.index===s.items.length-1?'Finish and review':'Save answer and continue',saveAnswer);
+    const actions=el('div',c);actions.className='row exam-builder-actions';
+    btn(actions,s.index===s.items.length-1?'Finish and review':'Save answer and continue',saveAnswer);
     btn(c,"🤷 I don't know",()=>{s.unknown=s.unknown||{};s.unknown[q.id]=true;s.answers[q.id]=null;const answer=q.type==='typed'?q.answer:q.correct.map(i=>q.options[i]).join('; ');markQuestionForReview(q.topic,'blueprint|'+q.id,q.prompt,answer,q.why);s.index++;store().session=s;save();drawQuestion();});
-    btn(c,'Skip this question',()=>{s.index++;store().session=s;save();drawQuestion();});
+    btn(actions,'Skip this question',()=>{s.index++;store().session=s;save();drawQuestion();});
   }
   function isCorrect(q,answer,s){
     if(s?.overrides?.[q.id]?.accepted)return true;

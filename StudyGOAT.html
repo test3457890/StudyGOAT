@@ -7,7 +7,7 @@
 <link id="studygoat-favicon" rel="icon" type="image/png" href="assets/studygoat-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#101827;--panel:#18243a;--line:#385072;--text:#eef5ff;--muted:#a9bad4;--blue:#62b6ff;--green:#54d88b;--red:#ff7185;--gold:#ffd166}
+:root{--bg:#101827;--panel:#18243a;--line:#385072;--text:#eef5ff;--muted:#a9bad4;--blue:#62b6ff;--green:#54d88b;--red:#ff7185;--gold:#ffd166;--control-gap:10px;--section-gap:18px}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#20375a,#101827 60%);color:var(--text);font-family:var(--ff,system-ui,"Segoe UI",sans-serif);min-height:100vh;font-size:var(--fs,17px);line-height:1.6}
 body.spaced{letter-spacing:.04em;word-spacing:.14em;line-height:1.85}
@@ -57,7 +57,19 @@ button.on{outline:3px solid var(--blue)}
 .fb.show{display:block}
 .fb .verdict{font-weight:800}
 .good{color:var(--green)}.bad{color:var(--red)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.row{display:flex;gap:var(--control-gap);align-items:center;flex-wrap:wrap;margin-top:14px}
+ :where(#view) > :where(.card,.grid,.menu,.split,.split2,.quickrow,.prepbar) + :where(.card,.grid,.menu,.split,.split2){
+ margin-block-start:var(--section-gap)
+}
+/* Give ungrouped controls in existing panels room to wrap as well. */
+:where(#view,dialog) :where(.card,section,details,fieldset,.fb) > :where(button:has(+ button)){
+ margin-inline-end:var(--control-gap);margin-block:4px
+}
+:where(#view,dialog) :where(.card,section,details,fieldset,.fb) > :where(button + button){margin-block:4px}
+:where(#view,dialog) :where(.card,section,details,fieldset) > :where(
+ select + button,label:has(> select) + button,.choice-search-field + button,
+ button + select,button + label:has(> select),button + .choice-search-field
+){margin-block-start:var(--control-gap)}
 .mono{font-family:ui-monospace,Consolas,monospace}
 table.ht,table.sk{border-collapse:collapse;margin:auto;font-family:ui-monospace,Consolas,monospace}
 table.ht td{border:1px solid var(--line);padding:6px 10px;text-align:center;min-width:44px;height:38px}
@@ -157,12 +169,12 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 #releaseNotes li+li{margin-top:8px}
 .release-footer{text-align:center;margin-top:10px}
 .cs315-practice-actions{gap:12px}
-.cs315-practice-back{margin-bottom:16px}
-.cs315-practice-topics{display:grid;justify-items:start;gap:12px;margin:18px 0}
+.cs315-practice-back{margin-bottom:var(--section-gap)}
+.cs315-practice-topics{display:grid;justify-items:start;gap:12px;margin:var(--section-gap) 0}
 .cs315-practice-topics label{display:grid;gap:6px;min-width:0}
 .cs315-practice-topics select{max-width:100%}
 .cs315-practice-topics .choice-search-field{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 12px}
-.cs315-practice-progress{margin-top:18px}
+.cs315-practice-progress{margin-top:var(--section-gap)}
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .settings-head h2{margin:0}
 .goat-picker{margin:16px 0 0;padding:0;border:0;min-inline-size:0}
@@ -194,9 +206,9 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.03.1</span></h3>
+      <h3>Version <span id="appVersion">2026.12.03.2</span></h3>
       <h4><time datetime="2026-12-03">December 3, 2026</time></h4>
-      <ul><li>Spaced out the CS 315 exam practice and Final Cram controls.</li></ul>
+      <ul><li>Added shared spacing for buttons, dropdown search, and form actions across StudyGOAT.</li></ul>
     </section>
     <section>
       <h4><time datetime="2026-12-02">December 2, 2026</time></h4>
@@ -2865,6 +2877,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261203spacing"></script>
+<script src="courses/integration.js?v=20261203layout"></script>
 </body>
 </html>
