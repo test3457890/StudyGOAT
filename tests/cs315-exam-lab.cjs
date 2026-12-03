@@ -44,8 +44,11 @@ vm.runInContext(readFileSync(path.join(__dirname,'../courses/cs315-exam-lab.js')
 assert.equal(typeof ctx.window.cs315Lab.home,'function');
 ctx.window.cs315Lab.home();
 assert.ok(nav.children.some(x=>x.textContent.includes('exam practice')));
-const card=view.children[0];
-card.children.find(x=>x.textContent==='Cumulative final review (25)').onclick();
+function find(node,text){
+  if(node.textContent===text)return node;
+  for(const child of node.children){const found=find(child,text);if(found)return found;}
+}
+find(view,'Cumulative final review (25)').onclick();
 assert.equal(ctx.S.cs315Lab.session.ids.length,25);
 const buttons=view.children[0].children.filter(x=>x.tag==='button');
 buttons[1].onclick();
@@ -54,7 +57,7 @@ assert.ok(saved>=2);
 const snapshot=JSON.parse(store.value);
 ctx.S.cs315Lab=snapshot;
 ctx.window.cs315Lab.home();
-view.children[0].children.find(x=>x.textContent==='Resume saved questions').onclick();
+find(view,'Resume saved questions').onclick();
 assert.equal(ctx.S.cs315Lab.session.index,0);
 assert.ok(view.children[0].children.some(x=>x.textContent==='Next question'));
 const labels=new Set();
@@ -69,7 +72,7 @@ for(const label of ['Big O','Linked lists','Stacks and queues','Recursion','Sort
   'B+ trees','P vs. NP'])assert.ok(labels.has(label),label+' is required in the cumulative final');
 assert.ok(ctx.marked.some(record=>record.topic==='pvsnp'));
 ctx.window.cs315Lab.home();
-view.children[0].children.find(x=>x.textContent==='Write C code').onclick();
+find(view,'Write C code').onclick();
 const select=view.children[0].children.find(x=>x.tag==='select');
 const area=view.children[0].children.at(-1);
 assert.ok(area.children.some(x=>x.tag==='label'),JSON.stringify(view.children[0].children.map(x=>[x.tag,x.textContent,x.children.map(y=>y.tag)])));
@@ -79,11 +82,11 @@ assert.equal(ctx.S.cs315Lab.drafts.sum,textarea.value);
 select.value='search';select.onchange();
 assert.ok(area.children.some(x=>x.textContent.includes('Follow next')));
 ctx.window.cs315Lab.home();
-view.children[0].children.find(x=>x.textContent==='Cumulative final review (25)').onclick();
+find(view,'Cumulative final review (25)').onclick();
 const cumulative=ctx.S.cs315Lab.session;
 ctx.window.cs315Lab.home();
-view.children[0].children.find(x=>x.textContent==='Final Cram').onclick();
-view.children[0].children.find(x=>x.textContent==='Start focused round (12)').onclick();
+find(view,'Final Cram').onclick();
+find(view,'Start focused round (12)').onclick();
 const cram=ctx.S.cs315Lab.cramSession;
 assert.equal(cram.ids.length,12);
 assert.equal(ctx.S.cs315Lab.session,cumulative);
@@ -91,7 +94,7 @@ view.children[0].children.find(x=>x.textContent.includes("I don't know")).onclic
 assert.ok(view.children[0].children.some(x=>x.textContent.startsWith("I don't know. Answer:")));
 const missed=cram.ids[0];
 view.children[0].children.find(x=>x.textContent==='Back to Final Cram').onclick();
-view.children[0].children.find(x=>x.textContent==='Resume Final Cram').onclick();
+find(view,'Resume Final Cram').onclick();
 assert.equal(cram.index,0);
 for(let i=0;i<12;i++){
   const current=view.children[0],id=cram.ids[cram.index];

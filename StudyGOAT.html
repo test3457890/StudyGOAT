@@ -156,6 +156,13 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 #releaseNotes{max-width:650px}
 #releaseNotes li+li{margin-top:8px}
 .release-footer{text-align:center;margin-top:10px}
+.cs315-practice-actions{gap:12px}
+.cs315-practice-back{margin-bottom:16px}
+.cs315-practice-topics{display:grid;justify-items:start;gap:12px;margin:18px 0}
+.cs315-practice-topics label{display:grid;gap:6px;min-width:0}
+.cs315-practice-topics select{max-width:100%}
+.cs315-practice-topics .choice-search-field{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 12px}
+.cs315-practice-progress{margin-top:18px}
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .settings-head h2{margin:0}
 .goat-picker{margin:16px 0 0;padding:0;border:0;min-inline-size:0}
@@ -187,7 +194,11 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.02.9</span></h3>
+      <h3>Version <span id="appVersion">2026.12.03.1</span></h3>
+      <h4><time datetime="2026-12-03">December 3, 2026</time></h4>
+      <ul><li>Spaced out the CS 315 exam practice and Final Cram controls.</li></ul>
+    </section>
+    <section>
       <h4><time datetime="2026-12-02">December 2, 2026</time></h4>
       <ul>
         <li><b>Tutor resource links.</b> Ask for websites or videos in Coding Teacher and Math Tutor. Open links and searches from new or saved replies.</li>
@@ -2854,6 +2865,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261202cram"></script>
+<script src="courses/integration.js?v=20261203spacing"></script>
 </body>
 </html>

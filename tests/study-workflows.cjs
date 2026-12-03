@@ -406,7 +406,28 @@ async function checkFinalReview(browser){
     assert.deepEqual(await page.evaluate(()=>['btree','huffman','astar','bplus','pvsnp'].map(id=>
       document.querySelector('#exT [data-id="'+id+'"]').classList.contains('sel'))),Array(5).fill(true));
     await page.getByRole('button',{name:/CPSC 315 exam practice/}).click();
+    await page.waitForFunction(()=>window.choiceSearch);
+    for(const width of [1100,390]){
+      await page.setViewportSize({width,height:820});
+      assert(await page.locator('.cs315-practice-actions').evaluate(row=>{
+        const buttons=[...row.querySelectorAll('button')].map(button=>button.getBoundingClientRect());
+        return buttons.slice(1).every((box,index)=>{
+          const previous=buttons[index];
+          return box.top>=previous.bottom+10||box.left>=previous.right+10;
+        });
+      }),'Exam practice buttons have room on wide and narrow screens');
+    }
     await page.getByRole('button',{name:'Final Cram',exact:true}).click();
+    assert(await page.evaluate(()=>{
+      const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+      return rect('.cs315-practice-topics').top-rect('.cs315-practice-actions').bottom>=16&&
+        rect('.cs315-practice-progress').top-rect('.cs315-practice-topics').bottom>=16;
+    }),'Cram actions, topic controls, and progress are spaced apart');
+    assert(await page.locator('.cs315-practice-topics').evaluate(section=>{
+      const picker=section.querySelector('select').getBoundingClientRect();
+      const search=section.querySelector('.choice-search-open').getBoundingClientRect();
+      return search.left>=picker.right+10||search.top>=picker.bottom+6;
+    }),'Search has space from the topic dropdown');
     await page.getByRole('heading',{name:'CS 315 Final Cram'}).waitFor();
     await page.getByRole('combobox',{name:/Focus on one final topic/}).selectOption('Huffman');
     await page.getByRole('button',{name:'Start topic round'}).click();
