@@ -56,6 +56,11 @@ function installCs315ExamLab() {
     'Huffman','Graph traversal','Minimum spanning trees','Shortest paths','A*','AVL trees','Skip lists',
     'B-trees','B+ trees','P vs. NP'
   ];
+  const finalRows=new Map(finalTopics.map(label=>[
+    label,rows.flatMap((row,id)=>row[0]===label?[id]:[])
+  ]).filter(([,ids])=>ids.length));
+  const finalIds=[...finalRows.values()].flat();
+  let currentSlot='session';
   const snippets = [
     ['sum','Sum an array','Write int sum(int a[], int n) using one pass. Test an empty array and negative values.','One loop over n entries: O(n).','int sum(int a[], int n) {\n    int total=0;\n    for(int i=0;i<n;i++) total+=a[i];\n    return total;\n}'],
     ['search','Search a linked list','Write a function returning 1 when target is in a singly linked list, otherwise 0. Test empty, first, last, and missing.','Follow next until a match or NULL: O(n) worst case.','int contains(const Node *p, int target) {\n    while(p!=NULL) {\n        if(p->value==target) return 1;\n        p=p->next;\n    }\n    return 0;\n}'],
@@ -74,10 +79,11 @@ function installCs315ExamLab() {
     element('h2',card,'CPSC 315 · Fall 2026 exam practice');
     element('p',card,'Practice based on your past quiz formats. Cumulative review includes every final-review area. These are original study prompts.');
     element('p',card,Object.keys(p.answers).length+' distinct questions tried · '+p.attempts.length+' completed sessions. Answers and code drafts save in this browser and are included in Settings → Show my progress code.');
+    button(card,'Final Cram',cramHome);
     button(card,'Cumulative final review (25)',()=>start('exam'));
     button(card,'Mixed five questions',()=>start('quiz'));
     button(card,'Write C code',codingHome);
-    if(p.session&&!p.session.finished)button(card,'Resume saved questions',drawQuestion);
+    if(p.session&&!p.session.finished)button(card,'Resume saved questions',()=>resume('session'));
     element('p',card,'Focus on a topic:');
     const select=element('select',card);element('option',select,'Choose a topic').value='';
     [...new Set(rows.map(r=>r[0]))].forEach(t=>{element('option',select,t).value=t;});
@@ -92,23 +98,74 @@ function installCs315ExamLab() {
     }
     return items;
   }
+  function resume(slot){
+    currentSlot=slot;drawQuestion();
+  }
+  function begin(mode,ids){
+    currentSlot=mode==='cram'?'cramSession':'session';
+    const options=Object.fromEntries(ids.map(id=>[
+      id,shuffled(Array.from({length:2+(rows[id][5]?.length||0)},(_,index)=>index))
+    ]));
+    state()[currentSlot]={mode,ids,options,index:0,selected:{},finished:false};save();drawQuestion();
+  }
   function start(mode,topic) {
     const pool=shuffled(rows.map((row,id)=>id).filter(id=>!topic||rows[id][0]===topic));
-    let ids=pool.slice(0,5);
     if(mode==='exam'){
       const required=finalTopics.map(label=>pool.find(id=>rows[id][0]===label)).filter(id=>id!==undefined);
       const included=new Set(required);
       const extras=pool.filter(id=>!included.has(id)&&(finalTopics.includes(rows[id][0])||rows[id][0]==='Graphs'));
-      ids=shuffled(required.concat(extras.slice(0,25-required.length)));
+      begin(mode,shuffled(required.concat(extras.slice(0,25-required.length))));
+    }else begin(mode,pool.slice(0,5));
+  }
+  function need(id){
+    const answer=state().answers[id];
+    return !answer?1:answer.correct?2:0;
+  }
+  function oldestFirst(ids){
+    const answers=state().answers;
+    return shuffled(ids).sort((a,b)=>need(a)-need(b)||(answers[a]?.at||0)-(answers[b]?.at||0));
+  }
+  function cramRound(){
+    // Give each area one place in the queue before taking more questions from it.
+    const best=[...finalRows.values()].map(ids=>oldestFirst(ids)[0]);
+    begin('cram',oldestFirst(best).slice(0,12));
+  }
+  function cramHome(){
+    shell();
+    const p=state(),card=element('div',view);card.className='card';
+    button(card,'Back to exam practice',homeLab);
+    element('h2',card,'CS 315 Final Cram');
+    element('p',card,'Stick to your final-review list. Get an explanation after every answer, then revisit what you missed.');
+    const missed=finalIds.filter(id=>need(id)===0);
+    const practiced=[...finalRows.values()].filter(ids=>ids.some(id=>need(id)!==1)).length;
+    element('p',card,practiced+' of '+finalRows.size+' review areas practiced · '+missed.length+' questions to retry');
+    if(p.cramSession&&!p.cramSession.finished){
+      button(card,'Resume Final Cram',()=>resume('cramSession'));
+    }else{
+      button(card,'Start focused round (12)',cramRound);
+      if(missed.length)button(card,'Practice missed questions ('+missed.length+')',()=>begin('cram',oldestFirst(missed).slice(0,12)));
+      const label=element('label',card,'Focus on one final topic ');
+      const select=element('select',label);
+      for(const topic of finalRows.keys())element('option',select,topic).value=topic;
+      select.value=finalRows.keys().next().value;
+      button(card,'Start topic round',()=>{
+        const ids=finalRows.get(select.value);
+        if(ids)begin('cram',oldestFirst(ids).slice(0,5));
+      });
     }
-    const options=Object.fromEntries(ids.map(id=>[
-      id,shuffled(Array.from({length:2+(rows[id][5]?.length||0)},(_,index)=>index))
-    ]));
-    state().session={mode,ids,options,index:0,selected:{},finished:false};save();drawQuestion();
+    const detail=element('details',card);element('summary',detail,'Final-review progress');
+    const list=element('ul',detail);
+    for(const [topic,ids] of finalRows){
+      const tried=ids.filter(id=>need(id)!==1),wrong=tried.filter(id=>need(id)===0).length;
+      const status=!tried.length?'Not practiced':wrong?wrong+' to retry':tried.length+' correct on the latest attempt';
+      element('li',list,topic+' · '+status);
+    }
   }
   function drawQuestion() {
-    const s=state().session;if(!s||s.finished){homeLab();return;}if(s.index>=s.ids.length){finish();return;}
-    shell();const card=element('div',view);card.className='card';button(card,'Back to practice',homeLab);
+    const s=state()[currentSlot];if(!s||s.finished){(currentSlot==='cramSession'?cramHome:homeLab)();return;}if(s.index>=s.ids.length){finish();return;}
+    shell();const card=element('div',view);card.className='card';
+    if(s.mode==='cram')button(card,'Back to Final Cram',cramHome);
+    else button(card,'Back to practice',homeLab);
     const id=s.ids[s.index],r=rows[id],choice=s.selected[id];
     element('p',card,'Question '+(s.index+1)+' / '+s.ids.length+' · '+r[0]);
     element('h2',card,r[1]);const order=s.options[id];
@@ -120,7 +177,7 @@ function installCs315ExamLab() {
     const next=button(card,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
   }
   function choose(i) {
-    const p=state(),s=p.session,id=s.ids[s.index];if(s.selected[id]!==undefined)return;
+    const p=state(),s=p[currentSlot],id=s.ids[s.index];if(s.selected[id]!==undefined)return;
     if(i< -1||i>=s.options[id].length)return;
     s.selected[id]=i;
     const correct=i>=0&&s.options[id][i]===0;
@@ -135,10 +192,15 @@ function installCs315ExamLab() {
     save();drawQuestion();
   }
   function finish() {
-    const p=state(),s=p.session,score=s.ids.filter(id=>s.selected[id]!==undefined&&s.options[id][s.selected[id]]===0).length;s.finished=true;
+    const p=state(),s=p[currentSlot],missed=s.ids.filter(id=>s.options[id][s.selected[id]]!==0),score=s.ids.length-missed.length;s.finished=true;
     p.attempts.push({at:Date.now(),mode:s.mode,score,total:s.ids.length});p.attempts=p.attempts.slice(-30);save();shell();
     const card=element('div',view);card.className='card';element('h2',card,score+' / '+s.ids.length);
-    button(card,'Back to practice',homeLab);
+    if(s.mode==='cram'){
+      const topics=[...new Set(missed.map(id=>rows[id][0]))];
+      element('p',card,topics.length?'Review '+topics.join(', ')+'.':'You got every question in this round right.');
+      if(missed.length)button(card,'Retry this round’s misses ('+missed.length+')',()=>begin('cram',shuffled(missed)));
+      button(card,'Back to Final Cram',cramHome);
+    }else button(card,'Back to practice',homeLab);
     s.ids.forEach(id=>{const r=rows[id],d=element('details',card),option=s.selected[id]===undefined||s.selected[id]<0?-1:s.options[id][s.selected[id]],correct=option===0;if(!correct)d.open=true;
       element('summary',d,(correct?'Correct: ':'Review: ')+r[0]+' · '+r[1]);
       element('p',d,'Your answer: '+(option<0?s.selected[id]===-1?"I don't know":'Skipped':option<2?r[2+option]:r[5][option-2])+'. Correct: '+r[2]+'.');
