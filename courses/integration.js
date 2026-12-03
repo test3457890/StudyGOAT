@@ -191,6 +191,7 @@ drawNav = function() {
 };
 const legacyHome = home;
 home = function() {
+  rememberBrowsePage('home:'+CC,home,CC);
   if (!certTrack()) {legacyHome();if(CC==='cpsc222')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="fsmLab()">Open finite state machine lab</button></div>');return;}
   _home();
   if(certTrack().readingPlan)view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="studyRoute()">Open saved study path</button><p>Official reading assignments, linked lessons and a checklist saved with your progress.</p></div>');
@@ -345,6 +346,7 @@ function certCurriculum(t) {
   return `<div class="card" id="chapterCoverage"><h2>Learn to Lead: all 16 chapters</h2><p>Every chapter has selected lessons and original practice. Partial means the chapter still has uncovered objectives. Study the complete official reading as well. Chapter practice uses only that chapter's available topics.</p>${[1,2,3,4].map(v=>`<h3>Volume ${v}</h3>${t.curriculum.filter(c=>c.volume===v).map(c=>`<section><h4>Chapter ${c.chapter}: ${esc(c.title)}</h4><p>${esc(c.status)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Read official chapter ${c.chapter}</a></p>${c.topics.map(id=>`<button onclick="learn('${id}',0)">Study ${esc(certTopic(id).name)}</button>`).join('')}<button onclick="startChapterPractice(${c.chapter})">Practice chapter ${c.chapter}</button></section>`).join('')}`).join('')}</div>`;
 }
 function drivingDirectory(code='US-AZ') {
+  rememberBrowsePage('driving',drivingDirectory,code);
   screen='driving';LS=null;quiz=null;cur=null;activePrep=null;drawNav();
   view.innerHTML=`<div class="card"><button onclick="menu()">Back to categories</button><h2>Driving Tests: all 50 states and DC</h2><label>Search states <input id="stateSearch" type="search" placeholder="State name or abbreviation" oninput="filterDrivingStates()"></label><p id="stateSearchStatus" role="status"></p><p>Choose your jurisdiction. National safety foundations are shared across all 50 states and DC. ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdictions have selected local lessons. National foundations do not verify your state manual, traffic laws or permit-test requirements.</p><label>State or district <select id="drivingState" style="display:block;width:100%;max-width:100%;box-sizing:border-box">${CERT.drivingJurisdictions.map(j=>`<option value="${j.code}">${esc(j.name)}: ${j.track?'state-specific partial course':'national foundations only'}</option>`).join('')}</select></label><button onclick="openDrivingState()">View availability</button><div id="drivingAvailability" aria-live="polite"></div><div class="row"><button onclick="menu()">Back to courses</button><button id="manageDrivingCourses">Organize driving courses</button></div></div>`;
   document.getElementById('manageDrivingCourses').onclick=()=>window.libraryTools?.open('driving',filterDrivingStates);
@@ -379,6 +381,7 @@ function openCourseCategory(category,search=''){
   if(category==='driving')return drivingDirectory();
   courseCategory=category==='certifications'?'certifications':'classes';
   const current=courseCategory;
+  rememberBrowsePage('category:'+current,openCourseCategory,current,search);
   legacyMenu();
   const cards=[...view.querySelectorAll('[data-library-course]')];
   const kept=new Map();
@@ -455,6 +458,7 @@ function enableCourseSearch(){
   });
 }
 menu=function(){
+  rememberBrowsePage('menu',menu);
   screen='menu';LS=null;quiz=null;cur=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);drawNav();
   const classes=Object.keys(COURSES).filter(id=>!CERT.tracks.some(t=>t.id===id));
   const certifications=CERT.tracks.filter(t=>!t.jurisdiction).map(t=>t.id);
@@ -472,7 +476,7 @@ menu=function(){
   }
 };
 const legacyLearnHome=learnHome;
-learnHome=function(){legacyLearnHome();if(certTrack()){
+learnHome=function(){rememberBrowsePage('learn:'+CC,learnHome,CC);legacyLearnHome();if(certTrack()){
   const b=view.querySelector('[onclick="resources()"]');if(b)b.textContent='Sources & coverage';
 }};
 const legacyResources=resources;
@@ -610,6 +614,104 @@ getPristine=function(){
   }
   return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
 };
+const browseHistory=[];
+let browseIndex=-1,browseMarker,restoringBrowsePage=false;
+const browseSearchSelector='#allCourseSearch,#courseSearch,#stateSearch';
+function saveBrowsePosition(){
+  if(!browseMarker?.content||screen!==browseMarker.screen||view.firstElementChild!==browseMarker.content)return;
+  Object.assign(browseHistory[browseIndex],{
+    scroll:[window.scrollX,window.scrollY],
+    search:view.querySelector(browseSearchSelector)?.value,
+    state:view.querySelector('#drivingState')?.value
+  });
+}
+function rememberBrowsePage(key,open,...args){
+  if(!restoringBrowsePage)saveBrowsePosition();
+  const page=key.split(':',1)[0];
+  const marker={screen:page==='category'?'menu':page};
+  browseMarker=marker;
+  // Course and menu extensions can add controls after the base render.
+  queueMicrotask(()=>{
+    if(browseMarker===marker)marker.content=view.firstElementChild;
+  });
+  if(restoringBrowsePage)return;
+  const current=browseHistory[browseIndex];
+  if(current?.key===key){
+    Object.assign(current,{open,args});
+    return;
+  }
+  browseHistory.splice(++browseIndex,Infinity,{key,open,args});
+}
+function restoreBrowsePage(index){
+  saveBrowsePosition();
+  const {key,open,args,search,state,scroll=[0,0]}=browseHistory[index];
+  restoringBrowsePage=true;
+  try{
+    if(key.startsWith('home:')||key.startsWith('learn:')){
+      if(!Object.hasOwn(COURSES,args[0])){menu();return;}
+      CC=args[0];
+    }
+    open(...args);
+    const input=view.querySelector(browseSearchSelector);
+    if(input&&search!==undefined){
+      input.value=search;
+      input.dispatchEvent(new Event('input'));
+    }
+    const select=view.querySelector('#drivingState');
+    if(select&&state&&Array.from(select.options).some(option=>option.value===state)){
+      select.value=state;
+      openDrivingState();
+    }
+  }finally{
+    restoringBrowsePage=false;
+    browseIndex=index;
+    window.scrollTo(...scroll);
+  }
+}
+
+let swipeNotice;
+function showSwipeNotice(direction){
+  swipeNotice?.remove();
+  const notice=document.createElement('div');
+  notice.className='swipe-notice';
+  notice.dataset.direction=direction<0?'back':'forward';
+  notice.textContent=direction<0?'← Back':'Forward →';
+  notice.setAttribute('aria-hidden','true');
+  document.body.append(notice);
+  swipeNotice=notice;
+  setTimeout(()=>notice.remove(),680);
+}
+
+let swipeDistance=0,lastWheelTime=-Infinity,lastSwipeDirection=0;
+window.addEventListener('wheel',event=>{
+  const now=performance.now();
+  if(now-lastWheelTime>180){swipeDistance=0;lastSwipeDirection=0;}
+  lastWheelTime=now;
+  if(event.defaultPrevented||event.ctrlKey||event.shiftKey||event.altKey||event.metaKey)return;
+  if(event.deltaMode!==0||Math.abs(event.deltaX)<=1.5*Math.abs(event.deltaY)){swipeDistance=0;return;}
+  const direction=Math.sign(event.deltaX);
+  if(direction===lastSwipeDirection)return;
+  if(screen!==browseMarker?.screen||LS||!browseMarker.content||view.firstElementChild!==browseMarker.content||
+     document.querySelector('dialog[open]')||window.studyTour?.step>=0)return;
+  for(const node of event.composedPath()){
+    if(!(node instanceof Element))continue;
+    if(node.matches('input,textarea,select,[contenteditable]'))return;
+    if(node.scrollWidth>node.clientWidth+1&&
+       (node===document.scrollingElement||/^(auto|scroll)$/.test(getComputedStyle(node).overflowX)))return;
+  }
+  if(Math.sign(swipeDistance)!==direction)swipeDistance=0;
+  swipeDistance+=event.deltaX;
+  if(Math.abs(swipeDistance)<90)return;
+  lastSwipeDirection=direction;
+  swipeDistance=0;
+  // Finger movement to the right produces a negative horizontal wheel delta.
+  const index=browseIndex+direction;
+  if(index>=0&&index<browseHistory.length){
+    restoreBrowsePage(index);
+    showSwipeNotice(direction);
+  }
+},{passive:true});
+
 Object.assign(window,{faaAcsOpen,faaAcsFilter,technicianPoolOpen,technicianPoolExamStart,technicianPoolExamFinish,technicianPoolFilter,technicianPoolStart,technicianPoolAnswer,technicianPoolNext,securityLab,checkSecurityLab,chartLab,checkChartLab,studyRoute,toggleRoute,startRoutePractice,startPoolGroup,fsmLab,fsmEvent,fsmReset,fsmRecognize,keypadRecognize,certSources,startCertExam,startChapterPractice,startObjectivePractice,accessReviewLab,checkAccessReview,drivingDirectory,openDrivingState,openCourseCategory,filterDrivingStates});
 menu();
 }

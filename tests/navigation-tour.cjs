@@ -86,8 +86,57 @@ const path = require('node:path');
     await mobileTour.getByRole('heading', { name: 'Your first lesson is ready' }).waitFor();
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, 'Mobile tour does not overflow');
     await mobile.close();
+
+    const browse = await browser.newPage({ viewport: { width: 1000, height: 600 } });
+    await browse.goto('file://' + path.resolve('StudyGOAT.html'));
+    await browse.waitForFunction(() => !!window.studyTour);
+    assert.deepEqual(await browse.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      return [root.overscrollBehaviorX, root.overscrollBehaviorY, root.backgroundColor];
+    }), ['none', 'none', 'rgb(16, 24, 39)']);
+    await browse.mouse.move(8,350);
+    await browse.mouse.wheel(0,2000);
+    await browse.waitForFunction(() => scrollY > 0 && scrollY === document.documentElement.scrollHeight - innerHeight);
+    await browse.mouse.wheel(0,-2000);
+    await browse.waitForFunction(() => scrollY === 0);
+    const classes = browse.getByRole('button', { name: /^Classes 3 classes/ });
+    const directory = browse.locator('#categoryCourses');
+    await classes.click();
+    await browse.locator('#courseSearch').fill('CS 315');
+    await browse.waitForTimeout(200);
+    await browse.mouse.wheel(-130,0);
+    await classes.waitFor();
+    assert.equal(await browse.locator('.swipe-notice').textContent(), '← Back');
+    const scrollPosition = await browse.evaluate(() => {
+      window.scrollTo(0, 100);
+      return scrollY;
+    });
+    assert(scrollPosition > 0);
+    await browse.mouse.wheel(130,0);
+    await directory.waitFor();
+    assert.equal(await browse.locator('.swipe-notice').textContent(), 'Forward →');
+    assert.equal(await browse.locator('#courseSearch').inputValue(), 'CS 315');
+    await browse.emulateMedia({ reducedMotion: 'reduce' });
+    const reversal = await browse.evaluate(async () => {
+      const swipe = deltaX => window.dispatchEvent(new WheelEvent('wheel',{deltaX}));
+      swipe(-130);
+      await Promise.resolve();
+      const back = document.querySelector('.swipe-notice');
+      const restoredScroll = scrollY;
+      const animationName = getComputedStyle(back).animationName;
+      swipe(130);
+      return [back.dataset.direction, animationName, document.querySelector('.swipe-notice').dataset.direction, restoredScroll];
+    });
+    assert.deepEqual(reversal, ['back','none','forward',scrollPosition]);
+    await browse.locator('.swipe-notice').waitFor({ state: 'detached' });
+    await browse.evaluate(() => {enterCourse('cs315');practice('bigo');});
+    await browse.waitForTimeout(200);
+    await browse.mouse.wheel(-130,0);
+    await browse.waitForTimeout(200);
+    assert(await browse.locator('#qc').isVisible(), 'A sideways wheel does not interrupt a practice question');
+    await browse.close();
     assert.deepEqual(errors, []);
-    console.log('PASS: guided tour, grouped navigation, builder categories and feedback email draft');
+    console.log('PASS: guided tour, grouped navigation, scrolling bounds, swipe reversal and feedback email draft');
   } finally {
     await browser.close();
   }
