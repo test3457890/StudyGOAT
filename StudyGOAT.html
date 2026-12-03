@@ -9,6 +9,12 @@
 <style>
 :root{--bg:#101827;--panel:#18243a;--line:#385072;--text:#eef5ff;--muted:#a9bad4;--blue:#62b6ff;--green:#54d88b;--red:#ff7185;--gold:#ffd166;--control-gap:10px;--section-gap:18px}
 *{box-sizing:border-box}
+html{background-color:var(--bg);overscroll-behavior:none}
+.swipe-notice{position:fixed;top:50%;z-index:8;pointer-events:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);box-shadow:0 4px 18px #050a1460;font-size:15px;font-weight:700;animation:swipe-notice 650ms ease-out both}
+.swipe-notice[data-direction="back"]{left:14px;--swipe-offset:-18px}
+.swipe-notice[data-direction="forward"]{right:14px;--swipe-offset:18px}
+@keyframes swipe-notice{0%{opacity:0;translate:var(--swipe-offset) -50%}25%,75%{opacity:1;translate:0 -50%}100%{opacity:0;translate:0 -50%}}
+@media(prefers-reduced-motion:reduce){.swipe-notice{animation:none;translate:0 -50%}}
 body{margin:0;background:radial-gradient(circle at top,#20375a,#101827 60%);color:var(--text);font-family:var(--ff,system-ui,"Segoe UI",sans-serif);min-height:100vh;font-size:var(--fs,17px);line-height:1.6}
 body.spaced{letter-spacing:.04em;word-spacing:.14em;line-height:1.85}
 .app{max-width:1100px;margin:auto;padding:22px}
@@ -206,9 +212,12 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.03.2</span></h3>
+      <h3>Version <span id="appVersion">2026.12.03.3</span></h3>
       <h4><time datetime="2026-12-03">December 3, 2026</time></h4>
-      <ul><li>Added shared spacing for buttons, dropdown search, and form actions across StudyGOAT.</li></ul>
+      <ul>
+        <li>Fixed white edges when scrolling. Swipe right to go back or left to go forward while browsing courses.</li>
+        <li>Added shared spacing for buttons, dropdown search, and form actions across StudyGOAT.</li>
+      </ul>
     </section>
     <section>
       <h4><time datetime="2026-12-02">December 2, 2026</time></h4>
@@ -2877,6 +2886,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261203layout"></script>
+<script src="courses/integration.js?v=20261203swipe"></script>
 </body>
 </html>
