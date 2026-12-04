@@ -2,8 +2,10 @@
 
 ## December 3, 2026
 
-Current build `2026.12.03.4`.
+Current build `2026.12.03.5`.
 
+- Added optional OpenDyslexic and Arial fonts, light and high-contrast themes, separate text spacing controls, larger text, and a live preview in Settings. The original dark theme is the default.
+- Added optional visual, written, and read-aloud summaries and worked examples for CS 315 tree traversals.
 - Added read-aloud to Final Cram, CS 315 exam practice and coding prompts, Build exam, the Technician question pool, and revealed Recall Sprint answers. Practice exams reveal answers and explanations at the review stage.
 - Fixed white edges when scrolling past the page. Swipe right to go back and left to go forward on course browsing screens. A brief popup shows the direction, and reversing a swipe restores your search and scroll position.
 - Standardized spacing for buttons, searchable dropdowns, and adjacent panels. Added more room around exam builder options, reminder actions, driving setup, and study controls. Browser checks cover wide and narrow layouts.

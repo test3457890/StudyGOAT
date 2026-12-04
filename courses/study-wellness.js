@@ -1,7 +1,7 @@
 /* Optional focus breaks and reminders. No background push or external data transfer. */
 function installStudyWellness(){
   const css=document.createElement('style');
-  css.textContent='.wellness-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.wellness-row label{display:flex;gap:8px;align-items:center}.wellness-row input{max-width:100px}.wellness-row label{min-width:0}.wellness-row select{min-width:0;max-width:min(270px,55vw)}.wellness-clock{font-size:clamp(2rem,5vw,3.5rem);font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800}.wellness-banner{padding:12px 16px;border:2px solid var(--gold);background:#203555;border-radius:12px;margin:12px 0}.wellness-banner button{margin-left:12px}.wellness-help{max-width:72ch}';
+  css.textContent='.wellness-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.wellness-row label{display:flex;gap:8px;align-items:center}.wellness-row input{max-width:100px}.wellness-row label{min-width:0}.wellness-row select{min-width:0;max-width:min(270px,55vw)}.wellness-clock{font-size:clamp(2rem,5vw,3.5rem);font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800}.wellness-banner{padding:12px 16px;border:2px solid var(--gold);background:var(--reading-surface,#203555);border-radius:12px;margin:12px 0}.wellness-banner button{margin-left:12px}.wellness-help{max-width:72ch}';
   document.head.appendChild(css);
   const el=(tag,parent,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);parent.appendChild(e);return e;};
   const button=(parent,label,fn)=>{const b=el('button',parent,label);b.type='button';b.onclick=fn;return b;};
