@@ -82,6 +82,7 @@ function technicianPoolMatches(){
   return CERT.technicianPool.questions.filter(q=>(group==='all'||q.group===group)&&q.id.startsWith(query)&&(!onlyMissed||answers[q.id]?.correct===false));
 }
 function technicianPoolFilter(){
+  if(poolSession)window.studyUpgrades?.stop();
   technicianPoolStopTimer();poolSession=null;document.getElementById('poolQuestion').textContent='';const matches=technicianPoolMatches(),p=CERT.technicianPool,now=new Date().toISOString().slice(0,10);
   document.getElementById('poolMatch').textContent=matches.length?matches.length+' questions available in this selection.':'No available questions match. Excluded questions cannot be selected.';
   document.getElementById('poolStart').disabled=!matches.length||now<p.validFrom||now>p.validThrough;
@@ -93,14 +94,22 @@ function technicianPoolStart(){
 }
 function technicianPoolDraw(){
   const session=poolSession,out=document.getElementById('poolQuestion');if(!session||!out)return;
+  window.studyUpgrades?.stop();
   if(session.mode!=='exam'&&session.index>=session.deck.length){out.innerHTML=`<div class="card"><h3>Selection complete</h3><p>${session.correct} correct out of ${session.deck.length} in this study selection. This is not an exam result.</p><button onclick="technicianPoolOpen()">Choose another selection</button></div>`;return;}
   if(session.mode==='exam'&&session.index>=session.deck.length){technicianPoolExamFinish();return;}
   const q=session.deck[session.index];session.answered=false;
   out.innerHTML=`<div class="card"><p>Question ${session.index+1} of ${session.deck.length} · ${esc(q.id)} · Group ${esc(q.group)}</p><h3>${esc(q.q)}</h3>${technicianPoolFigure(q)}${session.mode==='exam'?'<p id="poolClock" role="timer"></p>':''}<div class="choices">${q.choices.map((c,i)=>`<button onclick="technicianPoolAnswer(${i})">${'ABCD'[i]}. ${esc(c)}</button>`).join('')}</div><div class="row"><button id="poolUnknown" onclick="technicianPoolAnswer(-1)">🤷 I don't know</button></div><div id="poolFeedback" role="status" aria-live="polite"></div><button id="poolNext" onclick="technicianPoolNext()" disabled>Next question</button><p class="hint">Use 1–4 or A–D to answer. ${session.mode==='exam'?'Answers are revealed after submission.':'Answer feedback stays visible until you choose Next question.'}</p>${session.mode==='exam'?'<button onclick="technicianPoolExamFinish()">Submit practice exam now</button>':''}</div>`;
+  const figure=q.figure&&CERT.technicianPool.figures[q.figure];
+  const playback=document.createElement('div');
+  out.querySelector('.choices').after(playback);
+  window.studyUpgrades?.addReadAloud?.(playback,()=>[q.q,figure?.description,
+    ...q.choices.map((choice,i)=>'Option '+'ABCD'[i]+': '+choice)
+  ].filter(Boolean).join('. '),'Read question');
   if(session.mode==='exam')technicianPoolExamTick();
 }
 function technicianPoolAnswer(index){
   const session=poolSession;if(!session||session.finished||session.index>=session.deck.length||session.answered||!Number.isInteger(index)||index< -1||index>3)return;
+  window.studyUpgrades?.stop();
   const q=session.deck[session.index];session.answered=true;
   document.getElementById('poolUnknown').disabled=true;
   if(session.mode==='exam'){
@@ -113,6 +122,11 @@ function technicianPoolAnswer(index){
   technicianPoolProgress()[q.id]={choice:index<0?null:index,correct,checked:new Date().toISOString()};save();
   document.querySelectorAll('#poolQuestion .choices button').forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('ok');else if(i===index)b.classList.add('bad');});
   document.getElementById('poolFeedback').innerHTML=`<p>${correct?'Correct.':index<0?"I don't know — saved for review.":'Incorrect.'} Published NCVEC answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}`;
+  const feedback=document.getElementById('poolFeedback'),playback=document.createElement('div');
+  feedback.after(playback);
+  window.studyUpgrades?.addReadAloud?.(playback,()=>[
+    feedback.firstElementChild.textContent,CERT.technicianExplanations.items[q.id].text
+  ].join(' '),'Read explanation',{groupLabel:'Explanation playback'});
   document.getElementById('poolNext').disabled=false;
   const known=CERT.technicianPool.questions.filter(x=>technicianPoolProgress()[x.id]),missed=known.filter(x=>!technicianPoolProgress()[x.id].correct);
   document.getElementById('poolProgress').textContent=known.length+' distinct questions reviewed; '+missed.length+' currently missed. Saved in your StudyGOAT progress.';
@@ -148,6 +162,7 @@ function technicianPoolExamTick(){
 }
 function technicianPoolExamFinish(expired=false){
   const session=poolSession;if(!session||session.mode!=='exam'||session.finished||screen!=='technicianpool')return;
+  window.studyUpgrades?.stop();
   session.finished=true;technicianPoolStopTimer();
   const p=CERT.technicianPool,answers=technicianPoolProgress();let correct=0;
   for(const q of session.deck){const choice=session.answers[q.id],ok=choice===q.answer;if(ok)correct++;answers[q.id]={choice:choice>=0?choice:null,correct:ok,checked:new Date().toISOString()};}
@@ -155,6 +170,13 @@ function technicianPoolExamFinish(expired=false){
   const missed=p.questions.filter(q=>answers[q.id]?.correct===false).length;
   document.getElementById('poolProgress').textContent=p.questions.filter(q=>answers[q.id]).length+' distinct questions reviewed; '+missed+' currently missed. Saved in your StudyGOAT progress.';
   document.getElementById('poolQuestion').innerHTML=`<div class="card"><h3>Practice exam complete</h3><p>${expired?'Study timer expired. ':''}${correct} correct out of ${session.deck.length}. ${correct>=p.exam.passCount?'Meets':'Below'} the 26-of-35 practice threshold.</p><p>Unanswered questions count as incorrect. This practice result does not award a license or predict an official examination result.</p><button onclick="technicianPoolOpen()">Choose study or another practice exam</button><h3>Answer review</h3>${session.deck.map(q=>`<details><summary>${esc(q.id)}: ${session.answers[q.id]===q.answer?'Correct':'Review needed'}</summary><p>${esc(q.q)}</p>${technicianPoolFigure(q)}<p>Your answer: ${session.answers[q.id]===-1?"I don't know":Number.isInteger(session.answers[q.id])?'ABCD'[session.answers[q.id]]:'Unanswered'}. Published answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}</details>`).join('')}</div>`;
+  document.querySelectorAll('#poolQuestion > .card > details').forEach((details,i)=>{
+    const q=session.deck[i];
+    window.studyUpgrades?.addReadAloud?.(details,()=>[
+      ...Array.from(details.querySelectorAll(':scope > p'),paragraph=>paragraph.textContent),
+      CERT.technicianExplanations.items[q.id].text
+    ].join(' '),'Read review',{groupLabel:'Technician review playback'});
+  });
 }
 document.addEventListener('keydown',e=>{
   if(screen!=='technicianpool'||!poolSession||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -725,18 +747,18 @@ document.body.appendChild(cs315ReviewScript);
 
 const cs315PracticeScript=document.createElement('script');
 cs315PracticeScript.async=false;
-cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261203spacing';
+cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261203audio';
 document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
 studyUpgradesScript.async=false;
-studyUpgradesScript.src='courses/study-upgrades.js?v=20261202history';
+studyUpgradesScript.src='courses/study-upgrades.js?v=20261203audio';
 document.body.appendChild(studyUpgradesScript);
 
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const versions={'study-wellness.js':'20261203layout','exam-builder.js':'20261203layout','progress-tools.js':'20261202library','navigation-tour.js':'20261202history'};
+  const versions={'study-wellness.js':'20261203layout','exam-builder.js':'20261203audio','progress-tools.js':'20261202library','navigation-tour.js':'20261202history'};
   const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);

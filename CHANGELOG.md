@@ -2,8 +2,9 @@
 
 ## December 3, 2026
 
-Current build `2026.12.03.3`.
+Current build `2026.12.03.4`.
 
+- Added read-aloud to Final Cram, CS 315 exam practice and coding prompts, Build exam, the Technician question pool, and revealed Recall Sprint answers. Practice exams reveal answers and explanations at the review stage.
 - Fixed white edges when scrolling past the page. Swipe right to go back and left to go forward on course browsing screens. A brief popup shows the direction, and reversing a swipe restores your search and scroll position.
 - Standardized spacing for buttons, searchable dropdowns, and adjacent panels. Added more room around exam builder options, reminder actions, driving setup, and study controls. Browser checks cover wide and narrow layouts.
 - Added space between buttons, the topic picker, and progress controls in CS 315 exam practice and Final Cram.
