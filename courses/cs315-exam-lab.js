@@ -165,6 +165,9 @@ function installCs315ExamLab() {
       element('li',list,topic+' · '+status);
     }
   }
+  function optionText(row,option){
+    return option<2?row[2+option]:row[5][option-2];
+  }
   function drawQuestion() {
     const s=state()[currentSlot];if(!s||s.finished){(currentSlot==='cramSession'?cramHome:homeLab)();return;}if(s.index>=s.ids.length){finish();return;}
     shell();const card=element('div',view);card.className='card';
@@ -173,11 +176,16 @@ function installCs315ExamLab() {
     const id=s.ids[s.index],r=rows[id],choice=s.selected[id];
     element('p',card,'Question '+(s.index+1)+' / '+s.ids.length+' · '+r[0]);
     element('h2',card,r[1]);const order=s.options[id];
-    order.forEach((option,i)=>{const b=button(card,option<2?r[2+option]:r[5][option-2],()=>choose(i));b.disabled=choice!==undefined;});
+    const options=order.map(option=>optionText(r,option));
+    options.forEach((text,i)=>{const b=button(card,text,()=>choose(i));b.disabled=choice!==undefined;});
     const unknown=button(card,"🤷 I don't know",()=>choose(-1));unknown.disabled=choice!==undefined;
+    window.studyUpgrades?.addReadAloud?.(card,()=>[r[1],...options.map((text,i)=>'Option '+(i+1)+': '+text)].join('. '),'Read question');
     const correct=choice!==undefined&&order[choice]===0;
     const feedback=choice===undefined?'':s.mode==='exam'?(choice<0?"I don't know recorded as incorrect. Review the explanation at the end.":'Answer recorded. Review the explanations at the end.'):(correct?'Correct. ':choice<0?"I don't know. Answer: ":'Review: ')+r[2]+'. '+r[4];
     const status=element('p',card,feedback);status.setAttribute('role','status');
+    if(feedback&&s.mode!=='exam'){
+      window.studyUpgrades?.addReadAloud?.(card,()=>feedback,'Read explanation',{groupLabel:'Explanation playback'});
+    }
     const next=button(card,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
   }
   function choose(i) {
@@ -207,19 +215,27 @@ function installCs315ExamLab() {
     }else button(card,'Back to practice',homeLab);
     s.ids.forEach(id=>{const r=rows[id],d=element('details',card),option=s.selected[id]===undefined||s.selected[id]<0?-1:s.options[id][s.selected[id]],correct=option===0;if(!correct)d.open=true;
       element('summary',d,(correct?'Correct: ':'Review: ')+r[0]+' · '+r[1]);
-      element('p',d,'Your answer: '+(option<0?s.selected[id]===-1?"I don't know":'Skipped':option<2?r[2+option]:r[5][option-2])+'. Correct: '+r[2]+'.');
-      element('p',d,r[4]);});
+      const yours=option<0?s.selected[id]===-1?"I don't know":'Skipped':optionText(r,option);
+      const answers='Your answer: '+yours+'. Correct: '+r[2]+'.';
+      element('p',d,answers);
+      element('p',d,r[4]);
+      window.studyUpgrades?.addReadAloud?.(d,()=>[r[1],answers,r[4]].join(' '),'Read review',{groupLabel:'Question review playback'});
+    });
   }
   function codingHome() {
     shell();const card=element('div',view);card.className='card';button(card,'Back to practice',homeLab);
     element('h2',card,'Write C code');
     element('p',card,'Read the rule, write a small C function, then compare with the reference and check edge cases. Drafts save as you type. This page does not compile or grade C.');
-    const select=element('select',card);snippets.forEach(x=>{element('option',select,x[1]).value=x[0];});select.value=snippets[0][0];
+    const select=element('select',card);select.setAttribute('aria-label','Coding exercise');
+    snippets.forEach(x=>{element('option',select,x[1]).value=x[0];});select.value=snippets[0][0];
     const area=element('div',card);select.onchange=()=>renderCode(select.value,area);renderCode(select.value,area);
   }
   function renderCode(id,area) {
-    const x=snippets.find(a=>a[0]===id);if(!x)return;area.replaceChildren();
+    const x=snippets.find(a=>a[0]===id);if(!x)return;
+    window.studyUpgrades?.stop();
+    area.replaceChildren();
     element('h3',area,x[1]);element('p',area,x[3]);element('p',area,x[2]);
+    window.studyUpgrades?.addReadAloud?.(area,()=>[x[1],x[3],x[2]].join(' '),'Read coding prompt');
     const label=element('label',area,'Your C code');const input=element('textarea',label);
     input.style.cssText='display:block;width:100%;min-height:210px;font-family:monospace';
     input.value=state().drafts[id]||'';input.oninput=()=>{state().drafts[id]=input.value;save();};

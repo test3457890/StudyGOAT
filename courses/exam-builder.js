@@ -29,11 +29,13 @@ function installExamBuilder(){
     svg.setAttribute('aria-label','Binary search tree: root 10; left 6, right 20; 6 has left 1; 20 has left 15; 15 has right 18.');
     svg.style.cssText='max-width:100%;height:auto;display:block;background:#101827;border-radius:12px;margin:10px 0';
     const make=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text)n.textContent=text;svg.appendChild(n);};
-    make('title',{},'Binary search tree example');make('desc',{},'Root ten has left child six and right child twenty. Six has left child one. Twenty has left child fifteen. Fifteen has right child eighteen.');
+    const description='Root ten has left child six and right child twenty. Six has left child one. Twenty has left child fifteen. Fifteen has right child eighteen.';
+    make('title',{},'Binary search tree example');make('desc',{},description);
     const points={'10':[180,30],'6':[90,90],'20':[280,90],'1':[45,160],'15':[235,160],'18':[310,190]};
     [['10','6'],['10','20'],['6','1'],['20','15'],['15','18']].forEach(([a,b])=>make('line',{x1:points[a][0],y1:points[a][1],x2:points[b][0],y2:points[b][1],stroke:'#82c8ff','stroke-width':3}));
     Object.entries(points).forEach(([id,[x,y]])=>{make('circle',{cx:x,cy:y,r:19,fill:'#244875',stroke:'#a8d9ff','stroke-width':2});make('text',{x,y:y+5,'text-anchor':'middle',fill:'#fff','font-size':15},id);});
     parent.appendChild(svg);
+    return description;
   }
   let session=null;
   function pool(){
@@ -83,7 +85,7 @@ function installExamBuilder(){
     btn(c,'Save and leave',setup);
     const q=current();if(!q){el('p',c,'This question changed since your exam was saved. Start a new practice exam.');btn(c,'New exam',()=>{store().session=null;setup();});return;}
     el('p',c,'Question '+(s.index+1)+' of '+s.items.length+' · '+(TOPICS[q.topic]?.name||q.topic)+' · '+({mc:'Multiple choice',multi:'Select all that apply',typed:'Written answer'}[q.type]||q.type)).className='hint';
-    el('h2',c,q.prompt);renderDiagram(q,c);if(q.code){const pre=el('pre',c),code=el('code',pre,q.code);pre.style.cssText='white-space:pre-wrap;overflow:auto';}
+    el('h2',c,q.prompt);const diagram=renderDiagram(q,c);if(q.code){const pre=el('pre',c),code=el('code',pre,q.code);pre.style.cssText='white-space:pre-wrap;overflow:auto';}
     const saved=s.answers[q.id],options=el('div',c);
     let controls=[],input;
     if(q.type==='typed'){input=el('input',options);input.setAttribute('aria-label','Your written answer');input.autocomplete='off';input.style.cssText='display:block;width:100%;max-width:580px;min-height:44px';input.value=typeof saved==='string'?saved:'';}
@@ -94,6 +96,9 @@ function installExamBuilder(){
         controls.push(pick);el('span',label,' '+choice);
       });
     }
+    window.studyUpgrades?.addReadAloud?.(c,()=>[q.prompt,diagram,q.code,
+      ...(q.options||[]).map((choice,i)=>'Option '+(i+1)+': '+choice)
+    ].filter(Boolean).join('. '),'Read question');
     const message=el('p',c);message.setAttribute('role','alert');
     const saveAnswer=()=>{const value=q.type==='typed'?input.value.trim():controls.flatMap((box,i)=>box.checked?[i]:[]);
       if(!value.length){message.textContent='Enter or select an answer to continue.';return;}
@@ -123,9 +128,12 @@ function installExamBuilder(){
       const a=s.answers[q.id],ok=isCorrect(q,a,s),details=el('details',c);if(!ok)details.open=true;
       el('summary',details,(ok?'✓ ':'Review · ')+(TOPICS[q.topic]?.name||q.topic)+' · '+q.prompt);
       if(q.type==='typed'){el('p',details,'Your answer: '+(s.unknown?.[q.id]?"I don't know":a||'Skipped')+'. Expected: '+q.answer+'.');}
-      else if(s.unknown?.[q.id])el('p',details,"Your answer: I don't know.");
+      else if(s.unknown?.[q.id])el('p',details,"Your answer: I don't know. Correct: "+q.correct.map(i=>q.options[i]).join('; ')+'.');
       else q.options.forEach((choice,i)=>el('p',details,(q.correct.includes(i)?'✓ Correct choice: ':'')+(Array.isArray(a)&&a.includes(i)?'You selected: ':'')+choice));
       el('p',details,q.why);
+      window.studyUpgrades?.addReadAloud?.(details,()=>[q.prompt,...Array.from(
+        details.querySelectorAll(':scope > p'),paragraph=>paragraph.textContent
+      )].join('. '),'Read review',{groupLabel:'Exam review playback'});
       if(q.type==='typed'&&!ok&&typeof a==='string'&&a.trim()){
         const reason=el('input',details);reason.placeholder='Why is your wording equivalent?';reason.setAttribute('aria-label','Reason for equivalent answer');reason.style.cssText='display:block;width:100%;max-width:520px;margin:8px 0';
         btn(details,'Self-mark equivalent answer',()=>{if(!reason.value.trim())return;s.overrides=s.overrides||{};s.overrides[q.id]={accepted:true,reason:reason.value.slice(0,240),at:Date.now()};save();results();});

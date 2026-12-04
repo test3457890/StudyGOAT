@@ -215,8 +215,11 @@ function installStudyUpgrades() {
     const reveal=document.createElement('button');reveal.className='primary';reveal.textContent='Reveal answer';card.appendChild(reveal);
     const unknown=document.createElement('button');unknown.textContent="🤷 I don't know";card.appendChild(unknown);
     const answer=document.createElement('div');answer.className='study-recall-answer';answer.hidden=true;answer.textContent=plain(c.back);card.appendChild(answer);
+    const playback=document.createElement('div');card.appendChild(playback);
     const result=document.createElement('div');result.className='row';card.appendChild(result);
     reveal.onclick=()=>{recall.revealed=true;reveal.disabled=true;unknown.disabled=true;answer.hidden=false;
+      stop();
+      control(playback,()=>answer.textContent,'Read answer',{groupLabel:'Answer playback'});
       [['Try again',false],['I remembered it',true]].forEach(([label,ok])=>{const b=document.createElement('button');b.textContent=label;result.appendChild(b);b.onclick=()=>rate(c,ok);});
     };
     unknown.onclick=()=>{if(recall.revealed)return;reveal.onclick();markCardForReview(c);result.replaceChildren();const next=document.createElement('button');next.textContent='Next card';next.className='primary';next.onclick=()=>rate(c,false);result.appendChild(next);};
@@ -239,6 +242,6 @@ function installStudyUpgrades() {
     const tile=document.createElement('div');tile.className='card game';games.appendChild(tile);
     const btn=document.createElement('button');btn.style.cssText='display:block;width:100%;text-align:left;background:transparent;padding:0';btn.innerHTML='<span class="gicon">🧠</span><h3>Recall Sprint</h3><p>Answer from memory, reveal, and review missed cards again. Correct cards return on later days.</p>';btn.onclick=()=>startRecall(plIds());tile.appendChild(btn);
   };
-  window.studyUpgrades={startRecall,stop,addTutorReply};
+  window.studyUpgrades={startRecall,stop,addTutorReply,addReadAloud:control};
 }
 installStudyUpgrades();

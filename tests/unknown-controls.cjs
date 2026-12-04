@@ -92,7 +92,7 @@ const path=require('node:path');
     await page.locator('#poolUnknown').click();
     assert.match(await page.locator('#poolFeedback').innerText(),/answer key will appear after submission/i);
     await page.evaluate(()=>technicianPoolExamFinish());
-    await page.locator('#poolQuestion details').first().locator('summary').click();
+    await page.locator('#poolQuestion details').first().locator(':scope > summary').click();
     assert.match(await page.locator('#poolQuestion details').first().innerText(),/Your answer: I don't know/);
 
     await page.evaluate(()=>{enterCourse('security701');securityLab(window.STUDYGOAT_CATALOG.securityLabs[0].id);});
