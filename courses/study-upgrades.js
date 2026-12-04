@@ -1,7 +1,7 @@
 /* Optional speech, clear walkthrough controls, and spaced free recall. */
 function installStudyUpgrades() {
   const style=document.createElement('style');
-  style.textContent='.split:has(#lc){grid-template-columns:minmax(240px,32%) minmax(0,1fr)}#lc{min-width:0}#lc .row{gap:9px}#lc .stepbox{min-height:0;margin:16px 0}.study-step-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.study-step-head h3{font-size:20px;margin:0}.study-audio{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.study-audio select{width:auto;max-width:180px}.study-audio button,.study-audio select{min-height:42px}.study-step-content{max-width:70ch}.study-recall-answer{font-size:1.2rem;padding:14px;border-left:4px solid var(--green);background:#203555;border-radius:8px;margin:14px 0}.study-recall-prompt{font-size:1.3rem;line-height:1.55;max-width:70ch}.study-due{color:var(--muted);font-size:14px}.study-audio-status{font-size:13px;color:var(--muted)}@media(max-width:820px){.split:has(#lc){grid-template-columns:1fr}}@media(max-width:600px){#lc .row button{flex:1 1 44%}.study-audio button{flex:1 1 auto}}';
+  style.textContent='.split:has(#lc){grid-template-columns:minmax(240px,32%) minmax(0,1fr)}#lc{min-width:0}#lc .row{gap:9px}#lc .stepbox{min-height:0;margin:16px 0}.study-step-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.study-step-head h3{font-size:calc(20px * var(--reading-scale,1));margin:0}.study-audio{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.study-audio select{width:auto;max-width:180px}.study-audio button,.study-audio select{min-height:42px}.study-step-content{max-width:70ch}.study-recall-answer{font-size:1.2rem;padding:14px;border-left:4px solid var(--green);background:var(--reading-surface,#203555);border-radius:8px;margin:14px 0}.study-recall-prompt{font-size:1.3rem;line-height:1.55;max-width:70ch}.study-due{color:var(--muted);font-size:calc(14px * var(--reading-scale,1))}.study-audio-status{font-size:calc(13px * var(--reading-scale,1));color:var(--muted)}@media(max-width:820px){.split:has(#lc){grid-template-columns:1fr}}@media(max-width:600px){#lc .row button{flex:1 1 44%}.study-audio button{flex:1 1 auto}}';
   style.textContent+='.tmsg .study-audio{margin:10px 0 0}';
   document.head.appendChild(style);
   let playback=null,recall=null;
@@ -133,11 +133,40 @@ function installStudyUpgrades() {
     if(!reply.textContent.trim())return;
     control(reply.parentElement,()=>speechText(reply),'Read aloud',{groupLabel:'Reply playback'});
   }
+  function syncLessonFormats(){
+    const existing=document.getElementById('traversalFormats');
+    if(!S.set?.lessonFormats){if(existing){stop();existing.remove();}return;}
+    const lesson=screen==='learn'&&CC==='cs315'&&LS?.id==='tree'&&LESSONS.tree[LS.li]?.t;
+    const example={
+      Preorder:['Visit the node before its left and right branches.','Visit 8 first.','Visit the left child, 3.','Visit the right child, 10.','8, 3, 10'],
+      Inorder:['Visit the left branch, then the node, then the right branch.','Visit the left child, 3.','Return to the root and visit 8.','Visit the right child, 10.','3, 8, 10'],
+      Postorder:['Visit both branches before visiting the node.','Visit the left child, 3.','Visit the right child, 10.','Return to the root and visit 8.','3, 10, 8']
+    }[lesson];
+    const notes=view.querySelector('.notes');
+    if(existing||!notes||!example)return;
+    const [summary,...steps]=example;
+    const order=steps.pop();
+    const section=document.createElement('details');section.id='traversalFormats';section.className='lesson-formats';
+    section.innerHTML=`<summary>More ways to study ${lesson.toLowerCase()}</summary>
+      <p><strong>Quick summary.</strong> ${summary}</p>
+      <figure><svg viewBox="0 0 240 120" aria-hidden="true">
+        <path d="M120 33 L60 90 M120 33 L180 90" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g fill="var(--panel)" stroke="var(--blue)" stroke-width="2"><circle cx="120" cy="30" r="20"/><circle cx="60" cy="90" r="20"/><circle cx="180" cy="90" r="20"/></g>
+        <g fill="var(--text)" text-anchor="middle" dominant-baseline="central"><text x="120" y="30">8</text><text x="60" y="90">3</text><text x="180" y="90">10</text></g>
+      </svg><figcaption>The root is 8. Its left child is 3 and its right child is 10. Both children are leaves.</figcaption></figure>
+      <details><summary>Show the worked example</summary><ol>${steps.map(step=>`<li>${step}</li>`).join('')}</ol>
+      <p>Visit order: <strong>${order}</strong>.</p></details>`;
+    notes.appendChild(section);
+    const worked=section.querySelector('details');
+    control(section,()=>summary+' '+section.querySelector('figcaption').textContent,'Read summary and diagram',{groupLabel:'Summary playback'});
+    control(worked,()=>steps.join(' ')+' Visit order: '+order+'.','Read worked example',{groupLabel:'Worked example playback'});
+  }
   const baseNav=drawNav;
   drawNav=function(){stop();baseNav();};
   const baseStep=drawStep;
   drawStep=function(){
     stop();baseStep();const lc=document.getElementById('lc');if(!lc||!LS)return;
+    syncLessonFormats();
     window.progressTools?.rememberLesson?.();
     const title=LESSONS[LS.id]?.[LS.li]?.t||TOPICS[LS.id]?.name||'Lesson';
     const head=document.createElement('div');head.className='study-step-head';
@@ -242,6 +271,6 @@ function installStudyUpgrades() {
     const tile=document.createElement('div');tile.className='card game';games.appendChild(tile);
     const btn=document.createElement('button');btn.style.cssText='display:block;width:100%;text-align:left;background:transparent;padding:0';btn.innerHTML='<span class="gicon">🧠</span><h3>Recall Sprint</h3><p>Answer from memory, reveal, and review missed cards again. Correct cards return on later days.</p>';btn.onclick=()=>startRecall(plIds());tile.appendChild(btn);
   };
-  window.studyUpgrades={startRecall,stop,addTutorReply,addReadAloud:control};
+  window.studyUpgrades={startRecall,stop,addTutorReply,addReadAloud:control,syncLessonFormats};
 }
 installStudyUpgrades();

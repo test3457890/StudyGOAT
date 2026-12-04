@@ -752,13 +752,13 @@ document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
 studyUpgradesScript.async=false;
-studyUpgradesScript.src='courses/study-upgrades.js?v=20261203audio';
+studyUpgradesScript.src='courses/study-upgrades.js?v=20261203readability';
 document.body.appendChild(studyUpgradesScript);
 
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const versions={'study-wellness.js':'20261203layout','exam-builder.js':'20261203audio','progress-tools.js':'20261202library','navigation-tour.js':'20261202history'};
+  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261203readability','study-suite.js':'20261203readability','progress-tools.js':'20261202library','navigation-tour.js':'20261202history'};
   const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
