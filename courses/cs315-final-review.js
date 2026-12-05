@@ -233,9 +233,184 @@ function installCs315FinalReview() {
     }
   ];
 
-  function bankRows(unit) {
+  const practice = [
+    {
+      id:'bigo',label:'Big O',
+      questions:[
+        ['An outer loop runs n times. On iteration i, its inner loop runs i times. What is the tight running-time bound?','Θ(n²)',['Θ(n)','Θ(n log n)','Θ(log n)'],'The loop counts sum to 0 + 1 + … + (n − 1), which equals n(n − 1)/2.'],
+        ['A first loop scans n items. A separate second loop repeatedly halves n. What is the tight total running-time bound?','Θ(n)',['Θ(log n)','Θ(n log n)','Θ(n²)'],'Sequential work adds. The linear scan dominates n + log n.'],
+        ['An outer loop doubles i from 1 while i ≤ n. Its inner loop runs i times. For n a power of two, what is the tight bound?','Θ(n)',['Θ(log n)','Θ(n log n)','Θ(n²)'],'The total is 1 + 2 + 4 + … + n = 2n − 1. The inner loop does different amounts of work on different passes.']
+      ]
+    },
+    {
+      id:'ll',label:'Linked lists',
+      questions:[
+        ['A singly linked list contains A → B → C. You have a pointer to A. Which assignments insert X after A and keep the rest of the list?','Set X.next = A.next, then A.next = X',['Set A.next = X, then X.next = A.next','Set X.next = A, then A.next = X','Set A.next = X, then X.next = NULL'],'First save the link to B in X.next, then let A point to X.'],
+        ['You know the node to remove from a singly linked list, but have only the head and no predecessor pointer. What is the worst-case time for an ordinary unlink?','Θ(n)',['Θ(1)','Θ(log n)','Θ(n²)'],'The preceding node’s next link must change. Finding that node can require scanning most of the list.']
+      ]
+    },
+    {
+      id:'queue',label:'Stacks and queues',
+      questions:[
+        ['A circular queue of capacity 5 uses back as the index of the last item. If back = 4 and there is one free slot, where does the next item go?','Index 0',['Index 1','Index 3','Index 5'],'Advance back with (4 + 1) mod 5, which wraps to 0.']
+      ]
+    },
+    {
+      id:'stack',label:'Stacks and queues',
+      questions:[
+        ['Evaluate the postfix expression 8 3 − 2 ×.','10',['−10','2','−2'],'The first pop for subtraction is the right operand, so compute 8 − 3 = 5 and then multiply by 2.']
+      ]
+    },
+    {
+      id:'recur',label:'Recursion',
+      questions:[
+        ['f(n) returns immediately at n = 0. Otherwise it calls f(n − 1) and then prints n. What does f(3) print?','1, 2, 3',['3, 2, 1','0, 1, 2, 3','3 only'],'Printing happens after each recursive call returns. The base case returns without printing.'],
+        ['A recursive function calls itself twice on n/2 until n = 1. How many frames can be active at once, including the first call, when n = 16?','5',['4','16','31'],'One active branch contains calls on 16, 8, 4, 2, and 1. The second child runs after the first returns.']
+      ]
+    },
+    {
+      id:'sort',label:'Sorting',
+      questions:[
+        ['Insertion sort starts with [3, 7, 2, 5]. What is the array just after inserting 2 into the sorted prefix?','[2, 3, 7, 5]',['[2, 3, 5, 7]','[3, 2, 7, 5]','[3, 7, 5, 2]'],'Shift 7 and 3 right, put 2 at index 0, and leave the unprocessed 5 in place.'],
+        ['Quicksort always chooses the last element as pivot. What is the running time on already ascending distinct keys?','Θ(n²)',['Θ(n log n)','Θ(n)','Θ(log n)'],'Each pivot is the largest remaining key. Partitioning scans the subarray and leaves one side with all the other keys.']
+      ]
+    },
+    {
+      id:'hash',label:'Hash tables',
+      questions:[
+        ['Use h(k) = k mod 7 and linear probing. Insert 12, 19, then 26 into an empty table. Where does 26 land?','Index 0',['Index 5','Index 6','Index 1'],'All three keys hash to 5. The first two occupy slots 5 and 6, so the third wraps to 0.'],
+        ['A search probes a deleted slot before reaching the key’s current position. How should it handle the deleted slot?','Continue probing',['Stop and return missing','Treat the deleted key as a match','Restart from slot zero'],'A tombstone may be inside a probe sequence. A slot that has never been used can terminate the search.']
+      ]
+    },
+    {
+      id:'tree',label:'Trees',
+      questions:[
+        ['Root A has left child B and right child C. B has only a right child D. What is the postorder traversal?','D, B, C, A',['A, B, D, C','B, D, A, C','B, D, C, A'],'Visit the left subtree, then the right subtree, then the root. The left subtree finishes D before B.'],
+        ['A binary tree stores its root at array index 0. Which index is the parent of a node at index 8?','3',['4','7','16'],'Take floor((8 − 1)/2). Index 8 is the right child of index 3.']
+      ]
+    },
+    {
+      id:'avl',key:'bst',label:'BST',
+      questions:[
+        ['Delete root 20 by using its inorder successor. Its right subtree is rooted at 32, with left child 25, and 25 has right child 28. What replaces 32’s left link?','28',['20','32','NULL'],'Move successor 25 into the root position. Its original node has a right child, so connect 32 directly to 28.'],
+        ['Insert distinct keys 2, 4, 6, 8 into an ordinary BST in that order. How many keys are compared when searching for 8?','4',['1','2','3'],'Each insert becomes the right child of the previous node. The search compares 8 against all four keys.']
+      ]
+    },
+    {
+      id:'heap',label:'Heaps',
+      questions:[
+        ['Insert 2 into the min-heap [3, 7, 5, 11, 9]. What is the resulting array?','[2, 7, 3, 11, 9, 5]',['[2, 3, 7, 11, 9, 5]','[3, 7, 2, 11, 9, 5]','[2, 7, 5, 11, 9, 3]'],'Append 2 at index 5. Swap it with parent 5 at index 2, then with root 3.'],
+        ['Remove the minimum from [2, 6, 4, 9, 8, 7]. What is the resulting min-heap array?','[4, 6, 7, 9, 8]',['[6, 7, 4, 9, 8]','[7, 6, 4, 9, 8]','[4, 7, 6, 9, 8]'],'Move 7 to the root. Its smaller child is 4, so swap with 4. The new position at index 2 has no children.']
+      ]
+    },
+    {
+      id:'huffman',label:'Huffman',
+      questions:[
+        ['Given symbol weights 1, 1, 3, and 5, what is the total number of bits for an optimal Huffman encoding of those occurrences?','17',['10','15','20'],'The merged weights are 2, 5, and 10. Their sum gives the weighted path length, since each merge adds one bit to every symbol below it.'],
+        ['A prefix code assigns A = 0, B = 10, C = 110, and D = 111. What happens when you try to decode 0110?','It decodes to AC',['It decodes to AB','It ends with an unfinished codeword','It decodes to DA'],'Read 0 as A, return to the root, and then read 110 as C.']
+      ]
+    },
+    {
+      id:'graph',key:'traversal',label:'Graph traversal',
+      questions:[
+        ['Undirected edges are A–B, A–C, B–D, and C–E. BFS starts at A and inspects neighbors alphabetically. What is the visit order?','A, B, C, D, E',['A, B, D, C, E','A, C, B, E, D','A, D, E, B, C'],'A queues B and C. D joins behind C when B is processed, and E joins behind D.'],
+        ['Which representation uses Θ(V + E) space for a sparse graph and lets you iterate directly over each vertex’s neighbors?','Adjacency lists',['A V × V adjacency matrix','A V × E incidence matrix','A single sorted array of vertex names'],'Store one list per vertex and one entry per directed edge or two entries per undirected edge.']
+      ]
+    },
+    {
+      id:'graph',key:'mst',label:'Minimum spanning trees',
+      questions:[
+        ['Undirected edges are A–B(1), A–C(3), B–C(2), C–D(4), B–D(6). What is the total weight of the MST?','7',['6','8','10'],'Take A–B and B–C. Skip A–C because it would create a cycle. C–D connects D for a total of 1 + 2 + 4.'],
+        ['Prim starts at A with edges A–B(1), A–C(3), B–C(2), C–D(4), B–D(6). Which edge does it take second?','B–C',['A–C','C–D','B–D'],'After A–B, choose the cheapest edge with one endpoint inside {A, B} and one endpoint outside.'],
+        ['Kruskal has accepted A–B(1) and B–C(2). The next sorted edge is A–C(3). What happens?','Skip A–C because A and C are already connected',['Accept A–C before exploring D','Replace A–B with A–C','Restart the algorithm from C'],'A–B–C already connects both endpoints, so adding A–C would form a cycle.']
+      ],
+      lessons:[{
+        title:'Trace Prim and Kruskal on the same graph',drill:[0,1,2],
+        recipe:['For Prim, start at a vertex and repeatedly take the cheapest edge that exits the current tree.','For Kruskal, scan edges from lightest to heaviest and join only different components.','On a connected graph, stop after selecting V − 1 edges.'],
+        example:[
+          ['Edges: A–B(1), A–C(3), B–C(2), C–D(4), B–D(6)','Prim starts at A and adds A–B. From {A, B}, it can now add B–C for weight 2.',1],
+          ['Sorted edges: A–B, B–C, A–C, C–D, B–D','Kruskal takes the first two edges. A–C would form a cycle, so the next accepted edge is C–D.',2],
+          ['MST: A–B, B–C, C–D','Both runs span all four vertices at total weight 7.',0]
+        ],
+        mistakes:['In Prim, taking an edge between two vertices outside the current tree.','In Kruskal, adding an edge whose endpoints are already connected.']
+      }]
+    },
+    {
+      id:'graph',key:'dijkstra',label:'Shortest paths',
+      questions:[
+        ['Directed edges are S→A(7), S→B(2), B→A(1), A→G(3), B→G(8). What is the shortest path from S to G?','S→B→A→G, cost 6',['S→B→G, cost 10','S→A→G, cost 10','S→B→A→G, cost 3'],'Going through B lowers A’s distance to 3. From A, the edge to G adds 3 more.'],
+        ['In Dijkstra, d(B) = 2 and d(A) = 7. Relaxing B→A with weight 1 changes A’s distance and predecessor to what?','Distance 3, predecessor B',['Distance 1, predecessor B','Distance 7, predecessor B','Distance 3, predecessor S'],'Compare the old 7 with the new candidate 2 + 1. Store B as the previous vertex on the improved route.'],
+        ['Why can a negative edge make Dijkstra’s algorithm give an incorrect result?','A vertex marked final might still be improved later',['A negative edge can never be traversed','The queue cannot store a negative number','The algorithm then minimizes the number of edges'],'Finalization assumes that a later route through an unfinished vertex cannot reduce the distance of a finished vertex. A negative edge can break that assumption.']
+      ],
+      lessons:[{
+        title:'Update Dijkstra distances and recover the path',drill:[0,1,2],
+        recipe:['Initialize the source distance to 0 and all others to infinity.','Finalize the unfinished vertex with the smallest tentative distance. Relax its outgoing edges.','When an edge improves a distance, save the new predecessor. Follow predecessors back from the destination.'],
+        example:[
+          ['S→A(7), S→B(2), B→A(1), A→G(3), B→G(8)','After S, A has distance 7 and B has distance 2. Finalize B next.'],
+          ['From B: candidate A = 2 + 1, candidate G = 2 + 8','Update A to 3 and G to 10, with B as their predecessor. A now has the smallest tentative distance.',1],
+          ['From A: candidate G = 3 + 3','Update G to 6 with predecessor A. Finalize G, then follow G ← A ← B ← S.',0]
+        ],
+        mistakes:['Choosing the smallest single edge instead of the smallest total tentative distance.','Stopping when the destination is first discovered.']
+      }]
+    },
+    {
+      id:'astar',label:'A*',
+      questions:[
+        ['A* has two frontier entries. X has g = 7 and h = 0. Y has g = 3 and h = 2. What is expanded next?','Y, with f = 5',['X, with f = 0','X, with f = 7','Y, with f = 3'],'Use g + h. Y has priority 5, while X has priority 7 even though its heuristic is zero.'],
+        ['An edge A→B costs 4. If h(A) = 7, what is the smallest h(B) that satisfies consistency on this edge?','3',['0','4','11'],'Consistency requires 7 ≤ 4 + h(B), so h(B) must be at least 3 on this edge.']
+      ]
+    },
+    {
+      id:'avl',label:'AVL trees',
+      questions:[
+        ['Insert 30, 10, 20 into an empty AVL tree. Which rotations repair the first imbalance?','Left at 10, then right at 30',['Single right at 30','Right at 10, then left at 30','Single left at 30'],'The insertion went left from 30 and then right from 10, so this is a left-right case.'],
+        ['Insert 10, 30, 20 into an empty AVL tree. What is the root after rebalancing?','20',['10','30','The root is unchanged until another insert'],'This is a right-left case. Rotate right at 30, then left at 10 to bring 20 to the root.'],
+        ['A node has left height 1 and right height 3. With balance defined as left height minus right height, what is its balance factor?','−2',['+2','−1','0'],'Subtract right height from left height: 1 − 3 = −2, so the node is right-heavy and needs repair.']
+      ],
+      lessons:[{
+        title:'Trace AVL double rotations',drill:[0,1,2],
+        recipe:['After insertion, work up to the first ancestor whose child heights differ by more than one.','If the heavy child leans in the opposite direction, rotate that child first.','Rotate the unbalanced ancestor in the opposite direction of its heavy side, then update heights.'],
+        example:[
+          ['Insert 30, 10, 20. The path from 30 goes left, then right.','The heavy left child, 10, leans right. Rotate it left to bring 20 directly below 30.',0],
+          ['Rotate right at 30.','The new root is 20. Its left child is 10 and its right child is 30.'],
+          ['Mirror case: insert 10, 30, 20.','Rotate right at 30, then left at 10. The new root is 20 again.',1]
+        ],
+        mistakes:['Doing a single rotation on a zigzag path.','Changing the BST key order when reattaching a subtree.']
+      }]
+    },
+    {
+      id:'skip',label:'Skip lists',
+      questions:[
+        ['You are at key 10 on an upper skip-list level. The next key on that level is 30. You seek key 24. What is your next move?','Drop down from 10',['Move right to 30','Return to the top-level head','Conclude that 24 is missing'],'Moving to 30 would overshoot. A lower level may contain more keys between 10 and 30.'],
+        ['With independent fair-coin promotions, what are the expected and worst-case search times in a standard skip list?','Expected O(log n), worst-case O(n)',['Both O(log n)','Expected O(1), worst-case O(log n)','Both O(n²)'],'Random promotions usually provide shortcuts. A sparse set of promotions can leave you scanning the base list.']
+      ]
+    },
+    {
+      id:'btree',label:'B-trees',
+      questions:[
+        ['A B-tree root holds [20]. Its right leaf overflows to [24, 28, 35] and the median is promoted. What are the root’s keys afterward?','[20, 28]',['[20, 24]','[20, 35]','[28]'],'Move 28 into the root and split the original right child into leaves with keys 24 and 35.'],
+        ['A B-tree node has three keys. If it is an internal node, how many children does it have?','4',['2','3','6'],'Three ordered keys divide the possible search values into four open intervals, one per child.']
+      ]
+    },
+    {
+      id:'bplus',label:'B+ trees',
+      questions:[
+        ['A B+ root separator is 15, the smallest key in the right leaf. Where do you retrieve the record for key 15?','The right leaf',['The root','The left leaf','Both leaves'],'The root’s 15 routes the search to the right. The data record remains in the leaf.'],
+        ['Linked leaves are [3, 6] → [9, 12] → [15, 18]. Which keys are returned by the inclusive range [6, 15]?','6, 9, 12, 15',['9, 12','6, 9, 12','6, 9, 12, 15, 18'],'Start at the first key at least 6. Follow the leaf links and stop at the first key greater than 15.']
+      ]
+    },
+    {
+      id:'pvsnp',label:'P vs. NP',
+      questions:[
+        ['A proposed certificate for Hamiltonian cycle lists the vertices in order. What must the verifier check?','Every vertex appears exactly once and all consecutive pairs, including last to first, are edges',['The first vertex has the largest degree','Its total weight is the lowest possible','Every edge in the graph appears in the list'],'A Hamiltonian cycle visits each vertex once before returning to the start. Checking the proposed order takes polynomial time.'],
+        ['To prove problem X is NP-hard using a known NP-complete problem Y, which direction should the polynomial-time reduction go?','From Y to X',['From X to Y','From X to itself','From Y to itself'],'If a fast solver for X would solve Y after a polynomial transformation, then X is at least as hard as Y.']
+      ]
+    }
+  ];
+
+  function bankRows(unit,kind) {
     return unit.questions.map(([q,correct,wrong,why],index)=>({
-      id:unit.id+'-final-'+(index+1),q,c:[correct,...wrong],why
+      id:(unit.key||unit.id)+'-'+kind+'-'+(index+1),q,c:[correct,...wrong],why
     }));
   }
   function question(row) {
@@ -244,7 +419,7 @@ function installCs315FinalReview() {
     return value;
   }
   function lessonRows(unit,bank) {
-    return unit.lessons.map(lesson=>({
+    return (unit.lessons||[]).map(lesson=>({
       t:lesson.title,idea:unit.notes||[lesson.example[0][1]],
       recipe:lesson.recipe,oops:lesson.mistakes,
       gen:()=>question(pick(lesson.drill.map(index=>bank[index]))),
@@ -256,8 +431,8 @@ function installCs315FinalReview() {
     }));
   }
   const labRows=[];
-  for(const unit of [...units,...supplements]){
-    const bank=bankRows(unit);
+  function installUnit(unit,kind){
+    const bank=bankRows(unit,kind);
     const lessons=lessonRows(unit,bank);
     if(TOPICS[unit.id]){
       const base=baseOf(unit.id);
@@ -278,6 +453,9 @@ function installCs315FinalReview() {
       labRows.push([unit.label,row.q,row.c[0],row.c[1],row.why,row.c.slice(2),unit.id]);
     }
   }
+  // Append so existing Final Cram, exam sessions, and saved answers keep their question numbers.
+  for(const unit of [...units,...supplements])installUnit(unit,'final');
+  for(const unit of practice)installUnit(unit,'final-practice');
   applyExtras();
   window.cs315FinalReview={labRows};
 }

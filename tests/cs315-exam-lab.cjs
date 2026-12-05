@@ -23,7 +23,7 @@ const ctx={document:{createElement:tag=>new El(tag)},view,nav,window:{},console,
   askQ:(q,a,c)=>({q,a,c}),
   markQuestionForReview(topic,id){ctx.marked.push({topic,id});}
 };
-for(const id of ['sort','avl','btree','recur']){
+for(const id of ['sort','avl','btree','recur','bigo','ll','queue','stack','hash','tree','heap','graph','skip']){
   ctx.TOPICS[id]={course:'cs315',gens:[]};
   ctx.BANK[id]=[];ctx.LESSONS[id]=[];
 }
@@ -32,13 +32,27 @@ vm.runInContext(readFileSync(path.join(__dirname,'../courses/cs315-final-review.
 for(const topic of ['huffman','astar','bplus','pvsnp']){
   assert.equal(ctx.TOPICS[topic].course,'cs315');
   assert.equal(ctx.LESSONS[topic].length,2);
-  assert.ok(ctx.BANK[topic].length>=7);
+  assert.ok(ctx.BANK[topic].length>=9);
   assert.ok(ctx.GLOSS[topic].length>=4);
   for(const row of ctx.BANK[topic])assert.equal(new Set(row.c).size,4);
   for(const lesson of ctx.LESSONS[topic]){
     assert.ok(lesson.make().some(frame=>frame.ask));
     assert.match(lesson.gen().sourceId,new RegExp('^'+topic+'-final-'));
   }
+}
+const reviewBank=Object.values(ctx.BANK).flat();
+const newQuestions=reviewBank.filter(row=>row.id.includes('-final-practice-'));
+assert.equal(newQuestions.length,42);
+assert.equal(new Set(reviewBank.map(row=>row.id)).size,reviewBank.length);
+for(const row of newQuestions)assert.equal(new Set(row.c).size,4);
+for(const [topic,title] of [
+  ['graph','Trace Prim and Kruskal on the same graph'],
+  ['graph','Update Dijkstra distances and recover the path'],
+  ['avl','Trace AVL double rotations']
+]){
+  const lesson=ctx.LESSONS[topic].find(entry=>entry.t===title);
+  assert.ok(lesson.make().filter(frame=>frame.ask).length>=2);
+  assert.match(lesson.gen().sourceId,/-final-practice-/);
 }
 vm.runInContext(readFileSync(path.join(__dirname,'../courses/cs315-exam-lab.js'),'utf8'),ctx);
 assert.equal(typeof ctx.window.cs315Lab.home,'function');

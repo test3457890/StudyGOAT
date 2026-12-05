@@ -49,7 +49,7 @@ function installCs315ExamLab() {
   );
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
-    if(row[0]==='Big O')row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
+    if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
   }
   const finalTopics=[
     'Big O','Linked lists','Stacks and queues','Recursion','Sorting','Hash tables','Trees','BST','Heaps',
@@ -138,6 +138,7 @@ function installCs315ExamLab() {
     button(card,'Back to exam practice',homeLab).className='cs315-practice-back';
     element('h2',card,'CS 315 Final Cram');
     element('p',card,'Stick to your final-review list. Get an explanation after every answer, then revisit what you missed.');
+    element('p',card,'Your course review lists one 8 × 10 inch sheet of notes, with both sides available for the final.');
     const missed=finalIds.filter(id=>need(id)===0);
     const practiced=[...finalRows.values()].filter(ids=>ids.some(id=>need(id)!==1)).length;
     element('p',card,practiced+' of '+finalRows.size+' review areas practiced · '+missed.length+' questions to retry');
