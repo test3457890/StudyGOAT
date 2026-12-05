@@ -742,12 +742,12 @@ installStudyPrograms();
 // Course practice is loaded separately so the core adapter and course catalog stay unchanged.
 const cs315ReviewScript=document.createElement('script');
 cs315ReviewScript.async=false;
-cs315ReviewScript.src='courses/cs315-final-review.js?v=20261202final';
+cs315ReviewScript.src='courses/cs315-final-review.js?v=20261205final';
 document.body.appendChild(cs315ReviewScript);
 
 const cs315PracticeScript=document.createElement('script');
 cs315PracticeScript.async=false;
-cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261203audio';
+cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261205final';
 document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
