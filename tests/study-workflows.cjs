@@ -799,7 +799,14 @@ async function checkStudyAudio(browser){
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   const explanation=await page.locator('#view p[role="status"]').textContent();
   await page.getByRole('button',{name:'Read explanation'}).click();
-  assert.equal(await page.evaluate(()=>speechSynthesis.current.text),explanation);
+  assert.equal(await page.evaluate(()=>{
+    const chunks=[];
+    while(speechSynthesis.current){
+      chunks.push(speechSynthesis.current.text);
+      speechSynthesis.finish();
+    }
+    return chunks.join(' ');
+  }),explanation);
   await page.getByRole('button',{name:'Next question'}).click();
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   await page.evaluate(()=>{
