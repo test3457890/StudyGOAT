@@ -208,6 +208,7 @@ function installLibraryTools(){
   const style=add(document.head,'style');
   style.textContent='.library-dialog{width:min(700px,calc(100% - 24px));max-height:88dvh;overflow:auto;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.library-dialog::backdrop{background:#030915c9}.library-dialog .row{margin:8px 0}.library-group{display:grid;gap:10px;margin:16px 0}.library-item{padding:10px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.library-list{grid-template-columns:minmax(0,1fr)!important}#view>.library-topic-tools{margin:18px 0}.library-storage{display:grid;gap:8px}.library-storage summary{cursor:pointer}.library-storage li{overflow-wrap:anywhere}.library-dialog select{max-width:100%}';
   const dialog=add(document.body,'dialog');
+  style.textContent+='.library-topic-tools .row{align-items:flex-end;margin-top:0}.library-topic-tools label{flex:1 1 220px;max-width:540px;min-width:0}.library-topic-status{margin:0}.library-topic-status:not(:empty){margin-top:8px}';
   dialog.className='library-dialog';
   dialog.setAttribute('aria-labelledby','libraryTitle');
   dialog.addEventListener('click',closeOnBackdrop);
@@ -226,6 +227,7 @@ function installLibraryTools(){
   button(controls,'Close',()=>dialog.close());
   const status=add(dialog,'p');status.setAttribute('role','status');
   const items=add(dialog,'div');items.className='library-group';
+  let itemSearch;
 
   function render(){
     const courseGroup=Object.hasOwn(categories,group);
@@ -238,7 +240,7 @@ function installLibraryTools(){
     const ids=ordered(group,courseGroup?courseIds(group):topicsFor(group.slice(7)),true);
     ids.forEach((id,index)=>{
       const name=courseGroup?courseLabel(id):TOPICS[id].name;
-      const row=add(items,'div');row.className='library-item';
+      const row=add(items,'div');row.className='library-item';row.dataset.itemId=id;
       add(row,'strong',name);
       if(courseGroup&&hidden(group,id))add(row,'span',' · Hidden from your list');
       const buttons=add(row,'div');buttons.className='row';
@@ -276,16 +278,21 @@ function installLibraryTools(){
       remove.setAttribute('aria-label',(removeClass?'Delete ':'Clear saved progress for ')+name);
     });
     if(!ids.length)add(items,'p','No courses or topics here yet.');
+    if(!itemSearch)itemSearch=window.choiceSearch?.addListSearch(items,'.library-item',{
+      label:'Search this list',noun:'item',
+      fields:row=>[row.querySelector('strong').textContent,row.dataset.itemId]
+    });
+    itemSearch?.refresh();
   }
   function change(patch,message){
     try{update(group,patch);refresh?.();render();status.textContent=message;return true;}
     catch(e){status.textContent='Browser storage could not save this change.';return false;}
   }
-  categorySelect.onchange=()=>{group=categorySelect.value;status.textContent='';render();};
+  categorySelect.onchange=()=>{group=categorySelect.value;status.textContent='';if(itemSearch)itemSearch.input.value='';render();};
   layout.onchange=()=>change({list:layout.value==='list'},'Layout saved.');
   function open(id,onChange){
     if(dialog.open)return;
-    group=id;refresh=onChange;status.textContent='';render();dialog.showModal();
+    group=id;refresh=onChange;status.textContent='';if(itemSearch)itemSearch.input.value='';render();dialog.showModal();
   }
 
   function decorateTopics(){
@@ -294,14 +301,29 @@ function installLibraryTools(){
     if(!grid)return;
     const groupId='topics:'+CC;
     const byId=new Map(cards.map(card=>[card.dataset.libraryTopic,card]));
-    grid.classList.toggle('library-list',preference(groupId).list);
-    grid.append(...ordered(groupId,[...byId.keys()]).map(id=>byId.get(id)));
-    const toolbar=document.createElement('div');toolbar.className='row library-topic-tools';
-    button(toolbar,'Organize topics',()=>open(groupId,()=>{
-      grid.classList.toggle('library-list',preference(groupId).list);
-      grid.append(...ordered(groupId,[...byId.keys()]).map(id=>byId.get(id)));
+    const terms=new Map([...byId.keys()].map(id=>{
+      const topic=TOPICS[id];
+      const fields=[topic.name,topic.short||'',topic.lec||'',id,...(LESSONS[id]||[]).map(lesson=>stripH(lesson.t))];
+      return [id,fields];
     }));
+    const toolbar=document.createElement('div');toolbar.className='library-topic-tools';
+    const controls=add(toolbar,'div');controls.className='row';
+    const search=add(add(controls,'label','Search topics'),'input');
+    search.type='search';search.autocomplete='off';
+    search.placeholder='Topic, lesson, or objective code';
+    const status=add(toolbar,'p');status.className='hint library-topic-status';
+    status.setAttribute('role','status');
+    function filterTopics(){
+      const query=search.value.trim();
+      const ids=ordered(groupId,[...byId.keys()]).filter(id=>searchMatches(query,...terms.get(id)));
+      grid.classList.toggle('library-list',preference(groupId).list);
+      grid.replaceChildren(...ids.map(id=>byId.get(id)));
+      status.textContent=!query?'':ids.length?ids.length+(ids.length===1?' topic found.':' topics found.'):'No topics match your search.';
+    }
+    search.addEventListener('input',filterTopics);
+    button(controls,'Organize topics',()=>open(groupId,filterTopics));
     grid.before(toolbar);
+    filterTopics();
   }
   const previousHome=home;
   home=function(){previousHome();decorateTopics();};
@@ -327,6 +349,8 @@ function installLibraryTools(){
         for(const {id,saved,included} of courses){
           add(rows,'li',courseLabel(id)+' — '+size(saved)+' saved here'+(included?' · about '+size(included)+' included content':''));
         }
+        window.choiceSearch?.addListSearch(rows,'li',{label:'Search course storage',noun:'course',minimum:5,
+          fields:item=>[item.textContent]});
       }catch(e){add(report,'p','Browser storage could not be measured here.');}
     });
     button(card,'Organize courses',()=>open('classes',()=>{if(screen==='menu')menu();}));

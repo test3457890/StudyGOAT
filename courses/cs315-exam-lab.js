@@ -1,16 +1,33 @@
 /* CPSC 315 cumulative practice, local progress, and C drafting. */
 'use strict';
 function installCs315ExamLab() {
+  // Rows can end with extra options, a review topic ID, and question code.
   const rows = [
     ['Big O','Direct access to array element a[2] is…','O(1)','O(n)','Indexing is constant time.'],
-    ['Big O','A single loop from 0 to n-1 is…','O(n)','O(1)','The loop visits n items.'],
-    ['Big O','Three nested loops, each running n times, are…','O(n³)','O(n²)','Multiply n × n × n.'],
+    ['Big O','A single loop from 0 to n-1 is…','O(n)','O(1)','The loop visits n items.',undefined,undefined,
+`for (int i = 0; i < n; i++) {
+    work(); // Constant-time work
+}`],
+    ['Big O','Three nested loops, each running n times, are…','O(n³)','O(n²)','Multiply n × n × n.',undefined,undefined,
+`for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        for (int k = 0; k < n; k++) {
+            work(); // Constant-time work
+        }
+    }
+}`],
     ['Big O','Which grows more slowly for large n?','O(log n)','O(n)','A logarithm grows more slowly than n.'],
     ['Sorting','Is bubble sort the fastest asymptotic sorting algorithm?','No','Yes','Its worst case is O(n²); merge sort is O(n log n).'],
     ['Linked lists','The tail points back to the head in a…','circular list','stack','That is a circular linked list.'],
-    ['Big O','The loop do { n--; } while(n>0) runs in…','O(n)','O(n²)','It decrements n once per iteration.'],
-    ['Big O','An index doubled each iteration runs in…','O(log n)','O(n)','It doubles about log₂ n times.'],
-    ['Linked lists','A deque supports removal from…','both ends','front only','A deque is a double ended queue.'],
+    ['Big O','A do-while loop that decrements n until it reaches zero runs in…','O(n)','O(n²)','It decrements n once per iteration.',undefined,undefined,
+`do {
+    n--;
+} while (n > 0);`],
+    ['Big O','An index doubled each iteration runs in…','O(log n)','O(n)','It doubles about log₂ n times.',undefined,undefined,
+`for (int i = 1; i < n; i *= 2) {
+    work(); // Constant-time work
+}`],
+    ['Stacks and queues','A deque supports removal from…','both ends','front only','A deque is a double ended queue.'],
     ['Recursion','Must recursion have a terminating base case?','Yes','No','The base case stops the recursion.'],
     ['Trees','Can a binary tree be stored in an array?','Yes','No','Array indices can represent children.'],
     ['Trees','The first inserted key in an empty BST becomes the…','root','leaf','The first node is the root.'],
@@ -31,7 +48,12 @@ function installCs315ExamLab() {
     ['Skip lists','A skip list typically promotes levels…','randomly','alphabetically','Level promotion is probabilistic.'],
     ['B-trees','Can a B-tree node have multiple keys?','Yes','No','B-tree nodes can contain multiple ordered keys.'],
     ['B-trees','Maximum children of order 100 B-tree under the quiz convention:','100','99','Order m denotes maximum m children in this course.'],
-    ['Big O','An n loop around a doubling loop is…','O(n log n)','O(n²)','Multiply n by log n.'],
+    ['Big O','An n loop around a doubling loop is…','O(n log n)','O(n²)','Multiply n by log n.',undefined,undefined,
+`for (int i = 0; i < n; i++) {
+    for (int j = 1; j < n; j *= 2) {
+        work(); // Constant-time work
+    }
+}`],
     ['Stacks and queues','push(U), push(F), pop() returns…','F','U','Stacks are last in, first out.'],
     ['Hash tables','Linear probing checks after index h…','(h+1)%size','h again','Check the next slot modulo table size.'],
     ['Heaps','Left child at zero-based heap index i is…','2*i+1','2*i+2','Left and right child indices are 2i+1 and 2i+2.'],
@@ -49,16 +71,19 @@ function installCs315ExamLab() {
   );
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
-    if(row[0]==='Big O')row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
+    if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
   }
   const finalTopics=[
     'Big O','Linked lists','Stacks and queues','Recursion','Sorting','Hash tables','Trees','BST','Heaps',
     'Huffman','Graph traversal','Minimum spanning trees','Shortest paths','A*','AVL trees','Skip lists',
     'B-trees','B+ trees','P vs. NP'
   ];
-  const finalRows=new Map(finalTopics.map(label=>[
-    label,rows.flatMap((row,id)=>row[0]===label?[id]:[])
-  ]).filter(([,ids])=>ids.length));
+  const topicRows=new Map();
+  rows.forEach(([label],id)=>{
+    if(!topicRows.has(label))topicRows.set(label,[]);
+    topicRows.get(label).push(id);
+  });
+  const finalRows=new Map(finalTopics.filter(label=>topicRows.has(label)).map(label=>[label,topicRows.get(label)]));
   const finalIds=[...finalRows.values()].flat();
   let currentSlot='session';
   const snippets = [
@@ -73,6 +98,12 @@ function installCs315ExamLab() {
   }
   function element(tag, parent, value) { const e=document.createElement(tag);if(value!==undefined)e.textContent=value;parent.appendChild(e);return e; }
   function button(parent, label, action) {const b=element('button',parent,label);b.onclick=action;return b;}
+  function questionCode(parent, code) {
+    if(!code)return;
+    const pre=element('pre',parent);
+    pre.className='code';
+    element('code',pre,code);
+  }
   function shell() {screen='cs315lab';LS=null;quiz=null;cur=null;activePrep=null;drawNav();view.replaceChildren();}
   function homeLab() {
     shell();const p=state(),card=element('div',view);card.className='card';
@@ -84,11 +115,14 @@ function installCs315ExamLab() {
     button(actions,'Cumulative final review (25)',()=>start('exam'));
     button(actions,'Mixed five questions',()=>start('quiz'));
     button(actions,'Write C code',codingHome);
+    button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
     const label=element('label',topics,'Focus on a topic');
-    const select=element('select',label);element('option',select,'Choose a topic').value='';
-    [...new Set(rows.map(r=>r[0]))].forEach(t=>{element('option',select,t).value=t;});
+    const select=element('select',label);
+    select.setAttribute('data-inline-search','Search practice topics');
+    element('option',select,'Choose a topic').value='';
+    for(const topic of topicRows.keys())element('option',select,topic).value=topic;
     button(topics,'Practice this topic',()=>{if(select.value)start('quiz',select.value);});
     element('p',card,'Rule → worked example → explain the answer. Use C coding practice to write functions in the style of your allowed cheat sheet.');
   }
@@ -105,19 +139,27 @@ function installCs315ExamLab() {
   }
   function begin(mode,ids){
     currentSlot=mode==='cram'?'cramSession':'session';
+    const p=state();
+    recoverReview(p,p[currentSlot]);
     const options=Object.fromEntries(ids.map(id=>[
       id,shuffled(Array.from({length:2+(rows[id][5]?.length||0)},(_,index)=>index))
     ]));
-    state()[currentSlot]={mode,ids,options,index:0,selected:{},finished:false};save();drawQuestion();
+    p[currentSlot]={mode,ids,options,index:0,selected:{},finished:false};save();drawQuestion();
   }
   function start(mode,topic) {
-    const pool=shuffled(rows.map((row,id)=>id).filter(id=>!topic||rows[id][0]===topic));
+    const pool=shuffled(topic?topicRows.get(topic):rows.map((_,id)=>id));
     if(mode==='exam'){
       const required=finalTopics.map(label=>pool.find(id=>rows[id][0]===label)).filter(id=>id!==undefined);
       const included=new Set(required);
       const extras=pool.filter(id=>!included.has(id)&&(finalTopics.includes(rows[id][0])||rows[id][0]==='Graphs'));
       begin(mode,shuffled(required.concat(extras.slice(0,25-required.length))));
-    }else begin(mode,pool.slice(0,5));
+    }else{
+      if(topic){
+        const answers=state().answers;
+        pool.sort((a,b)=>(answers[a]?.at??0)-(answers[b]?.at??0));
+      }
+      begin(mode,pool.slice(0,5));
+    }
   }
   function need(id){
     const answer=state().answers[id];
@@ -138,10 +180,12 @@ function installCs315ExamLab() {
     button(card,'Back to exam practice',homeLab).className='cs315-practice-back';
     element('h2',card,'CS 315 Final Cram');
     element('p',card,'Stick to your final-review list. Get an explanation after every answer, then revisit what you missed.');
+    element('p',card,'Your course review lists one 8 × 10 inch sheet of notes, with both sides available for the final.');
     const missed=finalIds.filter(id=>need(id)===0);
     const practiced=[...finalRows.values()].filter(ids=>ids.some(id=>need(id)!==1)).length;
     element('p',card,practiced+' of '+finalRows.size+' review areas practiced · '+missed.length+' questions to retry');
     const actions=element('div',card);actions.className='row cs315-practice-actions';
+    button(actions,'Completed attempts',attemptHistory);
     if(p.cramSession&&!p.cramSession.finished){
       button(actions,'Resume Final Cram',()=>resume('cramSession'));
     }else{
@@ -150,10 +194,11 @@ function installCs315ExamLab() {
       const topics=element('div',card);topics.className='cs315-practice-topics';
       const label=element('label',topics,'Focus on one final topic');
       const select=element('select',label);
-      for(const topic of finalRows.keys())element('option',select,topic).value=topic;
+      select.setAttribute('data-inline-search','Search Final Cram topics');
+      for(const topic of new Set([...finalRows.keys(),...topicRows.keys()]))element('option',select,topic).value=topic;
       select.value=finalRows.keys().next().value;
       button(topics,'Start topic round',()=>{
-        const ids=finalRows.get(select.value);
+        const ids=topicRows.get(select.value);
         if(ids)begin('cram',oldestFirst(ids).slice(0,5));
       });
     }
@@ -175,11 +220,14 @@ function installCs315ExamLab() {
     else button(card,'Back to practice',homeLab);
     const id=s.ids[s.index],r=rows[id],choice=s.selected[id];
     element('p',card,'Question '+(s.index+1)+' / '+s.ids.length+' · '+r[0]);
-    element('h2',card,r[1]);const order=s.options[id];
+    const prompt=r[1];
+    element('h2',card,prompt);
+    questionCode(card,r[7]);
+    const order=s.options[id];
     const options=order.map(option=>optionText(r,option));
     options.forEach((text,i)=>{const b=button(card,text,()=>choose(i));b.disabled=choice!==undefined;});
     const unknown=button(card,"🤷 I don't know",()=>choose(-1));unknown.disabled=choice!==undefined;
-    window.studyUpgrades?.addReadAloud?.(card,()=>[r[1],...options.map((text,i)=>'Option '+(i+1)+': '+text)].join('. '),'Read question');
+    window.studyUpgrades?.addReadAloud?.(card,()=>[prompt,...options.map((text,i)=>'Option '+(i+1)+': '+text)].join('. '),'Read question');
     const correct=choice!==undefined&&order[choice]===0;
     const feedback=choice===undefined?'':s.mode==='exam'?(choice<0?"I don't know recorded as incorrect. Review the explanation at the end.":'Answer recorded. Review the explanations at the end.'):(correct?'Correct. ':choice<0?"I don't know. Answer: ":'Review: ')+r[2]+'. '+r[4];
     const status=element('p',card,feedback);status.setAttribute('role','status');
@@ -204,18 +252,71 @@ function installCs315ExamLab() {
     save();drawQuestion();
   }
   function finish() {
-    const p=state(),s=p[currentSlot],missed=s.ids.filter(id=>s.options[id][s.selected[id]]!==0),score=s.ids.length-missed.length;s.finished=true;
-    p.attempts.push({at:Date.now(),mode:s.mode,score,total:s.ids.length});p.attempts=p.attempts.slice(-30);save();shell();
-    const card=element('div',view);card.className='card';element('h2',card,score+' / '+s.ids.length);
-    if(s.mode==='cram'){
+    const p=state(),s=p[currentSlot],review=reviewAnswers(s);
+    const attempt={at:Date.now(),mode:s.mode,score:review.filter(q=>q.answer===0).length,total:review.length,review};
+    s.finished=true;
+    p.attempts.push(attempt);
+    save();
+    drawResults(attempt);
+  }
+  function reviewAnswers(session) {
+    return session.ids.map(id=>{
+      const options=session.options[id];
+      const selected=session.selected[id];
+      return {id,options:[...options],answer:selected===-1?-1:options[selected]??null};
+    });
+  }
+  function recoverReview(p,session) {
+    if(!session?.finished)return;
+    // Quiz and exam share a slot, so only the last completion in that slot can match.
+    const attempt=p.attempts.slice().reverse().find(a=>(a.mode==='cram')===(session.mode==='cram'));
+    if(!attempt||attempt.review||attempt.mode!==session.mode||attempt.total!==session.ids.length)return;
+    const review=reviewAnswers(session);
+    if(attempt.score===review.filter(q=>q.answer===0).length)attempt.review=review;
+  }
+  function attemptHistory() {
+    const p=state();
+    recoverReview(p,p.session);
+    recoverReview(p,p.cramSession);
+    shell();
+    const card=element('div',view);card.className='card';
+    element('h2',card,'Completed attempts');
+    button(card,'Back to practice',homeLab);
+    if(!p.attempts.length)element('p',card,'Complete a quiz, exam, or Final Cram round to see it here.');
+    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram'};
+    const list=element('ul',card);
+    for(const attempt of p.attempts.slice().reverse()){
+      const item=element('li',list);
+      const date=new Date(attempt.at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+      const label=modes[attempt.mode]+' · '+date+' · '+attempt.score+' / '+attempt.total;
+      if(attempt.review)button(item,label,()=>drawResults(attempt,true));
+      else element('span',item,label+' · Score only');
+      if(attempt.review)item.setAttribute('data-review-topics',attempt.review.map(q=>rows[q.id]?.[0]).join(' '));
+    }
+    window.choiceSearch?.addListSearch(list,'li',{label:'Search completed attempts',noun:'attempt',minimum:5,
+      fields:item=>[item.textContent,item.getAttribute('data-review-topics')||'']});
+  }
+  function drawResults(attempt,fromHistory=false) {
+    shell();
+    const card=element('div',view);card.className='card';
+    element('h2',card,attempt.score+' / '+attempt.total);
+    if(fromHistory)button(card,'Back to completed attempts',attemptHistory);
+    else if(attempt.mode==='cram'){
+      const missed=attempt.review.filter(q=>q.answer!==0).map(q=>q.id);
       const topics=[...new Set(missed.map(id=>rows[id][0]))];
       element('p',card,topics.length?'Review '+topics.join(', ')+'.':'You got every question in this round right.');
       if(missed.length)button(card,'Retry this round’s misses ('+missed.length+')',()=>begin('cram',shuffled(missed)));
       button(card,'Back to Final Cram',cramHome);
     }else button(card,'Back to practice',homeLab);
-    s.ids.forEach(id=>{const r=rows[id],d=element('details',card),option=s.selected[id]===undefined||s.selected[id]<0?-1:s.options[id][s.selected[id]],correct=option===0;if(!correct)d.open=true;
+    if(!fromHistory)button(card,'Completed attempts',attemptHistory);
+    attempt.review.forEach(({id,options,answer})=>{
+      const r=rows[id],d=element('details',card),correct=answer===0;
+      if(!correct)d.open=true;
       element('summary',d,(correct?'Correct: ':'Review: ')+r[0]+' · '+r[1]);
-      const yours=option<0?s.selected[id]===-1?"I don't know":'Skipped':optionText(r,option);
+      questionCode(d,r[7]);
+      const choices=element('ol',d);
+      options.forEach(option=>element('li',choices,optionText(r,option)));
+      const yours=answer===null?'Skipped':answer===-1?"I don't know":optionText(r,answer);
       const answers='Your answer: '+yours+'. Correct: '+r[2]+'.';
       element('p',d,answers);
       element('p',d,r[4]);

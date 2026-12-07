@@ -23,7 +23,7 @@ const ctx={document:{createElement:tag=>new El(tag)},view,nav,window:{},console,
   askQ:(q,a,c)=>({q,a,c}),
   markQuestionForReview(topic,id){ctx.marked.push({topic,id});}
 };
-for(const id of ['sort','avl','btree','recur']){
+for(const id of ['sort','avl','btree','recur','bigo','ll','queue','stack','hash','tree','heap','graph','skip']){
   ctx.TOPICS[id]={course:'cs315',gens:[]};
   ctx.BANK[id]=[];ctx.LESSONS[id]=[];
 }
@@ -32,13 +32,38 @@ vm.runInContext(readFileSync(path.join(__dirname,'../courses/cs315-final-review.
 for(const topic of ['huffman','astar','bplus','pvsnp']){
   assert.equal(ctx.TOPICS[topic].course,'cs315');
   assert.equal(ctx.LESSONS[topic].length,2);
-  assert.ok(ctx.BANK[topic].length>=7);
+  assert.ok(ctx.BANK[topic].length>=9);
   assert.ok(ctx.GLOSS[topic].length>=4);
   for(const row of ctx.BANK[topic])assert.equal(new Set(row.c).size,4);
   for(const lesson of ctx.LESSONS[topic]){
     assert.ok(lesson.make().some(frame=>frame.ask));
     assert.match(lesson.gen().sourceId,new RegExp('^'+topic+'-final-'));
   }
+}
+const reviewBank=Object.values(ctx.BANK).flat();
+const newQuestions=reviewBank.filter(row=>row.id.includes('-final-practice-'));
+assert.equal(newQuestions.length,42);
+const appliedQuestions=reviewBank.filter(row=>row.id.includes('-applied-practice-'));
+assert.equal(appliedQuestions.length,77);
+assert.ok(appliedQuestions.every(row=>new Set(row.c).size===4&&row.why));
+const appliedPrompts=new Set(appliedQuestions.map(row=>row.q));
+const appliedRows=ctx.window.cs315FinalReview.labRows.slice(-appliedQuestions.length);
+assert.ok(appliedRows.every(row=>appliedPrompts.has(row[1])));
+const appliedLabels=new Map();
+for(const row of appliedRows)appliedLabels.set(row[0],(appliedLabels.get(row[0])||0)+1);
+assert.equal(appliedLabels.size,21);
+assert.ok([...appliedLabels.values()].every(count=>count>=3));
+assert.equal(appliedRows.filter(row=>row[7]).length,5);
+assert.equal(new Set(reviewBank.map(row=>row.id)).size,reviewBank.length);
+for(const row of newQuestions)assert.equal(new Set(row.c).size,4);
+for(const [topic,title] of [
+  ['graph','Trace Prim and Kruskal on the same graph'],
+  ['graph','Update Dijkstra distances and recover the path'],
+  ['avl','Trace AVL double rotations']
+]){
+  const lesson=ctx.LESSONS[topic].find(entry=>entry.t===title);
+  assert.ok(lesson.make().filter(frame=>frame.ask).length>=2);
+  assert.match(lesson.gen().sourceId,/-final-practice-/);
 }
 vm.runInContext(readFileSync(path.join(__dirname,'../courses/cs315-exam-lab.js'),'utf8'),ctx);
 assert.equal(typeof ctx.window.cs315Lab.home,'function');
@@ -110,4 +135,18 @@ assert.equal(ctx.S.cs315Lab.attempts.at(-1).score,11);
 view.children[0].children.find(x=>x.textContent.startsWith('Retry this round')).onclick();
 assert.deepEqual(Array.from(ctx.S.cs315Lab.cramSession.ids),[missed]);
 assert.equal(ctx.S.cs315Lab.session,cumulative);
+
+function startBigO(){
+  ctx.window.cs315Lab.home();
+  const topics=view.children[0].children.find(node=>node.className==='cs315-practice-topics');
+  topics.children[0].children[0].value='Big O';
+  find(view,'Practice this topic').onclick();
+  return Array.from(ctx.S.cs315Lab.session.ids);
+}
+ctx.S.cs315Lab.answers={};
+const firstBigO=startBigO();
+for(const id of firstBigO)ctx.S.cs315Lab.answers[id]={at:Date.now(),correct:false};
+const nextBigO=startBigO();
+assert.equal(nextBigO.length,5);
+assert.ok(nextBigO.every(id=>!firstBigO.includes(id)));
 console.log('CPSC 315 final cram, quiz, resume, navigation, and draft checks passed');

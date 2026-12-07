@@ -1,8 +1,14 @@
 # Changelog
 
+## December 5, 2026
+
+Current build `2026.12.05.1`.
+
+- Added 42 questions across all 19 CS 315 Final Cram areas and worked lessons on Prim and Kruskal, Dijkstra, and AVL double rotations.
+
 ## December 3, 2026
 
-Current build `2026.12.03.5`.
+Build `2026.12.03.5`.
 
 - Added optional OpenDyslexic and Arial fonts, light and high-contrast themes, separate text spacing controls, larger text, and a live preview in Settings. The original dark theme is the default.
 - Added optional visual, written, and read-aloud summaries and worked examples for CS 315 tree traversals.

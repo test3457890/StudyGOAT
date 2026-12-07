@@ -5,11 +5,14 @@ const path=require('node:path');
 
 const screens=[
   ['Main menu','menu()'],
+  ['Main menu with saved lesson',"enterCourse('cs315');learn('bigo',0);menu()"],
+  ['Main menu with search results',"document.getElementById('allCourseSearch').value='CS 315';document.getElementById('allCourseSearch').dispatchEvent(new Event('input',{bubbles:true}))"],
   ['Class directory',"openCourseCategory('classes')"],
   ['Certification directory',"openCourseCategory('certifications')"],
   ['Driving directory','drivingDirectory()'],
   ['CS 315 topics',"enterCourse('cs315')"],
   ['Videos and code','resources()'],
+  ['Learning path','learnHome()'],
   ['Lesson',"learn('sort',0)"],
   ['Practice question',"practice('sort')"],
   ['Practice feedback',"answerUnknown()"],
@@ -25,6 +28,7 @@ const screens=[
   ['Test Review','testReview(true)'],
   ['Class builder','builder()'],
   ['CS 315 exam practice',"enterCourse('cs315');cs315Lab.home()"],
+  ['CS 315 topic search results',"document.querySelector('.choice-search-inline input').value='tree';document.querySelector('.choice-search-inline input').dispatchEvent(new Event('input'))"],
   ['Final Cram',"view.querySelector('.cs315-practice-actions button').click()"],
   ['Exam builder setup','examBuilder.setup()'],
   ['Exam builder question',"[...view.querySelectorAll('button')].find(b=>b.textContent==='Start practice exam').click()"],
@@ -32,12 +36,13 @@ const screens=[
   ['Security+ course',"enterCourse('security701')"],
   ['Security+ study path','studyRoute()'],
   ['FAA chart lab',"enterCourse('faa107');chartLab()"],
+  ['FAA knowledge inventory','faaAcsOpen()'],
   ['Technician pool',"enterCourse('technician');technicianPoolOpen()"],
   ['Driving course',"enterCourse('arizonadriving')"],
   ['Settings dialog','settings()'],
   ['Course organizer',"libraryTools.open('classes')"],
   ['Course transfer','courseTransfer.open()'],
-  ['Dropdown search',"document.querySelector('.transfer-dialog .choice-search-open').click()"]
+  ['Course transfer search results',"document.querySelector('.transfer-dialog .choice-search-inline input').value='faa';document.querySelector('.transfer-dialog .choice-search-inline input').dispatchEvent(new Event('input'))"]
 ];
 
 async function scan(page){
@@ -84,6 +89,30 @@ async function scan(page){
           if(previous?.matches('button,select,.choice-search-field,label:has(> select)'))check(previous,button,8);
         }
       }
+      for(const search of root.querySelectorAll('input[type="search"]')){
+        if(!rendered(search))continue;
+        const label=search.closest('label');
+        const next=label?.nextElementSibling;
+        check(search,next,10);
+        if(search.id==='allCourseSearch'){
+          const panel=search.closest('.card');
+          check(search,panel.querySelector('.resume-lesson'),16);
+          check(search,document.querySelector('#allCourseMatches button'),16);
+        }
+        if(root.matches('.choice-search'))check(search,root.querySelector('.choice-search-results button'),16);
+        const inline=search.closest('.choice-search-inline');
+        if(inline){
+          check(search,inline.parentElement.querySelector('select'),10);
+          check(search,inline.querySelector('.choice-search-results button'),16);
+        }
+      }
+      for(const select of root.querySelectorAll('select')){
+        if(!rendered(select)||select.disabled||select.multiple||select.size>1||select.options.length<10||
+           select.closest('.mrow,[data-answer-choice]'))continue;
+        const search=select.id==='drivingState'?document.getElementById('stateSearch'):
+          select.closest('.choice-search-field')?.querySelector('.choice-search-inline input');
+        if(!rendered(search))issues.push({finding:'Long dropdown without visible search',control:describe(select)});
+      }
     }
     return {count,issues};
   });
@@ -100,11 +129,13 @@ async function scan(page){
     for(const width of [390,1100]){
       await page.setViewportSize({width,height:844});
       await page.goto(url);
-      await page.waitForFunction(()=>window.choiceSearch&&window.courseTransfer&&window.libraryTools&&window.studyWellness&&window.cs315Lab);
+      await page.waitForFunction(()=>window.choiceSearch&&window.courseTransfer&&window.libraryTools&&window.studyWellness&&window.cs315Lab&&window.progressTools);
       for(const [name,setup] of screens){
         // Start each screen with prior dialogs closed, except the nested dropdown search.
-        if(name!=='Dropdown search')await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close()));
+        if(name!=='Course transfer search results')await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close()));
         await page.evaluate(code=>{window.eval(code);},setup);
+        if(name==='Main menu with saved lesson')await page.locator('.resume-lesson').waitFor();
+        if(name==='Main menu with search results')await page.locator('#allCourseMatches button').first().waitFor();
         const result=await scan(page);
         checked+=result.count;
         if(result.issues.length)failures.push({width,screen:name,...result});
