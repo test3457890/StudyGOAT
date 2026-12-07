@@ -2,17 +2,14 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.1` is live.
+Build `2026.12.07.2`.
 
-- CS 315 exam practice has 77 additional applied questions across 21 topics, formatted code snippets, and completed-attempt reviews. Earlier score-only records still show their scores.
-- Search is available in long pickers, course topics, the Learning path, Videos, course transfer, study lists, and longer review histories.
-- Course building validates source references and question structure. Incomplete builds can be retried, and AI Builder proposals require approval before saving.
-- Optional font, spacing, and theme settings include visual, written, and read-aloud formats for the CS 315 tree-traversal lessons.
-
-### Next update
-
-- Add Michael Sambol’s **Quick sort in 4 minutes** to CS 315 Sorting.
-- Update the study, backup, and course-building guides.
+- CS 315 has 77 new applied questions across 21 topics. Practice rotates toward questions you haven’t seen recently. Final Cram can focus on any topic in the practice list.
+- Practice and review show indented C snippets. Read question speaks the prompt and choices and skips the code. Completed attempts and Completed tests can reopen saved question details.
+- Search long dropdowns, course topics, the Learning path, Videos, course transfer, Organize lists, and longer review histories. The guided tour and tutor explain where to look.
+- Add Docs validates source references and question format. Failed topics can be retried, and AI Builder proposals require approval before saving.
+- Optional readability settings include more fonts, independent spacing and text size, and light and high-contrast themes. CS 315 tree traversals offer visual, written, and read-aloud formats.
+- CS 315 Sorting includes Michael Sambol’s Quick sort in 4 minutes. The updated study and backup guides explain how to keep and restore a private copy of local progress.
 
 ## December 5, 2026
 

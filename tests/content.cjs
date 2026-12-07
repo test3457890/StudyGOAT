@@ -1,4 +1,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const latestRelease=fs.readFileSync('CHANGELOG.md','utf8').split(/^## /m)[1];
+const inAppRelease=fs.readFileSync('StudyGOAT.html','utf8').split('<span id="appVersion">')[1].split('</section>')[0];
+assert.equal(inAppRelease.split('</span>')[0],latestRelease.match(/Build `([^\x60]+)`/)[1]);
+assert.equal(inAppRelease.match(/<time [^>]+>([^<]+)<\/time>/)[1],latestRelease.split(/\r?\n/)[0]);
+assert.deepEqual(Array.from(inAppRelease.matchAll(/<li>([^<]+)<\/li>/g),match=>match[1]),
+  Array.from(latestRelease.matchAll(/^- (.+)$/gm),match=>match[1].trim()));
 const data=JSON.parse(fs.readFileSync('courses/catalog.json','utf8'));const ctx={window:{}};vm.runInNewContext(fs.readFileSync('courses/catalog.js','utf8'),ctx);assert.equal(JSON.stringify(ctx.window.STUDYGOAT_CATALOG),JSON.stringify(data));
 const ids=new Set(),prompts=new Set();let count=0;
 function refs(x){assert(x.refs?.length);assert(x.objectives?.length);for(const r of x.refs){const s=data.sources[r.source];assert(s,`Missing source ${r.source}`);assert.equal(s.status,'verified');assert(s.sections.includes(r.section));assert.match(s.url,/^https:\/\//);for(const k of ['publisher','title','version','effective','checked','reviewBy','rights'])assert(s[k]);assert(new Date(s.reviewBy)>=new Date(data.checked));}}
