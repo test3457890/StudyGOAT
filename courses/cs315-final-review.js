@@ -408,13 +408,143 @@ function installCs315FinalReview() {
     }
   ];
 
+  const applied = [
+    {id:'bigo',label:'Big O',questions:[
+      ['How many times does count increase when n = 10?','4',['3','5','10'],'The body runs at i = 1, 3, 5, and 7. At i = 9 the strict comparison with n − 1 fails.',
+        'int count = 0;\nfor (int i = 1; i < n - 1; i += 2) {\n    count++;\n}'],
+      ['Each pass scans the current array and discards half of it. Starting with 16 items, passes scan 16, 8, 4, 2, and 1 items. What is the tight total time for n items?','Θ(n)',['Θ(log n)','Θ(n log n)','Θ(n²)'],'Add the work of the passes. The geometric sum is less than 2n and the first scan alone costs n.'],
+      ['The code calls work once per inner iteration. How many times does it call work when n = 6?','15',['21','30','36'],'For outer indices 0 through 5, the inner loop runs 5, 4, 3, 2, 1, and 0 times.',
+        'for (int i = 0; i < n; i++) {\n    for (int j = i + 1; j < n; j++) {\n        work();\n    }\n}']
+    ]},
+    {id:'sort',label:'Sorting',questions:[
+      ['Run one left-to-right bubble-sort pass on [4, 1, 3, 2]. What does the array look like at the end of that pass?','[1, 3, 2, 4]',['[1, 2, 3, 4]','[1, 4, 3, 2]','[3, 1, 2, 4]'],'Swap 4 with 1, then with 3, then with 2. One pass puts the largest value last.'],
+      ['Merge [2, 7, 9] and [1, 5, 8] in ascending order. Immediately after emitting 1, 2, 5, how many elements remain in each input?','Two on the left, one on the right',['One on the left, two on the right','One on each side','Two on each side'],'Only 2 came from the left list. Values 1 and 5 came from the right list.'],
+      ['A stable sort orders (7,A), (4,B), (7,C), (4,D) by number, ascending. What is the resulting order of the letters?','B, D, A, C',['D, B, A, C','B, D, C, A','A, C, B, D'],'The 4s come first and retain B before D. The 7s retain A before C.']
+    ]},
+    {id:'ll',label:'Linked lists',questions:[
+      ['A points to B and B points to C. Variable p points to A. After this code, what list is reachable from p?','A → C',['A → B → C','B → C','A → B'],'The right side reads B’s next link, which is C. Assigning that to A’s next link bypasses B.',
+        'p->next = p->next->next;'],
+      ['A singly linked list tracks both head and tail. After removing its only node, what must they point to?','Both to NULL',['Only head to NULL','Only tail to NULL','Both to the removed node'],'The empty list has no first or last node. Leaving either pointer on the removed node makes it stale.'],
+      ['To reverse A → B → C in place, you are at B and have already reversed A. What must you save before setting B.next to A?','B’s original next pointer to C',['A’s next pointer','The value stored at B','The original head pointer again'],'After overwriting B.next, that link can no longer take you to C. Save C before redirecting the link.'],
+      ['A doubly linked list contains A ↔ B ↔ C. Which links must change to unlink B?','A.next becomes C and C.prev becomes A',['A.prev becomes C and C.next becomes A','Only A.next becomes C','Only C.prev becomes A'],'Connect A and C in both directions so that neither remaining node points to B.'],
+      ['A singly linked list has a tail pointer. Which operation can still require scanning the whole list?','Remove the tail',['Append after the tail','Read the tail value','Insert at the front'],'Removing the tail requires its predecessor. The tail pointer cannot point back to it.']
+    ]},
+    {id:'queue',label:'Stacks and queues',questions:[
+      ['Enqueue A, B, C into an empty queue, dequeue once, and enqueue D. What do the next two dequeues return?','B, C',['D, C','A, B','C, D'],'The first dequeue removed A. Adding D to the back leaves B, C, D.'],
+      ['A capacity-6 circular queue has front = 4 and count = 3. Front indexes the first item. After two removals and one insertion, what are front and count?','front = 0, count = 2',['front = 1, count = 2','front = 0, count = 3','front = 5, count = 2'],'The front wraps from 4 to 5 to 0. Inserting at the back leaves it there. Count changes by −2 + 1.']
+    ]},
+    {id:'stack',label:'Stacks and queues',questions:[
+      ['Evaluate the postfix expression 12 4 2 × −.','4',['−4','16','6'],'Multiplication pops 2 and 4, giving 8. Subtraction then computes 12 − 8.'],
+      ['An array stack uses top as the last item index. If top starts at 2, what is top after a pop, two pushes, and another pop?','2',['1','3','4'],'The index changes from 2 to 1 to 2 to 3 and back to 2.']
+    ]},
+    {id:'recur',label:'Recursion',questions:[
+      ['What value does f(6) return?','12',['6','9','20'],'The calls add 6, 4, and 2, then f(0) returns 0.',
+        'int f(int n) {\n    if (n <= 0) {\n        return 0;\n    }\n    return n + f(n - 2);\n}'],
+      ['A function calls itself twice with n − 1 until n = 0. Starting at n = 3, how many calls occur in total, including the first call and the base cases?','15',['7','8','16'],'There are 1, 2, 4, and 8 calls at successive levels. Adding them gives 15.'],
+      ['For a call with n = 3, when is the base case reached and the first output produced?','Base case first, then the first output',['First output before reaching the base case','Output and base case occur in the same call','The base case never runs'],'The recursive call runs before the output statement. The base case returns without producing output.',
+        'void trace(int n) {\n    if (n == 0) {\n        return;\n    }\n    trace(n - 1);\n    printf("%d ", n);\n}']
+    ]},
+    {id:'tree',label:'Trees',questions:[
+      ['Root R has left child A and right child B. A has right child C, and B has left child D. What is the postorder traversal?','C, A, D, B, R',['R, A, C, B, D','A, C, R, D, B','C, D, A, B, R'],'Finish each left and right subtree before its parent. Finish both subtrees before R.'],
+      ['A binary tree has 7 nodes. What is the smallest possible height measured in edges?','2',['1','3','6'],'Heights 0 and 1 can hold at most 1 and 3 nodes. A perfect height-2 tree holds 7.'],
+      ['A full binary tree has 5 internal nodes, each with two children. How many leaves does it have?','6',['4','5','10'],'There are 10 child edges, so 11 nodes in all. Subtract the 5 internal nodes.']
+    ]},
+    {id:'huffman',label:'Huffman',questions:[
+      ['A prefix code uses A = 0, B = 10, C = 110, and D = 111. Decode 110010111.','CABD',['CADB','CBAD','ACBD'],'Read from left to right and stop at each leaf: 110 | 0 | 10 | 111.'],
+      ['Symbols A, B, C, D have frequencies 2, 3, 7, 11. Huffman first merges A and B. Which weights are merged on the next step?','5 and 7',['2 and 7','7 and 11','5 and 11'],'The remaining weights are 5, 7, and 11. Merge the two smallest.'],
+      ['A occurs 8 times, B 4, and C 2. Their prefix codes have lengths 1, 2, and 2 respectively. How many bits encode all 14 symbols, excluding the codebook?','20',['14','24','28'],'Multiply each frequency by its own code length: 8 × 1 + 4 × 2 + 2 × 2.']
+    ]},
+    {id:'sets',label:'Sets',questions:[
+      ['A = {1, 3, 5, 7} and B = {3, 4, 5, 8}. What is A Δ B?','{1, 4, 7, 8}',['{3, 5}','{1, 7}','{1, 3, 4, 5, 7, 8}'],'Keep items in exactly one set. Remove the shared 3 and 5.'],
+      ['A has 12 items, B has 9, and the union has 16. How many items are in both?','5',['3','7','21'],'In 12 + 9, the overlap is counted twice. Subtract the union size to find the overlap.'],
+      ['U = {1, 2, 3, 4, 5, 6}, A = {1, 2, 5}, and B = {2, 4, 6}. What is U minus (A ∪ B)?','{3}',['{1, 3, 5}','{2}','{3, 4, 6}'],'The union is {1, 2, 4, 5, 6}. Only 3 is outside it.'],
+      ['A = {1, 2, 4}, B = {2, 3, 4}, and C = {4, 5}. What is (A ∩ B) ∪ C?','{2, 4, 5}',['{4}','{1, 2, 3, 4, 5}','{2, 5}'],'A and B share 2 and 4. Taking the union with C adds 5 and keeps just one copy of 4.'],
+      ['A = {2, 4, 6} and B = {4, 6, 8, 10}. Which operation gives {8, 10}?','B minus A',['A minus B','A intersect B','A symmetric difference B'],'Start in B and remove 4 and 6, the items it shares with A.'],
+      ['Every member of A belongs to B. A has 4 members and B has 7. How big is their symmetric difference?','3',['4','7','11'],'The four members of A are shared. Only the three members of B outside A belong to exactly one set.']
+    ]},
+    {id:'graph',label:'Graphs',questions:[
+      ['An undirected graph has 9 vertices in 3 connected components. How many edges does a spanning forest with one tree per component have?','6',['3','8','9'],'Each component with v vertices contributes v − 1 tree edges. In total that is 9 − 3.'],
+      ['An undirected graph has edges A–B, B–C, C–A, and C–D. Which single edge disconnects the graph if removed?','C–D',['A–B','B–C','C–A'],'C–D is the only connection to D. The triangle provides an alternate path around any one of its edges.'],
+      ['A simple undirected graph has degrees 3, 3, 2, 2, 2. How many edges does it have?','6',['5','10','12'],'The degree sum is 12. Each edge contributes one to the degree at each end.'],
+      ['A connected undirected graph has 6 vertices and 6 edges. What follows?','It contains a cycle',['It is a tree','It has two connected components','It must be complete'],'A tree on six vertices has five edges. Adding an edge to a spanning tree creates a cycle.']
+    ]},
+    {id:'avl',label:'AVL trees',questions:[
+      ['Insert 30, 10, 20 into an empty AVL tree. Which key becomes the root after rebalancing?','20',['10','30','No rotation is needed'],'This is a left-right imbalance. Rotate left at 10, then right at 30.'],
+      ['Define balance factor as left height minus right height. A node has left height 1 and right height 3. Its right child is right-heavy. Which rotation repairs this right-right imbalance?','A single left rotation at the node',['A single right rotation at the node','Right at the node’s left child, then left at the node','Left at the node’s right child, then right at the node'],'The node has balance factor −2 and its long branch continues to the right. Rotate left at the node.'],
+      ['A node has left height 2 and right height 3. Deleting a leaf reduces the left height to 1 while the right height stays 3. What is the new balance factor, left minus right?','−2',['−1','1','2'],'The new balance factor is 1 − 3 = −2, so that node needs rebalancing.']
+    ]},
+    {id:'skip',label:'Skip lists',questions:[
+      ['The top level has keys 10 → 30 → 60. You are searching for 48 and have reached 30. What is the next move?','Drop down from 30',['Advance to 60','Drop down from 60','Restart the search from 10'],'The next key would overshoot 48, so continue one level lower at the current key.'],
+      ['Promotion succeeds on two consecutive coin flips and then fails. Counting the base level, how many levels contain the new node?','3',['1','2','4'],'The base level is always present. Each successful flip adds one more level.'],
+      ['Every node in a skip list lands only on the base level. What is the worst-case time to search for a key larger than all n stored keys?','Θ(n)',['Θ(log n)','Θ(1)','Θ(n log n)'],'With no higher links to skip ahead, the search advances through the entire base list.'],
+      ['Two levels of a skip list contain key 18. After deleting 18 from the base level, what must happen at the upper level?','Unlink 18 there too',['Leave 18 as a valid upper-level key','Delete its predecessor instead','Remove the entire upper level'],'Deletion removes links to that entry on every level where it appears.'],
+      ['At the base level, a search has reached 20 and the next key is 27. What is the result of searching for 24?','24 is absent',['Advance to 27 and report a match','Drop one more level','Restart at the head to check earlier keys'],'The base level is sorted and contains every key. There is no entry between 20 and 27.']
+    ]},
+    {id:'btree',label:'B-trees',questions:[
+      ['A B-tree internal node has keys [12, 30, 48]. Number its children 0 through 3 from left to right. Which child can contain 44?','Child 2',['Child 0','Child 1','Child 3'],'The key lies between 30 and 48, the interval handled by child 2.'],
+      ['A B-tree permits at most 2 keys per node. Insert 15 into a leaf containing [10, 20]. When that leaf splits, which key moves up?','15',['10','20','Both 10 and 20'],'The sorted overflow is [10, 15, 20]. The median 15 moves up, leaving 10 and 20 in separate children.'],
+      ['In a B-tree of order 5, where order means maximum children, what is the maximum number of keys in a node?','4',['3','5','6'],'An internal node with k keys has k + 1 children. Five children require four separators.']
+    ]},
+    {id:'hash',label:'Hash tables',questions:[
+      ['Use a table of size 11 and h(k) = k mod 11. Slots 2 and 3 are occupied. When inserting 13 with quadratic probes (h + i²) mod 11, starting at i = 0, what is the next index after those two collisions?','6',['4','5','7'],'The home slot is 2. The first two offsets are 0 and 1. The next offset is 4, so probe index 6.'],
+      ['A chained hash table has 24 keys in 8 buckets. What is its load factor?','3',['1/3','8','16'],'Load factor is the number of keys divided by the number of buckets. With chaining, it can exceed 1.'],
+      ['With double hashing, the home index is 6 in a table of size 7 and the probe step is 3. If 6 and the next probe are occupied, which index is probed third?','5',['3','1','0'],'The probes are 6, (6 + 3) mod 7 = 2, and (6 + 6) mod 7 = 5.'],
+      ['A table of size 10 uses a double-hash step of 4. Starting at index 1, how many distinct slots are visited before a repeat?','5',['4','9','10'],'The sequence is 1, 5, 9, 3, 7, then 1 again. A step that shares a factor with the table size can leave slots unreachable.'],
+      ['A separate-chaining table of size 5 uses h(k) = k mod 5. Insert 7, 12, and 8. How many keys are in bucket 2?','2',['0','1','3'],'Both 7 and 12 have remainder 2. The key 8 has remainder 3.']
+    ]},
+    {id:'heap',label:'Heaps',questions:[
+      ['Insert 2 into the min-heap array [3, 6, 5, 9, 8]. What is the array after sifting up?','[2, 6, 3, 9, 8, 5]',['[2, 3, 5, 9, 8, 6]','[3, 6, 2, 9, 8, 5]','[2, 6, 5, 9, 8, 3]'],'Append 2 at index 5. It swaps with index 2, then with the root.'],
+      ['Remove the maximum from [12, 9, 10, 4, 6, 8], a max heap. After moving the last item to the root and sifting down, what is the heap?','[10, 9, 8, 4, 6]',['[9, 8, 10, 4, 6]','[10, 9, 6, 4, 8]','[8, 9, 10, 4, 6]'],'Move 8 to the root and swap it with the larger child, 10. At index 2, it has no remaining children.'],
+      ['Which array is a valid min heap with zero-based indexing?','[1, 4, 2, 8, 5, 3]',['[1, 6, 2, 4, 7, 3]','[2, 4, 1, 8, 5, 3]','[1, 2, 6, 8, 5, 3]'],'Check each parent against its own children. Sibling order is unrestricted.'],
+      ['A zero-based min heap is [2, 6, 4, 9, 8, 7]. Decrease the key at index 4 from 8 to 1, then restore the heap. What is the new array?','[1, 2, 4, 9, 6, 7]',['[1, 6, 4, 9, 2, 7]','[2, 1, 4, 9, 6, 7]','[1, 2, 4, 6, 9, 7]'],'Index 4 swaps with its parent at index 1, then with the root at index 0.'],
+      ['In a zero-based heap array of length 9, what is the last index that has a child?','3',['4','7','8'],'Index 3 has children at 7 and 8. Index 4 would have its left child at 9, outside the array.']
+    ]},
+    {id:'graph',key:'traversal',label:'Graph traversal',questions:[
+      ['BFS starts at A on the undirected edges A–B, A–C, B–D, C–E, D–F. Neighbors are considered alphabetically. What is the visit order?','A, B, C, D, E, F',['A, B, D, F, C, E','A, C, B, E, D, F','A, B, C, D, F, E'],'BFS dequeues the whole distance-1 layer before the distance-2 layer. F is in the distance-3 layer.'],
+      ['Recursive DFS starts at A on the undirected edges A–B, A–C, B–D, C–E, and D–E. Neighbors are considered alphabetically. What is the discovery order?','A, B, D, E, C',['A, B, C, D, E','A, C, E, D, B','A, B, D, C, E'],'Follow the recursive path A → B → D → E → C. Only backtrack when no undiscovered neighbor remains.'],
+      ['BFS has already enqueued D from B. While visiting C, it finds another edge to D. What should it do if vertices are marked on enqueue?','Leave D where it is in the queue',['Enqueue D a second time','Move D to the front','Replace D’s first predecessor with C'],'D was already marked discovered. Keeping its first predecessor records a shortest path in the unweighted graph.'],
+      ['You need all connected components of an undirected graph. BFS from A finishes with some vertices still unvisited. What should you do next?','Start another BFS at any unvisited vertex',['Restart BFS at A','Switch the exhausted frontier to a priority queue','Count each unvisited vertex as its own component'],'One traversal reaches one component. A new traversal from an unvisited vertex identifies the whole next component.']
+    ]},
+    {id:'graph',key:'mst',label:'Minimum spanning trees',questions:[
+      ['Undirected edges are A–B (2), A–C (5), B–C (3), B–D (6), C–D (4). What is the minimum spanning tree weight?','9',['8','10','11'],'Kruskal adds weights 2, 3, and 4. They connect all four vertices without a cycle.'],
+      ['Prim’s tree currently contains A and B. Available edges are A–B (1), A–C (7), B–D (4), and C–D (2). Which edge is added next?','B–D',['C–D','A–B','A–C'],'B–D is the lightest edge with exactly one endpoint in the current tree. C–D has neither endpoint in it yet.'],
+      ['In a cycle with edge weights 1, 4, 6, and 6, which deletion leaves a minimum spanning tree?','Delete either edge of weight 6',['Delete the edge of weight 1','Delete the edge of weight 4','Delete both edges of weight 6'],'Removing one edge breaks the cycle while retaining connectivity. Remove a maximum-weight edge to minimize the sum retained.']
+    ]},
+    {id:'graph',key:'dijkstra',label:'Shortest paths',questions:[
+      ['Edges are A–B (6), A–C (2), C–B (1), C–D (7), B–D (2), undirected. What shortest path goes from A to D?','A → C → B → D',['A → B → D','A → C → D','A → B → C → D'],'Via C and B the cost is 2 + 1 + 2 = 5, lower than the direct alternatives through one intermediate vertex.'],
+      ['A relaxation considers U → V with weight 4. The current distances are d(U) = 7 and d(V) = 9. What changes?','Neither V’s distance nor its predecessor',['Set V’s distance to 11 and predecessor to U','Set V’s distance to 4 and predecessor to U','Set V’s distance to 7 and predecessor to U'],'The candidate distance is 7 + 4 = 11. Keep the existing shorter distance of 9.'],
+      ['Directed edges are S → A (2), S → B (5), and B → A (−6). Why can standard Dijkstra get A wrong?','A may be finalized before the later path through B lowers its distance',['The direct edge to A is absent','A cannot be reached from S','The algorithm must choose B first because its direct distance is larger'],'Dijkstra would finalize A at distance 2. The later route S → B → A has cost −1, so the nonnegative-weight assumption matters.']
+    ]},
+    {id:'astar',label:'A*',questions:[
+      ['A* has three open nodes: A has g = 3, h = 6; B has g = 5, h = 2; C has g = 2, h = 6. Which is expanded next?','B',['A','C','Any of the three'],'The priorities g + h are A: 9, B: 7, and C: 8. A* chooses the smallest.'],
+      ['The true cheapest costs to the goal from A, B, C are 6, 2, 4. Which set of estimates is admissible for all three nodes?','h(A) = 6, h(B) = 1, h(C) = 4',['h(A) = 7, h(B) = 1, h(C) = 4','h(A) = 6, h(B) = 3, h(C) = 1','h(A) = 1, h(B) = 2, h(C) = 5'],'An admissible estimate never exceeds the actual remaining cost at any node.'],
+      ['A directed edge A → B costs 2 and h(B) = 4. What is the largest value of h(A) allowed by consistency on this edge?','6',['2','4','8'],'Consistency requires h(A) ≤ cost(A, B) + h(B), which is 2 + 4.']
+    ]},
+    {id:'bplus',label:'B+ trees',questions:[
+      ['A B+ leaf splits into left keys [2, 4] and right keys [6, 8]. The parent uses the smallest key of each right child as its separator. What happens to 6?','A copy goes to the parent and 6 remains in the right leaf',['6 moves to the parent and leaves the leaf','6 moves to the left leaf','6 is discarded after the split'],'Internal separators guide lookup. The actual entries remain in the leaves.'],
+      ['Leaves are [3, 7] → [10, 14] → [18, 22]. Which keys are at least 7 and less than 18?','7, 10, 14',['10, 14','7, 10, 14, 18','3, 7, 10, 14'],'Start at the inclusive lower limit and follow the leaves until reaching 18, which is excluded.'],
+      ['A range query has located its first matching leaf. What does it use to scan subsequent leaves in order?','The leaf-to-leaf next pointers',['The parent’s separator keys as the data records','A new search from the root for every key','A reverse traversal of unrelated internal nodes'],'The leaf links connect consecutive sorted blocks, so the scan can continue directly.']
+    ]},
+    {id:'avl',key:'bst',label:'BST',questions:[
+      ['Insert 9, 4, 13, 6, 5 into an empty unbalanced BST. What search path reaches 5?','9 → 4 → 6 → 5',['9 → 4 → 5','9 → 13 → 6 → 5','9 → 6 → 4 → 5'],'Go left at 9, right at 4, then left at 6.'],
+      ['Delete a BST node with key 20 using its inorder successor. Its right subtree contains root 32 with left child 27 and right child 40. What replaces 20?','27',['32','40','20 remains in the tree'],'The inorder successor is the smallest key in the right subtree. Go right once and then as far left as possible.'],
+      ['What is the height in edges after inserting 2, 5, 8, 11 into an empty ordinary BST, without rebalancing?','3',['2','4','1'],'Every key takes the right branch at every existing node. Four nodes on a chain give three edges.']
+    ]},
+    {id:'pvsnp',label:'P vs. NP',questions:[
+      ['A solver for one NP-complete decision problem is proved to run in polynomial time. What follows?','P = NP',['P ≠ NP','Only that particular problem is in P','Every problem, even undecidable problems, is in P'],'Every problem in NP reduces to that NP-complete problem in polynomial time. Compose the reduction with the solver.'],
+      ['A poly-time reduction converts problem X into problem Y, and Y already has a poly-time solver. What can you conclude?','X is in P',['X is NP-complete','Y is NP-hard','X is outside NP'],'Run the reduction, then solve the resulting instance of Y. Both stages take polynomial time.'],
+      ['For the decision version of Vertex Cover, what does a certificate claiming “yes” for input (G, k) need to provide?','At most k vertices incident to every edge',['A list containing every edge but no vertices','Exactly k edges covering every vertex','A proof that the graph has no isolated vertices'],'Check that the list contains at most k vertices and that each edge has at least one selected endpoint.']
+    ]}
+  ];
+
   function bankRows(unit,kind) {
-    return unit.questions.map(([q,correct,wrong,why],index)=>({
-      id:(unit.key||unit.id)+'-'+kind+'-'+(index+1),q,c:[correct,...wrong],why
+    return unit.questions.map(([q,correct,wrong,why,code],index)=>({
+      id:(unit.key||unit.id)+'-'+kind+'-'+(index+1),q,c:[correct,...wrong],why,code
     }));
   }
   function question(row) {
-    const value=Q(row.q,'',row.c[0],row.c.slice(1),row.why);
+    const viz=row.code?codeViz(row.code.split('\n')):'';
+    const value=Q(row.q,viz,row.c[0],row.c.slice(1),row.why);
     value.sourceId=row.id;
     return value;
   }
@@ -450,12 +580,15 @@ function installCs315FinalReview() {
         notes:unit.notes,gens:[()=>question(pick(bank))]};
     }
     for(const row of bank){
-      labRows.push([unit.label,row.q,row.c[0],row.c[1],row.why,row.c.slice(2),unit.id]);
+      const labRow=[unit.label,row.q,row.c[0],row.c[1],row.why,row.c.slice(2),unit.id];
+      if(row.code)labRow.push(row.code);
+      labRows.push(labRow);
     }
   }
   // Append so existing Final Cram, exam sessions, and saved answers keep their question numbers.
   for(const unit of [...units,...supplements])installUnit(unit,'final');
   for(const unit of practice)installUnit(unit,'final-practice');
+  for(const unit of applied)installUnit(unit,'applied-practice');
   applyExtras();
   window.cs315FinalReview={labRows};
 }

@@ -385,7 +385,7 @@ const BANK={
   ['Search in a hash table (average)','O(1)'],['Search in a hash table (worst, every key collides)','O(n)'],['Insert into a binary heap','O(log n)'],['Find the min in a min-heap','O(1)'],['Heap sort','O(n log n)'],['Search in an AVL tree','O(log n)'],['Search in an unbalanced BST (worst case)','O(n)'],['Search in a skip list (expected)','O(log n)'],['Insert at the head of a linked list','O(1)'],['Search in a linked list','O(n)'],['Remove the min from a min-heap','O(log n)'],['Insert into an AVL tree','O(log n)']
  ].map(([op,a])=>({q:`What is the Big O of: <b>${op}</b>?`,c:[a,...['O(1)','O(log n)','O(n)','O(n log n)'].filter(x=>x!==a)],why:{'O(1)':'Constant: one jump or one pointer change.','O(log n)':'You only walk one path down a balanced structure, about log n levels.','O(n)':'In the worst case you touch every element.','O(n log n)':'n operations, each costing O(log n).'}[a]}))
 };
-function bankQ(id){const b=pick(BANK[id]);return Q(b.q,'',b.c[0],b.c.slice(1),b.why)}
+function bankQ(id){const b=pick(BANK[id]);return Q(b.q,b.code?codeViz(b.code.split('\n')):'',b.c[0],b.c.slice(1),b.why)}
 
 /* ---------- linked lists ---------- */
 function llViz(vals){return '<div class="ll"><span class="muted">head</span> → '+vals.map(v=>`<span class="n">${v}</span>`).join(' → ')+' → <span class="muted">NULL</span></div>'}

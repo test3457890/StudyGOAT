@@ -78,9 +78,12 @@ function installCs315ExamLab() {
     'Huffman','Graph traversal','Minimum spanning trees','Shortest paths','A*','AVL trees','Skip lists',
     'B-trees','B+ trees','P vs. NP'
   ];
-  const finalRows=new Map(finalTopics.map(label=>[
-    label,rows.flatMap((row,id)=>row[0]===label?[id]:[])
-  ]).filter(([,ids])=>ids.length));
+  const topicRows=new Map();
+  rows.forEach(([label],id)=>{
+    if(!topicRows.has(label))topicRows.set(label,[]);
+    topicRows.get(label).push(id);
+  });
+  const finalRows=new Map(finalTopics.filter(label=>topicRows.has(label)).map(label=>[label,topicRows.get(label)]));
   const finalIds=[...finalRows.values()].flat();
   let currentSlot='session';
   const snippets = [
@@ -117,7 +120,7 @@ function installCs315ExamLab() {
     const topics=element('div',card);topics.className='cs315-practice-topics';
     const label=element('label',topics,'Focus on a topic');
     const select=element('select',label);element('option',select,'Choose a topic').value='';
-    [...new Set(rows.map(r=>r[0]))].forEach(t=>{element('option',select,t).value=t;});
+    for(const topic of topicRows.keys())element('option',select,topic).value=topic;
     button(topics,'Practice this topic',()=>{if(select.value)start('quiz',select.value);});
     element('p',card,'Rule → worked example → explain the answer. Use C coding practice to write functions in the style of your allowed cheat sheet.');
   }
@@ -142,13 +145,19 @@ function installCs315ExamLab() {
     p[currentSlot]={mode,ids,options,index:0,selected:{},finished:false};save();drawQuestion();
   }
   function start(mode,topic) {
-    const pool=shuffled(rows.map((row,id)=>id).filter(id=>!topic||rows[id][0]===topic));
+    const pool=shuffled(topic?topicRows.get(topic):rows.map((_,id)=>id));
     if(mode==='exam'){
       const required=finalTopics.map(label=>pool.find(id=>rows[id][0]===label)).filter(id=>id!==undefined);
       const included=new Set(required);
       const extras=pool.filter(id=>!included.has(id)&&(finalTopics.includes(rows[id][0])||rows[id][0]==='Graphs'));
       begin(mode,shuffled(required.concat(extras.slice(0,25-required.length))));
-    }else begin(mode,pool.slice(0,5));
+    }else{
+      if(topic){
+        const answers=state().answers;
+        pool.sort((a,b)=>(answers[a]?.at??0)-(answers[b]?.at??0));
+      }
+      begin(mode,pool.slice(0,5));
+    }
   }
   function need(id){
     const answer=state().answers[id];
@@ -183,10 +192,10 @@ function installCs315ExamLab() {
       const topics=element('div',card);topics.className='cs315-practice-topics';
       const label=element('label',topics,'Focus on one final topic');
       const select=element('select',label);
-      for(const topic of finalRows.keys())element('option',select,topic).value=topic;
+      for(const topic of new Set([...finalRows.keys(),...topicRows.keys()]))element('option',select,topic).value=topic;
       select.value=finalRows.keys().next().value;
       button(topics,'Start topic round',()=>{
-        const ids=finalRows.get(select.value);
+        const ids=topicRows.get(select.value);
         if(ids)begin('cram',oldestFirst(ids).slice(0,5));
       });
     }

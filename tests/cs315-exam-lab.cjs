@@ -43,6 +43,17 @@ for(const topic of ['huffman','astar','bplus','pvsnp']){
 const reviewBank=Object.values(ctx.BANK).flat();
 const newQuestions=reviewBank.filter(row=>row.id.includes('-final-practice-'));
 assert.equal(newQuestions.length,42);
+const appliedQuestions=reviewBank.filter(row=>row.id.includes('-applied-practice-'));
+assert.equal(appliedQuestions.length,77);
+assert.ok(appliedQuestions.every(row=>new Set(row.c).size===4&&row.why));
+const appliedPrompts=new Set(appliedQuestions.map(row=>row.q));
+const appliedRows=ctx.window.cs315FinalReview.labRows.slice(-appliedQuestions.length);
+assert.ok(appliedRows.every(row=>appliedPrompts.has(row[1])));
+const appliedLabels=new Map();
+for(const row of appliedRows)appliedLabels.set(row[0],(appliedLabels.get(row[0])||0)+1);
+assert.equal(appliedLabels.size,21);
+assert.ok([...appliedLabels.values()].every(count=>count>=3));
+assert.equal(appliedRows.filter(row=>row[7]).length,5);
 assert.equal(new Set(reviewBank.map(row=>row.id)).size,reviewBank.length);
 for(const row of newQuestions)assert.equal(new Set(row.c).size,4);
 for(const [topic,title] of [
@@ -124,4 +135,18 @@ assert.equal(ctx.S.cs315Lab.attempts.at(-1).score,11);
 view.children[0].children.find(x=>x.textContent.startsWith('Retry this round')).onclick();
 assert.deepEqual(Array.from(ctx.S.cs315Lab.cramSession.ids),[missed]);
 assert.equal(ctx.S.cs315Lab.session,cumulative);
+
+function startBigO(){
+  ctx.window.cs315Lab.home();
+  const topics=view.children[0].children.find(node=>node.className==='cs315-practice-topics');
+  topics.children[0].children[0].value='Big O';
+  find(view,'Practice this topic').onclick();
+  return Array.from(ctx.S.cs315Lab.session.ids);
+}
+ctx.S.cs315Lab.answers={};
+const firstBigO=startBigO();
+for(const id of firstBigO)ctx.S.cs315Lab.answers[id]={at:Date.now(),correct:false};
+const nextBigO=startBigO();
+assert.equal(nextBigO.length,5);
+assert.ok(nextBigO.every(id=>!firstBigO.includes(id)));
 console.log('CPSC 315 final cram, quiz, resume, navigation, and draft checks passed');
