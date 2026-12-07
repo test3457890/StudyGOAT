@@ -18,7 +18,7 @@ function installNavigationTour(){
   const groups=[['Navigate',[]],['Learn & create',[]],['Practice & review',[]],['Plan & tools',[]]];
   function classify(button){
     const label=button.getAttribute('aria-label')||button.textContent.trim();
-    if(/Main menu|^.* Menu$|Topics|Take a tour/.test(label))return 0;
+    if(/Main menu|^.* Menu$|Topics|Take a tour|^(Classes|Certifications|Driving Tests)$/.test(label))return 0;
     if(/Learn|Videos|tutor|teacher|AI Builder|Play|Add docs|Upload & build/.test(label))return 1;
     if(/Quiz Prep|Mixed Quiz|Practice Test|Mistakes|Test Review|exam practice|Build exam/.test(label))return 2;
     return 3;
