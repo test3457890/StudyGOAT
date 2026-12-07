@@ -90,7 +90,7 @@ function installExamBuilder(){
     let controls=[],input;
     if(q.type==='typed'){input=el('input',options);input.setAttribute('aria-label','Your written answer');input.autocomplete='off';input.style.cssText='display:block;width:100%;max-width:580px;min-height:44px';input.value=typeof saved==='string'?saved:'';}
     else {
-      q.options.forEach((choice,i)=>{const label=el('label',options);label.style.cssText='display:block;margin:8px 0;padding:8px;background:#203555;border-radius:8px';
+      q.options.forEach((choice,i)=>{const label=el('label',options);label.style.cssText='display:block;margin:8px 0;padding:8px;background:var(--reading-surface,#203555);border-radius:8px';
         const pick=el('input',label);pick.type=q.type==='multi'?'checkbox':'radio';if(q.type==='mc')pick.name='blueprintChoice';
         pick.checked=Array.isArray(saved)&&saved.includes(i);
         controls.push(pick);el('span',label,' '+choice);
