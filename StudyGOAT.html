@@ -2530,7 +2530,7 @@ function examSetup(){if(EX?.timer)clearInterval(EX.timer);EX=null;screen='exam';
  <p style="margin:16px 0 6px"><b>Question types</b></p><div class="row" style="margin-top:0" id="exTy">${TTYPES.map(([k,l])=>`<span class="chip ${last.includes(k)?'sel':''}" data-k="${k}" onclick="this.classList.toggle('sel')">${l}</span>`).join('')}</div>
  <div class="formrow" style="margin-top:14px"><label>Questions<select id="exN"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>50</option></select></label><label>Time limit<select id="exM"><option value="10">10 min</option><option value="25" selected>25 min</option><option value="50">50 min</option><option value="75">75 min (full exam)</option><option value="0">No timer</option></select></label></div>
  <div class="row"><label class="toggle"><input type="checkbox" id="exMis" ${(S.missed||[]).some(x=>inCourse(x.topic))?'checked':''}> Mix in questions from my Mistakes deck</label><label class="toggle"><input type="checkbox" id="exWk" checked> Ask more from my weak topics</label></div>
- <div class="row"><button class="primary big" onclick="startExam()">Start test</button><span id="exErr" class="bad"></span></div>
+ <div class="row"><button class="primary big" onclick="startExam()">Start test</button>${CC==='cs315'?'<button onclick="cs315TestHistory()">Completed tests</button>':''}<span id="exErr" class="bad"></span></div>
  ${hist.length?`<p class="hint">Recent tests: ${hist.map(e=>`${e.d}: <b>${Math.round(100*e.r/e.n)}%</b>`).join(' · ')}</p>`:''}</div>`;practiceTestResumeButton(document.getElementById('testResume'),CC);}
 function exWeak(){const ids=CT().filter(k=>k!=='code').sort((a,b)=>(pct(a)??-1)-(pct(b)??-1)).slice(0,4);document.querySelectorAll('#exT .chip').forEach(c=>c.classList.toggle('sel',ids.includes(c.dataset.id)))}
 function mkItem(type,id,ids){
@@ -2573,6 +2573,60 @@ function gradeItem(it,a,unknown){if(unknown)return{got:0,your:"I don't know",rig
  if(it.type==='tf')return{got:a===it.truth?1:0,your:a===undefined?'(blank)':a?'True':'False',right:(it.truth?'True':'False')+(it.truth?'':` (the real answer is ${it.q.answer})`)};
  if(it.type==='wr'){const s=String(a||'').trim();const ok=!!s&&(sameA(s,it.q.answer)||fuzzyEq(s,it.q.answer));return{got:ok?1:0,your:s?esc(s):'(blank)',right:it.q.answer}}
  const ans=a||{};let got=0;it.pairs.forEach((p,k)=>{if(ans[k]===k)got++});return{got,your:`${got} of ${it.pairs.length} pairs right`,right:it.pairs.map(p=>`<b>${esc(p[0])}</b>: ${esc(p[1])}`).join('<br>')}}
+function cs315TestReviewItem(result,answer){
+ const {it,got,your,right}=result;
+ const template=document.createElement('template');
+ const visual=[];
+ template.innerHTML=it.q?.viz||'';
+ for(const node of template.content.querySelectorAll('pre, svg')){
+  if(!template.content.contains(node))continue;
+  visual.push(node.localName==='pre'?{code:node.textContent}:{svg:node.outerHTML});
+  node.remove();
+ }
+ const visualText=template.content.textContent.trim();
+ const text=html=>{
+  template.innerHTML=html;
+  for(const br of template.content.querySelectorAll('br'))br.replaceWith(' ');
+  return template.content.textContent.trim();
+ };
+ return {topic:TOPICS[it.topic]?.name,type:it.type,got,points:it.pts,
+  prompt:text(it.q?.prompt||'Match each term to its meaning.'),
+  choices:it.q?.choices?.map(text),claim:it.type==='tf'?text(it.claim):undefined,
+  pairs:it.type==='match'?it.pairs.map(([term,definition],i)=>({term,definition,your:it.pairs[answer?.[i]]?.[1]})):undefined,
+  your:text(your),right:text(right),why:it.q?.why?text(it.q.why):'',visual,visualText};
+}
+function cs315TestHistory(){
+ view.innerHTML='<div class="card"><h2>Completed CS 315 tests</h2><button onclick="examSetup()">Back to Practice Test</button></div>';
+ const card=view.firstElementChild;
+ const history=(S.exams||[]).filter(attempt=>!attempt.c||attempt.c==='cs315').reverse();
+ if(!history.length){
+  card.insertAdjacentHTML('beforeend','<p>Complete a Practice Test to see it here.</p>');
+  return;
+ }
+ const list=document.createElement('ul');card.append(list);
+ for(const attempt of history){
+  const li=document.createElement('li');list.append(li);
+  const date=attempt.at?new Date(attempt.at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):attempt.d;
+  const label=date+' · '+attempt.r+' / '+attempt.n+' points';
+  if(Array.isArray(attempt.review)){
+   const button=document.createElement('button');button.textContent=label;
+   button.onclick=()=>cs315PastTest(attempt);li.append(button);
+  }else li.textContent=label+' · Score only';
+ }
+ window.scrollTo(0,0);
+}
+function cs315PastTest(attempt){
+ const labels=Object.fromEntries(TTYPES);
+ view.innerHTML=`<div class="card"><h2>${esc(attempt.r)} / ${esc(attempt.n)} points</h2><button onclick="cs315TestHistory()">Back to completed tests</button><h3>Every question</h3>${attempt.review.map((row,i)=>{
+  const correct=row.got===row.points;
+  const visuals=(row.visual||[]).map(visual=>typeof visual.code==='string'?`<pre class="code"><code>${esc(visual.code)}</code></pre>`:
+   typeof visual.svg==='string'?`<img alt="Question diagram" style="max-width:100%" src="data:image/svg+xml;charset=utf-8,${esc(encodeURIComponent(visual.svg))}">`:'').join('');
+  const choices=row.type==='mc'&&row.choices?.length?`<ol>${row.choices.map(choice=>`<li>${esc(choice)}</li>`).join('')}</ol>`:'';
+  const pairs=row.pairs?.length?`<ul>${row.pairs.map(pair=>`<li><b>${esc(pair.term)}</b> · Your match: ${esc(pair.your??'Skipped')} · Correct: ${esc(pair.definition)}</li>`).join('')}</ul>`:'';
+  return `<details class="exq" ${correct?'':'open'}><summary>${correct?'✓':'✗'} Q${i+1} · ${esc(labels[row.type])} · ${esc(row.topic)}</summary><div class="prompt">${esc(row.prompt)}</div>${visuals}${row.visualText?`<p>${esc(row.visualText)}</p>`:''}${choices}${row.type==='tf'?`<p>Claimed answer: ${esc(row.claim)}</p>`:''}${pairs||`<p><b>Your answer:</b> ${esc(row.your)}</p><p><b>Correct:</b> ${esc(row.right)}</p>`}${row.why?`<p>${esc(row.why)}</p>`:''}</details>`;
+ }).join('')}</div>`;
+ window.scrollTo(0,0);
+}
 function exSubmit(timeUp){if(!EX||!EX.v2)return;if(EX.timer)clearInterval(EX.timer);
  const draft=EX.id&&savedPracticeTest(CC);
  if(EX.id&&EX.revision&&(draft?.id!==EX.id||draft.revision!==EX.revision)){
@@ -2581,7 +2635,13 @@ function exSubmit(timeUp){if(!EX||!EX.v2)return;if(EX.timer)clearInterval(EX.tim
 const R=EX.items.map((it,k)=>Object.assign({it},gradeItem(it,EX.ans[k],EX.unknown?.[k])));
  let got=0,pts=0;const byT={},byY={};for(const r of R){got+=r.got;pts+=r.it.pts;for(const[bag,key]of[[byT,r.it.topic],[byY,r.it.type]]){const b=bag[key]||(bag[key]={r:0,t:0});b.r+=r.got;b.t+=r.it.pts}
   if(r.it.type!=='match'){recordAnswerAttempt(r.it.topic,r.got);if(r.got){S.xp+=10}else if(r.it.q&&r.it.q.choices)recordMiss(Object.assign({},r.it.q,{topic:r.it.topic}),stripH(r.your));bumpDay()}}
- const pc=Math.round(100*got/pts);const grade=pc>=90?'A':pc>=80?'B':pc>=70?'C':pc>=60?'D':'F';S.exams=S.exams||[];S.exams.push({d:new Date().toLocaleDateString('en-CA'),r:got,n:pts,c:CC});if(S.exams.length>30)S.exams.shift();save();hud();
+ const pc=Math.round(100*got/pts);const grade=pc>=90?'A':pc>=80?'B':pc>=70?'C':pc>=60?'D':'F';
+ const attempt={d:new Date().toLocaleDateString('en-CA'),r:got,n:pts,c:CC};
+ if(CC==='cs315'){
+  attempt.at=Date.now();
+  attempt.review=R.map((result,i)=>cs315TestReviewItem(result,EX.ans[i]));
+ }
+ S.exams=S.exams||[];S.exams.push(attempt);if(S.exams.length>30)S.exams.shift();save();hud();
  const mins=Math.round((Math.min(Date.now(),EX.end??Infinity)-EX.start)/60000);const ids=EX.ids,types=EX.types;const missed=R.filter(r=>r.got<r.it.pts).map(r=>r.it);LASTMISS=missed;
  if(EX.id&&draft?.id===EX.id){
   try{localStorage.removeItem(practiceTestKey(CC));}catch(e){}
@@ -2590,7 +2650,7 @@ const R=EX.items.map((it,k)=>Object.assign({it},gradeItem(it,EX.ans[k],EX.unknow
  view.innerHTML=prepBar()+`<div class="card"><div class="score"><div class="grade g${grade}">${grade}</div><div><h2 style="margin:0">${got} / ${pts} points (${pc}%)</h2><p class="muted" style="margin:4px 0 0">${timeUp?'<b class="bad">Time ran out.</b> ':''}About ${mins} min. ${pc>=90?'Excellent. You are ready.':pc>=75?'Solid. Fix the weak spots below.':pc>=60?'Getting there. Study the red topics, then retake.':'Go back to the lessons for the red topics first.'}</p></div></div>
  <div class="split2"><div><h3>By topic</h3><table class="ht exam">${Object.entries(byT).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t).map(([id,b])=>`<tr><td style="text-align:left">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].short||TOPICS[id].name)}</td><td class="${b.r/b.t>=.75?'place':'taken'}">${b.r} / ${b.t}</td><td><button onclick="learn('${id}',0)">📘</button><button onclick="tutor('${id}')">🧑‍🏫</button></td></tr>`).join('')}</table></div>
  <div><h3>By question type</h3><table class="ht exam">${Object.entries(byY).map(([k,b])=>`<tr><td style="text-align:left">${Object.fromEntries(TTYPES)[k]}</td><td class="${b.r/b.t>=.75?'place':'taken'}">${b.r} / ${b.t}</td></tr>`).join('')}</table></div></div>
- <div class="row">${missed.length?`<button class="primary" onclick="retakeMissed()">🔁 Retake just the ${missed.length} I missed</button>`:''}<button onclick="examSetup()">New test</button><button onclick="home()">Back to topics</button></div>
+ <div class="row">${missed.length?`<button class="primary" onclick="retakeMissed()">🔁 Retake just the ${missed.length} I missed</button>`:''}<button onclick="examSetup()">New test</button>${CC==='cs315'?'<button onclick="cs315TestHistory()">Completed tests</button>':''}<button onclick="home()">Back to topics</button></div>
  <h3 style="margin-top:20px">Every question</h3>${R.map((r,k)=>{const it=r.it,ok=r.got===it.pts;return `<details class="exq" ${ok?'':'open'}><summary>${ok?'<span class="good">✓</span>':'<span class="bad">✗</span>'} Q${k+1} · ${Object.fromEntries(TTYPES)[it.type]} · ${esc(TOPICS[it.topic].icon)} ${esc(TOPICS[it.topic].short||TOPICS[it.topic].name)}</summary>${it.type==='match'?'':`<div class="prompt">${it.q.prompt}</div>${it.q.viz?`<div class="viz">${it.q.viz}</div>`:''}`}${it.type==='tf'?`<p>Claimed answer: <b>${it.claim}</b></p>`:''}<p><b>Your answer:</b> ${r.your}</p><p><b>Correct:</b> ${r.right}</p>${it.q&&it.q.why?`<div>${it.q.why}</div>`:''}${ok?'':`<div class="row"><button onclick="tutorAbout(${k})">🧑‍🏫 Explain this one</button></div>`}</details>`}).join('')}</div>`;LASTR=R;drawNav();window.scrollTo(0,0)}
 let LASTMISS=[],LASTR=[];
 function retakeMissed(){if(!confirmPracticeTestReplacement())return;
