@@ -23,6 +23,7 @@ const path = require('node:path');
     await page.locator('#courseSearch').fill('CPSC 222');
     await page.getByRole('button', { name: /^Open CPSC 222/ }).click();
     await tour.getByRole('heading', { name: 'Find the lessons' }).waitFor();
+    assert.match(await tour.locator('#tour-instructions').textContent(), /Search topics/);
     await page.locator('#nav [data-tour="learn"]').press('Space');
     await tour.getByRole('heading', { name: 'Open your first lesson' }).waitFor();
     await page.locator('.path button').first().press('Enter');
@@ -57,6 +58,10 @@ const path = require('node:path');
     await page.screenshot({ path: '../studygoat-builder-grouped.png' });
 
     await page.evaluate(() => enterCourse('cs315'));
+    const tutorGuidance=await page.evaluate(()=>tutorRules());
+    assert.match(tutorGuidance,/CPSC 315 exam practice → Search practice topics/);
+    assert.match(tutorGuidance,/Final Cram → Search Final Cram topics/);
+    assert.match(tutorGuidance,/Search existing courses/);
     assert.deepEqual(await page.locator('#nav .nav-group-label').allInnerTexts(), ['NAVIGATE', 'LEARN & CREATE', 'PRACTICE & REVIEW', 'PLAN & TOOLS']);
     assert.equal(await page.locator('#nav [role="group"][aria-label="Plan & tools"] [aria-label="Settings"]').count(), 1);
     await page.screenshot({ path: '../studygoat-nav-grouped.png' });

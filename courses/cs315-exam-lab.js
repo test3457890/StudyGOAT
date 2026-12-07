@@ -119,7 +119,9 @@ function installCs315ExamLab() {
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
     const label=element('label',topics,'Focus on a topic');
-    const select=element('select',label);element('option',select,'Choose a topic').value='';
+    const select=element('select',label);
+    select.setAttribute('data-inline-search','Search practice topics');
+    element('option',select,'Choose a topic').value='';
     for(const topic of topicRows.keys())element('option',select,topic).value=topic;
     button(topics,'Practice this topic',()=>{if(select.value)start('quiz',select.value);});
     element('p',card,'Rule → worked example → explain the answer. Use C coding practice to write functions in the style of your allowed cheat sheet.');
@@ -192,6 +194,7 @@ function installCs315ExamLab() {
       const topics=element('div',card);topics.className='cs315-practice-topics';
       const label=element('label',topics,'Focus on one final topic');
       const select=element('select',label);
+      select.setAttribute('data-inline-search','Search Final Cram topics');
       for(const topic of new Set([...finalRows.keys(),...topicRows.keys()]))element('option',select,topic).value=topic;
       select.value=finalRows.keys().next().value;
       button(topics,'Start topic round',()=>{

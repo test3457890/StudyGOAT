@@ -748,7 +748,7 @@ document.body.appendChild(cs315ReviewScript);
 
 const cs315PracticeScript=document.createElement('script');
 cs315PracticeScript.async=false;
-cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261205final';
+cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261207inline';
 document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
@@ -759,7 +759,7 @@ document.body.appendChild(studyUpgradesScript);
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const versions={'study-wellness.js':'20261203layout','exam-builder.js':'20261203audio','progress-tools.js':'20261202library','navigation-tour.js':'20261202history'};
+  const versions={'study-wellness.js':'20261203layout','exam-builder.js':'20261203audio','progress-tools.js':'20261202library','navigation-tour.js':'20261207inline'};
   const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
@@ -776,7 +776,7 @@ document.body.appendChild(libraryScript);
 
 const searchScript=document.createElement('script');
 searchScript.async=false;
-searchScript.src='courses/choice-search.js?v=20261203layout';
+searchScript.src='courses/choice-search.js?v=20261207inline';
 document.body.appendChild(searchScript);
 
 const tutorVideoScript=document.createElement('script');

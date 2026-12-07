@@ -420,6 +420,40 @@ async function checkSearch(browser){
     await page.getByRole('dialog',{name:'Search options for Topic',exact:true}).getByRole('button',{name:'B-Trees',exact:true}).click();
     assert.equal(await page.evaluate(()=>TUT.topic),'btree');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    for(const [setup,selector,label] of [
+      ['examSetup','#exT','Search test topics'],
+      ['prepHome','#prepTopics','Search quiz topics'],
+      ['playHub','#plT','Search deck topics']
+    ]){
+      await page.evaluate(name=>window[name](),setup);
+      const filter=page.getByRole('searchbox',{name:label});
+      const sorting=page.locator(selector+' .chip[data-id="sort"]');
+      const heap=page.locator(selector+' .chip[data-id="heap"]');
+      if(!(await sorting.evaluate(el=>el.classList.contains('sel'))))await sorting.click();
+      const selected=await sorting.getAttribute('class');
+      await filter.fill('heap');
+      assert.equal(await sorting.isVisible(),false);
+      assert.equal(await sorting.getAttribute('class'),selected);
+      assert.ok(await heap.isVisible());
+      const heapWasSelected=await heap.evaluate(el=>el.classList.contains('sel'));
+      await heap.click();
+      await filter.fill('');
+      assert.ok(await sorting.isVisible());
+      assert.equal(await heap.evaluate(el=>el.classList.contains('sel')),!heapWasSelected);
+    }
+    await page.evaluate(()=>builder());
+    const builderSearch=page.getByRole('searchbox',{name:'Search existing courses'});
+    const arizona=page.locator('.builder-groups [data-course-id="arizonadriving"]');
+    assert.equal(await arizona.isVisible(),false);
+    await builderSearch.fill('Arizona');
+    await arizona.waitFor();
+    await builderSearch.fill('nothing-matches-this-course');
+    await page.getByText('No courses match your search.',{exact:true}).waitFor();
+    await builderSearch.fill('');
+    assert.equal(await arizona.isVisible(),false);
+    await builderSearch.fill('Arizona');
+    await arizona.click();
+    await page.getByRole('heading',{name:/Add class documents.*Arizona/}).waitFor();
   }finally{await page.close();}
 }
 
@@ -440,6 +474,14 @@ async function checkFinalReview(browser){
       document.querySelector('#exT [data-id="'+id+'"]').classList.contains('sel'))),Array(5).fill(true));
     await page.getByRole('button',{name:/CPSC 315 exam practice/}).click();
     await page.waitForFunction(()=>window.choiceSearch);
+    const practiceSearch=page.getByRole('searchbox',{name:'Search practice topics'});
+    await practiceSearch.fill('not a study area');
+    await page.getByText('No topics match your search.',{exact:true}).waitFor();
+    await practiceSearch.fill('a star');
+    await practiceSearch.press('ArrowDown');
+    assert.equal(await page.evaluate(()=>document.activeElement.textContent),'A*');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.getByRole('combobox',{name:'Focus on a topic'}).inputValue(),'A*');
     for(const width of [1100,390]){
       await page.setViewportSize({width,height:820});
       assert(await page.locator('.cs315-practice-actions').evaluate(row=>{
@@ -458,11 +500,14 @@ async function checkFinalReview(browser){
     }),'Cram actions, topic controls, and progress are spaced apart');
     assert(await page.locator('.cs315-practice-topics').evaluate(section=>{
       const picker=section.querySelector('select').getBoundingClientRect();
-      const search=section.querySelector('.choice-search-open').getBoundingClientRect();
+      const search=section.querySelector('input[type="search"]').getBoundingClientRect();
       return search.left>=picker.right+10||search.top>=picker.bottom+6;
     }),'Search has space from the topic dropdown');
     await page.getByRole('heading',{name:'CS 315 Final Cram'}).waitFor();
-    await page.getByRole('combobox',{name:/Focus on one final topic/}).selectOption('Huffman');
+    const cramSearch=page.getByRole('searchbox',{name:'Search Final Cram topics'});
+    await cramSearch.fill('huff');
+    await cramSearch.press('Enter');
+    assert.equal(await page.getByRole('combobox',{name:'Focus on one final topic'}).inputValue(),'Huffman');
     await page.getByRole('button',{name:'Start topic round'}).click();
     const prompt=await page.locator('#view h2').innerText();
     await page.getByRole('button',{name:/I don't know/}).click();

@@ -184,6 +184,7 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
 .cs315-practice-topics label{display:grid;gap:6px;min-width:0}
 .cs315-practice-topics select{max-width:100%}
 .cs315-practice-topics .choice-search-field{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 12px}
+.cs315-practice-topics .choice-search-field-inline{align-items:flex-start;width:min(100%,620px)}
 .cs315-practice-progress{margin-top:var(--section-gap)}
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .settings-head h2{margin:0}
@@ -1897,8 +1898,10 @@ function prepHome(){screen='prep';activePrep=null;LS=null;cur=null;quiz=null;dra
  <div class="card" style="margin-top:16px" id="pform"></div>`;prepForm(null)}
 function prepForm(p){const f=document.getElementById('pform');const sel=new Set(p?p.topics:[]);
  f.innerHTML=`<h2>${p?'✏️ Edit '+esc(p.name):'➕ New quiz group'}</h2><div class="formrow"><label>Name<input id="pname" maxlength="40" placeholder="Quiz ${(S.preps||[]).length+1}" value="${p?esc(p.name):''}"></label><label>Quiz date (optional)<input id="pdate" type="date" value="${p&&p.date?p.date:''}"></label></div>
- <p style="margin:14px 0 6px"><b>What is on this quiz?</b> <span class="hint">Tap every topic that applies.</span></p><div class="row" style="margin-top:0">${CT().map(id=>[id,TOPICS[id]]).map(([id,t])=>`<span class="chip ${sel.has(id)?'sel':''}" data-id="${id}" onclick="this.classList.toggle('sel')">${esc(t.icon)} ${esc(t.name)}</span>`).join('')}</div>
- <div class="row"><button class="primary" onclick="savePrep(${p?`'${p.id}'`:'null'})">${p?'Save changes':'Create quiz group'}</button>${p?`<button onclick="openPrep('${p.id}')">Cancel</button>`:''}<span id="perr" class="bad"></span></div>`}
+ <p style="margin:14px 0 6px"><b>What is on this quiz?</b> <span class="hint">Tap every topic that applies.</span></p><div class="row" style="margin-top:0" id="prepTopics">${CT().map(id=>[id,TOPICS[id]]).map(([id,t])=>`<span class="chip ${sel.has(id)?'sel':''}" data-id="${id}" onclick="this.classList.toggle('sel')">${esc(t.icon)} ${esc(t.name)}</span>`).join('')}</div>
+ <div class="row"><button class="primary" onclick="savePrep(${p?`'${p.id}'`:'null'})">${p?'Save changes':'Create quiz group'}</button>${p?`<button onclick="openPrep('${p.id}')">Cancel</button>`:''}<span id="perr" class="bad"></span></div>`;
+ window.choiceSearch?.addTopicSearch(document.getElementById('prepTopics'),'Search quiz topics');
+}
 function savePrep(pid){const ids=[...document.querySelectorAll('#pform .chip.sel')].map(c=>c.dataset.id);if(!ids.length){document.getElementById('perr').textContent='Pick at least one topic.';return}
  S.preps=S.preps||[];const name=document.getElementById('pname').value.trim()||`Quiz ${S.preps.length+1}`,date=document.getElementById('pdate').value||'';
  let p=pid&&getPrep(pid);if(p){p.name=name;p.date=date;p.topics=ids}else{p={id:Date.now().toString(36),name,date,topics:ids,scores:[],course:CC};S.preps.push(p)}save();openPrep(p.id)}
@@ -2148,7 +2151,9 @@ function playHub(ids){stopGames();screen='play';LS=null;quiz=null;cur=null;drawN
  <div class="card game" onclick="startBlitz(plIds())"><div class="gicon">⚡</div><h3>Blitz</h3><p>10 timed questions. Pause anytime, or choose I don't know to study the answer. Faster answers and streaks score more.</p><div class="gbest">Best: ${B.blitz||'-'}</div></div>
  <div class="card game" onclick="startLightning(plIds())"><div class="gicon">🌩️</div><h3>Lightning</h3><p>60 seconds. Decide if the meaning matches, or choose I don't know to review the card.</p><div class="gbest">Best: ${B.light||'-'}</div></div>
  </div>
-  <div class="row"><button onclick="startFlash(plIds(),true)">🃏 Flashcards: only cards I'm still learning</button><button onclick="startFlash(plIds(),false,true)">🔁 I don't know review (${reviewCount})</button></div>`}
+  <div class="row"><button onclick="startFlash(plIds(),true)">🃏 Flashcards: only cards I'm still learning</button><button onclick="startFlash(plIds(),false,true)">🔁 I don't know review (${reviewCount})</button></div>`;
+ window.choiceSearch?.addTopicSearch(document.getElementById('plT'),'Search deck topics');
+}
 function plIds(){const ids=[...document.querySelectorAll('#plT .chip.sel')].map(c=>c.dataset.id);PLAYIDS=gIds(ids);return PLAYIDS}
 function plCount(){const ids=plIds();S.cards=S.cards||{};const d=cardsFor(ids);document.getElementById('plN').textContent=`${d.length} cards · ${d.filter(c=>(S.cards[c.id]||0)>=3).length} mastered`}
 const backBar=()=>`<div class="row" style="margin:0 0 12px"><button onclick="playHub()">← Back to Play</button></div>`;
@@ -2539,7 +2544,10 @@ function examSetup(){if(EX?.timer)clearInterval(EX.timer);EX=null;screen='exam';
  <div class="formrow" style="margin-top:14px"><label>Questions<select id="exN"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>50</option></select></label><label>Time limit<select id="exM"><option value="10">10 min</option><option value="25" selected>25 min</option><option value="50">50 min</option><option value="75">75 min (full exam)</option><option value="0">No timer</option></select></label></div>
  <div class="row"><label class="toggle"><input type="checkbox" id="exMis" ${(S.missed||[]).some(x=>inCourse(x.topic))?'checked':''}> Mix in questions from my Mistakes deck</label><label class="toggle"><input type="checkbox" id="exWk" checked> Ask more from my weak topics</label></div>
  <div class="row"><button class="primary big" onclick="startExam()">Start test</button>${CC==='cs315'?'<button onclick="cs315TestHistory()">Completed tests</button>':''}<span id="exErr" class="bad"></span></div>
- ${hist.length?`<p class="hint">Recent tests: ${hist.map(e=>`${e.d}: <b>${Math.round(100*e.r/e.n)}%</b>`).join(' · ')}</p>`:''}</div>`;practiceTestResumeButton(document.getElementById('testResume'),CC);}
+ ${hist.length?`<p class="hint">Recent tests: ${hist.map(e=>`${e.d}: <b>${Math.round(100*e.r/e.n)}%</b>`).join(' · ')}</p>`:''}</div>`;
+ practiceTestResumeButton(document.getElementById('testResume'),CC);
+ window.choiceSearch?.addTopicSearch(document.getElementById('exT'),'Search test topics');
+}
 function exWeak(){const ids=CT().filter(k=>k!=='code').sort((a,b)=>(pct(a)??-1)-(pct(b)??-1)).slice(0,4);document.querySelectorAll('#exT .chip').forEach(c=>c.classList.toggle('sel',ids.includes(c.dataset.id)))}
 function mkItem(type,id,ids){
  if(type==='match'){const pool=shuffle(ids.flatMap(t=>(GLOSS[t]||[]).map(g=>[...g,t])));const seen=new Set(),pairs=[];for(const g of pool){if(seen.has(g[0])||seen.has(g[1]))continue;seen.add(g[0]);seen.add(g[1]);pairs.push(g);if(pairs.length===5)break}if(pairs.length<3)return mkItem('mc',id,ids);return{type,topic:pairs[0][2],pairs,order:shuffle(pairs.map((_,i)=>i)),pts:pairs.length}}
@@ -2713,6 +2721,8 @@ Mode: ${TMODES[TUT.mode][1]}
 ${T?`Current topic: ${T.name}. Class cheat sheet for it:\n- ${T.notes.map(stripH).join('\n- ')}`:`Topics in this class: ${CT().map(id=>TOPICS[id].name).join(', ')}.`}
 ${T&&CODE[TUT.topic]?`Reference ${CODE[TUT.topic].lang} code from the class for this topic:\n${CODE[TUT.topic].src.slice(0,2500)}`:''}
 Stay on this class. If the student is stuck, go smaller and more concrete.
+When the student needs to find something in StudyGOAT, use the actual screen names. On Topics, Search topics filters the current course. Practice Test, Quiz Prep, and Play each have a topic search that keeps selections. In Upload & build, Search existing courses finds a class, certification, or driving prep course to add documents to.
+${CC==='cs315'?'For CS 315, point the student to CPSC 315 exam practice → Search practice topics, or Final Cram → Search Final Cram topics. Choose a result, then use Practice this topic or Start topic round. Completed attempts reopens past rounds.':''}
 For a video request, give up to three short, specific YouTube search phrases as a list. Use an exact video link only if it is given in the conversation or course material. StudyGOAT adds matching course videos and clickable searches.
 For a request for websites, articles, or references, give short descriptions with exact HTTPS links in Markdown when you know the destination. When you are unsure of a page address, list a short web search phrase instead. Only suggest videos when the student asks for videos.`}
 function rememberTutor(){window.progressTools?.rememberTutor?.(TUT)}
@@ -2840,7 +2850,28 @@ const MAXF=15,MAXB=12;let BLD={cid:null,files:[],busy:false,ctl:null,log:[]};
 const batchesOf=cid=>Object.keys(CUSTOM.batches).filter(k=>CUSTOM.batches[k].course===cid).map(k=>CUSTOM.batches[k]).sort((a,b)=>a.n-b.n);
 function builderCourseGroups(){const tracks=new Map((window.STUDYGOAT_CATALOG?.tracks||[]).map(t=>[t.id,t])),ids=Object.keys(COURSES),driving=id=>{const t=tracks.get(id);return !!(t&&(t.jurisdiction||id==='drivingfoundations'))};
  const groups=[['Classes',ids.filter(id=>!tracks.has(id))],['Certifications',ids.filter(id=>tracks.has(id)&&!driving(id))],['Driving prep',ids.filter(driving)]];
- return `<div class="builder-groups">${groups.filter(([,list])=>list.length).map(([label,list],i)=>`<details class="builder-group" ${i===0?'open':''}><summary>${label} (${list.length})</summary><div class="row">${list.map(id=>`<button onclick="builder('${id}')">${COURSES[id].icon} ${esc(COURSES[id].code)}</button>`).join('')}</div></details>`).join('')}</div>`}
+ return `<div class="builder-groups">${groups.filter(([,list])=>list.length).map(([label,list],i)=>`<details class="builder-group" ${i===0?'open':''}><summary>${label} (${list.length})</summary><div class="row">${list.map(id=>`<button data-course-id="${id}" onclick="builder('${id}')">${COURSES[id].icon} ${esc(COURSES[id].code)}</button>`).join('')}</div></details>`).join('')}</div>`}
+function searchBuilderCourses(){
+ const list=view.querySelector('.builder-groups');
+ if(!list)return;
+ let openBefore;
+ const groups=[...list.querySelectorAll('.builder-group')];
+ window.choiceSearch?.addListSearch(list,'[data-course-id]',{
+  label:'Search existing courses',noun:'course',
+  fields:item=>{
+   const id=item.dataset.courseId,course=COURSES[id];
+   return [course.code,course.name,id,item.closest('details').querySelector('summary').textContent];
+  },
+  onFilter:query=>{
+   if(query&&!openBefore)openBefore=groups.map(group=>group.open);
+   groups.forEach((group,i)=>{
+    group.hidden=!!query&&!group.querySelector('[data-course-id]:not([hidden])');
+    group.open=query?!group.hidden:openBefore?.[i]??group.open;
+   });
+   if(!query)openBefore=null;
+  }
+ });
+}
 function builder(target){screen='builder';LS=null;quiz=null;cur=null;activePrep=null;
  const previous=BLD.cid;
  if(target&&COURSES[target]){CC=target;BLD.cid=target}else if(target===undefined)BLD.cid=null;
@@ -2860,6 +2891,7 @@ function builder(target){screen='builder';LS=null;quiz=null;cur=null;activePrep=
  <div id="bLog" class="blog"></div>
  ${unbuilt?`<div class="card ready"><h3 style="margin-top:0">Are you ready to build?</h3><p>${unbuilt} batch${unbuilt>1?'es are':' is'} read and waiting. ${n<MAXB?'You can add more batches first, or':'Now'} build the study areas.</p><div class="row"><button class="primary big" onclick="bBuild()" ${AI?'':'disabled'}>✅ Yes, build it</button>${n<MAXB?`<button class="big" onclick="document.getElementById('bFiles').click()">📤 Add another batch first</button>`:''}</div></div>`:''}
  ${C&&C.custom&&n?`<div class="row"><button onclick="bBuild(true)">♻️ Refresh study areas built from documents</button><button onclick="bDelCourse(this)">🗑️ Delete this class</button></div>`:''}</div>`:''}`;
+ if(!cid)searchBuilderCourses();
  const d=document.getElementById('bDrop');if(d){d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');bPick(e.dataTransfer.files)}}if(BLD.files.length)bPick(null)}
 function bCreate(){const code=document.getElementById('bCode').value.trim(),name=document.getElementById('bName').value.trim();if(!code||!name){document.getElementById('bErr').textContent='Add a course code and name.';return}
  const kind=document.getElementById('bKind').value,lang=document.getElementById('bLang').value;const colors=['#c58cff','#ff9f5a','#ff6b9a','#4fd1c5','#f6c445','#7c9cff'];const cid='u'+uidS();
@@ -3118,6 +3150,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261205final"></script>
+<script src="courses/integration.js?v=20261207inline"></script>
 </body>
 </html>

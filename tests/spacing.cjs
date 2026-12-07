@@ -27,6 +27,7 @@ const screens=[
   ['Test Review','testReview(true)'],
   ['Class builder','builder()'],
   ['CS 315 exam practice',"enterCourse('cs315');cs315Lab.home()"],
+  ['CS 315 topic search results',"document.querySelector('.choice-search-inline input').value='tree';document.querySelector('.choice-search-inline input').dispatchEvent(new Event('input'))"],
   ['Final Cram',"view.querySelector('.cs315-practice-actions button').click()"],
   ['Exam builder setup','examBuilder.setup()'],
   ['Exam builder question',"[...view.querySelectorAll('button')].find(b=>b.textContent==='Start practice exam').click()"],
@@ -98,6 +99,11 @@ async function scan(page){
           check(search,document.querySelector('#allCourseMatches button'),16);
         }
         if(root.matches('.choice-search'))check(search,root.querySelector('.choice-search-results button'),16);
+        const inline=search.closest('.choice-search-inline');
+        if(inline){
+          check(search,inline.parentElement.querySelector('select'),10);
+          check(search,inline.querySelector('.choice-search-results button'),16);
+        }
       }
     }
     return {count,issues};

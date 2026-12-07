@@ -29,6 +29,12 @@ The source includes several content collections and helper functions:
 
 The HTML includes an embedded StudyGOAT build specification. Read it before changing the data formats or course builder behavior.
 
+## Finding study material
+
+**Topics → Search topics** filters the open course by name, lesson, lecture, or objective code. In **CPSC 315 exam practice**, use **Search practice topics** or **Final Cram → Search Final Cram topics**. Enter selects the first match. Start the round with the button below the picker.
+
+**Practice Test**, **Quiz Prep**, and **Play** have topic filters that keep your selections. **Upload & build → Search existing courses** finds a class, certification, or driving prep course to add documents to. The in-app tutor uses these screen names when giving navigation help.
+
 ## How to build a course from documents
 
 The **Build a new class from your documents** screen creates a browser-saved course shell with a code, name, class type, and optional language. **Add docs** in a course sends new material to that course. Both paths use the same three steps.
