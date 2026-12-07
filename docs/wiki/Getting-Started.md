@@ -13,8 +13,8 @@ See the [download and installation guide](../Download%20and%20Study%20Guide.md) 
 ## Your first study session
 
 1. Open StudyGOAT.
-2. Choose a course on the main menu.
-3. Select Learn to work through a topic or Practice to answer questions.
+2. Use **Search all courses** on the main menu, or browse Classes, Certifications, or Driving Tests.
+3. In a course, use **Search topics** or **Learn → Search learning path**. Select a lesson or choose **Practice** to answer questions.
 4. Open Play to try flashcards or other study games.
 5. Check Mistakes or Weakest Topic to focus on what you missed.
 6. Use Quiz Prep or Exam when you want a more structured review.
@@ -27,7 +27,7 @@ Partial introductory tracks are included without AI. Use Sources & coverage to c
 
 ## Your progress
 
-StudyGOAT stores local progress in your browser by default. Different browsers and devices do not automatically share local progress. Clearing browser data may remove it. Look in Settings for available backup and export tools.
+StudyGOAT stores progress in the browser profile and app address you use. Clearing browser data can erase it. For progress and custom course material, use **Settings → Download full backup** and keep a private copy on a separate drive or device. To move one course, open the save badge and use **Search export courses** in **Transfer course progress**. [Backup and restore steps](../Download%20and%20Study%20Guide.md#moving-or-restoring-progress)
 
 ## AI is optional
 

@@ -52,7 +52,9 @@ The data structures and algorithms practice area includes the following topics, 
 
 **Write C code** provides short C function prompts and reference solutions in a rule-and-example format informed by supplied university study sheets. Drafts save as you type. There is no C compiler or automatic grading; compare your code to the reference and test the listed edge cases. A discrete mathematics study sheet informed the explanation format, not the algorithms subject matter.
 
-The practice bank contains 122 questions and four C writing exercises. **Final Cram** offers short topic rounds with immediate explanations, including 42 questions added across all 19 final-review areas. Quiz answers, session position, scores, and drafts save with the existing browser progress. If you download the repository, keep the `courses` folder next to `StudyGOAT.html`. The app's **Download StudyGOAT.html** export embeds the practice code and course catalog in one file. Browser progress belongs to the browser and page origin. Use **Settings → Show my progress code**, copy it somewhere safe, then **Import** in the new browser or downloaded copy.
+CS 315 exam practice includes 77 applied questions across 21 topics in addition to the earlier question bank and four C writing exercises. Use **Search practice topics** for a focused round or **Final Cram** to revisit misses. Use **Completed attempts** for the original choices, code, answers, and explanations when that record includes question details. The regular CS 315 Practice Test has its own **Completed tests** history. Under **Videos**, search for Sorting to find the course’s quicksort resources.
+
+Browser progress belongs to the browser profile and page address. **Settings → Download full backup** saves progress and custom course material. Keep a private copy on another drive or device so it survives loss of this PC or its browser data. The public app has no StudyGOAT sign-in. [Backup and restore guide](docs/Download%20and%20Study%20Guide.md#moving-or-restoring-progress)
 
 ## Study upgrades
 
@@ -193,7 +195,7 @@ The FAA course also has a detailed searchable 176-code ACS reference and six ori
 
 ## Hosting and Wiki
 
-The [live StudyGOAT application](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) was verified on November 9, 2026. GitHub Pages deploys from `main`, `/(root)`, with HTTPS.
+The [live StudyGOAT application](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) is published over HTTPS from the root of `main` on GitHub Pages. Open **What’s new** from the main menu to check the running build.
 
 The [live Wiki](https://github.com/test3457890/StudyGOAT/wiki) provides study guides and navigation. Use the [versioned documentation](docs/wiki/README.md) for the coverage and development guides that ship with this branch. The Wiki is published separately.
 

@@ -16,6 +16,8 @@ Use a dedicated exam practice mode with configurable question selections and sup
 
 ## Quiz Prep
 
+In CS 315, **Exam practice → Search practice topics** starts a focused round. **Final Cram** prioritizes topics to revisit, and **Completed attempts** lets you reopen saved rounds with question details. The regular CS 315 Practice Test stores its own history under **Completed tests**. Older entries may have a score only.
+
 Organize review around an upcoming quiz or exam and choose the topics you want to study.
 
 ## Mistakes and Weakest Topic
@@ -38,7 +40,7 @@ The application also includes topic summaries, progress and accuracy indicators,
 
 ## Accessibility and study settings
 
-StudyGOAT has settings for adjusting how content is presented. Explore font, spacing, and other available preferences in Settings to find a comfortable reading experience.
+**Settings** includes optional OpenDyslexic and Arial fonts, larger text, independent spacing controls, and light and high-contrast themes. CS 315 tree-traversal lessons offer visual, written, and read-aloud study formats.
 
 ## What these tools do not promise
 
