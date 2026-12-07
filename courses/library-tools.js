@@ -227,6 +227,7 @@ function installLibraryTools(){
   button(controls,'Close',()=>dialog.close());
   const status=add(dialog,'p');status.setAttribute('role','status');
   const items=add(dialog,'div');items.className='library-group';
+  let itemSearch;
 
   function render(){
     const courseGroup=Object.hasOwn(categories,group);
@@ -239,7 +240,7 @@ function installLibraryTools(){
     const ids=ordered(group,courseGroup?courseIds(group):topicsFor(group.slice(7)),true);
     ids.forEach((id,index)=>{
       const name=courseGroup?courseLabel(id):TOPICS[id].name;
-      const row=add(items,'div');row.className='library-item';
+      const row=add(items,'div');row.className='library-item';row.dataset.itemId=id;
       add(row,'strong',name);
       if(courseGroup&&hidden(group,id))add(row,'span',' · Hidden from your list');
       const buttons=add(row,'div');buttons.className='row';
@@ -277,16 +278,21 @@ function installLibraryTools(){
       remove.setAttribute('aria-label',(removeClass?'Delete ':'Clear saved progress for ')+name);
     });
     if(!ids.length)add(items,'p','No courses or topics here yet.');
+    if(!itemSearch)itemSearch=window.choiceSearch?.addListSearch(items,'.library-item',{
+      label:'Search this list',noun:'item',
+      fields:row=>[row.querySelector('strong').textContent,row.dataset.itemId]
+    });
+    itemSearch?.refresh();
   }
   function change(patch,message){
     try{update(group,patch);refresh?.();render();status.textContent=message;return true;}
     catch(e){status.textContent='Browser storage could not save this change.';return false;}
   }
-  categorySelect.onchange=()=>{group=categorySelect.value;status.textContent='';render();};
+  categorySelect.onchange=()=>{group=categorySelect.value;status.textContent='';if(itemSearch)itemSearch.input.value='';render();};
   layout.onchange=()=>change({list:layout.value==='list'},'Layout saved.');
   function open(id,onChange){
     if(dialog.open)return;
-    group=id;refresh=onChange;status.textContent='';render();dialog.showModal();
+    group=id;refresh=onChange;status.textContent='';if(itemSearch)itemSearch.input.value='';render();dialog.showModal();
   }
 
   function decorateTopics(){
@@ -343,6 +349,8 @@ function installLibraryTools(){
         for(const {id,saved,included} of courses){
           add(rows,'li',courseLabel(id)+' — '+size(saved)+' saved here'+(included?' · about '+size(included)+' included content':''));
         }
+        window.choiceSearch?.addListSearch(rows,'li',{label:'Search course storage',noun:'course',minimum:5,
+          fields:item=>[item.textContent]});
       }catch(e){add(report,'p','Browser storage could not be measured here.');}
     });
     button(card,'Organize courses',()=>open('classes',()=>{if(screen==='menu')menu();}));

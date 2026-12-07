@@ -289,6 +289,9 @@ async function checkLibrary(browser){
     await page.getByText(/^Standalone app: about/).waitFor();
     await page.getByText(/^StudyGOAT browser data: about/).waitFor();
     await page.getByText(/^TEST 101 · Test class — .* saved here/).waitFor();
+    const storageSearch=page.getByRole('searchbox',{name:'Search course storage'});
+    await storageSearch.fill('TEST 101');
+    assert.equal(await page.locator('.library-storage li:visible').count(),1);
     await page.getByRole('button',{name:'Close settings'}).click();
 
     await page.locator('#courseCategories button').filter({hasText:'Classes'}).click();
@@ -397,27 +400,22 @@ async function checkSearch(browser){
 
     await page.getByRole('button',{name:'Transfer course progress'}).click();
     const transfer=page.getByRole('dialog',{name:'Transfer course progress'});
-    const find=transfer.getByRole('button',{name:'Search options for Course',exact:true});
-    await find.click();
-    const choices=page.getByRole('dialog',{name:'Search options for Course',exact:true});
-    const option=choices.getByRole('searchbox',{name:'Find an option'});
+    const option=transfer.getByRole('searchbox',{name:'Search export courses'});
     await option.fill('no matching option');
-    await choices.getByText('No options match your search.').waitFor();
-    await page.keyboard.press('Escape');
-    await choices.waitFor({state:'hidden'});
+    await transfer.getByText('No courses match your search.').waitFor();
+    await option.press('Escape');
+    assert.equal(await option.inputValue(),'');
     assert.equal(await transfer.isVisible(),true);
     assert.equal(await page.locator('#transfer-course').inputValue(),'cs315');
-    await find.click();
     await option.fill('FAA Part107');
-    await choices.getByRole('button',{name:/FAA Part 107/}).waitFor();
+    await transfer.getByRole('button',{name:/FAA Part 107/}).waitFor();
     await option.press('Enter');
     assert.equal(await page.locator('#transfer-course').inputValue(),'faa107');
     await transfer.getByRole('button',{name:'Close',exact:true}).click();
 
     await page.evaluate(()=>{enterCourse('cs315');tutor();});
-    await page.getByRole('button',{name:'Search options for Topic',exact:true}).click();
-    await page.getByRole('searchbox',{name:'Find an option'}).fill('B trees');
-    await page.getByRole('dialog',{name:'Search options for Topic',exact:true}).getByRole('button',{name:'B-Trees',exact:true}).click();
+    await page.getByRole('searchbox',{name:'Search tutor topics'}).fill('B trees');
+    await page.locator('.choice-search-inline').getByRole('button',{name:'B-Trees',exact:true}).click();
     assert.equal(await page.evaluate(()=>TUT.topic),'btree');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
     for(const [setup,selector,label] of [
@@ -430,10 +428,10 @@ async function checkSearch(browser){
       const sorting=page.locator(selector+' .chip[data-id="sort"]');
       const heap=page.locator(selector+' .chip[data-id="heap"]');
       if(!(await sorting.evaluate(el=>el.classList.contains('sel'))))await sorting.click();
-      const selected=await sorting.getAttribute('class');
+      const selected=await sorting.evaluate(el=>el.classList.contains('sel'));
       await filter.fill('heap');
       assert.equal(await sorting.isVisible(),false);
-      assert.equal(await sorting.getAttribute('class'),selected);
+      assert.equal(await sorting.evaluate(el=>el.classList.contains('sel')),selected);
       assert.ok(await heap.isVisible());
       const heapWasSelected=await heap.evaluate(el=>el.classList.contains('sel'));
       await heap.click();
@@ -454,6 +452,70 @@ async function checkSearch(browser){
     await builderSearch.fill('Arizona');
     await arizona.click();
     await page.getByRole('heading',{name:/Add class documents.*Arizona/}).waitFor();
+
+    await page.evaluate(()=>{enterCourse('cs315');learnHome();});
+    const pathSearch=page.getByRole('searchbox',{name:'Search learning path'});
+    await pathSearch.fill('Big O from code');
+    assert.equal(await page.locator('.pathrow:visible').count(),1);
+    await page.getByRole('button',{name:/Big O from code/}).click();
+    await page.locator('#lc').waitFor();
+    await page.evaluate(()=>{menu();openCourseCategory('certifications');});
+    await page.getByRole('button',{name:'Organize courses'}).click();
+    const organizer=page.getByRole('dialog',{name:'Organize Certifications'});
+    await organizer.getByRole('searchbox',{name:'Search this list'}).fill('part 107');
+    assert.equal(await organizer.locator('.library-item:visible').count(),1);
+    await organizer.getByRole('combobox',{name:/Layout/}).selectOption('list');
+    assert.equal(await organizer.locator('.library-item:visible').count(),1);
+    await organizer.getByRole('button',{name:'Close',exact:true}).click();
+    await page.evaluate(()=>{enterCourse('security701');certSources();});
+    const coverage=page.getByRole('searchbox',{name:'Search coverage checklist'});
+    await coverage.fill('digital signatures');
+    assert.ok(await page.locator('#coverageTopics > p:visible').count()>0);
+    assert.ok(await page.locator('#coverageTopics > p[hidden]').count()>0);
+    await page.evaluate(()=>studyRoute());
+    const assignments=page.getByRole('searchbox',{name:'Search reading assignments'});
+    await assignments.fill('nothing-matches-reading');
+    assert.equal(await page.locator('#readingAssignments > section:visible').count(),0);
+    await assignments.fill('');
+    assert.ok(await page.locator('#readingAssignments > section:visible').count()>=5);
+
+    await page.evaluate(()=>{enterCourse('cs315');resources();});
+    await page.getByRole('searchbox',{name:'Search video and code topics'}).fill('heap');
+    assert.ok(await page.locator('#r_heap').isVisible());
+    assert.equal(await page.locator('#r_sort').isVisible(),false);
+
+    await page.evaluate(()=>{
+      cs315Lab.home();
+      S.cs315Lab.attempts=Array.from({length:5},(_,i)=>({at:Date.now()-i*1000,mode:'quiz',score:0,total:1,
+        review:[{id:i===0?8:1,options:[0,1],answer:1}]}));
+      S.exams=Array.from({length:5},(_,i)=>({at:Date.now()-i*1000,r:0,n:1,c:'cs315',
+        review:[{topic:i===0?'Heaps':'Big O'}]}));
+      S.reviews=Array.from({length:5},(_,i)=>({id:'test'+i,name:i===2?'Heap review':'Sample review '+i,course:'cs315',d:'2026-12-07',items:[]}));
+    });
+    await page.getByRole('button',{name:'Completed attempts',exact:true}).click();
+    await page.getByRole('searchbox',{name:'Search completed attempts'}).fill('Stacks and queues');
+    assert.equal(await page.locator('#view li:visible').count(),1);
+    await page.evaluate(()=>cs315TestHistory());
+    await page.getByRole('searchbox',{name:'Search completed tests'}).fill('heaps');
+    assert.equal(await page.locator('#view li:visible').count(),1);
+    await page.evaluate(()=>testReview(true));
+    await page.getByRole('searchbox',{name:'Search saved test reviews'}).fill('heap review');
+    assert.equal(await page.locator('#savedTestReviews .trrow:visible').count(),1);
+
+    // A picker that starts small gains inline search when more options arrive.
+    await page.evaluate(()=>{
+      const host=document.createElement('label');host.textContent='Example picker';
+      const select=document.createElement('select');select.id='testSearchGrowth';
+      select.add(new Option('First'));select.add(new Option('Second'));host.append(select);
+      view.append(host);
+    });
+    await page.getByRole('button',{name:'Search options for Example picker'}).waitFor();
+    await page.evaluate(()=>{const select=document.getElementById('testSearchGrowth');
+      for(let i=0;i<8;i++)select.add(new Option('More '+i));
+    });
+    await page.getByRole('searchbox',{name:'Search example picker'}).fill('More 7');
+    await page.getByRole('searchbox',{name:'Search example picker'}).press('Enter');
+    assert.equal(await page.locator('#testSearchGrowth').inputValue(),'More 7');
   }finally{await page.close();}
 }
 

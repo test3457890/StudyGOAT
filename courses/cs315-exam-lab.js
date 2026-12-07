@@ -291,7 +291,10 @@ function installCs315ExamLab() {
       const label=modes[attempt.mode]+' · '+date+' · '+attempt.score+' / '+attempt.total;
       if(attempt.review)button(item,label,()=>drawResults(attempt,true));
       else element('span',item,label+' · Score only');
+      if(attempt.review)item.setAttribute('data-review-topics',attempt.review.map(q=>rows[q.id]?.[0]).join(' '));
     }
+    window.choiceSearch?.addListSearch(list,'li',{label:'Search completed attempts',noun:'attempt',minimum:5,
+      fields:item=>[item.textContent,item.getAttribute('data-review-topics')||'']});
   }
   function drawResults(attempt,fromHistory=false) {
     shell();

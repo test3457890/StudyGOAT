@@ -98,7 +98,8 @@ function installChoiceSearch(){
     field.classList.add('choice-search-field-inline');
     const panel=node(field,'div');panel.className='choice-search-inline';
     const {input,status}=searchField(panel,label);
-    input.placeholder='Type a topic name';
+    const noun=select.dataset.searchNoun||(select.dataset.inlineSearch?'topic':'option');
+    input.placeholder=noun==='course'?'Course name or code':noun==='topic'?'Type a topic name':'Type an option name';
     const list=node(panel,'ul');list.className='choice-search-results';list.hidden=true;
     function refresh(){
       const query=input.value.trim();
@@ -109,8 +110,10 @@ function installChoiceSearch(){
       list.hidden=!matching.length;
       showOptions(list,status,matching,option=>{
         pickOption(select,option);
-        input.value='';refresh();select.focus();
-      },'topic');
+        input.value='';refresh();
+        const next=select.isConnected?select:document.getElementById(select.id);
+        next?.focus();
+      },noun);
     }
     input.addEventListener('input',refresh);
     input.addEventListener('keydown',event=>{
@@ -121,29 +124,27 @@ function installChoiceSearch(){
       else if(event.key==='Enter')first?.click();
       else first?.focus();
     });
-    return panel;
+    return {element:panel,refresh};
   }
-  function addListSearch(list,selector,{label,noun,fields,onFilter,filterHint=''}){
+  function addListSearch(list,selector,{label,noun,fields,onFilter,filterHint='',minimum=2}){
     if(!list)return;
-    const items=[...list.querySelectorAll(selector)];
-    if(items.length<2)return;
+    if(list.querySelectorAll(selector).length<minimum)return;
     const field=document.createElement('div');field.className='choice-list-search';
     const {input,status}=searchField(field,label);
-    const entries=items.map(item=>{
-      item.classList.add('choice-filter-item');
-      return [item,fields(item)];
-    });
     list.before(field);
-    input.addEventListener('input',()=>{
+    function refresh(){
       const query=input.value.trim();
       let count=0;
-      for(const [item,terms] of entries){
-        item.hidden=!searchMatches(query,...terms);
+      for(const item of list.querySelectorAll(selector)){
+        item.classList.add('choice-filter-item');
+        item.hidden=!!query&&!searchMatches(query,...fields(item));
         if(!item.hidden)count++;
       }
       status.textContent=query?describeMatches(count,noun)+filterHint:'';
       onFilter?.(query);
-    });
+    }
+    input.addEventListener('input',refresh);
+    return {input,refresh};
   }
   function addTopicSearch(list,label){
     addListSearch(list,'.chip[data-id]',{label,noun:'topic',filterHint:' Your topic selections are kept.',fields:item=>{
@@ -155,9 +156,19 @@ function installChoiceSearch(){
     if(!select.isConnected||select.multiple||select.size>1||select.closest('.mrow,[data-answer-choice]')||
        select.id==='drivingState')return;
     const show=!select.disabled&&select.options.length>1;
+    const inline=select.dataset.inlineSearch||select.options.length>=10;
     const added=decorated.get(select);
     if(added){
-      added.hidden=!show;
+      if(show&&inline&&!added.inline){
+        if(active?.select===select)dialog.close();
+        added.element.remove();
+        const label=select.dataset.inlineSearch||'Search '+labelFor(select).toLowerCase();
+        const control=addInlineSearch(added.field,select,label);
+        decorated.set(select,{...control,field:added.field,inline:true});
+        return;
+      }
+      added.element.hidden=!show;
+      if(show)added.refresh?.();
       if(dialog.open&&active?.select===select)render();
       return;
     }
@@ -166,15 +177,16 @@ function installChoiceSearch(){
     const anchor=wrapper?.querySelectorAll('select').length===1?wrapper:select;
     const field=document.createElement('div');field.className='choice-search-field';
     anchor.before(field);field.append(anchor);
-    if(select.dataset.inlineSearch){
-      decorated.set(select,addInlineSearch(field,select,select.dataset.inlineSearch));
+    if(inline){
+      const control=addInlineSearch(field,select,select.dataset.inlineSearch||'Search '+label.toLowerCase());
+      decorated.set(select,{...control,field,inline:true});
       return;
     }
     const button=node(field,'button','Search options');
     button.type='button';button.className='choice-search-open';
     button.setAttribute('aria-label','Search options for '+label);
     button.setAttribute('aria-haspopup','dialog');
-    decorated.set(select,button);
+    decorated.set(select,{element:button,field,inline:false});
     button.onclick=()=>{
       active={select};
       title.textContent='Search options for '+label;

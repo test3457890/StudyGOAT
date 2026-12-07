@@ -239,6 +239,7 @@ button.knowb{background:#1f6b45}button.learnb{background:#7a2433}button .k{opaci
         <li><b>CS 315 final review.</b> Practice Huffman encoding, A* search, B+ trees, and P vs. NP. The cumulative review covers each final-review area.</li>
         <li><b>Find what you’re studying.</b> Search classes, certifications, and driving prep from the main menu. Use Search options by a dropdown to find a choice.</li>
         <li><b>Organize your study list.</b> Reorder courses and topics, switch between grid and list, or hide included courses. See storage estimates in Settings, clear saved progress, or delete a custom class.</li>
+        <li><b>Find items in long lists.</b> Search courses directly in Transfer course progress and Test Review. Search lessons in the Learning path, items in Organize courses or topics, and completed attempts by topic or date.</li>
         <li><b>Transfer course progress.</b> Use the save badge to carry completed lessons, answer history, and optional saved mistakes. Matching answer IDs count once. Review older totals, see what was added, and undo the latest import if the course’s progress is unchanged.</li>
         <li><b>Save and resume.</b> Pick up unfinished quizzes, practice tests, your last lesson, or recent tutor chats. Timed practice tests keep counting down when you leave.</li>
         <li><b>Study reminders.</b> Choose days, wait for study activity, snooze, test an alert, or choose which activity it opens. Export your schedule for calendar alerts.</li>
@@ -2099,7 +2100,14 @@ function resources(){screen='learn';LS=null;activePrep=null;cur=null;quiz=null;d
 /*RES-END*/
 function learnHome(){screen='learn';LS=null;activePrep=null;cur=null;quiz=null;drawNav();S.done=S.done||{};
  view.innerHTML=`<div class="card"><h2>📘 Learning path</h2><p class="muted">Work top to bottom. Each lesson has a recipe, common mistakes, and a step-by-step walkthrough. Turn on <b>Predict mode</b> to guess each step before you see it. A ✓ means you finished that walkthrough.</p><div class="row" style="margin:0 0 14px"><button onclick="cheatSheet()">📄 Cheat sheet: all topics</button><button onclick="resources()">${CC==='cs315'?'💻':'🐍'} Code & videos: all topics</button></div>
- <div class="path">${CT().filter(id=>LESSONS[id]).map(id=>[id,LESSONS[id]]).map(([id,ls])=>`<div class="pathrow"><span class="ic">${esc(TOPICS[id].icon)}</span><b style="min-width:200px">${esc(TOPICS[id].name)}</b>${ls.map((l,i)=>`<button type="button" class="chip ${S.done[doneKey(id,i)]?'done':''}" onclick="learn('${id}',${i})">${S.done[doneKey(id,i)]?'✓ ':''}${l.t}</button>`).join('')}</div>`).join('')}</div></div>`}
+ <div class="path">${CT().filter(id=>LESSONS[id]).map(id=>[id,LESSONS[id]]).map(([id,ls])=>`<div class="pathrow" data-topic-id="${id}"><span class="ic">${esc(TOPICS[id].icon)}</span><b style="min-width:200px">${esc(TOPICS[id].name)}</b>${ls.map((l,i)=>`<button type="button" class="chip ${S.done[doneKey(id,i)]?'done':''}" onclick="learn('${id}',${i})">${S.done[doneKey(id,i)]?'✓ ':''}${l.t}</button>`).join('')}</div>`).join('')}</div></div>`;
+ window.choiceSearch?.addListSearch(view.querySelector('.path'),'.pathrow',{
+  label:'Search learning path',noun:'topic',fields:row=>[
+   row.querySelector('b').textContent,TOPICS[row.dataset.topicId]?.lec||'',
+   ...[...row.querySelectorAll('button')].map(button=>button.textContent)
+  ]
+ });
+}
 function learn(id,li){screen='learn';cur=null;quiz=null;drawNav();S.done=S.done||{};const T=TOPICS[id],L=LESSONS[id][li];const pred=LS?LS.predict:false;LS={id,li,steps:[],i:0,ans:{},predict:pred};
  view.innerHTML=prepBar()+`<div class="ltabs">${LESSONS[id].map((l,i)=>`<button class="${i===li?'on':''} ${S.done[doneKey(id,i)]?'done':''}" onclick="learn('${id}',${i})">${l.t}</button>`).join('')}</div>
  <div class="split"><div class="card notes"><span class="tag">${esc(T.icon)} ${esc(T.name)}</span><h2>${L.t}</h2><h3>💡 Big idea</h3><ul>${L.idea.map(x=>`<li>${x}</li>`).join('')}</ul><h3>🧭 How to do it</h3><ol>${L.recipe.map(x=>`<li>${x}</li>`).join('')}</ol><h3>⚠️ Common mistakes</h3><ul>${L.oops.map(x=>`<li>${x}</li>`).join('')}</ul>${L.eli?`<button class="elib" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'🧸 Hide the simple version':'🧸 Explain it differently'">🧸 Explain it differently</button><div class="eli">${L.eli}</div>`:''}${resHTML(id,false)}</div>
@@ -2416,7 +2424,17 @@ function resHTML(id,open){const c=CODE[id],v=VIDS[id]||[],q=SRCH[id];if(!c&&!v.l
  if(c){const C=c.lang==='C';h+=`<details class="codebox"${open?' open':''}><summary>${C?'💻 What it looks like in C':'🐍 What it looks like in Python'}</summary><div class="hint">${C?'Run it: <code>gcc file.c -o run &amp;&amp; ./run</code>':'Press ▶ to run it right here, or use <code>python3 file.py</code>'}</div>${runnable(c.src,c.lang)}</details>`}
  return h+`<button class="tutbtn" onclick="tutor('${id}')">🧑‍🏫 Ask the ${COURSES[TOPICS[id].course].kind==='math'?'math tutor':'coding teacher'} about this</button></div>`}
 function resources(){screen='videos';LS=null;activePrep=null;cur=null;quiz=null;drawNav();const ids=CT();const C=COURSES[CC];
- view.innerHTML=`<div class="card"><h2>🎬 Videos & ${C.lang?esc(C.lang)+' code':'resources'}</h2><p class="muted">Every topic: videos to watch, plus real ${esc(C.lang||'')} code you can copy${C.lang==='Python'?' or run right here':''}.</p><div class="row" style="margin-top:0">${ids.map(id=>`<button onclick="document.getElementById('r_${id}').scrollIntoView({behavior:'smooth'})">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].short||TOPICS[id].name)}</button>`).join('')}</div></div>`+ids.map(id=>{const T=TOPICS[id];return `<div class="card" id="r_${id}"><h3 style="margin-top:0">${esc(T.icon)} ${esc(T.name)}</h3>${resHTML(id,false)}</div>`}).join('');window.scrollTo(0,0)}
+ view.innerHTML=`<div class="card"><h2>🎬 Videos & ${C.lang?esc(C.lang)+' code':'resources'}</h2><p class="muted">Every topic: videos to watch, plus real ${esc(C.lang||'')} code you can copy${C.lang==='Python'?' or run right here':''}.</p><div class="row" style="margin-top:0" id="resourceTopics">${ids.map(id=>`<button data-topic-id="${id}" onclick="document.getElementById('r_${id}').scrollIntoView({behavior:'smooth'})">${esc(TOPICS[id].icon)} ${esc(TOPICS[id].short||TOPICS[id].name)}</button>`).join('')}</div></div>`+ids.map(id=>{const T=TOPICS[id];return `<div class="card" id="r_${id}"><h3 style="margin-top:0">${esc(T.icon)} ${esc(T.name)}</h3>${resHTML(id,false)}</div>`}).join('');
+ const buttons=view.querySelector('#resourceTopics');
+ window.choiceSearch?.addListSearch(buttons,'button[data-topic-id]',{
+  label:'Search video and code topics',noun:'topic',minimum:5,
+  fields:button=>[button.textContent,TOPICS[button.dataset.topicId]?.name||'',TOPICS[button.dataset.topicId]?.lec||''],
+  onFilter:()=>buttons.querySelectorAll('button[data-topic-id]').forEach(button=>{
+   document.getElementById('r_'+button.dataset.topicId).hidden=button.hidden;
+  })
+ });
+ window.scrollTo(0,0);
+}
 
 /* ---------- nav, home, menu ---------- */
 function drawNav(){if(screen!=='exam'&&EX){if(EX.timer)clearInterval(EX.timer);EX=null}if(screen!=='review')rev=null;if(screen!=='play'&&typeof stopGames==='function')stopGames();if(screen!=='tutor'&&TUT.ctl){try{TUT.ctl.abort()}catch(e){}}setTitle();const m=(S.missed||[]).filter(x=>inCourse(x.topic)).length;
@@ -2628,7 +2646,10 @@ function cs315TestHistory(){
    const button=document.createElement('button');button.textContent=label;
    button.onclick=()=>cs315PastTest(attempt);li.append(button);
   }else li.textContent=label+' · Score only';
+  if(Array.isArray(attempt.review))li.dataset.reviewTopics=attempt.review.map(row=>row.topic).join(' ');
  }
+ window.choiceSearch?.addListSearch(list,'li',{label:'Search completed tests',noun:'test',minimum:5,
+  fields:item=>[item.textContent,item.dataset.reviewTopics||'']});
  window.scrollTo(0,0);
 }
 function cs315PastTest(attempt){
@@ -2722,6 +2743,7 @@ ${T?`Current topic: ${T.name}. Class cheat sheet for it:\n- ${T.notes.map(stripH
 ${T&&CODE[TUT.topic]?`Reference ${CODE[TUT.topic].lang} code from the class for this topic:\n${CODE[TUT.topic].src.slice(0,2500)}`:''}
 Stay on this class. If the student is stuck, go smaller and more concrete.
 When the student needs to find something in StudyGOAT, use the actual screen names. On Topics, Search topics filters the current course. Practice Test, Quiz Prep, and Play each have a topic search that keeps selections. In Upload & build, Search existing courses finds a class, certification, or driving prep course to add documents to.
+In Learn, use Search learning path for lessons. In Transfer course progress, use Search export courses to pick the course before downloading progress. Long lists in Organize, Test Review, and CS 315 history also have search fields.
 ${CC==='cs315'?'For CS 315, point the student to CPSC 315 exam practice → Search practice topics, or Final Cram → Search Final Cram topics. Choose a result, then use Practice this topic or Start topic round. Completed attempts reopens past rounds.':''}
 For a video request, give up to three short, specific YouTube search phrases as a list. Use an exact video link only if it is given in the conversation or course material. StudyGOAT adds matching course videos and clickable searches.
 For a request for websites, articles, or references, give short descriptions with exact HTTPS links in Markdown when you know the destination. When you are unsure of a page address, list a short web search phrase instead. Only suggest videos when the student asks for videos.`}
@@ -2742,7 +2764,7 @@ function tutor(topic,prefill){
  screen='tutor';LS=null;quiz=null;cur=null;drawNav();const C=COURSES[CC];const math=C.kind==='math';
  view.innerHTML=`<div class="card tutor"><div class="row" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">${math?'🧮 Math tutor':'🧑‍🏫 Coding teacher'} <span class="hint">${esc(C.code)}${C.lang?' · '+esc(C.lang):''}</span></h2><button onclick="resetTutor();tutor()">🧹 New chat</button></div>
  <p class="hint">Recent chats save in this browser. New chat clears the saved conversation for this course.</p>
- <div class="formrow" style="margin-top:10px"><label>Topic<select onchange="resetTutor(this.value||null);tutor()"><option value="">Any topic</option>${CT().map(id=>`<option value="${id}" ${TUT.topic===id?'selected':''}>${esc(TOPICS[id].name)}</option>`).join('')}</select></label>
+ <div class="formrow" style="margin-top:10px"><label>Topic<select id="tutor-topic" data-inline-search="Search tutor topics" onchange="resetTutor(this.value||null);tutor()"><option value="">Any topic</option>${CT().map(id=>`<option value="${id}" ${TUT.topic===id?'selected':''}>${esc(TOPICS[id].name)}</option>`).join('')}</select></label>
  <label>Answer depth<select onchange="TUT.deep=this.value==='1';rememberTutor()"><option value="0" ${TUT.deep?'':'selected'}>Fast (uses less)</option><option value="1" ${TUT.deep?'selected':''}>Deeper thinking</option></select></label></div>
  <div class="row">${Object.entries(TMODES).map(([k,[l]])=>`<span class="chip ${TUT.mode===k?'sel':''}" onclick="TUT.mode='${k}';rememberTutor();document.querySelectorAll('.tutor .chip').forEach(c=>c.classList.toggle('sel',c.dataset.k==='${k}'))" data-k="${k}">${l}</span>`).join('')}</div>
  <div id="tlog" class="tlog">${TUT.turns.length?'':`<div class="tmsg ai"><p>Hi! Pick a topic and a mode, then ask anything. Try:</p><ul>${(math?['Explain the contrapositive with an example','Quiz me on equivalence relations','Check my induction proof','Show me Warshall step by step']:['Explain how a linked list insert works in C','Quiz me on AVL rotations','Check my queue code','Trace this recursion for n = 4']).map(x=>`<li><a href="#" onclick="event.preventDefault();document.getElementById('tin2').value=this.textContent">${x}</a></li>`).join('')}</ul></div>`}${TUT.turns.map(t=>`<div class="tmsg ${t.role==='user'?'me':'ai'}">${t.role==='user'?`<p>${esc(t.content).replace(/\n/g,'<br>')}</p>`:tutorReplyHTML(t.content,C.lang)}</div>`).join('')}</div>
@@ -2805,13 +2827,17 @@ let TRV={global:false};
 function testReview(global){if(global!==undefined)TRV.global=!!global;screen='treview';LS=null;quiz=null;cur=null;activePrep=null;drawNav();S.reviews=S.reviews||[];
  const cs=Object.keys(COURSES);const mine=S.reviews.slice().reverse();
  view.innerHTML=(AI?'':noAI())+`<div class="card"><h2>📄 Test Review</h2><p class="muted" style="margin-top:0">Turn a test you struggled on into a study plan. Upload photos or a PDF of the graded test, or type the questions you missed.</p>
- <div class="formrow"><label>Class<select id="trC">${cs.map(c=>`<option value="${c}" ${c===CC?'selected':''}>${esc(COURSES[c].code)}: ${esc(COURSES[c].name)}</option>`).join('')}</select></label><label>Test name<input id="trN" placeholder="Quiz 6: B-trees and skip lists"></label></div>
+ <div class="formrow"><label>Class<select id="trC" data-inline-search="Search review courses" data-search-noun="course">${cs.map(c=>`<option value="${c}" ${c===CC?'selected':''}>${esc(COURSES[c].code)}: ${esc(COURSES[c].name)}</option>`).join('')}</select></label><label>Test name<input id="trN" placeholder="Quiz 6: B-trees and skip lists"></label></div>
  <h3>📸 Option 1: upload the graded test</h3><p class="hint" style="margin-top:0">Photos (JPG, PNG) or a PDF. Make sure the red marks and your answers are readable.</p>
  <div class="row" style="margin-top:0"><label class="filebtn">Choose photos or PDF<input type="file" id="trF" multiple accept="image/*,.pdf" onchange="document.getElementById('trFn').textContent=[...this.files].map(f=>f.name).join(', ')"></label><span id="trFn" class="hint"></span></div>
  <div class="row"><button class="primary" onclick="trAnalyze()" ${AI?'':'disabled'}>🔍 Read my test and build a review</button><button id="trStop" style="display:none" onclick="TRV.ctl&&TRV.ctl.abort()">■ Stop</button></div><div id="trMsg"></div>
  <h3>✍️ Option 2: type a question you missed</h3><div class="formrow"><label style="flex:2">Question<textarea id="trQ" rows="2" placeholder="Paste or type the question"></textarea></label></div><div class="formrow"><label>My answer<input id="trY"></label><label>Correct answer (if you know it)<input id="trA"></label></div>
  <div class="row"><button onclick="trManual()">➕ Add to a review</button><span id="trMMsg"></span></div></div>
- ${mine.length?`<div class="card"><h3 style="margin-top:0">Your test reviews</h3>${mine.map(r=>`<div class="trrow"><div><b>${esc(r.name)}</b> <span class="hint">${esc((COURSES[r.course]||{}).code||'')} · ${r.d} · ${r.items.length} questions${r.score?' · '+esc(r.score):''}</span></div><div class="row" style="margin:0"><button class="primary" onclick="trOpen('${r.id}')">Open</button><button onclick="trDel('${r.id}',this)">🗑️</button></div></div>`).join('')}</div>`:''}`}
+ ${mine.length?`<div class="card"><h3 style="margin-top:0">Your test reviews</h3><div id="savedTestReviews">${mine.map(r=>`<div class="trrow"><div><b>${esc(r.name)}</b> <span class="hint">${esc((COURSES[r.course]||{}).code||'')} · ${r.d} · ${r.items.length} questions${r.score?' · '+esc(r.score):''}</span></div><div class="row" style="margin:0"><button class="primary" onclick="trOpen('${r.id}')">Open</button><button onclick="trDel('${r.id}',this)">🗑️</button></div></div>`).join('')}</div></div>`:''}`;
+ window.choiceSearch?.addListSearch(document.getElementById('savedTestReviews'),'.trrow',{
+  label:'Search saved test reviews',noun:'review',minimum:5,fields:item=>[item.firstElementChild.textContent]
+ });
+}
 function trTopics(c){return Object.keys(TOPICS).filter(id=>TOPICS[id].course===c)}
 const TR_FMT=c=>`Reply with ONLY JSON:
 {"score":"the score written on the test, or empty","items":[{"q":"the question, rewritten fully","your":"what the student answered","correct":"the correct answer","why":"2 to 4 short sentences explaining the right answer and why the student's answer was wrong","fix":"one sentence: what to remember next time","topic":"one id from this list: ${trTopics(c).map(id=>id+' ('+TOPICS[id].name+')').join(', ')}","practice":[{"q":"a NEW similar question","c":["correct","wrong1","wrong2","wrong3"],"why":"short explanation"}]}]}
@@ -3054,7 +3080,7 @@ let AG={turns:[],pending:[],ctl:null,course:null,topic:''};
 function agent(){if(AG.course!==CC)AG={turns:[],pending:[],ctl:null,course:CC,topic:''};screen='agent';LS=null;quiz=null;cur=null;drawNav();const C=COURSES[CC];
  view.innerHTML=(AI?'':noAI())+`<div class="card tutor"><div class="row" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">✨ AI Builder <span class="hint">${esc(C.code)} · using ${AI?AI.prov:'no AI'}</span></h2><button onclick="AG.turns=[];AG.pending=[];agent()">🧹 New chat</button></div>
  <p class="muted" style="margin-top:6px">Ask for new study material and it gets built into the app. It follows the <a href="#" onclick="event.preventDefault();settings()">AI rules</a>: it can only <b>add</b>, and nothing is saved until you tap <b>Apply</b>.</p>
- <div class="formrow"><label>Focus topic (optional)<select onchange="AG.topic=this.value"><option value="">Whole class</option>${CT().map(id=>`<option value="${id}" ${AG.topic===id?'selected':''}>${esc(TOPICS[id].name)}</option>`).join('')}</select></label></div>
+ <div class="formrow"><label>Focus topic (optional)<select data-inline-search="Search AI Builder topics" onchange="AG.topic=this.value"><option value="">Whole class</option>${CT().map(id=>`<option value="${id}" ${AG.topic===id?'selected':''}>${esc(TOPICS[id].name)}</option>`).join('')}</select></label></div>
  <div id="alog" class="tlog">${AG.turns.length?AG.turns.map(t=>`<div class="tmsg ${t.role==='user'?'me':'ai'}">${t.role==='user'?`<p>${esc(t.content).replace(/\n/g,'<br>')}</p>`:mdLite(t.show||t.content)}</div>`).join(''):`<div class="tmsg ai"><p>Tell me what to build. Examples:</p><ul>${['Add 15 harder exam style questions on the focus topic','Make flashcards for every term in this topic','Add a lesson with a worked example I can step through','Make a new study area on a topic we covered that is missing','Add cheat sheet notes for the formulas I keep forgetting'].map(x=>`<li><a href="#" onclick="event.preventDefault();document.getElementById('ain').value=this.textContent">${x}</a></li>`).join('')}</ul></div>`}</div>
  <div id="apend">${agPendHTML()}</div>
  <div class="tin"><textarea id="ain" rows="3" placeholder="What should I build?"></textarea><div class="row" style="margin-top:6px"><button class="primary" id="asend" onclick="agSend()" ${AI?'':'disabled'}>Send</button><button id="astop" style="display:none" onclick="AG.ctl&&AG.ctl.abort()">■ Stop</button></div></div></div>`;
@@ -3150,6 +3176,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261207inline"></script>
+<script src="courses/integration.js?v=20261207searchaudit"></script>
 </body>
 </html>

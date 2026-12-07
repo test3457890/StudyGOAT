@@ -12,6 +12,7 @@ const screens=[
   ['Driving directory','drivingDirectory()'],
   ['CS 315 topics',"enterCourse('cs315')"],
   ['Videos and code','resources()'],
+  ['Learning path','learnHome()'],
   ['Lesson',"learn('sort',0)"],
   ['Practice question',"practice('sort')"],
   ['Practice feedback',"answerUnknown()"],
@@ -41,7 +42,7 @@ const screens=[
   ['Settings dialog','settings()'],
   ['Course organizer',"libraryTools.open('classes')"],
   ['Course transfer','courseTransfer.open()'],
-  ['Dropdown search',"document.querySelector('.transfer-dialog .choice-search-open').click()"]
+  ['Course transfer search results',"document.querySelector('.transfer-dialog .choice-search-inline input').value='faa';document.querySelector('.transfer-dialog .choice-search-inline input').dispatchEvent(new Event('input'))"]
 ];
 
 async function scan(page){
@@ -105,6 +106,13 @@ async function scan(page){
           check(search,inline.querySelector('.choice-search-results button'),16);
         }
       }
+      for(const select of root.querySelectorAll('select')){
+        if(!rendered(select)||select.disabled||select.multiple||select.size>1||select.options.length<10||
+           select.closest('.mrow,[data-answer-choice]'))continue;
+        const search=select.id==='drivingState'?document.getElementById('stateSearch'):
+          select.closest('.choice-search-field')?.querySelector('.choice-search-inline input');
+        if(!rendered(search))issues.push({finding:'Long dropdown without visible search',control:describe(select)});
+      }
     }
     return {count,issues};
   });
@@ -124,7 +132,7 @@ async function scan(page){
       await page.waitForFunction(()=>window.choiceSearch&&window.courseTransfer&&window.libraryTools&&window.studyWellness&&window.cs315Lab&&window.progressTools);
       for(const [name,setup] of screens){
         // Start each screen with prior dialogs closed, except the nested dropdown search.
-        if(name!=='Dropdown search')await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close()));
+        if(name!=='Course transfer search results')await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close()));
         await page.evaluate(code=>{window.eval(code);},setup);
         if(name==='Main menu with saved lesson')await page.locator('.resume-lesson').waitFor();
         if(name==='Main menu with search results')await page.locator('#allCourseMatches button').first().waitFor();

@@ -264,7 +264,7 @@ function installCourseTransfer(){
   dialog.addEventListener('keydown',event=>event.stopPropagation());
   dialog.innerHTML='<div class="settings-head"><h2 id="transfer-title">Transfer course progress</h2><button type="button" id="transfer-close">Close</button></div>'+
     '<p>Export progress from one computer and preview it on the other. The import adds to the matching course and leaves its lessons, uploads, and app files in place.</p>'+
-    '<h3>Export</h3><label>Course<select id="transfer-course"></select></label>'+
+    '<h3>Export</h3><label>Course<select id="transfer-course" data-inline-search="Search export courses" data-search-noun="course"></select></label>'+
     '<label><input type="checkbox" id="transfer-include-misses" checked> Include saved mistakes as text</label>'+
     '<div class="row"><button type="button" id="transfer-download">Download course progress</button></div>'+
     '<h3>Import</h3><label>Course progress file <input id="transfer-file" type="file" accept=".json,application/json"></label>'+
@@ -427,6 +427,8 @@ function installCourseTransfer(){
   function open(){
     if(dialog.open)return;
     selection++;
+    const courseSearch=dialog.querySelector('.choice-search-inline input');
+    if(courseSearch){courseSearch.value='';courseSearch.dispatchEvent(new Event('input'));}
     input.value='';preview.hidden=true;preview.replaceChildren();status.textContent='';
     select.replaceChildren();
     Object.keys(COURSES).sort((a,b)=>courseName(a).localeCompare(courseName(b))).forEach(id=>{

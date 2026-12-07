@@ -92,7 +92,7 @@ function installNavigationTour(){
     };
     if(screen==='learn'&&view.querySelector('.path'))return {
       index:3,anchor:firstSection,title:'Open your first lesson',
-      body:'Pick any lesson in the learning path. Start with a topic you want to understand better.'
+      body:'Use Search learning path to find a topic or lesson, then open a lesson you want to work on.'
     };
     if(screen==='topic'&&cur)return {
       index:4,anchor:firstSection,title:'Your first practice question is ready',
