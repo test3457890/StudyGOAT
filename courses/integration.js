@@ -204,7 +204,21 @@ drawNav = function() {
     return;
   }
   legacyNav();
-  if (!certTrack() || screen === 'menu') return;
+  const track=certTrack();
+  const topics=nav.querySelector('button[onclick="home()"]');
+  if(topics){
+    const driving=track&&(track.jurisdiction||track.id==='drivingfoundations');
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=driving?'Driving Tests':track?'Certifications':'Classes';
+    button.onclick=()=>{
+      if(driving)drivingDirectory(track.jurisdiction||undefined);
+      else openCourseCategory(track?'certifications':'classes');
+      window.scrollTo(0,0);
+    };
+    topics.before(button);
+  }
+  if (!track || screen === 'menu') return;
   // Keep existing tools available for university courses. Verified tracks use sourced study modes.
   [...nav.querySelectorAll('button')].forEach(b=>{
     const action=b.getAttribute('onclick')||'';
@@ -765,7 +779,7 @@ document.body.appendChild(studyUpgradesScript);
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261203readability','study-suite.js':'20261203readability','progress-tools.js':'20261202library','navigation-tour.js':'20261207searchaudit'};
+  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261203readability','study-suite.js':'20261203readability','progress-tools.js':'20261202library','navigation-tour.js':'20261207directories'};
   const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
