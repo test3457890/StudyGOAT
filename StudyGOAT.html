@@ -64,6 +64,10 @@ button.on{outline:3px solid var(--blue)}
 .fb .verdict{font-weight:800}
 .good{color:var(--green)}.bad{color:var(--red)}
 .row{display:flex;gap:var(--control-gap);align-items:center;flex-wrap:wrap;margin-top:14px}
+.course-resume-actions{margin-block-start:var(--section-gap)}
+label:has(>input[type="search"]){display:block}
+:where(.card,section,details,fieldset)>label:has(>input[type="search"]):has(+ :is(button,label,.choice-search-field)){margin-block-end:var(--control-gap)}
+input[type="search"]{display:block;width:100%;min-width:0;margin-block-start:6px}
  :where(#view) > :where(.card,.grid,.menu,.split,.split2,.quickrow,.prepbar) + :where(.card,.grid,.menu,.split,.split2){
  margin-block-start:var(--section-gap)
 }
@@ -139,7 +143,7 @@ table.mem td.addr{font-size:12px;color:var(--muted)}
 details.exq{border-top:1px solid var(--line);padding:10px 0}details.exq summary{cursor:pointer;font-weight:600}
 table.ht.exam td{height:auto}
 .res{margin-top:14px}.res details{background:#13213a;border:1px solid var(--line);border-radius:10px;margin-top:10px;padding:0 12px}.res summary{cursor:pointer;font-weight:700;padding:11px 0;list-style-position:inside}.res details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}.res ul{margin:0 0 12px;padding-left:20px}.res li{margin:7px 0}.res a{color:#7cc4ff}.res .code{font-size:13px;max-height:460px;overflow:auto;margin-bottom:12px}.cbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cbar code{font-size:12px}.cpy{padding:6px 12px}.elib{margin-top:14px;width:100%}.eli{display:none;margin-top:10px;padding:12px 14px;background:#203555;border-left:4px solid var(--green);border-radius:10px}.eli.show{display:block}
-select,textarea{background:#0c1422;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font-size:16px;font-family:inherit;color-scheme:dark}
+select,textarea,input[type="search"]{background:#0c1422;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font-size:16px;font-family:inherit;color-scheme:dark}
 textarea{width:100%;min-height:80px;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
 section.cs{border-top:1px solid var(--line);padding:10px 0}section.cs h3{margin:6px 0}.csl{margin:6px 0 10px 12px}.csl ol{margin:4px 0}
 @media print{body{background:#fff;color:#000}header,nav,.footer,.noprint,.prepbar{display:none}.card{border:0;box-shadow:none;background:#fff}.hint{color:#444}}
