@@ -78,7 +78,8 @@ function installNavigationTour(){
       const learnButton=nav.querySelector('[data-tour="learn"]');
       if(learnButton&&CT().some(id=>LESSONS[id]?.length))return {
         index:2,anchor:learnButton.closest('.nav-group'),target:learnButton,title:'Find the lessons',
-        body:'Choose Learn to see the lessons available for this course.'
+        body:'Type in Search topics to filter the course cards, or choose Learn to browse all lessons.'+
+          (CC==='cs315'?' For a quick drill, open CPSC 315 exam practice and use Search practice topics.':'')
       };
       return {
         index:4,anchor:firstSection,title:'You’re ready to study',
@@ -91,7 +92,7 @@ function installNavigationTour(){
     };
     if(screen==='learn'&&view.querySelector('.path'))return {
       index:3,anchor:firstSection,title:'Open your first lesson',
-      body:'Pick any lesson in the learning path. Start with a topic you want to understand better.'
+      body:'Use Search learning path to find a topic or lesson, then open a lesson you want to work on.'
     };
     if(screen==='topic'&&cur)return {
       index:4,anchor:firstSection,title:'Your first practice question is ready',
