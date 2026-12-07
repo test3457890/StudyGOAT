@@ -75,8 +75,7 @@ function find(node,text){
 }
 find(view,'Cumulative final review (25)').onclick();
 assert.equal(ctx.S.cs315Lab.session.ids.length,25);
-const buttons=view.children[0].children.filter(x=>x.tag==='button');
-buttons[1].onclick();
+find(view,"🤷 I don't know").onclick();
 assert.equal(Object.keys(ctx.S.cs315Lab.session.selected).length,1);
 assert.ok(saved>=2);
 const snapshot=JSON.parse(store.value);
