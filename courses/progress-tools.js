@@ -48,25 +48,28 @@ function installProgressTools(){
   function addResumeButtons(){
     const intro=view.querySelector('#courseCategories')?.previousElementSibling;
     if(!intro)return;
+    const actions=document.createElement('div');
+    actions.className='row course-resume-actions';
     const last=readLocal(lessonKey);
     const course=typeof last?.id==='string'&&Object.hasOwn(TOPICS,last.id)&&TOPICS[last.id].course;
     const lesson=course&&COURSES[course]&&Number.isInteger(last.li)&&LESSONS[last.id]?.[last.li];
     if(lesson&&!window.libraryTools?.hiddenCourse(course)&&Number.isInteger(last.i)&&last.i>=0){
-      button(intro,'Resume lesson: '+lesson.t,()=>resumeLesson(course)).className='primary resume-lesson';
+      button(actions,'Resume lesson: '+lesson.t,()=>resumeLesson(course)).className='primary resume-lesson';
     }
     for(const id of Object.keys(COURSES)){
       if(window.libraryTools?.hiddenCourse(id))continue;
       const checkpoint=savedQuiz(id);
       if(checkpoint){
-        const resume=button(intro,'Resume quiz · '+COURSES[id].code+' · Q'+(checkpoint.i+1)+' of '+checkpoint.order.length,()=>{
+        const resume=button(actions,'Resume quiz · '+COURSES[id].code+' · Q'+(checkpoint.i+1)+' of '+checkpoint.order.length,()=>{
           if(CC!==id)enterCourse(id);
           const current=savedQuiz(id);
           if(current)drawQuiz(current);
         });
         resume.className='primary resume-quiz';
       }
-      practiceTestResumeButton(intro,id);
+      practiceTestResumeButton(actions,id);
     }
+    if(actions.childElementCount)intro.append(actions);
   }
   function loadTutor(course){
     const chat=readLocal(tutorKey(course));

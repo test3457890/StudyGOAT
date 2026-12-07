@@ -208,6 +208,7 @@ function installLibraryTools(){
   const style=add(document.head,'style');
   style.textContent='.library-dialog{width:min(700px,calc(100% - 24px));max-height:88dvh;overflow:auto;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.library-dialog::backdrop{background:#030915c9}.library-dialog .row{margin:8px 0}.library-group{display:grid;gap:10px;margin:16px 0}.library-item{padding:10px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.library-list{grid-template-columns:minmax(0,1fr)!important}#view>.library-topic-tools{margin:18px 0}.library-storage{display:grid;gap:8px}.library-storage summary{cursor:pointer}.library-storage li{overflow-wrap:anywhere}.library-dialog select{max-width:100%}';
   const dialog=add(document.body,'dialog');
+  style.textContent+='.library-topic-tools .row{align-items:flex-end;margin-top:0}.library-topic-tools label{flex:1 1 220px;max-width:540px;min-width:0}.library-topic-status{margin:0}.library-topic-status:not(:empty){margin-top:8px}';
   dialog.className='library-dialog';
   dialog.setAttribute('aria-labelledby','libraryTitle');
   dialog.addEventListener('click',closeOnBackdrop);
@@ -294,14 +295,29 @@ function installLibraryTools(){
     if(!grid)return;
     const groupId='topics:'+CC;
     const byId=new Map(cards.map(card=>[card.dataset.libraryTopic,card]));
-    grid.classList.toggle('library-list',preference(groupId).list);
-    grid.append(...ordered(groupId,[...byId.keys()]).map(id=>byId.get(id)));
-    const toolbar=document.createElement('div');toolbar.className='row library-topic-tools';
-    button(toolbar,'Organize topics',()=>open(groupId,()=>{
-      grid.classList.toggle('library-list',preference(groupId).list);
-      grid.append(...ordered(groupId,[...byId.keys()]).map(id=>byId.get(id)));
+    const terms=new Map([...byId.keys()].map(id=>{
+      const topic=TOPICS[id];
+      const fields=[topic.name,topic.short||'',topic.lec||'',id,...(LESSONS[id]||[]).map(lesson=>stripH(lesson.t))];
+      return [id,fields];
     }));
+    const toolbar=document.createElement('div');toolbar.className='library-topic-tools';
+    const controls=add(toolbar,'div');controls.className='row';
+    const search=add(add(controls,'label','Search topics'),'input');
+    search.type='search';search.autocomplete='off';
+    search.placeholder='Topic, lesson, or objective code';
+    const status=add(toolbar,'p');status.className='hint library-topic-status';
+    status.setAttribute('role','status');
+    function filterTopics(){
+      const query=search.value.trim();
+      const ids=ordered(groupId,[...byId.keys()]).filter(id=>searchMatches(query,...terms.get(id)));
+      grid.classList.toggle('library-list',preference(groupId).list);
+      grid.replaceChildren(...ids.map(id=>byId.get(id)));
+      status.textContent=!query?'':ids.length?ids.length+(ids.length===1?' topic found.':' topics found.'):'No topics match your search.';
+    }
+    search.addEventListener('input',filterTopics);
+    button(controls,'Organize topics',()=>open(groupId,filterTopics));
     grid.before(toolbar);
+    filterTopics();
   }
   const previousHome=home;
   home=function(){previousHome();decorateTopics();};

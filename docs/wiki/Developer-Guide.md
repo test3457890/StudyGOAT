@@ -29,6 +29,22 @@ The source includes several content collections and helper functions:
 
 The HTML includes an embedded StudyGOAT build specification. Read it before changing the data formats or course builder behavior.
 
+## How to build a course from documents
+
+The **Build a new class from your documents** screen creates a browser-saved course shell with a code, name, class type, and optional language. **Add docs** in a course sends new material to that course. Both paths use the same three steps.
+
+1. **Read a batch.** Use readable lecture slides, notes, code, or text-bearing PDFs. Include the lecture number, section, and the instructor's notation where available. For a scanned PDF without a text layer, use a text export or upload clear page images. The app sends the selected material to the configured AI provider and keeps the digest. The digest should record source filenames and page or slide markers, worked examples, rules, and points of uncertainty.
+2. **Plan the study areas.** Use only references from the uploaded digest. Group related examples in teaching order, keep the class's actual conventions, and skip areas already covered. A batch can support a single topic. Insufficient material does not count as a completed build.
+3. **Build and validate one area at a time.** Follow the JSON template in `sg-build-spec` in `StudyGOAT.html`. Every new area needs notes, a worked lesson with usable steps, and practice questions with an explanation and four distinct choices. The first choice in the JSON is the answer. The app shuffles the choices at display time. Use flashcards for concise terms and definitions. Put traceable C or Python snippets in the question or lesson code field so indentation survives.
+
+For effective practice, write questions with new inputs or scenarios. Ask students to trace a loop, choose the next algorithm step, diagnose a mistake, or compare plausible strategies. Work out each answer and distractor independently. Use an example from the documents to teach the procedure, then vary the numbers or structure in the practice question. Only use the optional runnable code panel for C or Python. Keep source notes separate from generated examples and preserve course-specific conventions.
+
+The upload screen saves successful areas as it goes. If one area fails, its batch stays available for retry, and topics already saved are skipped by name. Refreshing topics built from documents stages the replacements and only applies them after a complete build. A matching title keeps the existing topic ID. **AI Builder** adds proposed questions, lessons, flashcards, and notes to selected existing topics when appropriate. It checks the action and question formats and saves a proposal only after **Apply**.
+
+Uploaded courses and AI additions are personal browser data. Publishing StudyGOAT to GitHub publishes its builder and built-in course content. To create a sourced built-in course, follow the catalog model below and independently verify its citations, objectives, and answer keys.
+
+Run `node tests/course-builder.cjs` with Playwright to check a disposable build from upload through reload. It uses a simulated Gemini response and covers bad source references, a partial failure and retry, failed refresh, code formatting, and proposals to an existing course. For a live provider check, use a small non-private sample and verify the generated lesson and answers against it. A valid output format alone cannot establish factual correctness.
+
 ## Adding or editing content
 
 1. Create a branch.

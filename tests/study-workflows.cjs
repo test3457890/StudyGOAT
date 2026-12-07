@@ -336,6 +336,15 @@ async function checkLibrary(browser){
     await page.keyboard.press('Escape');
     assert.deepEqual(await topics.evaluateAll(nodes=>nodes.slice(0,2).map(node=>node.dataset.libraryTopic)),[order[1],order[0]]);
     assert.equal(await page.locator('.grid.library-list').count(),1);
+    const topicSearch=page.getByRole('searchbox',{name:'Search topics'});
+    await topicSearch.fill('heap');
+    const filteredOrder=await topics.evaluateAll(nodes=>nodes.map(node=>node.dataset.libraryTopic));
+    assert.ok(filteredOrder.includes('heap'));
+    await page.getByRole('button',{name:'Organize topics'}).click();
+    await topicDialog.getByRole('combobox',{name:/^Layout\b/}).selectOption('grid');
+    await page.keyboard.press('Escape');
+    assert.equal(await topicSearch.inputValue(),'heap');
+    assert.deepEqual(await topics.evaluateAll(nodes=>nodes.map(node=>node.dataset.libraryTopic)),filteredOrder);
   }finally{await page.close();}
 }
 
@@ -360,7 +369,31 @@ async function checkSearch(browser){
     await page.locator('#courseCategories button').filter({hasText:'Classes'}).click();
     await page.getByRole('searchbox',{name:'Search classes'}).fill('cs315');
     assert.equal(await page.locator('#categoryCourses .course').count(),1);
-    await page.evaluate(()=>menu());
+
+    const topicSearch=page.getByRole('searchbox',{name:'Search topics'});
+    const topicCards=page.locator('[data-library-topic]');
+    for(const [course,query,id] of [
+      ['cs315','big o from code','bigo'],
+      ['security701','1.4','security701_crypto'],
+      ['technician','station identification','technician_identify'],
+      ['arizonadriving','right of way','arizonadriving_yield']
+    ]){
+      await page.evaluate(course=>enterCourse(course),course);
+      assert.equal(await topicSearch.inputValue(),'');
+      const initial=await topicCards.count();
+      await topicSearch.fill(query);
+      await page.locator('[data-library-topic="'+id+'"]').waitFor();
+      assert.ok((await topicCards.count())<initial);
+      await topicSearch.fill('zzyyqq-no-topic');
+      await page.getByText('No topics match your search.',{exact:true}).waitFor();
+      assert.equal(await topicCards.count(),0);
+      await topicSearch.fill('');
+      assert.equal(await topicCards.count(),initial);
+    }
+    await topicSearch.fill('right of way');
+    await page.locator('[data-library-topic="arizonadriving_yield"]').getByRole('button',{name:/Learn/}).click();
+    await page.locator('#lc').waitFor();
+    await page.evaluate(()=>{enterCourse('cs315');menu();});
 
     await page.getByRole('button',{name:'Transfer course progress'}).click();
     const transfer=page.getByRole('dialog',{name:'Transfer course progress'});
