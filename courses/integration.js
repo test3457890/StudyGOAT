@@ -59,6 +59,7 @@ function registerCertificationCourses() {
   }
 }
 registerCertificationCourses();
+applyExtras();
 // Public-domain pool study is separate from the original lesson banks and short quizzes.
 let poolSession=null,poolTimer=null;
 function technicianPoolStopTimer(){if(poolTimer)clearInterval(poolTimer);poolTimer=null;}
@@ -186,7 +187,7 @@ document.addEventListener('keydown',e=>{
 
 // Optional AI additions cannot silently enter the source-checked built-in banks.
 const registerUserCourses = registerCustom;
-registerCustom = function() { registerUserCourses(); registerCertificationCourses(); };
+registerCustom = function() { registerUserCourses(); registerCertificationCourses(); applyExtras(); };
 const legacyRes = resHTML;
 resHTML = function(id, open) {
   const classTopic=(CERT.classTopics||[]).find(p=>p.id===id);if(classTopic)return `<details class="res" ${open?'open':''}><summary>Lesson source</summary><p>${esc(classTopic.source)}</p></details>`;
