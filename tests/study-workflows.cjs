@@ -838,6 +838,76 @@ async function checkBigOCode(browser){
   }finally{await page.close();}
 }
 
+async function checkCs315Graphs(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Graph questions');
+    await click('R to Q');
+    await click('Next question');
+    await click('Back to practice');
+    await click('Resume graph questions');
+    await view.getByRole('heading',{name:/Can J reach G/}).waitFor();
+    const answers=['No','BFS','3','8','B to D (4)','Skip P to R','Dijkstra','It returns 3 even though the shortest cost is 1'];
+    for(const [index,answer] of answers.entries()){
+      await click(answer);
+      assert.match(await view.locator('p.answer-correct').innerText(),/^Correct\./);
+      await click(index===answers.length-1?'See results':'Next question');
+    }
+    await view.getByRole('heading',{name:'9 / 9'}).waitFor();
+    await click('Back to practice');
+    await click('Draw it');
+    const draw=view.locator('.cs315-draw');
+    const picker=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    const worksheet=view.locator('.cs315-worksheet');
+    const exercises=[
+      ['Graphs: BFS order',['a','b','c','d','e'],/C next/],
+      ['Graphs: DFS order',['A','B','D','C','E'],/Return to D/],
+      ['Graphs: Dijkstra distances',['0','3','2','5','6'],/Improve D to 5/]
+    ];
+    for(const [label,values,step] of exercises){
+      await picker.selectOption({label});
+      const graph=draw.getByRole('img',{name:/Undirected graph/});
+      await graph.waitFor();
+      assert.equal(await graph.locator('circle').count(),5);
+      assert.equal(await graph.locator('rect').count(),label.includes('Dijkstra')?6:0);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      const fields=draw.locator('.cs315-draw-cell input');
+      assert.equal(await fields.count(),5);
+      for(const [index,value] of values.entries())await fields.nth(index).fill(index===3?'99':value);
+      await click('Check');
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),1);
+      await fields.nth(3).fill(values[3]);
+      await click('Check');
+      assert.match(await draw.locator('p.answer-correct').innerText(),/^5 \/ 5/);
+      assert(await draw.getByText(step).isVisible());
+      await page.emulateMedia({media:'print'});
+      assert.equal(await worksheet.getByRole('img',{name:/Undirected graph/}).count(),1);
+      assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),5);
+      assert.equal(await worksheet.getByText(step).count(),0);
+      const pdf=await page.pdf({format:'Letter'});
+      assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+      await page.emulateMedia({media:'screen'});
+    }
+    await page.evaluate(()=>{
+      S.cs315Lab.assessments={paperExam:{mode:'paperExam',items:[{kind:'draw',id:20}],index:0,answers:{},checked:false,end:null}};
+      cs315Lab.home();
+    });
+    await click('Resume exam');
+    await draw.getByRole('img',{name:/weight 6/}).waitFor();
+    assert.equal(await draw.getByText(/infinity/).count(),0);
+    for(const [index,value] of exercises.at(-1)[1].entries())await draw.locator('.cs315-draw-cell input').nth(index).fill(value);
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await view.getByText(/Correct: Run Dijkstra/).click();
+    assert(await view.getByText(/Improve D to 5/).isVisible());
+  }finally{await page.close();}
+}
+
 async function checkCs315Trees(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1471,6 +1541,7 @@ async function checkStudyAudio(browser){
     await checkDrawIt(browser);
     await checkCs315Assessment(browser);
     await checkCs315Trees(browser);
+    await checkCs315Graphs(browser);
     await checkBigOCode(browser);
     await checkStackQueueTracing(browser);
     await checkAvlPractice(browser);

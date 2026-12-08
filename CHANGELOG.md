@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.12`.
+Build `2026.12.07.13`.
+
+- CS 315 exam practice adds graph questions and printable BFS, DFS, and Dijkstra worksheets with worked answers.
 
 - CS 315 exam practice adds illustrated AVL rotation questions and select-all practice on search cost, balance, and rebalancing.
 

@@ -171,6 +171,19 @@ function installCs315ExamLab() {
     ["AVL trees","In a valid AVL tree, you are searching for 26. The current node is 30. What happens next?","Follow the left child without rotating","Follow the right child and rotate left","Searching uses ordinary BST comparisons. 26 is smaller than 30, so follow the left child. A lookup does not change the tree.",["Rotate right before checking children","Check both subtrees"],"avl",null,"AVL adds balance rules but keeps BST search order.",null]
   );
   const avlIds=Array.from({length:rows.length-firstAvlRow},(_,i)=>firstAvlRow+i);
+  const firstGraphRow=rows.length;
+  rows.push(
+    ['Graphs','A directed graph has only P → Q and R → Q. Which move can you make in one step?','R to Q','Q to R','Both arrows point into Q. You can follow R to Q, but Q has no outgoing edge.',['Q to P','P to R'],'graph',null,'Follow the arrow from its tail to its head.'],
+    ['Graphs','A digraph has only G → H, H → J, and J → K. Can J reach G?','No','Yes, in two steps','From J you can move to K. K has no outgoing edge, so there is no path back to G.',['Yes, in one step','Yes, if you pass through K'],'graph',null,'Start at J and list only arrows leaving your current vertex.'],
+    ['Graph traversal','You want the route with the fewest edges from a start vertex in an unweighted graph. Which search should you use?','BFS','Recursive DFS','BFS visits one distance layer at a time. When it first discovers a vertex, it has used the fewest edges.',['Prim','Kruskal'],'graph',null,'Which search checks every one-edge route before two-edge routes?'],
+    ['Shortest paths','Dijkstra starts at A. The edges are A to B (6), A to C (2), and C to B (1). After finalizing C, what distance should you write for B?','3','6','Going through C costs 2 + 1 = 3. Replace the old tentative distance of 6.',['1','8'],'graph',null,'Add the distance already traveled to C to the cost of the next edge.'],
+    ['Minimum spanning trees','A connected undirected graph has 9 vertices and 14 edges. How many edges are in any spanning tree of this graph?','8','9','A tree on 9 vertices has 9 minus 1 edges. The other edges are outside the tree.',['13','14'],'graph',null,'Count one edge for each vertex added after the first.'],
+    ['Minimum spanning trees','Prim has already added A and B. The unused edges are A to C (7), B to D (4), and C to D (1). Which edge does Prim add next?','B to D (4)','C to D (1)','Prim chooses the cheapest edge that connects the current tree to a new vertex. The edge from C to D has both endpoints outside the tree.',['A to C (7)','Add C to D and B to D together'],'graph',null,'One endpoint must already be in the tree.'],
+    ['Minimum spanning trees','Kruskal has added P to Q and Q to R. The next cheapest edge is P to R. What should it do?','Skip P to R','Add P to R','P can already reach R through Q. Adding the edge would create a cycle.',['Replace Q to R with P to R','Start a second tree at R'],'graph',null,'Trace a path between the endpoints using the edges already chosen.'],
+    ['Shortest paths','The same weighted graph shows roads between towns. You only care about the cheapest route from one town to another. Which method fits when all weights are nonnegative?','Dijkstra','Prim','Dijkstra minimizes route cost from a source. Prim and Kruskal minimize the total cost of connecting every vertex.',['Kruskal','DFS in alphabetical order'],'graph',null,'Compare the cost of a single trip with the cost of building a whole road network.'],
+    ['A*','Standard A* uses h = 0 and stops when the goal is removed from its queue. The directed edges are S to G (3), S to B (7), and B to G (-6). What happens?','It returns 3 even though the shortest cost is 1','It returns the shortest cost of 1','The queue takes G at cost 3 before B at cost 7. Going through B would cost 7 - 6 = 1. Negative edges can break the usual shortest-path guarantee.',['It returns 7','It reports no path to G'],'astar',null,'Write both queued costs after expanding S. Which entry comes out first?']
+  );
+  const graphIds=Array.from({length:rows.length-firstGraphRow},(_,i)=>firstGraphRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
     if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
@@ -234,6 +247,9 @@ function installCs315ExamLab() {
     button(actions,resumeStackQueue?'Resume stack and queue tracing':'Stack and queue tracing',
       ()=>resumeStackQueue?resume('stackQueueSession'):begin('stackQueue',stackQueueIds));
     button(actions,p.assessments?.avl?'Resume AVL rotation practice':'AVL rotation practice',avlPractice);
+    const resumeGraph=p.graphSession&&!p.graphSession.finished;
+    button(actions,resumeGraph?'Resume graph questions':'Graph questions',
+      ()=>resumeGraph?resume('graphSession'):begin('graphs',graphIds));
     button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
@@ -257,7 +273,7 @@ function installCs315ExamLab() {
     currentSlot=slot;drawQuestion();
   }
   function begin(mode,ids){
-    currentSlot={cram:'cramSession',hash:'hashSession',tree:'treeSession',bigoCode:'bigoCodeSession',stackQueue:'stackQueueSession'}[mode]||'session';
+    currentSlot={cram:'cramSession',hash:'hashSession',tree:'treeSession',bigoCode:'bigoCodeSession',stackQueue:'stackQueueSession',graphs:'graphSession'}[mode]||'session';
     const p=state();
     recoverReview(p,p[currentSlot]);
     const options=Object.fromEntries(ids.map(id=>[
@@ -395,9 +411,9 @@ function installCs315ExamLab() {
     });
   }
   function recoverReview(p,session) {
-    if(!session?.finished||['hash','tree','bigoCode','stackQueue'].includes(session.mode))return;
+    if(!session?.finished||['hash','tree','bigoCode','stackQueue','graphs'].includes(session.mode))return;
     // Quiz and exam share a slot, so only the last completion in that slot can match.
-    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&!['hash','tree','bigoCode','stackQueue'].includes(a.mode)&&(a.mode==='cram')===(session.mode==='cram'));
+    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&!['hash','tree','bigoCode','stackQueue','graphs'].includes(a.mode)&&(a.mode==='cram')===(session.mode==='cram'));
     if(!attempt||attempt.review||attempt.mode!==session.mode||attempt.total!==session.ids.length)return;
     const review=reviewAnswers(session);
     if(attempt.score===review.filter(q=>q.answer===0).length)attempt.review=review;
@@ -411,7 +427,7 @@ function installCs315ExamLab() {
     element('h2',card,'Completed attempts');
     button(card,'Back to practice',homeLab);
     if(!p.attempts.length)element('p',card,'Complete a quiz, exam, or Final Cram round to see it here.');
-    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',tree:'Tree questions',bigoCode:'Big O code reading',stackQueue:'Stack and queue tracing',...assessmentNames};
+    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',tree:'Tree questions',bigoCode:'Big O code reading',stackQueue:'Stack and queue tracing',graphs:'Graph questions',...assessmentNames};
     const list=element('ul',card);
     for(const attempt of p.attempts.slice().reverse()){
       const item=element('li',list);
@@ -504,6 +520,59 @@ function installCs315ExamLab() {
       steps:['Go right to 60, then left to 50. This is the successor.','Replace 40 with 50. Remove the old 50, leaving the left link of 60 empty.']}
   );
 
+  const traversalGraph={weighted:false,edges:[['A','B'],['A','C'],['B','D'],['C','D'],['D','E']]};
+  const distanceGraph={edges:[['A','B',6],['A','C',2],['B','C',1],['B','D',2],['C','D',7],['D','E',1]]};
+  drawExercises.push(
+    {name:'Graphs: BFS order',graph:traversalGraph,algorithm:'bfs',
+      prompt:'Start BFS at A. Add unvisited neighbors to the queue in alphabetical order.',
+      hint:'Mark a vertex when you put it in the queue.',
+      steps:['Visit A. Put B and C in the queue.', 'Visit B and put D behind C. Visit C next. D is already queued.',
+        'Visit D and add E. Visit E last.']},
+    {name:'Graphs: DFS order',graph:traversalGraph,algorithm:'dfs',
+      prompt:'Start recursive DFS at A. Follow unvisited neighbors in alphabetical order.',
+      hint:'Follow one branch as far as possible, then backtrack.',
+      steps:['Visit A, then B. From B, follow D.', 'From D, choose C before E. C has no unvisited neighbor.',
+        'Return to D, then visit E.']},
+    {name:'Graphs: Dijkstra distances',graph:distanceGraph,algorithm:'dijkstra',
+      prompt:'Run Dijkstra from A. Fill the final shortest distance from A to each vertex.',
+      hint:'Start with A at zero and the other distances at infinity. Finalize the smallest tentative distance first.',
+      steps:['Finalize A at 0. Write B = 6 and C = 2.', 'Finalize C at 2. Update B to 3 and write D = 9.',
+        'Finalize B at 3. Improve D to 5.', 'Finalize D at 5. Write E = 6, then finalize E.',
+        'The shortest path to E is A → C → B → D → E. Its cost is 2 + 1 + 2 + 1 = 6.']}
+  );
+
+  function graphDrawing(exercise){
+    const {name,prompt,graph,hint,steps,algorithm}=exercise;
+    const vertices=['A','B','C','D','E'];
+    const adj=Object.fromEntries(vertices.map(vertex=>[vertex,[]]));
+    for(const [a,b,weight] of graph.edges){
+      adj[a].push([b,weight]);
+      adj[b].push([a,weight]);
+    }
+    for(const neighbors of Object.values(adj))neighbors.sort(([a],[b])=>a.localeCompare(b));
+    const base={title:name,prompt,graph,hint,steps};
+    if(algorithm==='dijkstra'){
+      const {d}=dijkstra({adj});
+      return {...base,answers:vertices.map(vertex=>d[vertex]),labels:vertices.map(vertex=>'To '+vertex),
+        directions:'Write tentative distances in the work area for each step. Put only the final distances in the boxes.'};
+    }
+    const answers=algorithm==='bfs'?bfs({adj}):dfs({adj});
+    return {...base,answers,labels:vertices.map((_,i)=>'Visit '+(i+1)),
+      directions:'Write one vertex letter per box, in visit order.'};
+  }
+
+  function graphDescription(graph){
+    return 'Undirected graph. '+graph.edges.map(([a,b,weight])=>
+      a+' connects to '+b+(weight===undefined?'':' with weight '+weight)+'.').join(' ');
+  }
+
+  function drawGraphPrompt(parent,graph){
+    const diagram=element('div',parent);
+    diagram.className='cs315-tree-prompt cs315-graph-prompt';
+    diagram.innerHTML=graphSVG(graph);
+    diagram.querySelector('svg').setAttribute('aria-label',graphDescription(graph));
+  }
+
   function treeFromSlots(slots,i=0){
     if(slots[i]==null)return null;
     return {k:slots[i],l:treeFromSlots(slots,2*i+1),r:treeFromSlots(slots,2*i+2)};
@@ -562,6 +631,7 @@ function installCs315ExamLab() {
 
   function drawingSetup(exercise){
     if(exercise.tree)return treeDrawing(exercise);
+    if(exercise.graph)return graphDrawing(exercise);
     const {method,size,keys,homeFactor=1}=exercise;
     if(!method)return {
       title:exercise.name,prompt:exercise.prompt,answers:exercise.order,steps:exercise.steps,linked:true
@@ -603,10 +673,12 @@ function installCs315ExamLab() {
 
   function drawBoxCorrect(raw,expected){
     const value=String(raw).trim();
+    if(typeof expected==='string')return value.toUpperCase()===expected;
     return expected===null?value==='':/^\d+$/.test(value)&&Number(value)===expected;
   }
   function drawFields(exercise,area,values=[],onChange=()=>{},locked=false){
     if(exercise.tree)drawTreePrompt(area,exercise.tree);
+    if(exercise.graph)drawGraphPrompt(area,exercise.graph);
     element('p',area,exercise.directions||(exercise.linked?'Fill in the node values in arrow order.':
       'Type keys into the boxes, or tap a key and then a box. Leave unused boxes blank.'));
     let selected=null;
@@ -625,12 +697,12 @@ function installCs315ExamLab() {
     const grid=exercise.treeAnswers?treeAnswerGrid(area):element('div',area);
     if(!exercise.treeAnswers)grid.className='cs315-draw-grid';
     if(exercise.linked)element('span',grid,'HEAD →');
-    const fields=exercise.answers.map((_,index)=>{
+    const fields=exercise.answers.map((answer,index)=>{
       const cell=element('div',grid);cell.className='cs315-draw-cell';
       const position=drawPosition(exercise,index);
       if(exercise.treeAnswers)placeTreeCell(cell,index);
       const label=element('label',cell,exercise.treeAnswers?treePositionTags[index]:position);
-      const field=element('input',label);field.inputMode='numeric';field.autocomplete='off';
+      const field=element('input',label);field.inputMode=typeof answer==='string'?'text':'numeric';field.autocomplete='off';
       if(exercise.treeAnswers)field.setAttribute('aria-label',position);
       field.value=values[index]||'';field.disabled=locked;
       const verdict=element('span',cell);verdict.id='cs315-draw-verdict-'+index;
@@ -655,6 +727,7 @@ function installCs315ExamLab() {
     element('h2',worksheet,exercise.title);
     element('p',worksheet,exercise.prompt);
     if(exercise.tree)drawTreePrompt(worksheet,exercise.tree);
+    if(exercise.graph)drawGraphPrompt(worksheet,exercise.graph);
     element('p',worksheet,exercise.directions||(exercise.linked?'Write the node values and draw the arrows, including HEAD and NULL.':'Fill the boxes and write the probe sequence for each key.'));
     const blanks=exercise.treeAnswers?treeAnswerGrid(worksheet):element("div",worksheet);
     if(!exercise.treeAnswers)blanks.className='cs315-worksheet-grid';
@@ -857,7 +930,7 @@ function installCs315ExamLab() {
       });
       inputs.forEach(input=>{input.onchange=()=>saveAnswer(inputs.flatMap((choice,i)=>choice.checked?[i]:[]));});
     }
-    window.studyUpgrades?.addReadAloud?.(card,()=>[question.prompt,question.tree?treeDescription(treeFromSlots(question.tree)):'',...(question.options||[])].filter(Boolean).join('. '),'Read question');
+    window.studyUpgrades?.addReadAloud?.(card,()=>[question.prompt,question.tree?treeDescription(treeFromSlots(question.tree)):question.graph?graphDescription(question.graph):'',...(question.options||[])].filter(Boolean).join('. '),'Read question');
     const actions=element('div',card);actions.className='row';
     if(session.mode==='paperExam'&&session.index>0){
       button(actions,'Previous',()=>{session.index--;save();renderAssessment(session);});
@@ -906,6 +979,7 @@ function installCs315ExamLab() {
     const summary=element('summary',detail,(entry.correct?'Correct: ':'Review: ')+q.prompt);
     if(entry.correct)summary.className='answer-correct';
     if(q.tree)drawTreePrompt(detail,q.tree);
+    if(q.graph)drawGraphPrompt(detail,q.graph);
     questionCode(detail,q.code);
     const format=values=>q.kind==='draw'?values.map((value,i)=>`${drawPosition(q,i)}: ${value??'blank'}`).join(', '):
       values.map(i=>q.options[i]).join(', ');

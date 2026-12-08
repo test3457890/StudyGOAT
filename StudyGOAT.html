@@ -204,6 +204,8 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
  .cs315-tree-branches svg,.cs315-tree-prompt svg g{stroke:#000}
  .cs315-tree-prompt svg rect{fill:#fff;stroke:#000}
  .cs315-tree-prompt svg text{fill:#000}
+ .cs315-graph-prompt svg circle{fill:#fff;stroke:#000}
+ .cs315-graph-prompt svg line{stroke:#000}
 }
 .cs315-draw-cell{width:5em;max-width:100%}
 .cs315-draw-cell input{display:block;width:100%;min-width:0;margin-block:4px;text-align:center;padding-inline:4px}
@@ -309,9 +311,10 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.07.12</span></h3>
+      <h3>Version <span id="appVersion">2026.12.07.13</span></h3>
       <h4><time datetime="2026-12-07">December 7, 2026</time></h4>
       <ul>
+        <li>CS 315 exam practice adds graph questions and printable BFS, DFS, and Dijkstra worksheets with worked answers.</li>
         <li>CS 315 exam practice adds illustrated AVL rotation questions and select-all practice on search cost, balance, and rebalancing.</li>
         <li>CS 315 exam practice adds 13 stack and queue traces for LIFO, FIFO, push, pop, printed output, and circular queues.</li>
         <li>CS 315 Big O code reading adds 14 C traces for loop conditions, array indexing, doubling, halving, nested loops, and if/else paths.</li>
@@ -616,8 +619,8 @@ const GP={A:[50,150],B:[200,45],C:[200,255],D:[370,45],E:[370,255]};
 const GCAND=[['A','B'],['A','C'],['B','C'],['B','D'],['C','E'],['D','E'],['C','D']];
 function makeGraph(){for(;;){const E=sample(GCAND,5+rnd(3));const w=shuffle([1,2,3,4,5,6,7,8,9]);const edges=E.map((e,i)=>[e[0],e[1],w[i]]);const adj={};for(const n in GP)adj[n]=[];for(const[u,v,x]of edges){adj[u].push([v,x]);adj[v].push([u,x])}for(const n in adj)adj[n].sort((a,b)=>a[0].localeCompare(b[0]));
  const seen=new Set(['A']),st=['A'];while(st.length){const u=st.pop();for(const[v]of adj[u])if(!seen.has(v)){seen.add(v);st.push(v)}}if(seen.size===5)return{edges,adj}}}
-function graphSVG(g,hl=[]){let s=`<svg viewBox="0 0 420 300" width="420" role="img" aria-label="weighted graph">`;for(const[u,v,w]of g.edges){const[a,b]=[GP[u],GP[v]];const on=hl.includes(u+v)||hl.includes(v+u);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
- s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${on?'#ffd166':'#5b7aa5'}" stroke-width="${on?4:2}"/><rect x="${mx-13}" y="${my-13}" width="26" height="26" rx="6" fill="#0c1422" stroke="#385072"/><text x="${mx}" y="${my+6}" text-anchor="middle" fill="#ffd166" font-weight="700" font-size="16">${w}</text>`}
+function graphSVG(g,hl=[]){let s=`<svg viewBox="0 0 420 300" width="420" role="img" aria-label="${g.weighted===false?"unweighted":"weighted"} graph">`;for(const[u,v,w]of g.edges){const[a,b]=[GP[u],GP[v]];const on=hl.includes(u+v)||hl.includes(v+u);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+ s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${on?'#ffd166':'#5b7aa5'}" stroke-width="${on?4:2}"/>`;if(g.weighted!==false)s+=`<rect x="${mx-13}" y="${my-13}" width="26" height="26" rx="6" fill="#0c1422" stroke="#385072"/><text x="${mx}" y="${my+6}" text-anchor="middle" fill="#ffd166" font-weight="700" font-size="16">${w}</text>`}
  for(const n in GP)s+=`<circle cx="${GP[n][0]}" cy="${GP[n][1]}" r="20" fill="#315a89" stroke="#77c7ff" stroke-width="2"/><text x="${GP[n][0]}" y="${GP[n][1]+6}" text-anchor="middle" fill="#eef5ff" font-weight="700" font-size="17">${n}</text>`;return s+'</svg>'}
 function kruskal(g){const p={};for(const n in GP)p[n]=n;const f=x=>p[x]===x?x:(p[x]=f(p[x]));const mst=[],skip=[];for(const e of g.edges.slice().sort((a,b)=>a[2]-b[2])){if(mst.length===4)break;const a=f(e[0]),b=f(e[1]);if(a===b)skip.push(e);else{p[a]=b;mst.push(e)}}return{mst,skip,total:mst.reduce((s,e)=>s+e[2],0)}}
 function dijkstra(g){const d={},prev={},done=new Set();for(const n in GP)d[n]=Infinity;d.A=0;while(done.size<5){let u=null;for(const n in d)if(!done.has(n)&&(u===null||d[n]<d[u]))u=n;done.add(u);for(const[v,w]of g.adj[u])if(d[u]+w<d[v]){d[v]=d[u]+w;prev[v]=u}}return{d,prev}}
@@ -3498,6 +3501,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261207wfaashi"></script>
-<script src="courses/integration.js?v=20261207avl"></script>
+<script src="courses/integration.js?v=20261207graphs"></script>
 </body>
 </html>
