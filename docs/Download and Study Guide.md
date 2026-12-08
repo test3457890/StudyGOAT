@@ -52,6 +52,7 @@ Open **Classes → CS 315 → CPSC 315 exam practice**.
 1. Choose **Exam mode** for 25 questions with an optional timer. Hints, explanations, and your score appear when you finish. Open **Review again** for the questions you missed.
 2. Use **Draw it** for tracing on screen. Choose **Print worksheet** for blank answer boxes and use **Check** to see the worked answer afterward.
 3. Open **Cheat sheet**, tick the notes you want, then select **Print cheat sheet**. The preview is one landscape page, 10 inches wide by 8 inches tall. Use actual size in the print dialog to retain those dimensions. Choices reset after a reload.
+4. Open **Hash table practice** for generated size-10 problems. Choose a probing method, chaining, deletion and search, or a mixed set. Enter the slot numbers and select **Check** for the worked trace.
 
 [See the exam, worksheets, and cheat sheet in the screenshot gallery](screenshots/README.md#cs-315-exam-practice-and-paper-study).
 

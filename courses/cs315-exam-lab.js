@@ -403,6 +403,7 @@ function installCs315ExamLab() {
     const resumeHash=p.hashSession&&!p.hashSession.finished;
     button(actions,resumeHash?'Resume hash table questions':'Hash table questions',
       ()=>resumeHash?resume('hashSession'):begin('hash',hashPaperIds));
+    button(actions,'Hash table practice',hashPractice);
     const resumeTree=p.treeSession&&!p.treeSession.finished;
     button(actions,resumeTree?'Resume tree questions':'Tree questions',
       ()=>resumeTree?resume('treeSession'):begin('tree',treePaperIds));
@@ -893,6 +894,125 @@ function installCs315ExamLab() {
     });
     return {title:exercise.name,answers,steps,keys,
       prompt:`Size ${size}. H(key) = ${homeFactor===1?'key':`(key * ${homeFactor})`} % ${size}. ${hashProbeRule(method,size,exercise)}. Insert in order: ${keys.join(', ')}.${exercise.stepFactor===undefined?'':' If a probe path repeats without an empty slot, leave that key out.'}`};
+  }
+
+  const hashPracticeModes=[
+    ['linear','Linear probing'],['quadratic','Quadratic probing'],['double','Double hashing'],
+    ['chaining','Chaining'],['deletion','Deletion and search'],['mixed','Mixed']
+  ];
+
+  function hashPracticeProblem(mode,starter){
+    const size=10;
+    const method=mode==='mixed'?pick(hashPracticeModes.slice(0,-1))[0]:mode;
+    const title=hashPracticeModes.find(([id])=>id===method)[1];
+    const probeMethod=method==='deletion'?'linear':method;
+    const make=(keys,homeFactor)=>{
+      const formula='H(key) = '+(homeFactor===1?'key':`(key * ${homeFactor})`)+` % ${size}`;
+      const prompt=`${title}. ${formula}. Insert ${keys.join(', ')} in order.`;
+      if(method==='chaining'){
+        const table=Array(size).fill(null),steps=[],fields=[];
+        for(const key of keys){
+          const slot=(key*homeFactor)%size;
+          table[slot]=table[slot]===null?String(key):table[slot]+' → '+key;
+          fields.push({label:`Key ${key} bucket`,answer:slot});
+          steps.push(`Key ${key} hashes to bucket ${slot}. Append it to that bucket’s list.`);
+        }
+        return {prompt:prompt+' Which bucket takes each key?',fields,steps,table};
+      }
+      const options={method:probeMethod,size,keys,homeFactor,stepFactor:method==='double'?3:undefined};
+      const {answers:table,steps}=drawingSetup(options);
+      const slots=keys.map(key=>table.indexOf(key));
+      if(slots.includes(-1))return null;
+      if(method==='deletion'){
+        const [,removed,target]=keys,deletedSlot=slots[1],targetSlot=slots[2];
+        table[deletedSlot]='DEL';
+        const probes=probeSeq(target,size,'linear',options).s;
+        const path=probes.slice(0,probes.indexOf(targetSlot)+1);
+        steps.push(`Mark slot ${deletedSlot} DEL after removing ${removed}.`,
+          `Search for ${target} through slots ${path.join(' → ')}. DEL keeps the probe path open.`);
+        return {prompt:`${prompt} Delete ${removed}, then search for ${target}.`,steps,table,
+          fields:[{label:`Slot where ${target} is found`,answer:targetSlot},
+            {label:'Slots checked',answer:path.length,min:1,max:size}]};
+      }
+      return {prompt:`${prompt} ${hashProbeRule(probeMethod,size,options)}. Where does each key land?`,
+        fields:keys.map((key,index)=>({label:`Key ${key} slot`,answer:slots[index]})),steps,table};
+    };
+    if(starter)return make([2,12],1);
+    for(let attempt=0;attempt<60;attempt++){
+      const base=1+rnd(9),count=method==='deletion'?3:2+rnd(2);
+      const keys=Array.from({length:count},(_,i)=>base+size*i);
+      if(method!=='deletion'&&Math.random()<0.35){
+        const other=1+rnd(9);
+        if(other!==base)keys.splice(1,0,other);
+      }
+      const problem=make(keys,method==='double'?1:1+rnd(3));
+      if(problem)return problem;
+    }
+    return make([2,12,22],1);
+  }
+
+  function hashPractice(){
+    shell();
+    const card=element('div',view);card.className='card cs315-draw';
+    button(card,'Back to practice',homeLab);
+    element('h2',card,'Hash table practice');
+    element('p',card,'Trace the size-10 table on paper, then enter the slots. Worked steps appear after you check.');
+    const modes=element('div',card);modes.className='row';
+    modes.setAttribute('role','group');modes.setAttribute('aria-label','Hash practice mode');
+    let mode='double',correct=0,checked=0;
+    const controls=hashPracticeModes.map(([id,label])=>button(modes,label,()=>{mode=id;render();}));
+    button(card,'New problem',()=>render(false,true));
+    const score=element('p',card);score.setAttribute('role','status');
+    const area=element('div',card);
+    function render(starter=false,focus=false){
+      controls.forEach((control,i)=>control.setAttribute('aria-pressed',String(hashPracticeModes[i][0]===mode)));
+      score.textContent=`${correct} of ${checked} all correct this visit`;
+      area.replaceChildren();
+      const problem=hashPracticeProblem(mode,starter);
+      element('p',area,problem.prompt);
+      const diagram=element('div',area);diagram.className='viz';
+      diagram.innerHTML=htViz(Array(10).fill(null));
+      const form=element('form',area);
+      const grid=element('div',form);grid.className='cs315-draw-grid';
+      const inputs=problem.fields.map(({label})=>{
+        const field=element('div',grid);field.className='cs315-draw-cell';
+        const input=element('input',element('label',field,label));
+        input.inputMode='numeric';input.autocomplete='off';
+        input.oninput=()=>input.removeAttribute('aria-invalid');
+        return input;
+      });
+      const check=element('button',form,'Check');check.type='submit';
+      const feedback=element('p',area);feedback.setAttribute('role','status');
+      form.onsubmit=event=>{
+        event.preventDefault();
+        if(check.disabled)return;
+        const values=inputs.map(input=>input.value.trim());
+        const invalid=problem.fields.findIndex(({min=0,max=9},i)=>
+          !/^\d+$/.test(values[i])||Number(values[i])<min||Number(values[i])>max);
+        if(invalid!==-1){
+          const {label,min=0,max=9}=problem.fields[invalid];
+          inputs[invalid].setAttribute('aria-invalid','true');inputs[invalid].focus();
+          feedback.textContent=`${label}: enter a number from ${min} to ${max}.`;
+          return;
+        }
+        const results=problem.fields.map(({label,answer},i)=>{
+          const right=Number(values[i])===answer;
+          inputs[i].setAttribute('aria-invalid',String(!right));inputs[i].readOnly=true;
+          return {right,detail:right?`${label}: ${answer} ✓`:`${label}: you entered ${values[i]}, answer ${answer}`};
+        });
+        const allRight=results.every(({right})=>right);
+        checked++;if(allRight)correct++;
+        check.disabled=true;
+        score.textContent=`${correct} of ${checked} all correct this visit`;
+        feedback.textContent=(allRight?'All correct. ':'Not quite. ')+results.map(({detail})=>detail).join('. ');
+        diagram.innerHTML=htViz(problem.table);
+        element('h3',area,'Worked steps');
+        const steps=element('ol',area);
+        problem.steps.forEach(step=>element('li',steps,step));
+      };
+      if(focus)inputs[0].focus();
+    }
+    render(true);
   }
 
   function drawIt(){
