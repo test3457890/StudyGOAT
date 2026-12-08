@@ -67,7 +67,14 @@ function installCs315ExamLab() {
     ['Minimum spanning trees','Kruskal has connected A–B and B–C. What should it do with A–C?','Skip it','Add it','A and C are already connected. Adding the edge would create a cycle.',[],'graph'],
     ['Shortest paths','Dijkstra has tentative distances B = 5, C = 2, and D = 6. Which unfinished vertex is finalized next?','C','B','Finalize the unfinished vertex with the smallest distance from the start.',[],'graph'],
     ['Shortest paths','The best distance to A is 3. An edge A → B costs 2. B currently has distance 9. What is its new distance?','5','9','Relaxing the edge gives 3 + 2 = 5, which is better than 9.',[],'graph'],
-    ...(window.cs315FinalReview?.labRows||[])
+    ...(window.cs315FinalReview?.labRows||[]),
+    ['Hash tables','Size 7 with linear probing. Insert 6, 13, 20 in that order. Where does 20 land?','Slot 1','Slot 0','All three start at 6. For 20, slot 6 holds 6, slot 0 holds 13, and slot 1 is the first empty slot.',['Slot 2','Slot 6'],'hash'],
+    ['Hash tables','Size 7 with linear probing. Slots 6, 0, and 1 hold 6, 13, and 20. After deleting 6, which slots are checked to find 20?','6, 0, 1','6 only','Slot 6 becomes DEL, so the search continues through slot 0 before finding 20 in slot 1.',['0, 1','6, 1'],'hash'],
+    ['Hash tables','Size 7 with linear probing. Slot 6 is DEL, slot 0 holds 13, and slot 1 is never used. How do you insert 20 without allowing duplicates?','Check 6, 0, 1, then insert in 6','Check 6, then immediately insert there','Remember the first tombstone. Seeing a never-used slot proves the key is absent, so use the remembered tombstone.',['Check 6, 0, 1, then insert in 1','Insert at 0'],'hash'],
+    ['Hash tables','Quadratic probing uses (h + i²) % 7 with home slot 6. Write the slots checked for i = 0, 1, 2.','6, 0, 3','6, 0, 4','Always start each calculation at home 6. The remainders of 6, 7, and 10 modulo 7 are 6, 0, and 3.',['6, 1, 4','6, 0, 1'],'hash'],
+    ['Hash tables','Size 7 uses double hashing with H(k) = k % 7 and H2(k) = 5 − (k % 5). Which slot is probe i = 2 for key 13?','Slot 3','Slot 1','Home is 6 and step size is 2. Compute (6 + 2 × 2) % 7 = 3.',['Slot 2','Slot 4'],'hash'],
+    ['Hash tables','Bucket 3 uses separate chaining and holds 10 → 17 → 24 → NULL. What remains after deleting 17?','10 → 24 → NULL','10 → DEL → 24 → NULL','Unlink the middle node by pointing 10 to 24. Tombstones are for open addressing.',['17 → 24 → NULL','24 → NULL'],'hash'],
+    ['Hash tables','An open-addressed search probes DEL, then an occupied slot with a different key, then a never-used slot. Where does it stop?','At the never-used slot','At DEL','A never-used slot ends this unsuccessful search early. Tombstones and nonmatching keys keep it going.',['At the occupied slot','Only after probing every slot'],'hash']
   );
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){

@@ -273,9 +273,10 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.07.3</span></h3>
+      <h3>Version <span id="appVersion">2026.12.07.4</span></h3>
       <h4><time datetime="2026-12-07">December 7, 2026</time></h4>
       <ul>
+        <li>CS 315 Hash Tables has clearer probe formulas, deletion and search walkthroughs, four paper-trace drills with worked answers, and more exam questions.</li>
         <li>Correct answers show a green box and play a short chime in practice, study games, and graded certification labs. Mute the chime under Feedback sounds in Settings. Exams that hold feedback until the end show green boxes in review.</li>
         <li>Popups hold the page in place while you scroll inside them. Closing a popup returns you to the same spot.</li>
         <li>OpenDyslexic stays available in study content. The header and navigation use the standard font when OpenDyslexic is selected, and shortcut cards have more room for their labels.</li>
@@ -482,16 +483,52 @@ function genLLDelete(){const vals=uniq(5,1,60);const i=1+rnd(3);const d=vals[i];
 
 /* ---------- hash tables ---------- */
 function probeSeq(k,m,method){const h=k%m,R=m===7?5:7,h2=R-(k%R),f=i=>method==='linear'?i:method==='quadratic'?i*i:i*h2;const s=[];for(let i=0;i<m;i++)s.push((h+f(i))%m);return{h,h2,R,s}}
-function genHash(){for(let t=0;t<300;t++){const m=pick([7,10,11]),method=pick(['linear','quadratic','double']);const home=rnd(m);const n=3+rnd(2);const keys=[];
+
+function hashProbeRule(method,m){
+ const offset={linear:'i',quadratic:'i²',double:'i × H2(key)'}[method];
+ const second=method==='double'?`, H2(key) = ${m===7?5:7} − (key % ${m===7?5:7})`:'';
+ return `P(i, key) = (H(key) + ${offset}) % ${m}${second}`;
+}
+function hashTrace(table,key,method){
+ const {s}=probeSeq(key,table.length,method);
+ const stop=s.findIndex(slot=>table[slot]===key||table[slot]===null);
+ return s.slice(0,stop<0?s.length:stop+1);
+}
+function hashExercise(method,first){
+ const m=7,home=first?6:rnd(m),start=first?0:1+rnd(10);
+ const keys=Array.from({length:4},(_,i)=>home+m*(start+i));
+ const table=Array(m).fill(null),inserts=[];
+ for(const key of keys.slice(0,3)){
+  const trace=hashTrace(table,key,method);
+  inserts.push(trace);
+  table[trace.at(-1)]=key;
+ }
+ const deleted=table.slice();deleted[home]='DEL';
+ return {table,deleted,home,keys,inserts,search:hashTrace(deleted,keys[2],method),reuse:hashTrace(deleted,keys[3],method)};
+}
+function genHashDeletion(){
+ const method=pick(['linear','quadratic','double']);
+ const {deleted,home,keys,search,reuse}=hashExercise(method,false);
+ const rule=`Size 7, H(key) = key % 7. ${hashProbeRule(method,7)}. DEL means deleted. `;
+ const viz=htViz(deleted,{[home]:'tomb'});
+ if(Math.random()<0.5){
+  return Q(rule+`Which slots do you check, in order, to find <b>${keys[2]}</b>?`,viz,search.join(', '),
+    [String(home),String(search.at(-1)),[...search].reverse().join(', ')],
+    `Follow the original probe sequence. DEL at ${home} does not stop the search. The key is in slot ${search.at(-1)}.`);
+ }
+ return Q(rule+`Insert the new key <b>${keys[3]}</b>. Which slot takes it?`,viz,`Slot ${home}`,
+   reuse.slice(1).concat([home+1,home+2]).map(slot=>`Slot ${slot%7}`),
+   `Remember the first DEL. Finish checking ${reuse.join(' → ')} for a duplicate. The new key goes in the remembered slot ${home}.`);
+}
+function genHash(){for(let t=0;t<300;t++){const method=pick(['linear','quadratic','double']),m=pick(method==='linear'?[7,10,11]:[7,11]);const home=rnd(m);const n=3+rnd(2);const keys=[];
  while(keys.length<n){const k=Math.random()<0.55?home+m*(1+rnd(8)):1+rnd(98);if(!keys.includes(k))keys.push(k)}
  let last;do{last=home+m*(1+rnd(8))}while(keys.includes(last));
  const T=Array(m).fill(null);let ok=true;for(const k of keys){const p=probeSeq(k,m,method).s.find(s=>T[s]===null);if(p===undefined){ok=false;break}T[p]=k}if(!ok)continue;
  const P=probeSeq(last,m,method);const idx=P.s.findIndex(s=>T[s]===null);if(idx<1)continue;const slot=P.s[idx];
  const steps=P.s.slice(0,idx+1).map((s,i)=>T[s]===null?`i=${i}: slot ${s} is empty, place it`:`i=${i}: slot ${s} has ${T[s]}`).join('<br>');
- const fdesc=method==='linear'?'f(i) = i':method==='quadratic'?'f(i) = i²':`f(i) = i · H2(key), where H2(key) = ${P.R} - (key % ${P.R})`;
  const viz=`<table class="ht"><tr>${T.map((_,i)=>`<td>${i}</td>`).join('')}</tr><tr>${T.map(v=>`<td>${v===null?'':v}</td>`).join('')}</tr></table>`;
  const empties=T.map((v,i)=>v===null?i:-1).filter(i=>i>=0&&i!==slot);
- return Q(`Table size ${m}, H(key) = key % ${m}, <b>${method==='double'?'double hashing':method+' probing'}</b>: P = (H(key) + ${fdesc}) % ${m}.<br>Where does <b>${last}</b> go?`,viz,
+ return Q(`Table size ${m}, H(key) = key % ${m}, <b>${method==='double'?'double hashing':method+' probing'}</b>: ${hashProbeRule(method,m)}.<br>Where does <b>${last}</b> go?`,viz,
   `Slot ${slot}`,[`Slot ${P.h}`,...shuffle(empties).map(i=>'Slot '+i)],
   `H(${last}) = ${P.h}${method==='double'?`, H2(${last}) = ${P.h2}`:''}.<br>${steps}`,()=>'Slot '+rnd(m))}
  return bankQ('hash')}
@@ -584,7 +621,7 @@ function genBTree(){const n=pick([3,5]);const k=uniq(n,1,99).sort((a,b)=>a-b);co
 /* ---------- topics ---------- */
 const TOPICS={
  ll:{name:'Linked Lists',icon:'🔗',gens:[genLLInsert,genLLDelete,()=>bankQ('ll')],notes:['Each node holds a value and a <b>next</b> pointer. The last node points to <b>NULL</b>.','<b>Insert after prev:</b> newNode->next = prev->next; then prev->next = newNode.','<b>Delete cur:</b> prev->next = cur->next; then free(cur).','Head insert is <b>O(1)</b>. Search is <b>O(n)</b>.']},
- hash:{name:'Hash Tables',icon:'#️⃣',gens:[genHash,genHash,()=>bankQ('hash')],notes:['<b>P(i, key) = (H(key) + f(i)) % size</b>, with i = 0, 1, 2, ...','<b>Linear:</b> f(i) = i. <b>Quadratic:</b> f(i) = i². <b>Double:</b> f(i) = i · H2(key).','Deleting leaves a <b>tombstone</b> so probe chains do not break.','Use a <b>prime</b> table size. Average search is <b>O(1)</b>.']},
+ hash:{name:'Hash Tables',icon:'#️⃣',gens:[genHash,genHash,()=>bankQ('hash')],notes:['<b>P(i, key) = (H(key) + f(i)) % size</b>, with i = 0, 1, 2, ...','<b>Linear:</b> f(i) = i. <b>Quadratic:</b> f(i) = i². <b>Double:</b> f(i) = i · H2(key).','Deleting leaves a <b>tombstone</b> so probe chains do not break.','Under good hashing and controlled load, expected search is <b>O(1)</b>. Worst case is <b>O(n)</b>. A prime size helps double hashing cover the table when the step is between 1 and size − 1.']},
  heap:{name:'Heaps & Heap Sort',icon:'⛰️',gens:[genHeapBuild,genHeapPop,genHeapValid,()=>bankQ('heap')],notes:['<b>Shape:</b> complete tree, filled left to right.','<b>Order (min-heap):</b> every parent ≤ its children. Siblings can be any order.','<b>Insert:</b> add at the end, <b>bubble up</b>.','<b>Remove min:</b> move the last element to the root, <b>bubble down</b> toward the smaller child.','Root at index 0: children 2i + 1 and 2i + 2.']},
  sets:{name:'Sets',icon:'🔵',gens:[genSets,genSets,()=>bankQ('sets')],notes:['<b>Union A ∪ B:</b> everything in either.','<b>Intersection A ∩ B:</b> only shared items.','<b>Difference A - B:</b> in A, not B.','<b>Symmetric difference A Δ B:</b> in exactly one.','No duplicates, ever.']},
  graph:{name:'Graphs: BFS, DFS, MST, Dijkstra',icon:'🕸️',gens:[()=>genGraph(),()=>genGraph(),()=>genGraph(),()=>bankQ('graph')],notes:['<b>BFS:</b> queue, level by level. <b>DFS:</b> stack or recursion, go deep first.','<b>MST:</b> V - 1 edges, no cycles, smallest total weight.','<b>Prim:</b> grow from a start node, always take the cheapest edge out.','<b>Kruskal:</b> sort all edges, add unless it makes a cycle.','<b>Dijkstra:</b> shortest <b>total distance</b> from the start. Not the same as MST.']},
@@ -624,10 +661,10 @@ function mkLLDelete(){const vals=uniq(5,1,60);const t=1+rnd(3);const d=vals[t];c
 
 /* --- hash tables --- */
 function htViz(T,hl={}){return `<table class="ht"><tr>${T.map((_,i)=>`<td>${i}</td>`).join('')}</tr><tr>${T.map((v,i)=>`<td class="${hl[i]||''}">${v===null?'':v}</td>`).join('')}</tr></table>`}
-function mkHash(method){for(let t=0;t<500;t++){const m=method==='linear'?10:11;const homes=sample([...Array(m).keys()],2);const keys=[];
- while(keys.length<5){const k=Math.random()<0.75?pick(homes)+m*(1+rnd(8)):1+rnd(98);if(!keys.includes(k))keys.push(k)}
- const T=Array(m).fill(null);const S=[];let probes=0,ok=true;const placed={};const fdesc=method==='linear'?'f(i) = i':method==='quadratic'?'f(i) = i²':'f(i) = i · H2(key), H2(key) = 7 - (key % 7)';
- S.push(step(htViz(T),`<b>Setup:</b> table size ${m}, H(key) = key % ${m}, ${method==='double'?'double hashing':method+' probing'}. Probe formula: <span class="mono">P = (H(key) + ${fdesc}) % ${m}</span>. Insert: ${keys.join(', ')}.`));
+function mkHash(method,first){for(let t=0;t<500;t++){const m=method==='linear'?10:11;const homes=sample([...Array(m).keys()],2);const guided=first&&t===0;const keys=guided?[m-1,2*m-1,3*m-1,m+2]:[];
+ while(!guided&&keys.length<5){const k=Math.random()<0.75?pick(homes)+m*(1+rnd(8)):1+rnd(98);if(!keys.includes(k))keys.push(k)}
+ const T=Array(m).fill(null);const S=[];let probes=0,ok=true;const placed={};
+ S.push(step(htViz(T),`<b>Setup:</b> table size ${m}, H(key) = key % ${m}, ${method==='double'?'double hashing':method+' probing'}. Probe formula: <span class="mono">${hashProbeRule(method,m)}</span>. Start with i = 0 at the home slot. Increase i only when you need another probe. Insert: ${keys.join(', ')}.`));
  for(const k of keys){const P=probeSeq(k,m,method);const idx=P.s.findIndex(s=>T[s]===null);if(idx<0){ok=false;break}probes+=idx;
   S.push(step(htViz(T,{[P.h]:T[P.h]===null?'place':'taken'}),`<b>Insert ${k}.</b> H(${k}) = ${k} % ${m} = ${P.h}${method==='double'?`, H2(${k}) = 7 - (${k} % 7) = ${P.h2}`:''}. ${T[P.h]===null?`Slot ${P.h} is empty, so ${k} goes there.`:`Slot ${P.h} already has ${T[P.h]}. Collision!`}`,askQ(`What is the home slot for ${k}? (${k} % ${m})`,P.h,[(P.h+1)%m,(P.h+m-1)%m,Math.floor(k/m)%m])));
   for(let i=1;i<=idx;i++){const s=P.s[i];const calc=method==='linear'?`(${P.h} + ${i}) % ${m} = ${s}`:method==='quadratic'?`(${P.h} + ${i}²) % ${m} = (${P.h} + ${i*i}) % ${m} = ${s}`:`(${P.h} + ${i} · ${P.h2}) % ${m} = ${s}`;
@@ -778,9 +815,9 @@ function mkBTree(){const v=uniq(8,1,99);let r={k:[],c:null};const S=[step('<div 
 const LESSONS={
  ll:[{t:'Insert into a sorted list',make:mkLLInsert,gen:genLLInsert,idea:['A linked list is a chain of nodes. Each node has a <b>value</b> and a <b>next</b> pointer.','You cannot jump to the middle. You have to walk from the head.'],recipe:['malloc a newNode and set its value.','If the list is empty or the value is smaller than the head, make it the new head.','Otherwise, start cur at the head. Move forward while cur->next exists and cur->next->val < value.','newNode->next = cur->next;','cur->next = newNode;'],oops:['Doing cur->next = newNode first loses the rest of the list.','Forgetting the new-head case.','Not checking cur->next for NULL before reading its value.']},
   {t:'Delete a node',make:mkLLDelete,gen:genLLDelete,idea:['To remove a node, the node <b>before</b> it has to skip over it.','So you track two pointers: prev and cur.'],recipe:['prev = NULL, cur = head.','Move both forward until cur holds the value.','If prev is NULL (deleting the head): head = cur->next.','Otherwise: prev->next = cur->next.','free(cur).'],oops:['Calling free(cur) before relinking.','Forgetting the head case.','Not handling "value not found" (cur reaches NULL).']}],
- hash:[{t:'Linear probing',make:()=>mkHash('linear'),gen:genHash,idea:['A hash function turns a key into a slot number.','When two keys want the same slot, that is a <b>collision</b>. Probing finds another slot.'],recipe:['Compute the home slot: H(key) = key % size.','If it is empty, place the key. Done.','If not, try i = 1, 2, 3...: P = (H(key) + i) % size.','Wrap around to 0 after the last slot.','To delete, mark the slot DEL, never empty it.'],oops:['Forgetting to wrap around with % size.','Emptying a slot on delete (breaks later searches).','Using the probe number i as the slot.']},
-  {t:'Quadratic probing',make:()=>mkHash('quadratic'),gen:genHash,idea:['Same idea as linear, but the jumps grow: +1, +4, +9, +16.','This spreads keys out and avoids big clumps.'],recipe:['Home slot: H(key) = key % size.','If taken, try P = (H(key) + i²) % size for i = 1, 2, 3...','Always add i² to the <b>home</b> slot, not to the last slot you tried.','Place the key in the first empty (or DEL) slot.'],oops:['Adding i² to the previous probe instead of the home slot.','Forgetting % size.']},
-  {t:'Double hashing',make:()=>mkHash('double'),gen:genHash,idea:['The step size comes from a <b>second</b> hash function, so keys that collide once take different paths.'],recipe:['Home slot: H(key) = key % size.','Step: H2(key). Your exam will give you H2. Here H2 = 7 - (key % 7).','Try P = (H(key) + i · H2(key)) % size for i = 1, 2, 3...','H2 must never be 0.'],oops:['Using H2 as the slot instead of the step size.','Forgetting to multiply by i.']}],
+ hash:[{t:'Linear probing',make:first=>mkHash('linear',first),gen:genHash,idea:['A hash function turns a key into a slot number.','When two keys want the same slot, that is a <b>collision</b>. Probing finds another slot.'],recipe:['Compute the home slot: H(key) = key % size.','If it is empty, place the key. Done.','If not, try i = 1, 2, 3...: P = (H(key) + i) % size.','Wrap around to 0 after the last slot.','To delete, mark the slot DEL, never empty it.'],oops:['Forgetting to wrap around with % size.','Emptying a slot on delete (breaks later searches).','Using the probe number i as the slot.']},
+  {t:'Quadratic probing',make:first=>mkHash('quadratic',first),gen:genHash,idea:['The offsets from home are 0, 1, 4, 9, 16 before taking the remainder.','This reduces primary clustering. Some slots may never be visited for a given home slot.'],recipe:['Home slot: H(key) = key % size.','If taken, try P = (H(key) + i²) % size for i = 1, 2, 3...','Always add i² to the <b>home</b> slot, not to the last slot you tried.','Place the key in the first empty (or DEL) slot.'],oops:['Adding i² to the previous probe instead of the home slot.','Forgetting % size.']},
+  {t:'Double hashing',make:first=>mkHash('double',first),gen:genHash,idea:['The step size comes from a <b>second</b> hash function, so keys that collide once take different paths.'],recipe:['Home slot: H(key) = key % size.','Compute H2(key) once for that key. This example uses 7 − (key % 7). On paper, use the H2 given in the problem.','Try P = (H(key) + i · H2(key)) % size for i = 1, 2, 3...','A nonzero step visits every slot when it is relatively prime to the table size. A prime table size and a step from 1 to size − 1 satisfy that rule.'],oops:['Using H2 as the slot instead of the step size.','Forgetting to multiply by i.']}],
  heap:[{t:'Insert (bubble up)',make:mkHeapInsert,gen:genHeapBuild,idea:['A min-heap is a <b>complete</b> tree where every parent ≤ its children.','It is stored in an array: root at index 0, children of i at 2i + 1 and 2i + 2.'],recipe:['Put the new value at the end of the array.','Compare it with its parent at (i - 1) / 2.','If the parent is bigger, swap and repeat.','Stop when the parent is smaller or you reach the root.'],oops:['Inserting at the root instead of the end.','Comparing with siblings (only the parent matters).']},
   {t:'Remove min (bubble down)',make:mkHeapPop,gen:genHeapPop,idea:['The min is always the root, so finding it is O(1).','Removing it leaves a hole that has to be refilled.'],recipe:['Save the root (the min).','Move the last element to the root.','Compare it with both children. Swap with the <b>smaller</b> child if that child is smaller.','Repeat until both children are bigger or it reaches a leaf.'],oops:['Swapping with the bigger child.','Moving a child up instead of the last element.']},
   {t:'Heap sort',make:mkHeapSort,gen:genHeapPop,idea:['Heap sort is just "build a heap, then remove the min n times."'],recipe:['Phase 1: insert every value (bubble up).','Phase 2: remove the min repeatedly (bubble down). Each one goes to the output.','The output comes out sorted.'],oops:['Thinking the heap array itself is sorted (it is not).']}],
@@ -1064,9 +1101,63 @@ function mkFactL(){const n=3+rnd(3);const S=[step(codeViz(['int fact(int num) {'
 function mkRecPrint(){const n=3;const S=[step(codeViz(['void p(int n) {','  if (n == 0) return;','  printf("%d ", n);','  p(n - 1);','}','void q(int n) {','  if (n == 0) return;','  q(n - 1);','  printf("%d ", n);','}']),'Same function, two orders. <b>p</b> prints <b>before</b> recursing. <b>q</b> prints <b>after</b> the recursive call returns.')];
  S.push(step(stackCol(['p(3)'])+box('Output:','3'),'p(3) prints 3 first, then calls p(2).'));S.push(step(stackCol(['p(3)','p(2)'])+box('Output:','3 2'),'p(2) prints 2, calls p(1).',askQ('p(2) runs. What prints next?','2',['1','3'])));S.push(step(stackCol(['p(3)','p(2)','p(1)'])+box('Output:','3 2 1'),'p(1) prints 1, calls p(0), which hits the base case. Output: <b>3 2 1</b> (on the way down).'));
  S.push(step(stackCol(['q(3)','q(2)','q(1)','q(0)'])+box('Output:','-'),'q(3) calls q(2) calls q(1) calls q(0) before printing anything. q(0) returns.',askQ('Which q call prints first?','q(1)',['q(3)','q(0)'])));S.push(step(stackCol(['q(3)','q(2)'])+box('Output:','1 2'),'q(1) prints 1 and returns. Then q(2) prints 2.'));S.push(step(stackCol([])+box('Output:','1 2 3'),'q(3) prints 3 last. Output: <b>1 2 3</b> (on the way back up). Code <b>after</b> the recursive call runs in reverse order.'));return S}
-function mkChainL(first){let keys=[3,33,53,108,88,9];if(!first){const hm=sample(rng(0,10),2);keys=[];while(keys.length<6){const k=Math.random()<0.7?pick(hm)+10*rnd(12):rnd(120);if(!keys.includes(k))keys.push(k)}}const B=Array.from({length:10},()=>[]);const S=[step(chainViz(B),`<b>Chaining:</b> each index holds a linked list. h(key) = key % 10. Insert: ${keys.join(', ')}.`)];
+function mkChainL(first){let keys=[3,33,53,108,88,9];if(!first){const hm=sample(rng(0,10),2);keys=[hm[0],hm[0]+10,hm[0]+20];while(keys.length<6){const k=Math.random()<0.7?pick(hm)+10*rnd(12):rnd(120);if(!keys.includes(k))keys.push(k)}}const B=Array.from({length:10},()=>[]);const S=[step(chainViz(B),`<b>Chaining:</b> each index holds a linked list. h(key) = key % 10. Insert: ${keys.join(', ')}.`)];
  for(const k of keys){const h=k%10;B[h].push(k);S.push(step(chainViz(B),`${k} % 10 = ${h}. ${B[h].length>1?`Collision! Add ${k} to the chain at ${h}.`:`Index ${h} was empty. Start a chain.`}`,askQ(`Which index does ${k} go to?`,h,[(h+1)%10,Math.floor(k/10)%10,(h+9)%10])))}
+ const home=keys[0]%10,[before,removed,after]=B[home];
+ S.push(step(chainViz(B),`<b>Delete ${removed}.</b> Find bucket ${home}, then walk past ${before} to ${removed}. On paper, redraw the arrow from ${before} so it points directly to ${after}.`,
+   askQ('Does this deletion need a tombstone?','No, unlink the node',['Yes, mark the bucket DEL'])));
+ B[home].splice(1,1);
+ S.push(step(chainViz(B),`<b>After deletion.</b> Search for ${after} only in bucket ${home}. If the first node were deleted, the bucket head would point to its successor. A search for a missing key ends at NULL.`));
  S.push(step(chainViz(B),'<b>Pros:</b> simple insert, search and delete, no probing. <b>Cons:</b> extra memory for list nodes even when the array has empty slots. Open addressing (linear, quadratic, double) uses those empty slots instead.'));return S}
+
+function mkHashDeletion(first){
+ const {table,deleted,home,keys,search,reuse}=hashExercise('linear',first);
+ const [removed,,target,newKey]=keys;
+ const missing=newKey+7;
+ const missingTrace=hashTrace(deleted,missing,'linear');
+ const inserted=deleted.slice();inserted[home]=newKey;
+ return [
+  step(htViz(table),`<b>Before deletion.</b> Size 7, linear probing, H(key) = key % 7. Keys ${keys.slice(0,3).join(', ')} share home slot ${home}. Draw the indices on paper and copy the contents. Empty cells have never been used.`),
+  step(htViz(table,{[home]:'taken'}),`<b>Delete ${removed}.</b> Search for the key first: its home is ${removed} % 7 = ${home}, and that slot contains ${removed}. Mark that slot DEL.`,
+    askQ(`What replaces ${removed} in slot ${home}?`,'DEL',['EMPTY','The next key in the table'])),
+  step(htViz(deleted,{[home]:'tomb',[search.at(-1)]:'place'}),`<b>Search for ${target}.</b> The probe order is ${search.join(' → ')}. DEL at ${home} means keep going. You find ${target} in slot ${search.at(-1)}. Marking slot ${home} EMPTY would have stopped this search early.`,
+    askQ(`Which slot contains ${target}?`,search.at(-1),[home,search[1]])),
+  step(htViz(deleted,{[missingTrace.at(-1)]:'place'}),`<b>Search for missing ${missing}.</b> Check ${missingTrace.join(' → ')}. DEL and other keys are not stopping points. The first never-used slot is ${missingTrace.at(-1)}, so the key is absent. If there is no never-used slot on your sequence, stop at the probe limit.`,
+    askQ('Which state ends an unsuccessful search early?','Never-used slot',['DEL','Occupied slot with a different key'])),
+  step(htViz(inserted,{[home]:'place'}),`<b>Reuse a tombstone.</b> To insert ${newKey} with no duplicate keys, remember DEL at ${home}, then check ${reuse.join(' → ')}. The key is absent, so put it in the first remembered DEL, slot ${home}. If you had found an existing copy, leave the tombstone alone.`,
+    askQ(`After checking for duplicates, where does ${newKey} go?`,home,[reuse.at(-1),search.at(-1)])),
+  step(codeViz(['for each slot in the key’s probe sequence, up to SIZE attempts:', '    if slot is EMPTY: return not found', '    if slot is OCCUPIED and its key matches: return slot', '    // DEL and nonmatching keys keep the search going', 'return not found']),
+    '<b>Write the rule.</b> To delete, use this search and change the found slot to DEL. Keep the slot state separate from its key. Linear, quadratic, and double hashing use the same stopping rules with different probe formulas.')
+ ];
+}
+function mkHashPaper(first){
+ const m=7;
+ const opening=step(codeViz(['Operation | Key | H(key) | H2(key) if needed', 'i         | Slot calculation | What is there? | Action', '0         | ...              | ...            | ...']),
+  '<b>Set up your paper.</b> Draw slots 0 through 6. Write — for never used, DEL for a tombstone, or the key for an occupied slot. Write a row for every probe, including i = 0. Finish each operation before changing the table for the next one.');
+ const titles={linear:'Linear probing',quadratic:'Quadratic probing',double:'Double hashing'};
+ const drills=Object.keys(titles).map(method=>{
+  const {table,deleted,home,keys,inserts,search,reuse}=hashExercise(method,first);
+  const [removed,,,newKey]=keys;
+  const final=deleted.slice();final[home]=newKey;
+  const scratch=htViz(Array(m).fill('—'));
+  const worked=inserts.map((trace,index)=>{
+   const key=keys[index],p=probeSeq(key,m,method);
+   const second=method==='double'?`, H2(${key}) = 5 − (${key} % 5) = ${p.h2}`:'';
+   const rows=trace.map((slot,i)=>{
+    const offset=method==='linear'?i:method==='quadratic'?`${i}²`:`${i} × ${p.h2}`;
+    return `i = ${i}: (${p.h} + ${offset}) % 7 = ${slot} → ${i===trace.length-1?'place':'occupied'}`;
+   });
+   return `<p><b>${key}:</b> H(${key}) = ${p.h}${second}</p>${codeViz(rows)}`;
+  }).join('');
+  return step(scratch,`<h4>${titles[method]}</h4><p>Size 7, H(key) = key % 7. <span class="mono">${hashProbeRule(method,m)}</span>. Insert ${keys.slice(0,3).join(', ')}, delete ${removed}, search for ${keys[2]}, then insert ${newKey}. Record the slot you check and why you stop.</p>
+   <details><summary>Check your paper trace</summary>${worked}<p><b>After the first three inserts:</b></p><div class="viz">${htViz(table.map(value=>value??'—'))}</div>
+   <p>Delete ${removed} by writing DEL at ${home}. Search order for ${keys[2]}: ${search.join(' → ')}. Insert ${newKey}: check ${reuse.join(' → ')} for duplicates, then reuse slot ${home}.</p><p><b>Final table:</b></p><div class="viz">${htViz(final.map(value=>value??'—'))}</div></details>`);
+ });
+ const bucket=first?3:rnd(m),a=bucket+m,b=bucket+2*m,c=bucket+3*m;
+ drills.push(step('',`<h4>Separate chaining</h4><p>Size 7, H(key) = key % 7. Append ${a}, ${b}, ${c} in order, delete ${b}, and search for ${c}. Draw each bucket as a pointer to a list. Cross out only the removed node and redraw the arrow.</p>
+  <details><summary>Check your paper trace</summary><p>All three keys hash to bucket ${bucket}. Write ${a} → ${b} → ${c} → NULL. Delete ${b} by linking ${a} straight to ${c}. The final chain is ${a} → ${c} → NULL. Search examines ${a} and then ${c} within this bucket.</p></details>`));
+ return [opening,...drills];
+}
 function mkTravL(kind){return()=>{const r=randTree(6+rnd(2));const o=trav(r,kind);const lab={};const rule={pre:'<b>Preorder:</b> visit the node, then left subtree, then right subtree. (Visit when you first arrive.)',in:'<b>Inorder:</b> left subtree, then the node, then right subtree. (Visit when you come back from the left.)',post:'<b>Postorder:</b> left subtree, then right subtree, then the node. (Visit when you leave for the last time.)'}[kind];
  const S=[step(treeSVG(r),rule+' A trick: trace a line around the outside of the tree, starting left of the root.')];
  o.forEach((k,i)=>{lab[k]='#'+(i+1);const n=allNodes(r).find(x=>x.k===k);const why=kind==='pre'?'Visit it as soon as we arrive.':kind==='in'?(n.l?'Its left subtree is finished, so visit it now.':'It has no left child, so visit it right away.'):(n.l||n.r?'Both of its subtrees are finished, so visit it now.':'It is a leaf, so visit it.');
@@ -1090,7 +1181,7 @@ Object.assign(TOPICS,{
  code:{name:'C Code Tracing',icon:'💻',lec:'All lectures',gens:[typed(genPtr),typed(genRecTrace),typed(genPrintLoop),genLoopBigO,typed(genStackCode),typed(genQueueMod),typed(genLines)],notes:['Trace one line at a time and write variable values on paper.','<b>*p</b> reads or writes the value at the address in p. <b>&amp;x</b> is the address of x.','C passes copies. To change something in a function, pass its address.','For recursion, draw the call stack.']}});
 TOPICS.ll.name='Linked Lists & Pointers';TOPICS.ll.lec='Lect 06, Adv Pointers';TOPICS.ll.gens.push(typed(genPtr),typed(genPtr));TOPICS.ll.notes.push('<b>&amp;x</b> = address of x. <b>*p</b> = value at the address in p.','To change a pointer inside a function, pass <b>Student**</b> or return the new pointer.');
 TOPICS.bigo.name='Big O, Ω, Θ';TOPICS.bigo.lec='Lect 02, 03';TOPICS.bigo.gens=[()=>bankQ('bigo'),genLoopBigO,genLoopBigO,genSimplify,typed(genLog),genGrowth,typed(genLines),typed(genPrintLoop)];TOPICS.bigo.notes=['<b>O</b> = upper bound (worst case). <b>Ω</b> = lower bound. <b>Θ</b> = both (tight).','Drop constants and smaller terms: 3n + 2 → O(n).','Loop: O(n). Nested: O(n²). Doubling or halving: O(log n). Fixed count: O(1).','1 < log n < n < n log n < n² < n³ < 2ⁿ < n!'];
-TOPICS.hash.lec='Lect 10, 11';TOPICS.hash.gens.push(typed(genChain),typed(genCompares));TOPICS.hash.notes.push('<b>Chaining:</b> each index holds a linked list of the keys that landed there.','Slots are occupied, deleted, or never occupied.');
+TOPICS.hash.lec='Lect 10, 11';TOPICS.hash.gens.push(typed(genChain),typed(genCompares),typed(genHashDeletion),typed(genHashDeletion));TOPICS.hash.notes.push('<b>Chaining:</b> each index holds a linked list of the keys that landed there.','On paper, label each slot OCCUPIED (write the key), DEL, or EMPTY. Write each probe index i, its slot, and your action. Search passes DEL and stops at the key, an EMPTY slot, or the probe limit.');
 const LEC={heap:'Lect 15',sets:'Lect 17',graph:'Lect 20+',avl:'Lect 23, 24',skip:'Lect 25',btree:'Upcoming'};for(const k in LEC)TOPICS[k].lec=LEC[k];
 for(const id of['hash','heap','avl','skip','btree','sets','ll'])TOPICS[id].gens=TOPICS[id].gens.map(g=>g);
 Object.assign(LESSONS,{
@@ -1112,12 +1203,22 @@ Object.assign(LESSONS,{
   {t:'Inorder',make:mkTravL('in'),gen:typed(genTrav),idea:['Left, node, right. On a BST this gives sorted order.'],recipe:['inorder(left)','visit(node)','inorder(right)'],oops:['Visiting the root first.'],eli:'Reading a BST left to right like a number line.'},
   {t:'Postorder',make:mkTravL('post'),gen:typed(genTrav),idea:['Children first, then the node. Great for totals, like folder sizes.'],recipe:['postorder(left)','postorder(right)','visit(node)'],oops:['Visiting the node before its right subtree.'],eli:'Like cleaning up rooms: you empty every closet in a room before you can call the room done.'}]});
 LESSONS.ll.push({t:'Pointers and pass by pointer',make:mkPointers,gen:typed(genPtr),idea:['A pointer stores a memory address.','C copies arguments, so functions need addresses to change your variables.'],recipe:['&x gives the address of x.','*p reads or writes the value at that address.','To change x in a function: pass &x, write *p.','To change a pointer (like a list head): pass Student** or return the new pointer.'],oops:['Changing a parameter and expecting main to see it.','Forgetting to free malloc\'d memory.'],eli:'A pointer is like a house address written on paper. Copying the paper does not copy the house, but anyone with the paper can go in and rearrange the furniture.'});
-LESSONS.hash.unshift({t:'Chaining',make:mkChainL,gen:typed(genChain),idea:['Each slot in the array is the start of a linked list.'],recipe:['Compute h(key) = key % size.','Add the key to the list at that index.','Search: walk only that one list.'],oops:['Thinking collisions move the key to another slot (that is open addressing).'],eli:'Like coat hooks: if two coats go on the same hook, you just hang one on top of the other.'});
+LESSONS.hash.unshift({t:'Chaining',make:mkChainL,gen:typed(genChain),idea:['Each slot in the array is the start of a linked list.'],recipe:['Compute h(key) = key % size.','Add the key to the list at that index.','Search: walk only that one list.','Delete: unlink the matching node. If it was first, update the bucket head.'],oops:['Thinking collisions move the key to another slot (that is open addressing).'],eli:'Like coat hooks: if two coats go on the same hook, you just hang one on top of the other.'});
 const ELI={ll:['Like a scavenger hunt: each clue tells you where the next clue is. To add a new clue, you must fix the clue before it.','To leave a conga line, the person in front of you has to grab the person behind you.'],hash:['','Like a parking lot with assigned spots: if yours is taken, check the next spot, then the next.','Same lot, but you skip ahead 1, then 4, then 9 spots, so cars do not bunch up.','Same lot, but each car has its own personal skip distance.'],heap:['Like an ER waiting room: the most urgent patient always rises to the front of the line.','When the front person leaves, the last person in line jumps to the front, then gets moved back until everyone in front of them is more urgent.','Line everyone up by urgency by repeatedly calling the most urgent person next.'],sets:['A Venn diagram is just sorting stickers into 3 bins: only A, both, only B.'],graph:['Like ripples in a pond: everything 1 step away gets reached, then everything 2 steps away.','Like exploring a maze: keep going down one hallway until a dead end, then back up to the last fork.','Building roads to connect every town as cheaply as possible: always build the cheapest road that does not make a loop.','Same goal, but you grow out from one town, always adding the cheapest road to a new town.','Like GPS: it always locks in the closest town it has not finished yet, and updates the drive times to its neighbors.'],avl:['Like a seesaw at every node: one side can be at most 1 step taller.','When the tree tips over, you rotate it like turning a mobile so it hangs balanced again.','Remove the person, and let the next person in line (the successor) take their seat.'],skip:['Like a subway with local and express trains: ride the express as far as you can, then switch to the local.','Each new station flips a coin to decide if express trains also stop there.'],btree:['Like a filing cabinet drawer that only fits 2 folders: when a third arrives, the middle one moves up to the label on the outside.']};
 for(const id in ELI)ELI[id].forEach((e,i)=>{if(e&&LESSONS[id][i+(id==='hash'?0:0)]&&!LESSONS[id][i].eli)LESSONS[id][i].eli=e});
 const ORDER=['sort','bigo','stack','queue','ll','recur','hash','tree','heap','sets','graph','avl','skip','btree','code'];
 for(const k of ORDER){const v=TOPICS[k];delete TOPICS[k];TOPICS[k]=v}
 for(const k of ORDER){if(!LESSONS[k])continue;const v=LESSONS[k];delete LESSONS[k];LESSONS[k]=v}
+LESSONS.hash.push(
+ {t:'Deletion & search',make:mkHashDeletion,gen:typed(genHashDeletion),
+  idea:['A tombstone says a slot used to hold a key. A search can still reach keys placed farther along the same probe sequence.'],
+  recipe:['Trace the same probes you would use for insertion.','When you find the key, write DEL in that slot.','For a new key, remember the first DEL and continue checking for duplicates.'],
+  oops:['Treating DEL as never used.','Stopping at the first DEL before checking whether the key already exists.']},
+ {t:'Paper practice',make:mkHashPaper,gen:typed(genHashDeletion),
+  idea:['Use one indexed table and a short trace under it. Work each problem before opening its answer.'],
+  recipe:['Write the formula given in the problem.','Show i = 0, then substitute each new i into the original home-slot formula.','Mark occupied slots with the key, never-used slots with —, and deleted slots with DEL.'],
+  oops:['Adding offsets to the last slot.','Writing only your final slot without showing how you reached it.']}
+);
 const TYPED_EXIST={hash:[0,1],heap:[0,1],avl:[1,2,4],skip:[0,1],btree:[0],sets:[0,1],ll:[1]};
 for(const id in TYPED_EXIST)for(const i of TYPED_EXIST[id])if(TOPICS[id].gens[i])TOPICS[id].gens[i]=typed(TOPICS[id].gens[i]);
 TOPICS.graph.gens[0]=()=>{const q=genGraph();if(!/\(/.test(q.answer))q.typeable=true;return q};TOPICS.graph.gens[1]=TOPICS.graph.gens[0];TOPICS.graph.gens[2]=TOPICS.graph.gens[0];
@@ -3313,6 +3414,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261207answerfeedbackall"></script>
+<script src="courses/integration.js?v=20261207hashing"></script>
 </body>
 </html>
