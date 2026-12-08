@@ -158,6 +158,19 @@ function installCs315ExamLab() {
     ["Stacks and queues","The queue starts with 2 at the front and 9 at the back. The stack starts empty. What prints?","9 2","2 9","The queue hands the stack 2 and then 9. The stack returns those two values in reverse order.",["9 9","2 2"],"queue","push(&s, dequeue(&q));\npush(&s, dequeue(&q));\nprintf(\"%d \", pop(&s));\nprintf(\"%d\", pop(&s));","Trace each transfer first, then start the output."]
   );
   const stackQueueIds=Array.from({length:rows.length-firstStackQueueRow},(_,i)=>firstStackQueueRow+i);
+  const firstAvlRow=rows.length;
+  rows.push(
+    ["AVL trees","What is the worst-case search time in a valid AVL tree with n keys?","O(log n)","O(n)","AVL balancing keeps the height logarithmic. Searching follows one root-to-leaf path.",["O(1)","O(n log n)"],"avl",null,"Count the number of levels a search can visit.",null],
+    ["AVL trees","Use balance factor = left height minus right height. The heights are 2 and 3. What does that mean?","Balance is -1, so this node is balanced","Balance is 1, so this node is balanced","2 minus 3 is -1. A balance factor of -1, 0, or 1 is allowed.",["Balance is -1, so rotate now","Balance is -2, so rotate now"],"avl",null,"Subtract right height from left height, then check its magnitude.",null],
+    ["AVL trees","After insertion, you walk from the new leaf toward the root. Which ancestor do you repair first?","The first one with a subtree height difference greater than 1","The root, even if balanced","Start with the lowest unbalanced ancestor. Check nodes on the insertion path as you update their heights.",["The first one with balance factor 0","The new leaf, even if balanced"],"avl",null,"Start at the changed node and move upward.",null],
+    ["AVL trees","A key was just inserted. The root 50 is now unbalanced. Which rotation fixes this tree?","Right at 50","Left at 50","From 50 the heavy path goes left to 30 and then left to 20. This is Left-Left, so rotate right at 50.",["Left at 30, then right at 50","Right at 30, then left at 50"],"avl",null,"Follow the heavy side twice from the unbalanced root.",[50,30,null,20]],
+    ["AVL trees","A key was just inserted. The root 20 is now unbalanced. Which rotation fixes this tree?","Left at 20","Right at 20","From 20 the heavy path goes right to 40, then right to 60. This is Right-Right, so rotate left at 20.",["Right at 40, then left at 20","Left at 40, then right at 20"],"avl",null,"Check whether the heavy path is straight or turns.",[20,null,40,null,null,null,60]],
+    ["AVL trees","A key was just inserted. Fix the imbalance at root 50. Which rotations come in order?","Left at 20, then right at 50","Right at 50 only","The path goes left to 20, then right to 35. Rotate the child left to straighten it, then rotate 50 right.",["Right at 20, then left at 50","Left at 50 only"],"avl",null,"The path turns inward. Fix the child first.",[50,20,null,null,35]],
+    ["AVL trees","A key was just inserted. Fix the imbalance at root 15. Which rotations come in order?","Right at 45, then left at 15","Left at 15 only","The path goes right to 45, then left to 25. Right-rotate the child, then left-rotate 15.",["Left at 45, then right at 15","Right at 15 only"],"avl",null,"This is the mirror of Left-Right.",[15,null,45,null,null,25]],
+    ["AVL trees","After deletion, an unbalanced node has balance +2 and its left child has balance 0. Which fix applies here?","One right rotation at the unbalanced node","Left at its left child, then right at the node","A balanced left child has no inward lean to straighten. A single right rotation repairs this left-heavy deletion case.",["One left rotation at the unbalanced node","No rotation because the child is balanced"],"avl",null,"Use the unbalanced parent's heavy side. A child balance of 0 is possible after deletion.",null],
+    ["AVL trees","In a valid AVL tree, you are searching for 26. The current node is 30. What happens next?","Follow the left child without rotating","Follow the right child and rotate left","Searching uses ordinary BST comparisons. 26 is smaller than 30, so follow the left child. A lookup does not change the tree.",["Rotate right before checking children","Check both subtrees"],"avl",null,"AVL adds balance rules but keeps BST search order.",null]
+  );
+  const avlIds=Array.from({length:rows.length-firstAvlRow},(_,i)=>firstAvlRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
     if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
@@ -220,6 +233,7 @@ function installCs315ExamLab() {
     const resumeStackQueue=p.stackQueueSession&&!p.stackQueueSession.finished;
     button(actions,resumeStackQueue?'Resume stack and queue tracing':'Stack and queue tracing',
       ()=>resumeStackQueue?resume('stackQueueSession'):begin('stackQueue',stackQueueIds));
+    button(actions,p.assessments?.avl?'Resume AVL rotation practice':'AVL rotation practice',avlPractice);
     button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
@@ -686,7 +700,13 @@ function installCs315ExamLab() {
   }
 
 
-  const assessmentNames={paperExam:'Exam mode',speed:'Kahoot-style speed round',retry:'Review again'};
+  const assessmentNames={paperExam:'Exam mode',speed:'Kahoot-style speed round',retry:'Review again',avl:'AVL rotation practice'};
+  const avlMulti=[
+    {"kind":"multi","title":"AVL trees","prompt":"Select all left and right height pairs that are balanced at this node.","options":["Left 3, right 2","Left 2, right 2","Left 1, right 3","Left 0, right 0"],"correct":[0,1,3],"hint":"Check whether the absolute height difference is at most 1.","why":"The differences for the selected pairs are 1, 0, and 0. The pair 1 and 3 has difference 2."},
+    {"kind":"multi","title":"AVL trees","prompt":"After insertion, which cases use just one rotation at the first unbalanced node? Select all that apply.","options":["Left-Left","Left-Right","Right-Right","Right-Left"],"correct":[0,2],"hint":"Which paths keep going in the same direction?","why":"Left-Left and Right-Right are straight paths. Left-Right and Right-Left each need a child rotation first."},
+    {"kind":"multi","title":"AVL trees","prompt":"Select all correct first steps for a double rotation.","options":["For Left-Right, rotate left at the left child","For Right-Left, rotate right at the right child","For Left-Right, rotate right at the left child","For Right-Left, rotate left at the unbalanced parent first"],"correct":[0,1],"hint":"Straighten the heavy child before rotating the parent.","why":"Left-Right straightens with a left rotation at the left child. Right-Left mirrors it with a right rotation at the right child."},
+    {"kind":"multi","title":"AVL trees","prompt":"Select all statements that are true about AVL search and rotations.","options":["A search follows one path using BST comparisons","A rotation preserves the inorder order of the keys","Every search rotates the tree","The worst-case search cost is logarithmic"],"correct":[0,1,3],"hint":"Separate the work of finding a key from the work of repairing balance after an update.","why":"A search follows one logarithmic-height path. Rotations preserve BST order and are used to repair balance after updates, not lookups."}
+  ];
   const speedQuestions=[
     {kind:'multi',title:'Linked lists',prompt:'To insert a new node just after prev, which pointer updates are needed? Select all that apply.',
       options:['newNode->next = prev->next','prev->next = newNode','head = newNode','prev = NULL'],correct:[0,1],
@@ -728,6 +748,7 @@ function installCs315ExamLab() {
         'For each key, begin at i = 0 and write down every slot you try.');
       return {...exercise,kind:'draw',hint};
     }
+    if(ref.kind==='avlMulti')return avlMulti[ref.id];
     if(ref.kind!=='mc')return speedQuestions[ref.id];
     const [title,prompt,answer,wrong,why,more=[],,code,hint,tree]=rows[ref.id];
     const options=[answer,wrong,...more];
@@ -738,6 +759,12 @@ function installCs315ExamLab() {
 
   function assessmentChoices(ids){
     return ids.map(id=>({kind:'mc',id,order:shuffled(Array.from({length:2+(rows[id][5]?.length||0)},(_,i)=>i))}));
+  }
+
+  function avlPractice(){
+    const saved=state().assessments?.avl;
+    if(saved){renderAssessment(saved);return;}
+    startAssessment('avl',assessmentChoices(avlIds).concat(avlMulti.map((_,id)=>({kind:'avlMulti',id}))));
   }
 
   function assessmentSetup(mode){
@@ -805,6 +832,11 @@ function installCs315ExamLab() {
     element('h3',card,question.prompt);
     if(question.kind!=='draw'&&question.tree)drawTreePrompt(card,question.tree);
     questionCode(card,question.code);
+    if(session.mode==='avl'&&!session.checked){
+      const hint=element('details',card);
+      element('summary',hint,'Show hint');
+      element('p',hint,question.hint);
+    }
     const answer=session.answers[session.index];
     const saveAnswer=value=>{
       if(expired(session)){finishAssessment(session);return;}
@@ -840,6 +872,7 @@ function installCs315ExamLab() {
       if(session.checked){
         const ok=assessmentCorrect(question,answer),status=element('p',card,ok?'Correct.':'Review again after the round.');
         status.setAttribute('role','status');status.className=ok?'answer-correct':'';
+        if(session.mode==='avl')element('p',card,question.why);
       }
     }
     const last=session.index===session.items.length-1;

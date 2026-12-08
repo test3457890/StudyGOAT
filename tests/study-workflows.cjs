@@ -697,6 +697,66 @@ async function checkDrawIt(browser){
 
 
 
+
+async function checkAvlPractice(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('AVL rotation practice');
+    await view.getByText('Question 1 / 13 · AVL trees',{exact:true}).waitFor();
+    await view.getByText('Show hint',{exact:true}).click();
+    await view.getByText('Count the number of levels a search can visit.',{exact:true}).waitFor();
+    await view.getByRole('radio',{name:'O(log n)',exact:true}).check();
+    await click('Check answer');
+    await view.getByText('Correct.',{exact:true}).waitFor();
+    await click('Next');
+    await click('Back to practice');
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await click('Resume AVL rotation practice');
+    const answers=[
+      ['Balance is -1, so this node is balanced',null],
+      ['The first one with a subtree height difference greater than 1',null],
+      ['Right at 50',50],['Left at 20',20],['Left at 20, then right at 50',50],['Right at 45, then left at 15',15],
+      ['One right rotation at the unbalanced node',null],['Follow the left child without rotating',null]
+    ];
+    for(const [answer,root] of answers){
+      if(root)await view.getByRole('img',{name:new RegExp('^Root '+root)}).waitFor();
+      await view.getByRole('radio',{name:answer,exact:true}).check();
+      await click('Check answer');
+      await view.getByText('Correct.',{exact:true}).waitFor();
+      await click('Next');
+    }
+    const multi=[
+      ['Left 3, right 2','Left 2, right 2'],
+      ['Left-Left','Right-Right'],
+      ['For Left-Right, rotate left at the left child','For Right-Left, rotate right at the right child'],
+      ['A search follows one path using BST comparisons','A rotation preserves the inorder order of the keys','The worst-case search cost is logarithmic']
+    ];
+    for(const [index,choices] of multi.entries()){
+      for(const choice of choices)await view.getByRole('checkbox',{name:choice,exact:true}).check();
+      await click('Check answer');
+      await view.getByText(index===0?'Review again after the round.':'Correct.',{exact:true}).waitFor();
+      await click(index===multi.length-1?'Finish':'Next');
+    }
+    await view.getByRole('heading',{name:'Score: 92 / 100'}).waitFor();
+    await click('Review again');
+    assert.equal(await view.locator('details').count(),1);
+    await click('Retry missed questions');
+    for(const choice of [...multi[0],'Left 0, right 0'])await view.getByRole('checkbox',{name:choice,exact:true}).check();
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await click('Review again');
+    await view.getByText('No questions to review.',{exact:true}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close();}
+}
+
 async function checkStackQueueTracing(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1413,6 +1473,7 @@ async function checkStudyAudio(browser){
     await checkCs315Trees(browser);
     await checkBigOCode(browser);
     await checkStackQueueTracing(browser);
+    await checkAvlPractice(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
