@@ -685,6 +685,87 @@ async function checkTutorWebsites(browser){
   }finally{await page.close();}
 }
 
+async function checkCorrectFeedback(browser){
+  const page=await browser.newPage();
+  try{
+    await page.addInitScript(()=>{
+      window.chimeNotes=[];
+      window.AudioContext=class {
+        state='running';
+        get currentTime(){return performance.now()/1000;}
+        createOscillator(){return{frequency:{},connect(){},start(){chimeNotes.push(this.frequency.value);},stop(){}};}
+        createGain(){return{gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){}};}
+      };
+    });
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    const notes=()=>page.evaluate(()=>window.chimeNotes);
+    const labAnswerIndex=()=>page.evaluate(()=>{
+      const round=S.cs315Lab.session;
+      return round.options[round.ids[round.index]].indexOf(0)+1;
+    });
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await page.getByRole('button',{name:'Mixed five questions'}).click();
+    await page.locator('#view .card > button').nth(await labAnswerIndex()).click();
+    const correct=page.locator('#view p.answer-correct[role=status]');
+    assert.match(await correct.innerText(),/^Correct\./);
+    assert.equal(await correct.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(31, 107, 69)');
+    assert.deepEqual(await notes(),[523.25,783.99]);
+    await page.getByRole('button',{name:'Back to practice',exact:true}).click();
+    await page.getByRole('button',{name:'Resume saved questions'}).click();
+    await correct.waitFor();
+    assert.equal((await notes()).length,2,'Resuming shows the box silently');
+    await page.getByRole('button',{name:'Next question'}).click();
+    await page.getByRole('button',{name:/I don\x27t know/}).click();
+    assert.equal(await correct.count(),0);
+    assert.equal((await notes()).length,2,'Missed answers are silent');
+    await page.getByRole('button',{name:'Back to practice',exact:true}).click();
+    await page.getByRole('button',{name:'Cumulative final review (25)'}).click();
+    await page.locator('#view .card > button').nth(await labAnswerIndex()).click();
+    await page.getByText(/^Answer recorded\./).waitFor();
+    assert.equal(await correct.count(),0);
+    assert.equal((await notes()).length,2,'A deferred exam answer never signals correctness');
+    const waitForChime=()=>page.waitForFunction(()=>performance.now()/1000>=answerChimeUntil);
+    for(const course of ['cpsc222','arizonadriving','faa107']){
+      await waitForChime();
+      const prior=(await notes()).length;
+      await page.evaluate(id=>{enterCourse(id);setS('ans','mc');startQuiz(CT());},course);
+      const choice=await page.evaluate(()=>cur.choices.indexOf(cur.answer));
+      await page.locator('#qc .choices button').nth(choice).click();
+      assert.match(await page.locator('#fb.answer-correct').innerText(),/^Correct!/);
+      assert.equal((await notes()).length,prior+2,course+' gets the same correct-answer chime');
+    }
+    await waitForChime();
+    const beforeLab=(await notes()).length;
+    await page.evaluate(()=>chartLab());
+    await page.locator('#chartChoice_0').selectOption('0');
+    const checkChart=page.getByRole('button',{name:'Check chart answers'});
+    await checkChart.click();
+    assert.equal(await page.locator('#chartLabFeedback .answer-correct').count(),1);
+    assert.equal((await notes()).length,beforeLab+2);
+    await waitForChime();
+    await checkChart.click();
+    assert.equal((await notes()).length,beforeLab+2,'Checking the same lab answers is silent');
+    await page.evaluate(()=>{enterCourse('security701');accessReviewLab();});
+    await page.getByRole('button',{name:'Check access review',exact:true}).click();
+    assert.equal(await page.locator('#accessReviewResult.answer-correct').count(),0);
+    await page.evaluate(()=>{for(const id of ['0_2','1_3','2_1','3_0','3_1'])document.getElementById('access_'+id).checked=false;});
+    await page.getByRole('button',{name:'Check access review',exact:true}).click();
+    assert.match(await page.locator('#accessReviewResult.answer-correct').innerText(),/^16 of 16/);
+    assert.equal((await notes()).length,beforeLab+4);
+    await page.getByRole('button',{name:'Settings'}).click();
+    await page.getByRole('checkbox',{name:'Chime for correct answers'}).uncheck();
+    await page.getByRole('button',{name:'Close settings'}).click();
+    await page.reload();
+    await page.waitForFunction(()=>window.studyUpgrades);
+    await page.evaluate(()=>{enterCourse('cs315');setS('ans','mc');practice('bigo');});
+    const choice=await page.evaluate(()=>cur.choices.indexOf(cur.answer));
+    await page.locator('#qc .choices button').nth(choice).click();
+    assert.match(await page.locator('#fb.answer-correct').innerText(),/^Correct!/);
+    assert.deepEqual(await notes(),[],'Muted feedback persists after reload and keeps the green box');
+  }finally{await page.close();}
+}
+
 async function checkStudyAudio(browser){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];
@@ -928,6 +1009,7 @@ async function checkStudyAudio(browser){
     assert.match(await page.locator('#view').innerText(),/Ethics, authorization and scope/);
     assert.equal(await page.evaluate(()=>getPristine().includes('function installCise320')),true);
     assert.deepEqual(errors,[]);
+    await checkCorrectFeedback(browser);
     await checkStudyAudio(browser);
     await checkTutorVideos(browser);
     await checkTutorWebsites(browser);

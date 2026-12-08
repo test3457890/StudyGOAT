@@ -2,7 +2,12 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.2`.
+Build `2026.12.07.3`.
+
+- Correct answers show a green box and play a short chime in practice, study games, and graded certification labs. Mute the chime under Feedback sounds in Settings. Exams that hold feedback until the end show green boxes in review.
+- Popups hold the page in place while you scroll inside them. Closing a popup returns you to the same spot.
+- OpenDyslexic stays available in study content. The header and navigation use the standard font when OpenDyslexic is selected, and shortcut cards have more room for their labels.
+- Classes, Certifications, and Driving Tests buttons open their directories from within a course. Topics opens the current course’s topics, and Menu returns to the main menu.
 
 - CS 315 has 77 new applied questions across 21 topics. Practice rotates toward questions you haven’t seen recently. Final Cram can focus on any topic in the practice list.
 - Practice and review show indented C snippets. Read question speaks the prompt and choices and skips the code. Completed attempts and Completed tests can reopen saved question details.

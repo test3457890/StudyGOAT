@@ -139,7 +139,8 @@ function installStudySuite() {
     const feedback=one('p',c);feedback.className='suite-feedback';feedback.hidden=true;feedback.setAttribute('role','status');
     const check=button(c,'Check my order',()=>{if(!input.value.trim())return;const ok=normalized(input.value)===normalized(q.answer);
       record(ok);if(ok)active.correct++;active.number++;rememberGame();input.disabled=true;check.disabled=true;
-      feedback.hidden=false;feedback.textContent=(ok?'Correct. ':'Review: '+q.answer+'. ')+q.why;
+      feedback.hidden=false;if(ok){feedback.className='suite-feedback answer-correct';window.playCorrectChime?.();}
+      feedback.textContent=(ok?'Correct. ':'Review: '+q.answer+'. ')+q.why;
       button(c,'Next challenge',nextTraversal);
     });input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check.click();}};
     const unknown=button(c,"🤷 I don't know",()=>{if(!feedback.hidden)return;record(false);markQuestionForReview(active.kind==='tree'?'avl':'graph','suite|'+active.kind+'|'+active.seed+'|'+active.number,q.prompt,q.answer,q.why);active.number++;rememberGame();input.disabled=true;check.disabled=true;unknown.disabled=true;feedback.hidden=false;feedback.textContent="I don't know. Answer: "+q.answer+'. '+q.why;button(c,'Next challenge',nextTraversal);});
@@ -156,7 +157,7 @@ function installStudySuite() {
     const choiceBox=one('div',c);choiceBox.className='suite-choices';
     const options=shuffle([step.correct,...step.options]);
     const fb=one('p',c);fb.className='suite-feedback';fb.hidden=true;fb.setAttribute('role','status');
-    options.forEach(value=>button(choiceBox,format(value),()=>{if(!fb.hidden)return;const ok=value.join(',')===step.correct.join(',');record(ok);if(ok)active.correct++;active.number++;rememberGame();fb.hidden=false;fb.textContent=(ok?'Correct. ':'Next: '+format(step.correct)+'. ')+step.why;choiceBox.querySelectorAll('button').forEach(b=>b.disabled=true);
+    options.forEach(value=>button(choiceBox,format(value),()=>{if(!fb.hidden)return;const ok=value.join(',')===step.correct.join(',');record(ok);if(ok)active.correct++;active.number++;rememberGame();fb.hidden=false;if(ok){fb.className='suite-feedback answer-correct';window.playCorrectChime?.();}fb.textContent=(ok?'Correct. ':'Next: '+format(step.correct)+'. ')+step.why;choiceBox.querySelectorAll('button').forEach(b=>b.disabled=true);
       button(c,'Next step',drawSorting);
     }));
     button(c,"🤷 I don't know",()=>{if(!fb.hidden)return;record(false);markQuestionForReview('sort','suite|sorting|'+active.seed+'|'+active.number,'Which state follows '+format(step.from)+'?',format(step.correct),step.why);active.number++;rememberGame();fb.hidden=false;fb.textContent="I don't know. Next: "+format(step.correct)+'. '+step.why;choiceBox.querySelectorAll('button').forEach(b=>b.disabled=true);button(c,'Next step',drawSorting);});

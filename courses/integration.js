@@ -124,6 +124,7 @@ function technicianPoolAnswer(index){
   document.querySelectorAll('#poolQuestion .choices button').forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('ok');else if(i===index)b.classList.add('bad');});
   document.getElementById('poolFeedback').innerHTML=`<p>${correct?'Correct.':index<0?"I don't know — saved for review.":'Incorrect.'} Published NCVEC answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}`;
   const feedback=document.getElementById('poolFeedback'),playback=document.createElement('div');
+  if(correct){feedback.classList.add('answer-correct');window.playCorrectChime?.();}
   feedback.after(playback);
   window.studyUpgrades?.addReadAloud?.(playback,()=>[
     feedback.firstElementChild.textContent,CERT.technicianExplanations.items[q.id].text
@@ -170,7 +171,7 @@ function technicianPoolExamFinish(expired=false){
   S.technicianPool.lastExam={correct,total:session.deck.length,passed:correct>=p.exam.passCount,expired,checked:new Date().toISOString()};save();
   const missed=p.questions.filter(q=>answers[q.id]?.correct===false).length;
   document.getElementById('poolProgress').textContent=p.questions.filter(q=>answers[q.id]).length+' distinct questions reviewed; '+missed+' currently missed. Saved in your StudyGOAT progress.';
-  document.getElementById('poolQuestion').innerHTML=`<div class="card"><h3>Practice exam complete</h3><p>${expired?'Study timer expired. ':''}${correct} correct out of ${session.deck.length}. ${correct>=p.exam.passCount?'Meets':'Below'} the 26-of-35 practice threshold.</p><p>Unanswered questions count as incorrect. This practice result does not award a license or predict an official examination result.</p><button onclick="technicianPoolOpen()">Choose study or another practice exam</button><h3>Answer review</h3>${session.deck.map(q=>`<details><summary>${esc(q.id)}: ${session.answers[q.id]===q.answer?'Correct':'Review needed'}</summary><p>${esc(q.q)}</p>${technicianPoolFigure(q)}<p>Your answer: ${session.answers[q.id]===-1?"I don't know":Number.isInteger(session.answers[q.id])?'ABCD'[session.answers[q.id]]:'Unanswered'}. Published answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}</details>`).join('')}</div>`;
+  document.getElementById('poolQuestion').innerHTML=`<div class="card"><h3>Practice exam complete</h3><p>${expired?'Study timer expired. ':''}${correct} correct out of ${session.deck.length}. ${correct>=p.exam.passCount?'Meets':'Below'} the 26-of-35 practice threshold.</p><p>Unanswered questions count as incorrect. This practice result does not award a license or predict an official examination result.</p><button onclick="technicianPoolOpen()">Choose study or another practice exam</button><h3>Answer review</h3>${session.deck.map(q=>`<details><summary${session.answers[q.id]===q.answer?' class="answer-correct"':''}>${esc(q.id)}: ${session.answers[q.id]===q.answer?'Correct':'Review needed'}</summary><p>${esc(q.q)}</p>${technicianPoolFigure(q)}<p>Your answer: ${session.answers[q.id]===-1?"I don't know":Number.isInteger(session.answers[q.id])?'ABCD'[session.answers[q.id]]:'Unanswered'}. Published answer: ${'ABCD'[q.answer]}. ${esc(q.choices[q.answer])}</p>${technicianPoolExplanation(q)}</details>`).join('')}</div>`;
   document.querySelectorAll('#poolQuestion > .card > details').forEach((details,i)=>{
     const q=session.deck[i];
     window.studyUpgrades?.addReadAloud?.(details,()=>[
@@ -251,15 +252,20 @@ function securityLab(id){
   view.innerHTML=`<div class="card" id="securityCaseLab"><button onclick="home()">Back to Security+</button><h2>${esc(lab.title)}</h2><p>${esc(lab.brief)}</p>${lab.cases.map((c,i)=>`<section><p>${esc(c.facts)}</p><label for="labChoice_${i}">Decision for case ${i+1}</label><select data-answer-choice id="labChoice_${i}" style="display:block;width:100%;max-width:100%;box-sizing:border-box"><option value="">Choose a decision</option>${lab.choices.map((choice,j)=>`<option value="${j}">${esc(choice)}</option>`).join('')}</select></section>`).join('')}<button onclick="checkSecurityLab('${lab.id}')">Check decisions</button><button onclick="securityLab('${lab.id}')">Reset this lab</button><p id="securityLabScore" role="status" aria-live="polite"></p><div id="securityLabFeedback"></div><p>Fictional exercise for objectives ${esc(lab.objectives.join(', '))}. ${certRefs(lab.refs)}</p></div>`;
   lab.cases.forEach((c,i)=>{const field=document.getElementById('labChoice_'+i),button=document.createElement('button'),result=document.createElement('p');button.textContent="🤷 I don't know";button.type='button';result.setAttribute('role','status');field.closest('section').append(button,result);button.onclick=()=>{if(field.dataset.unknown)return;field.dataset.unknown='1';field.disabled=true;button.disabled=true;result.textContent="I don't know. Answer: "+c.answer+'. '+c.why;const topic=certTrack()?.topics.find(p=>/access|identity|risk/i.test(p.name))?.id||certTrack()?.topics[0]?.id;markQuestionForReview(topic,'securitylab|'+lab.id+'|'+i,c.facts,c.answer,c.why);};});
 }
+function showLabAnswers(output,answers,footer=""){
+  const newlyCorrect=answers.some((answer,index)=>answer.ok&&!output.children[index]?.classList.contains('answer-correct'));
+  output.innerHTML=answers.map(({ok,text})=>`<p${ok?' class="answer-correct"':''}>${text}</p>`).join('')+footer;
+  if(newlyCorrect)window.playCorrectChime?.();
+}
 function checkSecurityLab(id){
   if(CC!=='security701'||!document.getElementById('securityCaseLab'))return;
   const lab=CERT.securityLabs.find(l=>l.id===id);if(!lab)return;
   let score=0;const feedback=lab.cases.map((c,i)=>{
     const field=document.getElementById('labChoice_'+i),v=field.value,unknown=field.dataset.unknown==='1',selected=v===''?null:lab.choices[Number(v)],ok=!unknown&&selected===c.answer;
-    if(ok)score++;return `<p>Case ${i+1}: ${ok?'Correct':unknown?"I don't know":selected===null?'Unanswered':'Review'}. ${esc(c.answer)}. ${esc(c.why)}</p>`;
+    if(ok)score++;return {ok,text:`Case ${i+1}: ${ok?'Correct':unknown?"I don't know":selected===null?'Unanswered':'Review'}. ${esc(c.answer)}. ${esc(c.why)}`};
   });
   document.getElementById('securityLabScore').textContent=score+' of '+lab.cases.length+' decisions correct. Practice only.';
-  document.getElementById('securityLabFeedback').innerHTML=feedback.join('');
+  showLabAnswers(document.getElementById('securityLabFeedback'),feedback);
 }
 function chartLab(){
   if(CC!=='faa107')return;screen='chartlab';LS=null;cur=null;quiz=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);EX=null;drawNav();
@@ -272,9 +278,9 @@ function chartLab(){
 function checkChartLab(){
   if(CC!=='faa107'||!document.getElementById('chartChoice_0'))return;
   const reasons=['15 x 100 = 1,500 feet MSL.','1,500 - 1,000 = 500 feet AGL above this terrain.','The parenthesized 200 is obstacle height above ground.'];
-  let score=0;const feedback=reasons.map((r,i)=>{const field=document.getElementById('chartChoice_'+i),unknown=field.dataset.unknown==='1',ok=!unknown&&field.value==='0';if(ok)score++;return `<p>Question ${i+1}: ${ok?'Correct':unknown?"I don't know":'Review'}. ${r}</p>`;});
+  let score=0;const feedback=reasons.map((r,i)=>{const field=document.getElementById('chartChoice_'+i),unknown=field.dataset.unknown==='1',ok=!unknown&&field.value==='0';if(ok)score++;return {ok,text:`Question ${i+1}: ${ok?'Correct':unknown?"I don't know":'Review'}. ${r}`};});
   document.getElementById('chartLabScore').textContent=score+' of 3 chart answers correct.';
-  document.getElementById('chartLabFeedback').innerHTML=feedback.join('')+'<p>Being below a shelf does not establish permission to fly; check all applicable airspace, restrictions and operating requirements.</p>';
+  showLabAnswers(document.getElementById('chartLabFeedback'),feedback,'<p>Being below a shelf does not establish permission to fly; check all applicable airspace, restrictions and operating requirements.</p>');
 }
 
 function studyRoute(){
@@ -365,7 +371,7 @@ function accessReviewLab(){
   const permissions=['Active account','Read reports','Approve payroll','Run backups'];
   const initial=[[true,true,true,false],[true,true,true,true],[true,true,false,true],[true,true,false,false]];
   view.innerHTML=certNotice()+`<div class="card" id="accessReviewLab"><h2>Fictional access review</h2><p>Set each account to the minimum permissions required below. This exercise changes only this fictional table. It does not change real accounts. Original StudyGOAT exercise, not an official CompTIA performance-based question.</p><ul><li>Analyst: active account and read reports only.</li><li>Payroll approver: active account, read reports and approve payroll only.</li><li>Backup operator: active account and run backups only.</li><li>Former contractor: inactive account with no permissions.</li></ul><div style="overflow-x:auto"><table><caption>Required access review</caption><thead><tr><th scope="col">Role</th>${permissions.map(p=>`<th scope="col">${p}</th>`).join('')}</tr></thead><tbody>${people.map((person,i)=>`<tr><th scope="row">${person}</th>${permissions.map((p,j)=>`<td><label><input type="checkbox" id="access_${i}_${j}" aria-label="${person}: ${p}" ${initial[i][j]?'checked':''}></label></td>`).join('')}</tr>`).join('')}</tbody></table></div><button onclick="checkAccessReview()">Check access review</button><button onclick="accessReviewLab()">Reset access review</button><p id="accessReviewResult" role="status" aria-live="polite"></p><div id="accessReviewFeedback"></div><p>Objective 4.6: selected least-privilege and account-removal practice. ${certRefs([{source:'sec701',section:'4.6'},{source:'nistcsf2',section:'Appendix A: PR.AA'}])}</p></div>`;
-  const check=document.querySelector('#accessReviewLab button[onclick="checkAccessReview()"]'),button=document.createElement('button');button.textContent="🤷 I don't know — show the correct access";button.type='button';check.insertAdjacentElement('afterend',button);button.onclick=()=>{if(button.disabled)return;check.disabled=true;button.disabled=true;document.getElementById('accessReviewLab').dataset.unknown='1';document.getElementById('accessReviewResult').textContent="I don't know — saved for review. Reset the lab to try it yourself.";const answer='Analyst: active, read reports. Payroll approver: active, read reports, approve payroll. Backup operator: active, run backups. Former contractor: inactive, no permissions.';document.getElementById('accessReviewFeedback').textContent=answer;const topic=certTrack()?.topics.find(p=>/access|identity/i.test(p.name))?.id||certTrack()?.topics[0]?.id;markQuestionForReview(topic,'accesslab','Set each account to the minimum permissions required.',answer,'Apply least privilege and remove former contractor access.');};
+  const check=document.querySelector('#accessReviewLab button[onclick="checkAccessReview()"]'),button=document.createElement('button');button.textContent="🤷 I don't know — show the correct access";button.type='button';check.insertAdjacentElement('afterend',button);button.onclick=()=>{if(button.disabled)return;check.disabled=true;button.disabled=true;document.getElementById('accessReviewLab').dataset.unknown='1';const result=document.getElementById('accessReviewResult');result.classList.remove('answer-correct');result.textContent="I don't know — saved for review. Reset the lab to try it yourself.";const answer='Analyst: active, read reports. Payroll approver: active, read reports, approve payroll. Backup operator: active, run backups. Former contractor: inactive, no permissions.';document.getElementById('accessReviewFeedback').textContent=answer;const topic=certTrack()?.topics.find(p=>/access|identity/i.test(p.name))?.id||certTrack()?.topics[0]?.id;markQuestionForReview(topic,'accesslab','Set each account to the minimum permissions required.',answer,'Apply least privilege and remove former contractor access.');};
 }
 function checkAccessReview(){
   if(CC!=='security701'||!document.getElementById('accessReviewLab')||document.getElementById('accessReviewLab').dataset.unknown)return;
@@ -378,7 +384,11 @@ function checkAccessReview(){
     if(field.checked===value)correct++;
     else feedback.push(`${people[i]}: ${value?'enable':'remove'} ${permissions[j].toLowerCase()}.`);
   }));
-  document.getElementById('accessReviewResult').textContent=correct===16?'16 of 16 settings match. Each active role has only its assigned access, and the former contractor has no active account or permissions. Practice result only.':`${correct} of 16 settings match. Review the role requirements and adjust the settings.`;
+  const result=document.getElementById('accessReviewResult');
+  const newlyCorrect=correct===16&&!result.classList.contains('answer-correct');
+  result.classList.toggle('answer-correct',correct===16);
+  if(newlyCorrect)window.playCorrectChime?.();
+  result.textContent=correct===16?'16 of 16 settings match. Each active role has only its assigned access, and the former contractor has no active account or permissions. Practice result only.':`${correct} of 16 settings match. Review the role requirements and adjust the settings.`;
   document.getElementById('accessReviewFeedback').innerHTML=feedback.length?`<ul>${feedback.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>Real access reviews also require authorization, identity verification, evidence, revocation of applicable sessions and tokens, and validation across connected systems. This table covers only the stated fictional permissions.</p>';
 }
 function certAchievements(t) {
@@ -768,18 +778,18 @@ document.body.appendChild(cs315ReviewScript);
 
 const cs315PracticeScript=document.createElement('script');
 cs315PracticeScript.async=false;
-cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261207searchaudit';
+cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261207answerfeedback';
 document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
 studyUpgradesScript.async=false;
-studyUpgradesScript.src='courses/study-upgrades.js?v=20261203readability';
+studyUpgradesScript.src='courses/study-upgrades.js?v=20261207answerfeedback';
 document.body.appendChild(studyUpgradesScript);
 
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261203readability','study-suite.js':'20261203readability','progress-tools.js':'20261202library','navigation-tour.js':'20261207directories'};
+  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261207answerfeedback','study-suite.js':'20261207answerfeedback','progress-tools.js':'20261202library','navigation-tour.js':'20261207directories'};
   const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
