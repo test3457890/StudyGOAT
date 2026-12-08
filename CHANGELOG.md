@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.15`.
+Build `2026.12.07.16`.
+
+- CS 315 adds a one-page printable cheat sheet with selectable notes, C pointer steps, and a live 10-by-8-inch preview.
 
 - CS 315 adds recursion traces, Huffman tree building, sets and B+ tree questions, and printable sorting and linked-list drills.
 

@@ -838,6 +838,71 @@ async function checkBigOCode(browser){
   }finally{await page.close();}
 }
 
+async function checkCs315CheatSheet(browser,savePdf){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');learnHome();});
+    const view=page.locator('#view');
+    await view.getByRole('button',{name:'Printable cheat sheet',exact:true}).click();
+    const preview=view.getByRole('region',{name:'Live print preview'});
+    const print=view.getByRole('button',{name:'Print cheat sheet',exact:true});
+    const choices=view.getByRole('group',{name:'Include on your sheet'});
+    const extras=view.getByRole('group',{name:'Optional extras'});
+    const required=['Big O growth order','Read loops by hand','Tree traversals','Hash formulas','Hash search and deletion',
+      'AVL rotations','Stacks and queues','Linked list insert','Linked list delete','Linked list reverse'];
+    for(const name of required){
+      assert(await choices.getByRole('checkbox',{name,exact:true}).isChecked());
+      assert(await preview.getByRole('heading',{name,exact:true}).isVisible());
+    }
+    assert.match(await preview.innerText(),/newNode->next = p->next/);
+    await preview.getByRole('heading',{name:'Hash formulas',exact:true}).waitFor();
+    const optional=['Factorial growth','Selection sort','Heap sort'];
+    for(const name of optional)assert(!(await extras.getByRole('checkbox',{name,exact:true}).isChecked()));
+    assert.doesNotMatch(await preview.innerText(),/selection sort|heap sort|O\(n!\)/i);
+    const hash=choices.getByRole('checkbox',{name:'Hash formulas',exact:true});
+    await hash.uncheck();
+    assert.equal(await preview.getByRole('heading',{name:'Hash formulas',exact:true}).count(),0);
+    await view.getByRole('button',{name:'Back',exact:true}).click();
+    await view.getByRole('heading',{name:/Learning path/}).waitFor();
+    await page.evaluate(()=>cs315Lab.home());
+    await view.getByRole('button',{name:'Cheat sheet',exact:true}).click();
+    assert(!(await hash.isChecked()));
+    await hash.check();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.evaluate(()=>{window.printCalls=0;window.print=()=>window.printCalls++;});
+    await print.click();
+    assert.equal(await page.evaluate(()=>window.printCalls),1);
+
+    async function verifyPrint(){
+      await page.emulateMedia({media:'print'});
+      assert(!(await print.isVisible()));
+      assert(await preview.isVisible());
+      assert(await preview.locator('.cs315-note-sheet').evaluate(sheet=>{
+        return sheet.scrollHeight<=sheet.clientHeight+1&&sheet.scrollWidth<=sheet.clientWidth+1;
+      }));
+      const pdf=await page.pdf({preferCSSPageSize:true});
+      const syntax=pdf.toString('latin1');
+      assert.equal((syntax.match(/\/Type \/Page\b/g)||[]).length,1);
+      assert.match(syntax,/\/MediaBox\s*\[0 0 720 576\]/);
+      await page.emulateMedia({media:'screen'});
+      return pdf;
+    }
+    const defaultPdf=await verifyPrint();
+    if(savePdf)await savePdf(defaultPdf);
+    for(const name of optional){
+      await extras.getByRole('checkbox',{name,exact:true}).check();
+      assert(await preview.getByRole('heading',{name,exact:true}).isVisible());
+    }
+    assert.match(await preview.innerText(),/O\(n!\)/);
+    await verifyPrint();
+    for(const box of await view.getByRole('checkbox').all())await box.uncheck();
+    assert(await print.isDisabled());
+    assert(await preview.getByText('Choose an item to start your sheet.').isVisible());
+  }finally{await page.close();}
+}
+
 async function checkCs315Remaining(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1699,6 +1764,7 @@ async function checkStudyAudio(browser){
     await checkCs315Graphs(browser);
     await checkCs315ShortFacts(browser);
     await checkCs315Remaining(browser);
+    await checkCs315CheatSheet(browser);
     await checkBigOCode(browser);
     await checkStackQueueTracing(browser);
     await checkAvlPractice(browser);

@@ -219,6 +219,33 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
  .cs315-worksheet-box{border:1px solid #000;min-height:44px}
  .cs315-worksheet-work{min-height:120px}
 }
+.cs315-note-controls{margin-bottom:var(--section-gap)}
+.cs315-note-controls fieldset{min-width:0;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px}
+.cs315-note-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:10px 16px}
+.cs315-note-choices label{display:flex;align-items:baseline;gap:8px;overflow-wrap:anywhere}
+.cs315-note-choices input{flex:none}
+.cs315-note-preview{container-type:inline-size;max-width:10in;margin-inline:auto}
+.cs315-note-sheet{
+ --sheet-unit:1cqw;
+ box-sizing:border-box;width:100%;aspect-ratio:5/4;padding:calc(3.5 * var(--sheet-unit));
+ background:#fff;color:#15191f;font:calc(1.4 * var(--sheet-unit))/1.32 Arial,sans-serif;
+ letter-spacing:normal;word-spacing:normal;text-align:left;
+}
+.cs315-note-sheet h2{margin:0 0 .72em;padding:0 0 .36em;border-bottom:1px solid #15191f;font:700 1.75em/1.15 Arial,sans-serif;letter-spacing:normal}
+.cs315-note-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(29%,1fr));gap:calc(2.2 * var(--sheet-unit))}
+.cs315-note-column{min-width:0}
+.cs315-note-column section{margin:0 0 .85em;break-inside:avoid}
+.cs315-note-sheet h3{margin:0 0 .26em;padding:0 0 .18em;border-bottom:1px solid #9ea6b0;font:700 1.1em/1.2 Arial,sans-serif;letter-spacing:normal}
+.cs315-note-sheet ul{margin:0;padding-left:1.15em;line-height:inherit}
+.cs315-note-sheet li{margin:0 0 .16em;line-height:inherit;overflow-wrap:anywhere}
+.cs315-note-sheet code{font:inherit;white-space:nowrap}
+@page cs315-notes{size:10in 8in;margin:0}
+@media print{
+ body:has(.cs315-note-preview),body:has(.cs315-note-preview) .app{margin:0;padding:0;max-width:none;background:#fff}
+ body:has(.cs315-note-preview) .app > :not(#view){display:none!important}
+ .cs315-note-preview{page:cs315-notes;width:10in;max-width:none;margin:0}
+ .cs315-note-sheet{--sheet-unit:.1in;width:10in;height:8in;aspect-ratio:auto}
+}
 .cs315-practice-back{margin-bottom:var(--section-gap)}
 .cs315-practice-topics{display:grid;justify-items:start;gap:12px;margin:var(--section-gap) 0}
 .cs315-practice-topics label{display:grid;gap:6px;min-width:0}
@@ -311,9 +338,10 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.07.15</span></h3>
+      <h3>Version <span id="appVersion">2026.12.07.16</span></h3>
       <h4><time datetime="2026-12-07">December 7, 2026</time></h4>
       <ul>
+        <li>CS 315 adds a one-page printable cheat sheet with selectable notes, C pointer steps, and a live 10-by-8-inch preview.</li>
         <li>CS 315 adds recursion traces, Huffman tree building, sets and B+ tree questions, and printable sorting and linked-list drills.</li>
         <li>CS 315 Short facts adds B-tree, skip-list, heap, and P vs. NP practice, plus printable min-heap insert and remove drills.</li>
         <li>CS 315 exam practice adds graph questions and printable BFS, DFS, and Dijkstra worksheets with worked answers.</li>
@@ -2425,7 +2453,7 @@ function resources(){screen='learn';LS=null;activePrep=null;cur=null;quiz=null;d
  view.innerHTML=`<div class="card"><h2>${isC?'💻':'🐍'} Code & videos</h2><p class="muted">Every topic with real ${isC?'C':'Python'} code (it compiles and runs as is) plus videos to watch. Tap a topic to open it.</p><div class="row" style="margin:0 0 6px"><button onclick="learnHome()">← Back to Learn</button></div></div>`+ids.map(id=>{const T=TOPICS[id];return `<div class="card"><h3 style="margin-top:0">${esc(T.icon)} ${esc(T.name)}</h3>${resHTML(id,false)}</div>`}).join('');window.scrollTo(0,0)}
 /*RES-END*/
 function learnHome(){screen='learn';LS=null;activePrep=null;cur=null;quiz=null;drawNav();S.done=S.done||{};
- view.innerHTML=`<div class="card"><h2>📘 Learning path</h2><p class="muted">Work top to bottom. Each lesson has a recipe, common mistakes, and a step-by-step walkthrough. Turn on <b>Predict mode</b> to guess each step before you see it. A ✓ means you finished that walkthrough.</p><div class="row" style="margin:0 0 14px"><button onclick="cheatSheet()">📄 Cheat sheet: all topics</button><button onclick="resources()">${CC==='cs315'?'💻':'🐍'} Code & videos: all topics</button></div>
+ view.innerHTML=`<div class="card"><h2>📘 Learning path</h2><p class="muted">Work top to bottom. Each lesson has a recipe, common mistakes, and a step-by-step walkthrough. Turn on <b>Predict mode</b> to guess each step before you see it. A ✓ means you finished that walkthrough.</p><div class="row" style="margin:0 0 14px"><button onclick="cheatSheet()">📄 Cheat sheet: all topics</button>${CC==='cs315'&&window.cs315Lab?'<button onclick="cs315Lab.cheatSheet(learnHome)">Printable cheat sheet</button>':''}<button onclick="resources()">${CC==='cs315'?'💻':'🐍'} Code & videos: all topics</button></div>
  <div class="path">${CT().filter(id=>LESSONS[id]).map(id=>[id,LESSONS[id]]).map(([id,ls])=>`<div class="pathrow" data-topic-id="${id}"><span class="ic">${esc(TOPICS[id].icon)}</span><b style="min-width:200px">${esc(TOPICS[id].name)}</b>${ls.map((l,i)=>`<button type="button" class="chip ${S.done[doneKey(id,i)]?'done':''}" onclick="learn('${id}',${i})">${S.done[doneKey(id,i)]?'✓ ':''}${l.t}</button>`).join('')}</div>`).join('')}</div></div>`;
  window.choiceSearch?.addListSearch(view.querySelector('.path'),'.pathrow',{
   label:'Search learning path',noun:'topic',fields:row=>[
@@ -3503,6 +3531,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261207wfaashi"></script>
-<script src="courses/integration.js?v=20261207pass10"></script>
+<script src="courses/integration.js?v=20261207notes"></script>
 </body>
 </html>

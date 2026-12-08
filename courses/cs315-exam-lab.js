@@ -246,6 +246,145 @@ function installCs315ExamLab() {
     element('code',pre,code);
   }
   function shell() {screen='cs315lab';LS=null;quiz=null;cur=null;activePrep=null;drawNav();view.replaceChildren();}
+  const noteColumns=[
+    [
+      {id:'growth',title:'Big O growth order',lines:[
+        'O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ)'
+      ]},
+      {id:'loops',title:'Read loops by hand',lines:[
+        'Fixed work or one array access → O(1).',
+        'Double or halve each step → O(log n).',
+        'One full pass → O(n).',
+        'n runs of a doubling loop → O(n log n).',
+        'Two or three full nested loops → O(n²) or O(n³).',
+        'A skipped loop has zero body runs. Add sequential costs, then keep the dominant term. For if/else worst case, use the costlier reachable branch.'
+      ]},
+      {id:'avl',title:'AVL rotations',lines:[
+        'BF = height(left) - height(right). A node is balanced when BF is -1, 0, or +1.',
+        'Walk upward and repair an unbalanced ancestor.',
+        'LL → rotate right at the node.',
+        'RR → rotate left at the node.',
+        'LR → rotate left at the left child, then right at the node.',
+        'RL → rotate right at the right child, then left at the node.',
+        'After delete, BF 0 on the heavy child means one rotation. Keep checking above.'
+      ]},
+      {id:'factorial',title:'Factorial growth',optional:true,lines:[
+        'O(n!) grows faster than O(2ⁿ). There are n! permutations.'
+      ]}
+    ],
+    [
+      {id:'hash',title:'Hash formulas',lines:[
+        'm = table size. H(k) = k % m, or use the hash function given. Load factor α = entries / m.',
+        'Start at i = 0 and take each index modulo m.',
+        'Linear: (H(k) + i) % m',
+        'Quadratic: (H(k) + i*i) % m',
+        'Double: (H(k) + i*H2(k)) % m',
+        'Example step: H2(k) = 7 - (k % 7). Use the given H2. Full coverage needs a nonzero step coprime to m.'
+      ]},
+      {id:'hash-search',title:'Hash search and deletion',lines:[
+        'Chaining: inspect the bucket. Delete by unlinking the entry.',
+        'Open addressing: follow the insertion probe path. Match = found. A never-used slot or exhausting the probe path = not found.',
+        'Delete with a tombstone. Search skips it. Marking it empty could hide keys farther along the path.'
+      ]},
+      {id:'traversals',title:'Tree traversals',lines:[
+        'Preorder: root, left, right.',
+        'Inorder: left, root, right.',
+        'Postorder: left, right, root.',
+        'Level order: use a queue.',
+        'For root 4 with children 2 and 7:',
+        'Pre: 4 2 7 · In: 2 4 7 · Post: 2 7 4.',
+        'Inorder on a BST visits keys in sorted order.'
+      ]},
+      {id:'selection',title:'Selection sort',optional:true,lines:[
+        'Swap the smallest remaining key into the next slot. O(n²) comparisons.'
+      ]}
+    ],
+    [
+      {id:'stack-queue',title:'Stacks and queues',lines:[
+        'Stack (LIFO): push, peek, pop at the top.',
+        'Queue (FIFO): enqueue at the back. Peek or dequeue at the front.',
+        'Circular index: (index + 1) % capacity.',
+        'Empty if count = 0. Full if count = capacity.'
+      ]},
+      {id:'list-insert',title:'Linked list insert',lines:[
+        'Front: newNode->next = head; head = newNode; Set tail too if the list was empty and you track tail.',
+        'After p: newNode->next = p->next; p->next = newNode;',
+        'Append: set newNode->next = NULL. If empty, set head and tail to newNode. Otherwise set tail->next = newNode; tail = newNode;'
+      ]},
+      {id:'list-delete',title:'Linked list delete',lines:[
+        'Save victim. If removing head, set head = victim->next. Otherwise set prev->next = victim->next.',
+        'When removing tail, set it to prev (NULL if empty). Free victim if heap-allocated.'
+      ]},
+      {id:'list-reverse',title:'Linked list reverse',lines:[
+        'Start with prev = NULL and cur = head.',
+        'While cur exists: save next = cur->next; then cur->next = prev; prev = cur; cur = next;',
+        'Set head = prev and tail to the old head if tracked.'
+      ]},
+      {id:'heap-sort',title:'Heap sort',optional:true,lines:[
+        'Build a max-heap. Swap root with the last slot, shrink, and sift down. O(n log n).'
+      ]}
+    ]
+  ];
+  const selectedNotes=new Set(noteColumns.flat().filter(note=>!note.optional).map(note=>note.id));
+
+  function cheatSheetPage(back=homeLab){
+    shell();
+    const controls=element('div',view);controls.className='card cs315-note-controls noprint';
+    button(controls,'Back',back);
+    element('h2',controls,'CS 315 cheat sheet');
+    element('p',controls,'Choose what to include. Preview and print one landscape page, 10 inches wide by 8 inches tall.');
+    const choices=element('fieldset',controls);choices.className='cs315-note-choices';
+    element('legend',choices,'Include on your sheet');
+    const extras=element('fieldset',controls);extras.className='cs315-note-choices';
+    element('legend',extras,'Optional extras');
+    const print=button(controls,'Print cheat sheet',()=>window.print());
+    print.className='primary';
+    const preview=element('section',view);
+    preview.className='cs315-note-preview';
+    preview.setAttribute('aria-label','Live print preview');
+    const sheet=element('div',preview);sheet.className='cs315-note-sheet';
+
+    function updatePreview(){
+      sheet.replaceChildren();
+      element('h2',sheet,'CS 315 exam cheat sheet');
+      const columns=element('div',sheet);columns.className='cs315-note-columns';
+      for(const column of noteColumns){
+        const notes=column.filter(note=>selectedNotes.has(note.id));
+        if(!notes.length)continue;
+        const group=element('div',columns);group.className='cs315-note-column';
+        for(const note of notes){
+          const section=element('section',group);
+          element('h3',section,note.title);
+          const list=element('ul',section);
+          for(const line of note.lines){
+            const item=element('li',list);
+            for(const part of line.split(/(\w+->\w+)/g)){
+              if(part.includes('->'))element('code',item,part);
+              else item.append(part);
+            }
+          }
+        }
+      }
+      if(!selectedNotes.size)element('p',sheet,'Choose an item to start your sheet.');
+      print.disabled=!selectedNotes.size;
+    }
+
+    const notes=noteColumns.flat();
+    for(const note of notes){
+      const label=element('label',note.optional?extras:choices);
+      const check=element('input',label);
+      check.type='checkbox';
+      check.checked=selectedNotes.has(note.id);
+      label.append(' '+note.title);
+      check.onchange=()=>{
+        if(check.checked)selectedNotes.add(note.id);
+        else selectedNotes.delete(note.id);
+        updatePreview();
+      };
+    }
+    updatePreview();
+  }
+
   function homeLab() {
     shell();const p=state(),card=element('div',view);card.className='card';
     element('h2',card,'CPSC 315 · Fall 2026 exam practice');
@@ -260,6 +399,7 @@ function installCs315ExamLab() {
     button(actions,'Mixed five questions',()=>start('quiz'));
     button(actions,'Write C code',codingHome);
     button(actions,'Draw it',drawIt);
+    button(actions,'Cheat sheet',()=>cheatSheetPage());
     const resumeHash=p.hashSession&&!p.hashSession.finished;
     button(actions,resumeHash?'Resume hash table questions':'Hash table questions',
       ()=>resumeHash?resume('hashSession'):begin('hash',hashPaperIds));
@@ -1164,7 +1304,7 @@ function installCs315ExamLab() {
     const pre=element('pre',detail);pre.style.cssText='white-space:pre-wrap;overflow:auto';element('code',pre,x[4]);
     element('p',detail,'Reference assumes the Node struct has the named fields. Check the listed edge cases yourself.');
   }
-  window.cs315Lab={home:homeLab};
+  window.cs315Lab={home:homeLab,cheatSheet:cheatSheetPage};
   const originalNav=drawNav;
   drawNav=function(){originalNav();if(CC==='cs315'&&screen!=='menu')button(nav,'🧪 CPSC 315 exam practice',homeLab);};
   if(CC==='cs315')drawNav();
