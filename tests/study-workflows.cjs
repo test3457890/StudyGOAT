@@ -579,12 +579,18 @@ async function checkCs315Assessment(browser){
       ['mc','mc','mc','multi','multi','tf','tf','draw']);
     await view.getByRole('timer').waitFor();
     for(let i=0;i<3;i++)await click('Next');
+    await page.evaluate(()=>{window.correctChimes=0;window.playCorrectChime=()=>window.correctChimes++;});
     await view.getByRole('checkbox').nth(0).check();
     await view.getByRole('checkbox').nth(1).check();
     await click('Check answer');
     await view.getByText('Correct.',{exact:true}).waitFor();
     assert(await view.getByRole('checkbox').first().isDisabled());
+    assert.equal(await page.evaluate(()=>window.correctChimes),1);
     await click('Next');
+    await view.getByRole('checkbox').nth(0).check();
+    await click('Check answer');
+    assert(await view.getByText('Review again after the round.',{exact:true}).isVisible());
+    assert.equal(await page.evaluate(()=>window.correctChimes),1);
     await click('Next');
     await view.getByRole('radio',{name:'True',exact:true}).check();
     await click('Check answer');
@@ -1185,6 +1191,12 @@ async function checkCs315Trees(browser){
     assert(await worksheet.isVisible());
     assert(!(await draw.isVisible()));
     assert.equal(await worksheet.locator('.cs315-tree-answer .cs315-worksheet-box').count(),7);
+    assert(!(await page.locator('#nav').isVisible()));
+    assert(await worksheet.locator('.cs315-tree-answer').evaluate(tree=>{
+      const cells=[...tree.querySelectorAll('.cs315-worksheet-box')].map(box=>box.parentElement.getBoundingClientRect());
+      return cells.every((cell,i)=>cells.slice(i+1).every(next=>
+        cell.right<=next.left||next.right<=cell.left||cell.bottom<=next.top||next.bottom<=cell.top));
+    }));
     assert.equal(await worksheet.getByRole('img',{name:/Root 40/}).count(),1);
     assert.equal(await worksheet.getByRole('heading',{name:'Worked answer'}).count(),0);
     const pdf=await page.pdf({format:'Letter'});
@@ -1247,6 +1259,16 @@ async function checkHashingLessons(browser){
       return true;
     });
     assert(verified,'Generated deletion traces match independent probe arithmetic');
+    const key13=await page.evaluate(()=>{
+      const random=Math.random,rolls=[0.9,0.9];
+      try{
+        Math.random=()=>rolls.shift()??random();
+        return genHashFunctions();
+      }finally{Math.random=random;}
+    });
+    assert.match(key13.prompt,/Insert 13/);
+    assert.equal(key13.answer,'Slot 5');
+    assert.equal(new Set(key13.choices).size,4);
     await page.getByRole('button',{name:'Hash functions & cost',exact:true}).click();
     await page.getByRole('checkbox',{name:'Predict mode'}).uncheck();
     assert.match(await page.locator('.stepbox').innerText(),/both 1 and 11 start at slot 2/);

@@ -147,7 +147,7 @@ function installCs315ExamLab() {
     ["Stacks and queues","The stack starts empty. What prints?","8 6 3","5 8 3","The first pop removes 8. After pushing 3 and 6, the next pops remove 6 and then 3.",["8 3 6","8 6 5"],"stack","push(&s, 5);\npush(&s, 8);\nprintf(\"%d \", pop(&s));\npush(&s, 3);\npush(&s, 6);\nprintf(\"%d \", pop(&s));\nprintf(\"%d\", pop(&s));","Write the top beside each operation. Cross out a popped value."],
     ["Stacks and queues","The stack starts empty. peek() reads the top without removing it. What prints?","12 12 4","12 4 4","peek() reads 12 and leaves it in place. The first pop removes 12, and the next removes 4.",["4 12 4","12 4 12"],"stack","push(&s, 4);\npush(&s, 12);\nprintf(\"%d \", peek(&s));\nprintf(\"%d \", pop(&s));\nprintf(\"%d\", pop(&s));","A peek and a pop can return the same value in succession."],
     ["Stacks and queues","Treat top as the array index of the last stack item. What prints?","9 12 4","9 4 12","The first print reads index 1 (9), then moves top to 0. Pushing 12 writes index 1 again. The last two prints read 12, then 4.",["4 12 9","9 12 12"],"stack","int data[3];\nint top = -1;\ndata[++top] = 4;\ndata[++top] = 9;\nprintf(\"%d \", data[top--]);\ndata[++top] = 12;\nprintf(\"%d \", data[top--]);\nprintf(\"%d\", data[top--]);","++top moves before indexing. top-- uses the old index first."],
-    ["Stacks and queues","The stack starts empty. After these calls, what remains from bottom to top?","3, 6","6, 3","The first pop removes 5. The next push adds 7, then the final pop removes 7, leaving 3 and 6.",["3, 5","3, 6, 7"],"stack","push(&s, 3);\npush(&s, 5);\npop(&s);\npush(&s, 6);\npush(&s, 7);\npop(&s);","Even when the return value is ignored, pop still removes an item."],
+    ["Stacks and queues","The stack starts empty. After these calls, what remains from bottom to top?","3, 6","6, 3","The first pop removes 5. The next pushes add 6 and then 7. The final pop removes 7, leaving 3 and 6.",["3, 5","3, 6, 7"],"stack","push(&s, 3);\npush(&s, 5);\npop(&s);\npush(&s, 6);\npush(&s, 7);\npop(&s);","Even when the return value is ignored, pop still removes an item."],
     ["Stacks and queues","With top = -1 and a size-4 array stack, which test prevents a pop from reading outside the array?","if (top < 0)","if (top == 3)","A negative top means there is no item to pop. Checking it before indexing avoids reading data[-1].",["if (top > 0)","if (top == 0)"],"stack","if (/* check here */) {\n    return EMPTY;\n}\nreturn data[top--];","The empty marker and the last usable index are different."],
     ["Stacks and queues","The queue starts empty. What prints?","6 2 8","2 6 8","6 leaves first. Adding 8 at the back leaves 2 ahead of 8, so the next two returns are 2 and 8.",["6 8 2","8 2 6"],"queue","enqueue(&q, 6);\nenqueue(&q, 2);\nprintf(\"%d \", dequeue(&q));\nenqueue(&q, 8);\nprintf(\"%d \", dequeue(&q));\nprintf(\"%d\", dequeue(&q));","Write the queue from front to back after each line."],
     ["Stacks and queues","The queue starts empty. frontValue() reads without removing. What prints?","31 31 46","31 46 46","The first call reads 31 without removing it. That lets the first dequeue also return 31, followed by 46.",["46 31 46","46 46 31"],"queue","enqueue(&q, 31);\nenqueue(&q, 46);\nprintf(\"%d \", frontValue(&q));\nprintf(\"%d \", dequeue(&q));\nprintf(\"%d\", dequeue(&q));","Only dequeue changes the front."],
@@ -1205,8 +1205,9 @@ function installCs315ExamLab() {
     if(session.mode!=='paperExam'){
       const check=button(actions,'Check answer',()=>{
         if(expired(session)){finishAssessment(session);return;}
+        const correct=assessmentCorrect(question,session.answers[session.index]);
         session.checked=true;save();renderAssessment(session);
-        if(assessmentCorrect(question,answer))window.playCorrectChime?.();
+        if(correct)window.playCorrectChime?.();
       });
       check.disabled=session.checked;
       if(session.checked){

@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.16`.
+Build `2026.12.07.17`.
+
+- CS 315 Draw it worksheets print with complete answer boxes. Correct assessment answers play a chime, and B-tree and Sets have updated videos.
 
 - CS 315 adds a one-page printable cheat sheet with selectable notes, C pointer steps, and a live 10-by-8-inch preview.
 
