@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.13`.
+Build `2026.12.07.14`.
+
+- CS 315 Short facts adds B-tree, skip-list, heap, and P vs. NP practice, plus printable min-heap insert and remove drills.
 
 - CS 315 exam practice adds graph questions and printable BFS, DFS, and Dijkstra worksheets with worked answers.
 

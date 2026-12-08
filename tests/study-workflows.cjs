@@ -838,6 +838,89 @@ async function checkBigOCode(browser){
   }finally{await page.close();}
 }
 
+async function checkCs315ShortFacts(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Short facts');
+    await view.getByText('Show hint',{exact:true}).click();
+    assert(await view.getByText('Think of the keys as dividers between children.').isVisible());
+    const answers=['5','Middle leaf: [24, 30, 35]','18','There is no confirmed expansion','1/4',
+      'Expected O(log n), worst-case O(n)','Complete shape and every parent is at most each child',
+      'Swap 16 with 4','The problem is in both P and NP','Yes. Set y to true.'];
+    for(const answer of answers){
+      await view.getByRole('radio',{name:answer,exact:true}).check();
+      await click('Check answer');
+      assert.equal(await view.locator('.answer-correct').innerText(),'Correct.');
+      await click('Next');
+    }
+    const checks=view.getByRole('checkbox');
+    assert.equal(await checks.count(),4);
+    await checks.nth(0).check();
+    await click('Back to practice');
+    await click('Resume short facts');
+    assert(await checks.nth(0).isChecked());
+    await checks.nth(1).check();
+    await click('Check answer');
+    assert(await view.getByText('Review again after the round.').isVisible());
+    await click('Next');
+    for(const index of [0,2,3])await checks.nth(index).check();
+    await click('Check answer');
+    assert.equal(await view.locator('.answer-correct').innerText(),'Correct.');
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 92 / 100'}).waitFor();
+    assert(await view.getByText(/The halting problem is undecidable/).isVisible());
+    await click('Review again');
+    assert(await view.getByText(/Which decision problems are in NP/).isVisible());
+    await click('Back to practice');
+    await click('Draw it');
+    const draw=view.locator('.cs315-draw');
+    const select=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    const fields=draw.locator('.cs315-tree-answer input');
+    const worksheet=view.locator('.cs315-worksheet');
+    const exercises=[
+      ['Heaps: Insert into a min-heap',['3','10','6','19','13','11','8'],/Swap 3 with the root/,/Root 6/],
+      ['Heaps: Remove the minimum',['4','6','7','9','12','10',''],/Swap with 6/,/Root 2/]
+    ];
+    for(const [label,values,worked,root] of exercises){
+      await select.selectOption({label});
+      await draw.getByRole('img',{name:root}).waitFor();
+      assert.equal(await fields.count(),7);
+      for(const [index,value] of values.entries())await fields.nth(index).fill(index===0?'99':value);
+      await click('Check');
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),1);
+      await fields.nth(0).fill(values[0]);
+      await click('Check');
+      assert.match(await draw.locator('p.answer-correct').innerText(),/^7 \/ 7/);
+      assert(await draw.getByText(worked).isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.emulateMedia({media:'print'});
+      assert.equal(await worksheet.getByRole('img',{name:root}).count(),1);
+      assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),7);
+      assert.equal(await worksheet.getByText(worked).count(),0);
+      const pdf=await page.pdf({format:'Letter'});
+      assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+      await page.emulateMedia({media:'screen'});
+    }
+    await page.evaluate(()=>{
+      S.cs315Lab.assessments={paperExam:{mode:'paperExam',items:[{kind:'draw',id:22}],index:0,answers:{},checked:false,end:null}};
+      cs315Lab.home();
+    });
+    await click('Resume exam');
+    assert(await fields.nth(6).isVisible());
+    assert.equal(await view.getByText('Show hint').count(),0);
+    for(const [index,value] of exercises[1][1].entries())await fields.nth(index).fill(value);
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await view.getByText(/Correct: Remove the minimum/).click();
+    assert(await view.getByText(/Swap with 6/).isVisible());
+  }finally{await page.close();}
+}
+
 async function checkCs315Graphs(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1542,6 +1625,7 @@ async function checkStudyAudio(browser){
     await checkCs315Assessment(browser);
     await checkCs315Trees(browser);
     await checkCs315Graphs(browser);
+    await checkCs315ShortFacts(browser);
     await checkBigOCode(browser);
     await checkStackQueueTracing(browser);
     await checkAvlPractice(browser);

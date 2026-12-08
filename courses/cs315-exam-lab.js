@@ -184,6 +184,20 @@ function installCs315ExamLab() {
     ['A*','Standard A* uses h = 0 and stops when the goal is removed from its queue. The directed edges are S to G (3), S to B (7), and B to G (-6). What happens?','It returns 3 even though the shortest cost is 1','It returns the shortest cost of 1','The queue takes G at cost 3 before B at cost 7. Going through B would cost 7 - 6 = 1. Negative edges can break the usual shortest-path guarantee.',['It returns 7','It reports no path to G'],'astar',null,'Write both queued costs after expanding S. Which entry comes out first?']
   );
   const graphIds=Array.from({length:rows.length-firstGraphRow},(_,i)=>firstGraphRow+i);
+  const firstShortFactRow=rows.length;
+  rows.push(
+    ['B-trees','In this course, order means the most children a B-tree node can have. For order 6, how many keys fit in one node?','5','6','Six child ranges need five separator keys. The same key limit applies to a leaf.',['3','7'],'btree',null,'Think of the keys as dividers between children.'],
+    ['B-trees','A B-tree root holds [18, 41]. Its middle leaf holds [24, 35] and has room for one more key. Where does 30 land?','Middle leaf: [24, 30, 35]','Root: [18, 30, 41]','30 is between 18 and 41, so descend to the middle leaf. Insert between 24 and 35. The leaf has room, so no split is needed.',['Left leaf','Right leaf'],'btree',null,'Choose a child using the root keys, then sort within that leaf.'],
+    ['B-trees','A B-tree leaf can hold three keys. It temporarily contains [12, 18, 24, 31]. The split rule in this question promotes the lower of the two middle keys. Which key goes up?','18','24','The middle keys are 18 and 24. Promote 18 as instructed, leaving [12] on the left and [24, 31] on the right.',['12','31'],'btree',null,'Use the split convention stated in the prompt.'],
+    ['B-trees','What can you say with confidence about the B in B-tree?','There is no confirmed expansion','It officially stands for binary','Bayer and McCreight did not specify an expansion. Balanced is a memory aid for the structure. B-trees can have more than two children.',['It officially stands for Boeing','It officially stands for balanced'],'btree',null,'The properties of the tree and the history of its name are separate facts.'],
+    ['Skip lists','A skip list promotes a node one level for each heads on a fair coin. What is the chance that a new node reaches at least two levels above the base?','1/4','1/2','Two independent heads in a row have probability 1/2 × 1/2 = 1/4. The node can still be promoted further.',['1/8','3/4'],'skip',null,'Multiply the chances of both promotions.'],
+    ['Skip lists','With independent fair-coin promotions, which pair gives the expected and worst-case search costs for n keys?','Expected O(log n), worst-case O(n)','Expected O(n), worst-case O(log n)','Upper links usually skip over many keys. If the useful promotions are sparse, a search can still scan the entire bottom level.',['Expected O(1), worst-case O(log n)','Expected and worst-case O(log n)'],'skip',null,'Imagine an unlucky run where every new node stays at the base.'],
+    ['Heaps','Which pair of rules describes a binary min-heap?','Complete shape and every parent is at most each child','Complete shape and the left child is always smaller than the right','Fill levels left to right and compare each parent with its own children. The two siblings can appear in either order.',['BST order and equal subtree heights','Every level is sorted from left to right'],'heap',null,'Check the shape and the parent-child comparisons separately.'],
+    ['Heaps','When sifting down, the current value is 16. Its children are 7 on the left and 4 on the right. What should you do first in a min-heap?','Swap 16 with 4','Swap 16 with 7','Use the smaller child, 4. Moving 7 up would leave the new parent larger than its right child.',['Swap 7 and 4','Keep 16 in place'],'heap',null,'After the swap, the new parent must be at most both children.'],
+    ['P vs. NP','Someone gives you a polynomial-time algorithm for a yes-or-no problem. Which conclusion follows?','The problem is in both P and NP','The problem is in P only','Every decision problem in P is also in NP. A verifier can run the polynomial-time decision algorithm.',['The problem is NP-complete','The problem is outside NP'],'pvsnp',null,'A fast solver can also verify the answer without using a certificate.'],
+    ['P vs. NP','Is the SAT formula (x OR y) AND (NOT x OR y) satisfiable?','Yes. Set y to true.','No. x would have to be both true and false.','When y is true, it makes both clauses true. Either value of x then works.',['Yes. Set y to false and x to true.','Yes. Set both x and y to false.'],'pvsnp',null,'Try a value for y that makes both parentheses true.']
+  );
+  const shortFactIds=Array.from({length:rows.length-firstShortFactRow},(_,i)=>firstShortFactRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
     if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
@@ -250,6 +264,7 @@ function installCs315ExamLab() {
     const resumeGraph=p.graphSession&&!p.graphSession.finished;
     button(actions,resumeGraph?'Resume graph questions':'Graph questions',
       ()=>resumeGraph?resume('graphSession'):begin('graphs',graphIds));
+    button(actions,p.assessments?.shortFacts?'Resume short facts':'Short facts',shortFactsPractice);
     button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
@@ -541,6 +556,30 @@ function installCs315ExamLab() {
         'The shortest path to E is A → C → B → D → E. Its cost is 2 + 1 + 2 + 1 = 6.']}
   );
 
+  drawExercises.push(
+    {name:'Heaps: Insert into a min-heap',heap:[6,10,8,19,13,11],insertKey:3,
+      prompt:'Insert 3 into the min-heap shown. Fill the tree after sifting up.',
+      hint:'Append at the next open spot. Compare with the parent.',
+      steps:['Put 3 at index 6, the right child of 8.', 'Swap 3 with 8 because 3 is smaller.',
+        'Swap 3 with the root, 6. The resulting array is [3, 10, 6, 19, 13, 11, 8].']},
+    {name:'Heaps: Remove the minimum',heap:[2,4,7,9,6,10,12],
+      prompt:'Remove the minimum from the heap shown. Fill the tree after sifting down.',
+      hint:'Move the last value to the root and compare with the smaller child.',
+      steps:['Remove 2. Move the last value, 12, to the root and erase its old slot.',
+        'The root children are 4 and 7. Swap 12 with 4.',
+        'The children of 12 are now 9 and 6. Swap with 6. The resulting array is [4, 6, 7, 9, 12, 10].']}
+  );
+
+  function heapDrawing(exercise){
+    const {name,prompt,heap,insertKey,hint,steps}=exercise;
+    const updated=heap.slice();
+    if(insertKey===undefined)heapPop(updated);
+    else heapPush(updated,insertKey);
+    const answers=Array.from({length:treePositions.length},(_,index)=>updated[index]??null);
+    return {title:name,prompt,tree:heap,answers,labels:treePositions,treeAnswers:true,hint,steps,
+      directions:'Fill the resulting heap. Leave unused positions blank.'};
+  }
+
   function graphDrawing(exercise){
     const {name,prompt,graph,hint,steps,algorithm}=exercise;
     const vertices=['A','B','C','D','E'];
@@ -631,6 +670,7 @@ function installCs315ExamLab() {
 
   function drawingSetup(exercise){
     if(exercise.tree)return treeDrawing(exercise);
+    if(exercise.heap)return heapDrawing(exercise);
     if(exercise.graph)return graphDrawing(exercise);
     const {method,size,keys,homeFactor=1}=exercise;
     if(!method)return {
@@ -773,12 +813,28 @@ function installCs315ExamLab() {
   }
 
 
-  const assessmentNames={paperExam:'Exam mode',speed:'Kahoot-style speed round',retry:'Review again',avl:'AVL rotation practice'};
+  const assessmentNames={paperExam:'Exam mode',speed:'Kahoot-style speed round',retry:'Review again',avl:'AVL rotation practice',shortFacts:'Short facts'};
   const avlMulti=[
     {"kind":"multi","title":"AVL trees","prompt":"Select all left and right height pairs that are balanced at this node.","options":["Left 3, right 2","Left 2, right 2","Left 1, right 3","Left 0, right 0"],"correct":[0,1,3],"hint":"Check whether the absolute height difference is at most 1.","why":"The differences for the selected pairs are 1, 0, and 0. The pair 1 and 3 has difference 2."},
     {"kind":"multi","title":"AVL trees","prompt":"After insertion, which cases use just one rotation at the first unbalanced node? Select all that apply.","options":["Left-Left","Left-Right","Right-Right","Right-Left"],"correct":[0,2],"hint":"Which paths keep going in the same direction?","why":"Left-Left and Right-Right are straight paths. Left-Right and Right-Left each need a child rotation first."},
     {"kind":"multi","title":"AVL trees","prompt":"Select all correct first steps for a double rotation.","options":["For Left-Right, rotate left at the left child","For Right-Left, rotate right at the right child","For Left-Right, rotate right at the left child","For Right-Left, rotate left at the unbalanced parent first"],"correct":[0,1],"hint":"Straighten the heavy child before rotating the parent.","why":"Left-Right straightens with a left rotation at the left child. Right-Left mirrors it with a right rotation at the right child."},
     {"kind":"multi","title":"AVL trees","prompt":"Select all statements that are true about AVL search and rotations.","options":["A search follows one path using BST comparisons","A rotation preserves the inorder order of the keys","Every search rotates the tree","The worst-case search cost is logarithmic"],"correct":[0,1,3],"hint":"Separate the work of finding a key from the work of repairing balance after an update.","why":"A search follows one logarithmic-height path. Rotations preserve BST order and are used to repair balance after updates, not lookups."}
+  ];
+  const npMulti=[
+    {kind:'multi',title:'P vs. NP',prompt:'Which decision problems are in NP? Select all that apply.',
+      options:['Does this Boolean formula have a satisfying assignment?',
+        'Does this graph have a path from S to T?',
+        'Does this Turing machine halt on the given input?',
+        'Does this undirected graph have a cycle through every vertex exactly once?'],
+      correct:[0,1,3],hint:'Think of what you could check quickly for a yes instance. Problems in P also belong to NP.',
+      why:'Check a proposed assignment, find a path using BFS, or verify a proposed cycle. The halting problem is undecidable.'},
+    {kind:'multi',title:'P vs. NP',prompt:'Which yes-or-no problems have an efficiently checkable certificate? Select all that apply.',
+      options:['Is there a subset of these integers that sums to the target?',
+        'Does this Turing machine run forever on the given input?',
+        'Can this graph be colored with three colors so adjacent vertices differ?',
+        'Does this weighted graph have a tour visiting every vertex once and returning to the start with cost at most K?'],
+      correct:[0,2,3],hint:'Try writing down a subset, a coloring, or a tour that can be checked.',
+      why:'A subset, a coloring, and a tour each prove a yes answer when they pass their checks. Deciding whether an arbitrary machine runs forever is undecidable.'}
   ];
   const speedQuestions=[
     {kind:'multi',title:'Linked lists',prompt:'To insert a new node just after prev, which pointer updates are needed? Select all that apply.',
@@ -822,6 +878,7 @@ function installCs315ExamLab() {
       return {...exercise,kind:'draw',hint};
     }
     if(ref.kind==='avlMulti')return avlMulti[ref.id];
+    if(ref.kind==='npMulti')return npMulti[ref.id];
     if(ref.kind!=='mc')return speedQuestions[ref.id];
     const [title,prompt,answer,wrong,why,more=[],,code,hint,tree]=rows[ref.id];
     const options=[answer,wrong,...more];
@@ -838,6 +895,12 @@ function installCs315ExamLab() {
     const saved=state().assessments?.avl;
     if(saved){renderAssessment(saved);return;}
     startAssessment('avl',assessmentChoices(avlIds).concat(avlMulti.map((_,id)=>({kind:'avlMulti',id}))));
+  }
+
+  function shortFactsPractice(){
+    const saved=state().assessments?.shortFacts;
+    if(saved){renderAssessment(saved);return;}
+    startAssessment('shortFacts',assessmentChoices(shortFactIds).concat(npMulti.map((_,id)=>({kind:'npMulti',id}))));
   }
 
   function assessmentSetup(mode){
@@ -905,7 +968,8 @@ function installCs315ExamLab() {
     element('h3',card,question.prompt);
     if(question.kind!=='draw'&&question.tree)drawTreePrompt(card,question.tree);
     questionCode(card,question.code);
-    if(session.mode==='avl'&&!session.checked){
+    const guided=session.mode==='avl'||session.mode==='shortFacts';
+    if(guided&&!session.checked){
       const hint=element('details',card);
       element('summary',hint,'Show hint');
       element('p',hint,question.hint);
@@ -945,7 +1009,7 @@ function installCs315ExamLab() {
       if(session.checked){
         const ok=assessmentCorrect(question,answer),status=element('p',card,ok?'Correct.':'Review again after the round.');
         status.setAttribute('role','status');status.className=ok?'answer-correct':'';
-        if(session.mode==='avl')element('p',card,question.why);
+        if(guided)element('p',card,question.why);
       }
     }
     const last=session.index===session.items.length-1;
