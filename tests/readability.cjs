@@ -95,6 +95,22 @@ const { pathToFileURL } = require('node:url');
     assert(await question.evaluate(el=>el===document.activeElement),'Next focuses the new question');
     assert(await fits(),'Quiz fits a narrow screen with large text');
 
+    await page.setViewportSize({width:1500,height:950});
+    await page.evaluate(()=>{setS('readSize',20);setS('ff','od');home();});
+    const navigationFont=()=>page.locator('#nav button').first().evaluate(button=>getComputedStyle(button).fontFamily);
+    assert.match(await navigationFont(),/^system-ui/,'OpenDyslexic keeps the navigation compact');
+    assert.match(await page.locator('#ttl').evaluate(title=>getComputedStyle(title).fontFamily),/^system-ui/);
+    assert.match(await page.locator('.stats').evaluate(stats=>getComputedStyle(stats).fontFamily),/^system-ui/);
+    const quickLinks=page.locator('.quickrow');
+    assert.match(await quickLinks.evaluate(links=>getComputedStyle(links).fontFamily),/^OpenDyslexic/);
+    assert.equal(await quickLinks.evaluate(links=>getComputedStyle(links).gridTemplateColumns.split(' ').length),3);
+    await page.evaluate(()=>setS('ff','lex'));
+    assert.match(await navigationFont(),/^Lexend/,'Other font choices still apply to navigation');
+    await page.evaluate(()=>{setS('ff','od');learn('tree',2);});
+    assert.match(await page.locator('#view').evaluate(view=>getComputedStyle(view).fontFamily),/^OpenDyslexic/);
+    await page.setViewportSize({width:320,height:760});
+    assert(await fits(),'The page fits a narrow screen with OpenDyslexic');
+
     await writeFile(exportPath, await page.evaluate(()=>getPristine()));
     const offline = await browser.newPage({ offline:true });
     await offline.goto(pathToFileURL(exportPath).href);

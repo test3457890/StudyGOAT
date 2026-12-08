@@ -231,6 +231,7 @@ function installCs315ExamLab() {
     const correct=choice!==undefined&&order[choice]===0;
     const feedback=choice===undefined?'':s.mode==='exam'?(choice<0?"I don't know recorded as incorrect. Review the explanation at the end.":'Answer recorded. Review the explanations at the end.'):(correct?'Correct. ':choice<0?"I don't know. Answer: ":'Review: ')+r[2]+'. '+r[4];
     const status=element('p',card,feedback);status.setAttribute('role','status');
+    if(correct&&s.mode!=='exam')status.className='answer-correct';
     if(feedback&&s.mode!=='exam'){
       window.studyUpgrades?.addReadAloud?.(card,()=>feedback,'Read explanation',{groupLabel:'Explanation playback'});
     }
@@ -250,6 +251,7 @@ function installCs315ExamLab() {
       markQuestionForReview(row[6]||topics[row[0]],'cs315lab|'+id,row[1],row[2],row[4]);
     }
     save();drawQuestion();
+    if(correct&&s.mode!=='exam')window.playCorrectChime?.();
   }
   function finish() {
     const p=state(),s=p[currentSlot],review=reviewAnswers(s);
@@ -312,7 +314,8 @@ function installCs315ExamLab() {
     attempt.review.forEach(({id,options,answer})=>{
       const r=rows[id],d=element('details',card),correct=answer===0;
       if(!correct)d.open=true;
-      element('summary',d,(correct?'Correct: ':'Review: ')+r[0]+' · '+r[1]);
+      const summary=element('summary',d,(correct?'Correct: ':'Review: ')+r[0]+' · '+r[1]);
+      if(correct)summary.className='answer-correct';
       questionCode(d,r[7]);
       const choices=element('ol',d);
       options.forEach(option=>element('li',choices,optionText(r,option)));

@@ -126,7 +126,8 @@ function installExamBuilder(){
     btn(c,'Build another exam',setup);
     answered.forEach(q=>{
       const a=s.answers[q.id],ok=isCorrect(q,a,s),details=el('details',c);if(!ok)details.open=true;
-      el('summary',details,(ok?'✓ ':'Review · ')+(TOPICS[q.topic]?.name||q.topic)+' · '+q.prompt);
+      const summary=el('summary',details,(ok?'✓ Correct · ':'Review · ')+(TOPICS[q.topic]?.name||q.topic)+' · '+q.prompt);
+      if(ok)summary.className='answer-correct';
       if(q.type==='typed'){el('p',details,'Your answer: '+(s.unknown?.[q.id]?"I don't know":a||'Skipped')+'. Expected: '+q.answer+'.');}
       else if(s.unknown?.[q.id])el('p',details,"Your answer: I don't know. Correct: "+q.correct.map(i=>q.options[i]).join('; ')+'.');
       else q.options.forEach((choice,i)=>el('p',details,(q.correct.includes(i)?'✓ Correct choice: ':'')+(Array.isArray(a)&&a.includes(i)?'You selected: ':'')+choice));

@@ -76,7 +76,7 @@ function installStudyUpgrades() {
     const status=document.createElement('span');
     status.className='study-audio-status';
     status.setAttribute('role','status');
-    status.textContent=compact?'':'Audio is optional and starts when you press Read.';
+    status.textContent=compact?'':'Read-aloud starts when you press Read.';
     const read=()=>talk(readText(),status,compact);
     const ownsPlayback=()=>playback?.status===status;
     const add=(name,action)=>{
