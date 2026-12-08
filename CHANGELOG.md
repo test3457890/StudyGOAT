@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.10`.
+Build `2026.12.07.11`.
+
+- CS 315 exam practice adds 13 stack and queue traces for LIFO, FIFO, push, pop, printed output, and circular queues.
 
 - CS 315 Big O code reading adds 14 C traces for loop conditions, array indexing, doubling, halving, nested loops, and if/else paths.
 

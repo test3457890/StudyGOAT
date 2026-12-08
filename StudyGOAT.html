@@ -309,9 +309,10 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.07.10</span></h3>
+      <h3>Version <span id="appVersion">2026.12.07.11</span></h3>
       <h4><time datetime="2026-12-07">December 7, 2026</time></h4>
       <ul>
+        <li>CS 315 exam practice adds 13 stack and queue traces for LIFO, FIFO, push, pop, printed output, and circular queues.</li>
         <li>CS 315 Big O code reading adds 14 C traces for loop conditions, array indexing, doubling, halving, nested loops, and if/else paths.</li>
         <li>CS 315 Trees adds drawn traversal questions, BST validity and update practice, and printable tree worksheets.</li>
         <li>CS 315 Hash Tables adds size-10 multiplier formulas, four Draw it worksheets, and practice on probe cycles, perfect hashing, and lookup cost.</li>
@@ -1251,8 +1252,8 @@ function mkTermsL(){const r=randTree(8);const ns=allNodes(r);const leaves=ns.fil
 /* --- register topics, banks and lessons --- */
 Object.assign(TOPICS,{
  sort:{name:'Sorting',icon:'🔢',lec:'Lect 01, 08',gens:[typed(genIns),typed(genBub),typed(genPart),()=>bankQ('sort')],notes:['<b>Insertion:</b> take list[u], shift bigger items right, drop it in. O(n²) worst, O(n) best.','<b>Bubble:</b> swap neighbors if the left is bigger. Each pass locks the largest at the end.','<b>Quick:</b> pivot = arr[high]. Partition, then recurse on both sides. Avg O(n log n), worst O(n²).']},
- stack:{name:'Stacks',icon:'🥞',lec:'Lect 04',gens:[typed(genStackOps),typed(genPostfix),genTags,()=>bankQ('stack')],notes:['<b>LIFO.</b> push and pop at the same end (the top).','Array stack: top = -1 is empty, top == 99 is full for num[100].','<b>Postfix:</b> numbers push, operators pop two (second pop is the left side).','<b>Tag matching:</b> push opening tags, pop and compare on closing tags.']},
- queue:{name:'Queues',icon:'🚶',lec:'Lect 05',gens:[typed(genCircQ),typed(genCircQ),genPerm,()=>bankQ('queue')],notes:['<b>FIFO.</b> Insert at the back, remove from the front.','Start: front = 0, back = -1, count = 0.','Insert: back = (back + 1) % SIZE. Remove: front = (front + 1) % SIZE.','A stack pushing A, B, C cannot output C, A, B.']},
+ stack:{name:'Stacks',icon:'🥞',lec:'Lect 04',gens:[typed(genStackOps),typed(genPostfix),genTags,()=>bankQ('stack')],notes:['<b>LIFO.</b> push and pop at the same end (the top).','Array stack: top = -1 is empty, top == 99 is full for num[100].','<b>Postfix:</b> numbers push, operators pop two (second pop is the left side).','<b>Tag matching:</b> push opening tags, pop and compare on closing tags.','On paper, write the stack from bottom to top. Copy each printed value into a separate output row.']},
+ queue:{name:'Queues',icon:'🚶',lec:'Lect 05',gens:[typed(genCircQ),typed(genCircQ),genPerm,()=>bankQ('queue')],notes:['<b>FIFO.</b> Insert at the back, remove from the front.','Start: front = 0, back = -1, count = 0.','Insert: back = (back + 1) % SIZE. Remove: front = (front + 1) % SIZE.','A stack pushing A, B, C cannot output C, A, B.','On paper, mark front and back. Record the value at front before moving the index.']},
  recur:{name:'Recursion',icon:'🪆',lec:'Lect 08',gens:[typed(genFact),typed(genS),typed(genRecTrace),()=>bankQ('recur')],notes:['A recursive function calls itself on a smaller problem.','It needs a <b>base case</b>, or the stack overflows.','Code before the recursive call runs on the way down. Code after it runs on the way back up.','Pros: short, natural for divide and conquer. Cons: call overhead, stack memory.']},
  tree:{name:'Trees & Traversals',icon:'🌳',lec:'Lect 12',gens:[typed(genTrav),typed(genTrav),typed(genTerms),typed(genFullBT),typed(genExprTree),()=>bankQ('tree')],notes:['<b>Root</b>: no parent. <b>Leaf</b>: no children. <b>Depth</b>: number of ancestors. <b>Height</b>: max depth.','<b>Full</b> binary tree: 0 or 2 children everywhere. e = i + 1, n = 2e - 1.','<b>Pre</b>: node, L, R. <b>In</b>: L, node, R. <b>Post</b>: L, R, node.','Array: children 2p + 1, 2p + 2. Parent (c - 1) / 2.']},
  code:{name:'C Code Tracing',icon:'💻',lec:'All lectures',gens:[typed(genPtr),typed(genRecTrace),typed(genPrintLoop),genLoopBigO,typed(genStackCode),typed(genQueueMod),typed(genLines)],notes:['Trace one line at a time and write variable values on paper.','<b>*p</b> reads or writes the value at the address in p. <b>&amp;x</b> is the address of x.','C passes copies. To change something in a function, pass its address.','For recursion, draw the call stack.']}});
@@ -3496,6 +3497,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261207wfaashi"></script>
-<script src="courses/integration.js?v=20261207bigocode"></script>
+<script src="courses/integration.js?v=20261207stackqueue"></script>
 </body>
 </html>

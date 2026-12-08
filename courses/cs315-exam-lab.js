@@ -141,6 +141,23 @@ function installCs315ExamLab() {
     ["Big O","Assume n > 0. What is the tight running time for this input condition?","Θ(1)","Θ(n²)","Because n is positive, the if branch runs. The nested loops are in the unreachable else branch for these inputs.",["Θ(n)","Θ(log n)"],"bigo","if (n > 0) {\n    work();\n} else {\n    for (size_t i = 0; i < n; i++) {\n        for (size_t j = 0; j < n; j++) {\n            work();\n        }\n    }\n}","Use the question's assumption before counting either branch."]
   );
   const bigoCodeIds=Array.from({length:rows.length-firstBigOCodeRow},(_,i)=>firstBigOCodeRow+i);
+  const firstStackQueueRow=rows.length;
+  rows.push(
+    ["Stacks and queues","Put 7, 4, and 9 into an empty stack and an empty queue in that order. What comes out first from each?","Stack: 9. Queue: 7.","Stack: 7. Queue: 9.","The stack removes the newest item (LIFO). The queue removes the oldest item (FIFO).",["Stack: 4. Queue: 4.","Stack: 9. Queue: 9."],"stack",null,"Mark which item entered first and which entered last."],
+    ["Stacks and queues","The stack starts empty. What prints?","8 6 3","5 8 3","The first pop removes 8. After pushing 3 and 6, the next pops remove 6 and then 3.",["8 3 6","8 6 5"],"stack","push(&s, 5);\npush(&s, 8);\nprintf(\"%d \", pop(&s));\npush(&s, 3);\npush(&s, 6);\nprintf(\"%d \", pop(&s));\nprintf(\"%d\", pop(&s));","Write the top beside each operation. Cross out a popped value."],
+    ["Stacks and queues","The stack starts empty. peek() reads the top without removing it. What prints?","12 12 4","12 4 4","peek() reads 12 and leaves it in place. The first pop removes 12, and the next removes 4.",["4 12 4","12 4 12"],"stack","push(&s, 4);\npush(&s, 12);\nprintf(\"%d \", peek(&s));\nprintf(\"%d \", pop(&s));\nprintf(\"%d\", pop(&s));","A peek and a pop can return the same value in succession."],
+    ["Stacks and queues","Treat top as the array index of the last stack item. What prints?","9 12 4","9 4 12","The first print reads index 1 (9), then moves top to 0. Pushing 12 writes index 1 again. The last two prints read 12, then 4.",["4 12 9","9 12 12"],"stack","int data[3];\nint top = -1;\ndata[++top] = 4;\ndata[++top] = 9;\nprintf(\"%d \", data[top--]);\ndata[++top] = 12;\nprintf(\"%d \", data[top--]);\nprintf(\"%d\", data[top--]);","++top moves before indexing. top-- uses the old index first."],
+    ["Stacks and queues","The stack starts empty. After these calls, what remains from bottom to top?","3, 6","6, 3","The first pop removes 5. The next push adds 7, then the final pop removes 7, leaving 3 and 6.",["3, 5","3, 6, 7"],"stack","push(&s, 3);\npush(&s, 5);\npop(&s);\npush(&s, 6);\npush(&s, 7);\npop(&s);","Even when the return value is ignored, pop still removes an item."],
+    ["Stacks and queues","With top = -1 and a size-4 array stack, which test prevents a pop from reading outside the array?","if (top < 0)","if (top == 3)","A negative top means there is no item to pop. Checking it before indexing avoids reading data[-1].",["if (top > 0)","if (top == 0)"],"stack","if (/* check here */) {\n    return EMPTY;\n}\nreturn data[top--];","The empty marker and the last usable index are different."],
+    ["Stacks and queues","The queue starts empty. What prints?","6 2 8","2 6 8","6 leaves first. Adding 8 at the back leaves 2 ahead of 8, so the next two returns are 2 and 8.",["6 8 2","8 2 6"],"queue","enqueue(&q, 6);\nenqueue(&q, 2);\nprintf(\"%d \", dequeue(&q));\nenqueue(&q, 8);\nprintf(\"%d \", dequeue(&q));\nprintf(\"%d\", dequeue(&q));","Write the queue from front to back after each line."],
+    ["Stacks and queues","The queue starts empty. frontValue() reads without removing. What prints?","31 31 46","31 46 46","The first call reads 31 without removing it. That lets the first dequeue also return 31, followed by 46.",["46 31 46","46 46 31"],"queue","enqueue(&q, 31);\nenqueue(&q, 46);\nprintf(\"%d \", frontValue(&q));\nprintf(\"%d \", dequeue(&q));\nprintf(\"%d\", dequeue(&q));","Only dequeue changes the front."],
+    ["Stacks and queues","A circular queue has capacity 5. Slots 3 and 4 hold 70 and 80, with front = 3 and back = 4. Enqueue 20. Where does it go, and what is still at the front?","Slot 0; front value 70","Slot 0; front value 20","Moving back from 4 gives (4 + 1) % 5 = 0. Insertion does not change the front index or its value.",["Slot 3; front value 80","Slot 4; front value 70"],"queue","back = (back + 1) % 5;\nq[back] = 20;\ncount++;","Wrap the back index, then leave front where it is."],
+    ["Stacks and queues","A size-4 circular queue starts with front = 3 and two items, 42 at index 3 and 17 at index 0. What prints?","42 17","17 42","Read index 3 first. Moving front with modulo 4 wraps it to index 0, where 17 is read.",["42 42","17 17"],"queue","for (int i = 0; i < 2; i++) {\n    printf(\"%d \", q[front]);\n    front = (front + 1) % 4;\n    count--;\n}","Track the front index as well as the values."],
+    ["Stacks and queues","A circular queue of capacity 4 has count = 4. What should enqueue do before changing back?","Report full","Wrap back and overwrite the front item","All four slots are occupied. Even if the index can wrap, there is no room for another item.",["Report empty","Increase count to 5 first"],"queue","if (count == capacity) {\n    return FULL;\n}\nback = (back + 1) % capacity;","An index that can wrap does not mean there is a free slot."],
+    ["Stacks and queues","Both structures start empty. What prints?","30 20 40","10 20 40","The stack returns 30 and then 20. They join the queue in that order, ahead of 40. FIFO preserves that order.",["40 20 30","20 30 40"],"stack","push(&s, 10);\npush(&s, 20);\npush(&s, 30);\nenqueue(&q, pop(&s));\nenqueue(&q, pop(&s));\nenqueue(&q, 40);\nprintf(\"%d \", dequeue(&q));\nprintf(\"%d \", dequeue(&q));\nprintf(\"%d\", dequeue(&q));","Write a separate state for the stack and the queue."],
+    ["Stacks and queues","The queue starts with 2 at the front and 9 at the back. The stack starts empty. What prints?","9 2","2 9","The queue hands the stack 2 and then 9. The stack returns those two values in reverse order.",["9 9","2 2"],"queue","push(&s, dequeue(&q));\npush(&s, dequeue(&q));\nprintf(\"%d \", pop(&s));\nprintf(\"%d\", pop(&s));","Trace each transfer first, then start the output."]
+  );
+  const stackQueueIds=Array.from({length:rows.length-firstStackQueueRow},(_,i)=>firstStackQueueRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
     if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
@@ -200,6 +217,9 @@ function installCs315ExamLab() {
     const resumeBigO=p.bigoCodeSession&&!p.bigoCodeSession.finished;
     button(actions,resumeBigO?'Resume Big O code reading':'Big O code reading',
       ()=>resumeBigO?resume('bigoCodeSession'):begin('bigoCode',bigoCodeIds));
+    const resumeStackQueue=p.stackQueueSession&&!p.stackQueueSession.finished;
+    button(actions,resumeStackQueue?'Resume stack and queue tracing':'Stack and queue tracing',
+      ()=>resumeStackQueue?resume('stackQueueSession'):begin('stackQueue',stackQueueIds));
     button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
@@ -223,7 +243,7 @@ function installCs315ExamLab() {
     currentSlot=slot;drawQuestion();
   }
   function begin(mode,ids){
-    currentSlot={cram:'cramSession',hash:'hashSession',tree:'treeSession',bigoCode:'bigoCodeSession'}[mode]||'session';
+    currentSlot={cram:'cramSession',hash:'hashSession',tree:'treeSession',bigoCode:'bigoCodeSession',stackQueue:'stackQueueSession'}[mode]||'session';
     const p=state();
     recoverReview(p,p[currentSlot]);
     const options=Object.fromEntries(ids.map(id=>[
@@ -361,9 +381,9 @@ function installCs315ExamLab() {
     });
   }
   function recoverReview(p,session) {
-    if(!session?.finished||['hash','tree','bigoCode'].includes(session.mode))return;
+    if(!session?.finished||['hash','tree','bigoCode','stackQueue'].includes(session.mode))return;
     // Quiz and exam share a slot, so only the last completion in that slot can match.
-    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&!['hash','tree','bigoCode'].includes(a.mode)&&(a.mode==='cram')===(session.mode==='cram'));
+    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&!['hash','tree','bigoCode','stackQueue'].includes(a.mode)&&(a.mode==='cram')===(session.mode==='cram'));
     if(!attempt||attempt.review||attempt.mode!==session.mode||attempt.total!==session.ids.length)return;
     const review=reviewAnswers(session);
     if(attempt.score===review.filter(q=>q.answer===0).length)attempt.review=review;
@@ -377,7 +397,7 @@ function installCs315ExamLab() {
     element('h2',card,'Completed attempts');
     button(card,'Back to practice',homeLab);
     if(!p.attempts.length)element('p',card,'Complete a quiz, exam, or Final Cram round to see it here.');
-    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',tree:'Tree questions',bigoCode:'Big O code reading',...assessmentNames};
+    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',tree:'Tree questions',bigoCode:'Big O code reading',stackQueue:'Stack and queue tracing',...assessmentNames};
     const list=element('ul',card);
     for(const attempt of p.attempts.slice().reverse()){
       const item=element('li',list);

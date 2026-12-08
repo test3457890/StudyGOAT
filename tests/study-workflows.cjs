@@ -696,6 +696,48 @@ async function checkDrawIt(browser){
 
 
 
+
+async function checkStackQueueTracing(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Big O code reading');
+    const earlier=await page.evaluate(()=>S.cs315Lab.bigoCodeSession.ids);
+    await click('Back to practice');
+    await click('Stack and queue tracing');
+    await view.getByText('Question 1 / 13 · Stacks and queues',{exact:true}).waitFor();
+    await click('Stack: 9. Queue: 7.');
+    await click('Next question');
+    assert.match(await view.locator('pre.code').innerText(),/printf.*pop/);
+    await view.getByText('Show hint',{exact:true}).click();
+    await view.getByText(/Cross out a popped value/).waitFor();
+    await click('Back to practice');
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await click('Resume stack and queue tracing');
+    await view.getByText('Question 2 / 13 · Stacks and queues',{exact:true}).waitFor();
+    const answers=['8 6 3','12 12 4','9 12 4','3, 6','if (top < 0)','6 2 8','31 31 46',
+      'Slot 0; front value 70','42 17','Report full','30 20 40','9 2'];
+    for(const [index,answer] of answers.entries()){
+      assert(await view.locator('pre.code').isVisible());
+      await click(answer);
+      assert.match(await view.locator('p.answer-correct').innerText(),/^Correct\./);
+      await click(index===answers.length-1?'See results':'Next question');
+    }
+    await view.getByRole('heading',{name:'13 / 13'}).waitFor();
+    assert.equal(await view.locator('details pre.code').count(),12);
+    assert.deepEqual(await page.evaluate(()=>S.cs315Lab.bigoCodeSession.ids),earlier);
+    await click('Completed attempts');
+    await view.getByRole('button',{name:/Stack and queue tracing.*13 \/ 13/}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close();}
+}
+
 async function checkBigOCode(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1370,6 +1412,7 @@ async function checkStudyAudio(browser){
     await checkCs315Assessment(browser);
     await checkCs315Trees(browser);
     await checkBigOCode(browser);
+    await checkStackQueueTracing(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
