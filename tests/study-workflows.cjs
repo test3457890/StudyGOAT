@@ -519,6 +519,52 @@ async function checkSearch(browser){
   }finally{await page.close();}
 }
 
+async function checkHashingLessons(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab&&window.studyUpgrades);
+    await page.evaluate(()=>{enterCourse('cs315');learn('hash',0);});
+    await page.getByRole('button',{name:'Double hashing',exact:true}).click();
+    assert.match(await page.locator('.stepbox').innerText(),/P\(i, key\) = \(H\(key\) \+ i × H2\(key\)\) % 11/);
+    await page.getByRole('button',{name:'Deletion & search',exact:true}).click();
+    await page.getByRole('checkbox',{name:'Predict mode'}).check();
+    const next=page.getByRole('button',{name:'Next →',exact:true});
+    await next.click();
+    await page.locator('.askbox').getByRole('button',{name:/DEL/}).click();
+    assert.match(await page.locator('.askbox.answer-correct').innerText(),/predicted/);
+    await next.click();
+    await page.locator('.askbox').getByRole('button',{name:/\. 1$/}).click();
+    assert.match(await page.locator('.stepbox').innerText(),/6 → 0 → 1/);
+    await page.getByRole('button',{name:'Paper practice',exact:true}).click();
+    for(const method of ['Linear probing','Quadratic probing','Double hashing','Separate chaining']){
+      await next.click();
+      await page.getByRole('heading',{name:method,exact:true,level:4}).waitFor();
+      const answer=page.locator('.stepbox details');
+      assert.equal(await answer.getAttribute('open'),null);
+      await answer.locator('summary').click();
+      assert.match(await answer.innerText(),/Final table|final chain/);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'The answer fits a narrow screen');
+    }
+    const verified=await page.evaluate(()=>{
+      const offset={linear:i=>i,quadratic:i=>i*i,double:(i,key)=>i*(5-key%5)};
+      for(const [method,delta] of Object.entries(offset)){
+        for(let trial=0;trial<100;trial++){
+          const {deleted,home,keys,search,reuse}=hashExercise(method,false);
+          for(const [target,trace,success] of [[keys[2],search,true],[keys[3],reuse,false]]){
+            const goal=deleted[trace.at(-1)];
+            if(deleted[home]!=='DEL'||trace[0]!==home||goal!==(success?target:null))return false;
+            if(!trace.every((slot,i)=>slot===(target%7+delta(i,target))%7))return false;
+            if(!trace.slice(0,-1).every(slot=>deleted[slot]!==null&&deleted[slot]!==target))return false;
+          }
+        }
+      }
+      return true;
+    });
+    assert(verified,'Generated deletion traces match independent probe arithmetic');
+  }finally{await page.close()}
+}
+
 async function checkFinalReview(browser){
   const page=await browser.newPage();
   try{
@@ -1020,6 +1066,7 @@ async function checkStudyAudio(browser){
     await checkLibrary(browser);
     await checkSearch(browser);
     await checkFinalReview(browser);
+    await checkHashingLessons(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

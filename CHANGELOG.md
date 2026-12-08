@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.3`.
+Build `2026.12.07.4`.
+
+- CS 315 Hash Tables has clearer probe formulas, deletion and search walkthroughs, four paper-trace drills with worked answers, and more exam questions.
 
 - Correct answers show a green box and play a short chime in practice, study games, and graded certification labs. Mute the chime under Feedback sounds in Settings. Exams that hold feedback until the end show green boxes in review.
 - Popups hold the page in place while you scroll inside them. Closing a popup returns you to the same spot.
