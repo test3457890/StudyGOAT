@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.8`.
+Build `2026.12.07.9`.
+
+- CS 315 Trees adds drawn traversal questions, BST validity and update practice, and printable tree worksheets.
 
 - CS 315 Hash Tables adds size-10 multiplier formulas, four Draw it worksheets, and practice on probe cycles, perfect hashing, and lookup cost.
 

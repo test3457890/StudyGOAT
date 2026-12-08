@@ -110,6 +110,19 @@ function installCs315ExamLab() {
     ["Hash tables","For n keys in a hash table, which statement about lookup cost is correct?","Expected O(1) with good hashing and controlled load; worst case O(n)","Always O(1), even with many collisions","A good distribution keeps probe sequences or chains short on average. Many colliding keys can make a lookup check a number of entries proportional to n.",["Always O(log n)","Expected O(n²)"],"hash",null,"Think about what happens if many keys collide."]
   );
   const hashPaperIds=Array.from({length:rows.length-firstHashPaperRow},(_,i)=>firstHashPaperRow+i);
+  const firstTreeRow=rows.length;
+  rows.push(
+    ["Trees","Read this tree in inorder. Which sequence is right?","10, 20, 30, 40, 50, 60","40, 20, 10, 30, 60, 50","Visit left, node, right at each subtree. The left side gives 10, 20, 30, then visit 40, then 50, 60.",["10, 30, 20, 50, 60, 40","60, 50, 40, 30, 20, 10"],"tree",null,"Say left, node, right each time you enter a subtree.",[40,20,60,10,30,50,null]],
+    ["Trees","Read this tree in preorder. Which sequence is right?","40, 20, 10, 30, 60, 50","10, 20, 30, 40, 50, 60","Visit the root first. Finish the left subtree in preorder before starting the right subtree.",["10, 30, 20, 50, 60, 40","40, 60, 50, 20, 30, 10"],"tree",null,"Write a node down as soon as you reach it.",[40,20,60,10,30,50,null]],
+    ["Trees","Read this tree in postorder. What are the last two visits?","60, 40","50, 60","Finish the left subtree, then the right subtree (50, 60), and visit root 40 last.",["40, 60","20, 40"],"tree",null,"The root of each subtree is visited last.",[40,20,60,10,30,50,null]],
+    ["BST","Is this a valid BST with distinct keys?","Yes","No, 30 is larger than 20","All keys in the left subtree are below 40 and all keys on the right are above it. The same rule holds at the lower nodes.",["No, 50 is smaller than 60","No, 60 needs two children"],"bst",null,"Check the allowed range for each node, including the root's rule.",[40,20,60,10,30,50,null]],
+    ["BST","This tree is not a valid BST. Which key breaks an ancestor's rule?","45","20","45 is allowed on 20's right, but it is still left of 40. Every key in that entire subtree must be below 40.",["50","70"],"bst",null,"Check the whole left subtree of 40.",[40,20,60,10,45,50,70]],
+    ["BST","Insert 30 into this BST. Which link do you fill?","20's right link","40's right link","30 is less than 40, so go left. It is greater than 20, so fill the empty link on 20's right.",["20's left link","60's left link"],"bst",null,"Compare at each node. Stop when you find a missing child.",[40,20,60,10,null,50,70]],
+    ["BST","Delete leaf 10 from this BST. Which link changes?","20's left link becomes NULL","40's left link becomes NULL","A leaf has no children to promote. Clear the parent link that pointed directly to 10.",["20's right link becomes NULL","Set 40 as 10's parent"],"bst",null,"Find the direct parent of 10.",[40,20,60,10,30,50,70]],
+    ["BST","Delete 20 from this BST. What replaces it?","10","30","20 has one child, 10. Point 40's left link directly to 10 so that child stays in the tree.",["40","NULL"],"bst",null,"Count the children of the node being removed.",[40,20,60,10,null,50,70]],
+    ["BST","Delete root 40. Use the inorder successor. Which key becomes the new root?","50","30","The successor is the smallest key in the right subtree. Start at 60, then go left to 50. Move 50 to the root and remove its old copy.",["60","70"],"bst",null,"Go right once, then left as far as possible.",[40,20,60,10,30,50,70]]
+  );
+  const treePaperIds=Array.from({length:rows.length-firstTreeRow},(_,i)=>firstTreeRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
     if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
@@ -163,6 +176,9 @@ function installCs315ExamLab() {
     const resumeHash=p.hashSession&&!p.hashSession.finished;
     button(actions,resumeHash?'Resume hash table questions':'Hash table questions',
       ()=>resumeHash?resume('hashSession'):begin('hash',hashPaperIds));
+    const resumeTree=p.treeSession&&!p.treeSession.finished;
+    button(actions,resumeTree?'Resume tree questions':'Tree questions',
+      ()=>resumeTree?resume('treeSession'):begin('tree',treePaperIds));
     button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
@@ -186,7 +202,7 @@ function installCs315ExamLab() {
     currentSlot=slot;drawQuestion();
   }
   function begin(mode,ids){
-    currentSlot={cram:'cramSession',hash:'hashSession'}[mode]||'session';
+    currentSlot={cram:'cramSession',hash:'hashSession',tree:'treeSession'}[mode]||'session';
     const p=state();
     recoverReview(p,p[currentSlot]);
     const options=Object.fromEntries(ids.map(id=>[
@@ -271,6 +287,7 @@ function installCs315ExamLab() {
     element('p',card,'Question '+(s.index+1)+' / '+s.ids.length+' · '+r[0]);
     const prompt=r[1];
     element('h2',card,prompt);
+    if(r[9])drawTreePrompt(card,r[9]);
     questionCode(card,r[7]);
     if(r[8]&&s.mode!=='exam'){
       const hint=element('details',card);
@@ -281,7 +298,7 @@ function installCs315ExamLab() {
     const options=order.map(option=>optionText(r,option));
     options.forEach((text,i)=>{const b=button(card,text,()=>choose(i));b.disabled=choice!==undefined;});
     const unknown=button(card,"🤷 I don't know",()=>choose(-1));unknown.disabled=choice!==undefined;
-    window.studyUpgrades?.addReadAloud?.(card,()=>[prompt,...options.map((text,i)=>'Option '+(i+1)+': '+text)].join('. '),'Read question');
+    window.studyUpgrades?.addReadAloud?.(card,()=>[prompt,r[9]?treeDescription(treeFromSlots(r[9])):'',...options.map((text,i)=>'Option '+(i+1)+': '+text)].filter(Boolean).join('. '),'Read question');
     const correct=choice!==undefined&&order[choice]===0;
     const feedback=choice===undefined?'':s.mode==='exam'?(choice<0?"I don't know recorded as incorrect. Review the explanation at the end.":'Answer recorded. Review the explanations at the end.'):(correct?'Correct. ':choice<0?"I don't know. Answer: ":'Review: ')+r[2]+'. '+r[4];
     const status=element('p',card,feedback);status.setAttribute('role','status');
@@ -323,9 +340,9 @@ function installCs315ExamLab() {
     });
   }
   function recoverReview(p,session) {
-    if(!session?.finished||session.mode==='hash')return;
+    if(!session?.finished||['hash','tree'].includes(session.mode))return;
     // Quiz and exam share a slot, so only the last completion in that slot can match.
-    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&a.mode!=='hash'&&(a.mode==='cram')===(session.mode==='cram'));
+    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&!['hash','tree'].includes(a.mode)&&(a.mode==='cram')===(session.mode==='cram'));
     if(!attempt||attempt.review||attempt.mode!==session.mode||attempt.total!==session.ids.length)return;
     const review=reviewAnswers(session);
     if(attempt.score===review.filter(q=>q.answer===0).length)attempt.review=review;
@@ -339,7 +356,7 @@ function installCs315ExamLab() {
     element('h2',card,'Completed attempts');
     button(card,'Back to practice',homeLab);
     if(!p.attempts.length)element('p',card,'Complete a quiz, exam, or Final Cram round to see it here.');
-    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',...assessmentNames};
+    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',tree:'Tree questions',...assessmentNames};
     const list=element('ul',card);
     for(const attempt of p.attempts.slice().reverse()){
       const item=element('li',list);
@@ -371,6 +388,7 @@ function installCs315ExamLab() {
       if(!correct)d.open=true;
       const summary=element('summary',d,(correct?'Correct: ':'Review: ')+r[0]+' · '+r[1]);
       if(correct)summary.className='answer-correct';
+      if(r[9])drawTreePrompt(d,r[9]);
       questionCode(d,r[7]);
       const choices=element('ol',d);
       options.forEach(option=>element('li',choices,optionText(r,option)));
@@ -396,7 +414,99 @@ function installCs315ExamLab() {
     {name:'Hash tables: Double hashing with a repeating path',method:'double',size:10,homeFactor:2,stepFactor:3,keys:[2,12,22,32,42,52]}
   ];
 
+
+  const traversalTree=[40,20,60,10,30,50,null];
+  const fullTree=[40,20,60,10,30,50,70];
+  const insertTree=[40,20,60,10,null,50,70];
+  const invalidTree=[40,20,60,10,45,50,70];
+  drawExercises.push(
+    {name:'Trees: Inorder',tree:traversalTree,traversal:'in',prompt:'Write the inorder traversal of this tree.',
+      hint:'Left subtree, node, right subtree.',
+      steps:['Finish the left subtree: 10, 20, 30.','Visit root 40.','Finish the right subtree: 50, 60.']},
+    {name:'Trees: Preorder',tree:traversalTree,traversal:'pre',prompt:'Write the preorder traversal of this tree.',
+      hint:'Node, left subtree, right subtree.',
+      steps:['Visit root 40 first.','Finish the left subtree: 20, 10, 30.','Finish the right subtree: 60, 50.']},
+    {name:'Trees: Postorder',tree:traversalTree,traversal:'post',prompt:'Write the postorder traversal of this tree.',
+      hint:'Left subtree, right subtree, node.',
+      steps:['Finish the left subtree: 10, 30, 20.','Finish the right subtree: 50, 60.','Visit root 40 last.']},
+    {name:'Trees: Valid BST check',tree:traversalTree,checkBST:true,prompt:'Is this a valid BST? Enter 1 for yes or 0 for no. If invalid, write the key that breaks the rule.',
+      hint:'A node must fit the limits from all its ancestors.',
+      steps:['Everything left of 40 is below 40, and everything right is above 40.','Each smaller subtree follows the same rule. Enter 1 and leave the second box blank.']},
+    {name:'Trees: Find the BST violation',tree:invalidTree,checkBST:true,prompt:'Is this a valid BST? Enter 1 for yes or 0 for no. If invalid, write the key that breaks the rule.',
+      hint:'A key can fit its parent and still break a rule from higher up.',
+      steps:['Follow the left link from 40. All keys there must be below 40.','45 is right of 20, but it is still left of 40 and too large. Enter 0 and 45.']},
+    {name:'Trees: BST insert',tree:insertTree,insertKey:30,prompt:'Insert 30 into this BST. Draw the tree after insertion.',
+      hint:'Compare 30 to 40, then to the next node.',
+      steps:['30 is less than 40. Go left to 20.','30 is greater than 20. Put 30 at its empty right link. Keep the other links.']},
+    {name:'Trees: BST delete a leaf',tree:fullTree,deleteKey:10,prompt:'Delete leaf 10. Draw the resulting tree.',
+      hint:'A leaf has no children to reconnect.',
+      steps:['Follow 40 left to 20, then left again to 10.','Set the left link of 20 to NULL. Keep every other node in place.']},
+    {name:'Trees: BST delete with one child',tree:insertTree,deleteKey:20,prompt:'Delete 20, which has one child. Draw the resulting tree.',
+      hint:'The parent should point directly to the surviving child.',
+      steps:['Find 20 at the left link of 40. Its only child is 10.','Point the left link of 40 to 10. Remove 20.']},
+    {name:'Trees: BST delete with two children',tree:fullTree,deleteKey:40,prompt:'Delete 40 using its inorder successor. Draw the resulting tree.',
+      hint:'The successor is the smallest key in the right subtree.',
+      steps:['Go right to 60, then left to 50. This is the successor.','Replace 40 with 50. Remove the old 50, leaving the left link of 60 empty.']}
+  );
+
+  function treeFromSlots(slots,i=0){
+    if(slots[i]==null)return null;
+    return {k:slots[i],l:treeFromSlots(slots,2*i+1),r:treeFromSlots(slots,2*i+2)};
+  }
+
+  function bstViolation(node,min=-Infinity,max=Infinity){
+    if(!node)return null;
+    if(node.k<=min||node.k>=max)return node.k;
+    return bstViolation(node.l,min,node.k)??bstViolation(node.r,node.k,max);
+  }
+
+  const treePositions=['Root','Left child','Right child','Left-left child','Left-right child','Right-left child','Right-right child'];
+  const treePositionTags=['Root','L','R','LL','LR','RL','RR'];
+  function treeDrawing(exercise){
+    const root=treeFromSlots(exercise.tree);
+    const base={title:exercise.name,prompt:exercise.prompt,steps:exercise.steps,tree:exercise.tree,hint:exercise.hint};
+    if(exercise.traversal){
+      const answers=trav(root,exercise.traversal);
+      return {...base,answers,labels:answers.map((_,i)=>'Visit '+(i+1)),directions:'Write the keys in visit order.'};
+    }
+    if(exercise.checkBST){
+      const violation=bstViolation(root);
+      return {...base,answers:[violation===null?1:0,violation],labels:['Valid (1) or invalid (0)','Key that breaks the rule'],
+        directions:'If the tree is valid, leave the second box empty.'};
+    }
+    const updated=exercise.insertKey===undefined?bstDel(root,exercise.deleteKey):bstIns(root,exercise.insertKey);
+    const positions=[updated,updated.l,updated.r,updated.l?.l,updated.l?.r,updated.r?.l,updated.r?.r];
+    return {...base,answers:positions.map(node=>node?.k??null),labels:treePositions,treeAnswers:true,
+      directions:'Fill the resulting tree. Leave missing children blank.'};
+  }
+
+  function drawTreePrompt(parent,slots){
+    const root=treeFromSlots(slots);
+    const diagram=element('div',parent);diagram.className='cs315-tree-prompt';
+    diagram.innerHTML=treeSVG(root);
+    diagram.querySelector('svg').setAttribute('aria-label',treeDescription(root));
+  }
+
+  function treeDescription(root){
+    return 'Root '+root.k+'. '+allNodes(root).map(n=>`${n.k}: left ${n.l?.k??'none'}, right ${n.r?.k??'none'}.`).join(' ');
+  }
+
+  function treeAnswerGrid(parent){
+    const grid=element('div',parent);grid.className='cs315-tree-answer';
+    const lines=element('div',grid);lines.className='cs315-tree-branches';lines.setAttribute('aria-hidden','true');
+    lines.innerHTML='<svg viewBox="0 0 8 3" preserveAspectRatio="none"><path d="M4 .5 L2 1.5 L1 2.5 M2 1.5 L3 2.5 M4 .5 L6 1.5 L5 2.5 M6 1.5 L7 2.5"/></svg>';
+    return grid;
+  }
+  function placeTreeCell(cell,index){
+    cell.style.gridColumn=[4,2,6,1,3,5,7][index]+" / span 2";
+    cell.style.gridRow=index===0?1:index<3?2:3;
+  }
+  function drawPosition(exercise,index){
+    return exercise.labels?.[index]||(exercise.linked?'Node '+(index+1):'['+index+']');
+  }
+
   function drawingSetup(exercise){
+    if(exercise.tree)return treeDrawing(exercise);
     const {method,size,keys,homeFactor=1}=exercise;
     if(!method)return {
       title:exercise.name,prompt:exercise.prompt,answers:exercise.order,steps:exercise.steps,linked:true
@@ -441,8 +551,9 @@ function installCs315ExamLab() {
     return expected===null?value==='':/^\d+$/.test(value)&&Number(value)===expected;
   }
   function drawFields(exercise,area,values=[],onChange=()=>{},locked=false){
-    element('p',area,exercise.linked?'Fill in the node values in arrow order.':
-      'Type keys into the boxes, or tap a key and then a box. Leave unused boxes blank.');
+    if(exercise.tree)drawTreePrompt(area,exercise.tree);
+    element('p',area,exercise.directions||(exercise.linked?'Fill in the node values in arrow order.':
+      'Type keys into the boxes, or tap a key and then a box. Leave unused boxes blank.'));
     let selected=null;
     if(exercise.keys){
       const keys=element('div',area);keys.className='row';
@@ -456,12 +567,16 @@ function installCs315ExamLab() {
         return keyButton;
       });
     }
-    const grid=element('div',area);grid.className='cs315-draw-grid';
+    const grid=exercise.treeAnswers?treeAnswerGrid(area):element('div',area);
+    if(!exercise.treeAnswers)grid.className='cs315-draw-grid';
     if(exercise.linked)element('span',grid,'HEAD →');
     const fields=exercise.answers.map((_,index)=>{
       const cell=element('div',grid);cell.className='cs315-draw-cell';
-      const label=element('label',cell,exercise.linked?'Node '+(index+1):'['+index+']');
+      const position=drawPosition(exercise,index);
+      if(exercise.treeAnswers)placeTreeCell(cell,index);
+      const label=element('label',cell,exercise.treeAnswers?treePositionTags[index]:position);
       const field=element('input',label);field.inputMode='numeric';field.autocomplete='off';
+      if(exercise.treeAnswers)field.setAttribute('aria-label',position);
       field.value=values[index]||'';field.disabled=locked;
       const verdict=element('span',cell);verdict.id='cs315-draw-verdict-'+index;
       field.setAttribute('aria-describedby',verdict.id);
@@ -484,12 +599,15 @@ function installCs315ExamLab() {
     worksheet.replaceChildren();
     element('h2',worksheet,exercise.title);
     element('p',worksheet,exercise.prompt);
-    element('p',worksheet,exercise.linked?'Write the node values and draw the arrows, including HEAD and NULL.':'Fill the boxes and write the probe sequence for each key.');
-    const blanks=element('div',worksheet);blanks.className='cs315-worksheet-grid';
+    if(exercise.tree)drawTreePrompt(worksheet,exercise.tree);
+    element('p',worksheet,exercise.directions||(exercise.linked?'Write the node values and draw the arrows, including HEAD and NULL.':'Fill the boxes and write the probe sequence for each key.'));
+    const blanks=exercise.treeAnswers?treeAnswerGrid(worksheet):element("div",worksheet);
+    if(!exercise.treeAnswers)blanks.className='cs315-worksheet-grid';
     blanks.style.setProperty('--worksheet-columns',String(exercise.answers.length));
     exercise.answers.forEach((_,index)=>{
       const box=element('div',blanks);
-      if(!exercise.linked)element('span',box,'['+index+']');
+      if(exercise.treeAnswers)placeTreeCell(box,index);
+      if(!exercise.linked)element('span',box,exercise.treeAnswers?treePositionTags[index]:drawPosition(exercise,index));
       element('div',box).className='cs315-worksheet-box';
     });
     element('div',worksheet).className='cs315-worksheet-work';
@@ -565,15 +683,15 @@ function installCs315ExamLab() {
   function assessmentQuestion(ref){
     if(ref.kind==='draw'){
       const exercise=drawingSetup(drawExercises[ref.id]);
-      const hint=exercise.linked?'Find the predecessor and write where its next pointer should go.':
-        'For each key, begin at i = 0 and write down every slot you try.';
+      const hint=exercise.hint||(exercise.linked?'Find the predecessor and write where its next pointer should go.':
+        'For each key, begin at i = 0 and write down every slot you try.');
       return {...exercise,kind:'draw',hint};
     }
     if(ref.kind!=='mc')return speedQuestions[ref.id];
-    const [title,prompt,answer,wrong,why,more=[],,code,hint]=rows[ref.id];
+    const [title,prompt,answer,wrong,why,more=[],,code,hint,tree]=rows[ref.id];
     const options=[answer,wrong,...more];
     const order=ref.order||options.map((_,i)=>i);
-    return {kind:'mc',title,prompt,code,hint:hint||topicHints[title]||'Draw or trace a small example.',why,
+    return {kind:'mc',title,prompt,code,tree,hint:hint||topicHints[title]||'Draw or trace a small example.',why,
       options:order.map(i=>options[i]),correct:[order.indexOf(0)]};
   }
 
@@ -644,6 +762,7 @@ function installCs315ExamLab() {
       if(!card.isConnected)return;
     }
     element('h3',card,question.prompt);
+    if(question.kind!=='draw'&&question.tree)drawTreePrompt(card,question.tree);
     questionCode(card,question.code);
     const answer=session.answers[session.index];
     const saveAnswer=value=>{
@@ -665,7 +784,7 @@ function installCs315ExamLab() {
       });
       inputs.forEach(input=>{input.onchange=()=>saveAnswer(inputs.flatMap((choice,i)=>choice.checked?[i]:[]));});
     }
-    window.studyUpgrades?.addReadAloud?.(card,()=>[question.prompt,...(question.options||[])].join('. '),'Read question');
+    window.studyUpgrades?.addReadAloud?.(card,()=>[question.prompt,question.tree?treeDescription(treeFromSlots(question.tree)):'',...(question.options||[])].filter(Boolean).join('. '),'Read question');
     const actions=element('div',card);actions.className='row';
     if(session.mode==='paperExam'&&session.index>0){
       button(actions,'Previous',()=>{session.index--;save();renderAssessment(session);});
@@ -712,8 +831,9 @@ function installCs315ExamLab() {
     const detail=element('details',parent);detail.open=!entry.correct;
     const summary=element('summary',detail,(entry.correct?'Correct: ':'Review: ')+q.prompt);
     if(entry.correct)summary.className='answer-correct';
+    if(q.tree)drawTreePrompt(detail,q.tree);
     questionCode(detail,q.code);
-    const format=values=>q.kind==='draw'?values.map((value,i)=>`${q.linked?'Node '+(i+1):'['+i+']'}: ${value??'blank'}`).join(', '):
+    const format=values=>q.kind==='draw'?values.map((value,i)=>`${drawPosition(q,i)}: ${value??'blank'}`).join(', '):
       values.map(i=>q.options[i]).join(', ');
     const yours=q.kind==='draw'&&entry.answer?Array.from({length:q.answers.length},(_,i)=>entry.answer[i]||null):entry.answer;
     element('p',detail,'Your answer: '+(format(yours||[])||'Skipped'));

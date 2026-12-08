@@ -644,7 +644,7 @@ async function checkDrawIt(browser){
     assert.equal(await page.evaluate(()=>S.cs315Lab.session.ids.join(',')),mixed,'The ordered round keeps the other quiz intact');
     await page.getByRole('button',{name:'Back to practice',exact:true}).click();
     await page.getByRole('button',{name:'Draw it',exact:true}).click();
-    const draw=page.locator('.cs315-draw'),fields=draw.locator('input');
+    const draw=page.locator('.cs315-draw'),fields=draw.locator('input[inputmode="numeric"]');
     const check=draw.getByRole('button',{name:'Check',exact:true});
     assert.equal(await fields.count(),10);
     await draw.getByRole('button',{name:'23',exact:true}).click();
@@ -692,6 +692,83 @@ async function checkDrawIt(browser){
     await page.emulateMedia({media:'screen'});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }finally{await page.close()}
+}
+
+
+async function checkCs315Trees(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Tree questions');
+    await view.getByRole('heading',{name:/Read this tree in inorder/}).waitFor();
+    assert.match(await view.getByRole('img',{name:/Root 40/}).getAttribute('aria-label'),/40: left 20, right 60/);
+    const seen=await page.evaluate(()=>{
+      const s=S.cs315Lab.treeSession,questions=[];
+      const click=label=>[...view.querySelectorAll('button')].find(button=>button.textContent===label).click();
+      for(const id of s.ids){
+        questions.push({prompt:view.querySelector('h2').textContent,diagram:!!view.querySelector('svg[role="img"]')});
+        view.querySelectorAll('.card > button')[s.options[id].indexOf(0)+1].click();
+        click(s.index===s.ids.length-1?'See results':'Next question');
+      }
+      return questions;
+    });
+    assert.equal(seen.length,9);
+    assert(seen.every(({diagram})=>diagram));
+    await view.getByRole('heading',{name:'9 / 9'}).waitFor();
+    await click('Back to practice');
+    await click('Draw it');
+    const draw=view.locator('.cs315-draw'),select=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    const all=[
+      ['Trees: Inorder',[10,20,30,40,50,60]],
+      ['Trees: Preorder',[40,20,10,30,60,50]],
+      ['Trees: Postorder',[10,30,20,50,60,40]],
+      ['Trees: Valid BST check',[1,null]],
+      ['Trees: Find the BST violation',[0,45]],
+      ['Trees: BST insert',[40,20,60,10,30,50,70]],
+      ['Trees: BST delete a leaf',[40,20,60,null,30,50,70]],
+      ['Trees: BST delete with one child',[40,10,60,null,null,50,70]],
+      ['Trees: BST delete with two children',[50,20,60,10,30,null,70]]
+    ];
+    async function fill(values){
+      const inputs=draw.getByRole('textbox');
+      assert.equal(await inputs.count(),values.length);
+      for(const [i,value] of values.entries())if(value!==null)await inputs.nth(i).fill(String(value));
+    }
+    for(const [name,values] of all){
+      await select.selectOption({label:name});
+      await draw.getByRole('img',{name:/Root 40/}).waitFor();
+      await fill(values);
+      await draw.getByRole('button',{name:'Check',exact:true}).click();
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),0,name);
+      assert.match(await draw.locator('p.answer-correct').innerText(),new RegExp(values.length+' / '+values.length));
+      assert(await draw.getByRole('heading',{name:'Worked answer'}).isVisible());
+    }
+    const worksheet=view.locator('.cs315-worksheet');
+    await page.emulateMedia({media:'print'});
+    assert(await worksheet.isVisible());
+    assert(!(await draw.isVisible()));
+    assert.equal(await worksheet.locator('.cs315-tree-answer .cs315-worksheet-box').count(),7);
+    assert.equal(await worksheet.getByRole('img',{name:/Root 40/}).count(),1);
+    assert.equal(await worksheet.getByRole('heading',{name:'Worked answer'}).count(),0);
+    const pdf=await page.pdf({format:'Letter'});
+    assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+    await page.emulateMedia({media:'screen'});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.evaluate(()=>{
+      S.cs315Lab.assessments={paperExam:{mode:'paperExam',items:[{kind:'draw',id:17}],index:0,answers:{},checked:false,end:null}};
+      cs315Lab.home();
+    });
+    await click('Resume exam');
+    assert.equal(await draw.locator('.cs315-tree-answer input').count(),7);
+    assert.equal(await draw.getByRole('heading',{name:'Worked answer'}).count(),0);
+    await fill(all.at(-1)[1]);
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+  }finally{await page.close();}
 }
 
 async function checkHashingLessons(browser){
@@ -1097,7 +1174,8 @@ async function checkStudyAudio(browser){
   const cramPrompt=await page.locator('#view h2').textContent();
   const choices=await page.locator('#view .card > button').allTextContents();
   const options=choices.slice(1,choices.findIndex(text=>text.includes("I don't know")));
-  const spokenQuestion=[cramPrompt,...options.map((text,i)=>'Option '+(i+1)+': '+text)].join('. ');
+  const diagram=await page.locator('#view .cs315-tree-prompt svg').evaluateAll(nodes=>nodes[0]?.getAttribute('aria-label')||'');
+  const spokenQuestion=[cramPrompt,diagram,...options.map((text,i)=>'Option '+(i+1)+': '+text)].filter(Boolean).join('. ');
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   assert.equal(await page.getByRole('button',{name:'Read explanation'}).count(),0);
   await page.getByRole('button',{name:'Read question'}).click();
@@ -1249,6 +1327,7 @@ async function checkStudyAudio(browser){
     await checkHashingLessons(browser);
     await checkDrawIt(browser);
     await checkCs315Assessment(browser);
+    await checkCs315Trees(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

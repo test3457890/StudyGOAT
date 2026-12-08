@@ -187,6 +187,24 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .cs315-assessment-options input{flex:none}
 .cs315-draw [aria-pressed="true"]{background:var(--blue);color:var(--reading-on-accent,#071523)}
 .cs315-draw-grid{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-block:16px}
+.cs315-tree-prompt{max-width:34rem;margin-block:12px}
+.cs315-tree-prompt svg{display:block;max-width:100%;height:auto}
+.cs315-tree-answer{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(3,minmax(5.6em,auto));max-width:34rem;align-items:center;justify-items:center;text-align:center;margin-block:14px}
+.cs315-tree-branches{position:absolute;inset:0;pointer-events:none}
+.cs315-tree-branches svg{display:block;width:100%;height:100%;fill:none;stroke:var(--line)}
+.cs315-tree-branches path{vector-effect:non-scaling-stroke}
+.cs315-tree-answer>div:not(.cs315-tree-branches){position:relative;width:min(4.5em,calc(100% - 4px));background:var(--panel);border-radius:6px}
+.cs315-tree-answer .cs315-draw-cell input{margin-inline:auto}
+@media print{
+ .cs315-tree-answer,.cs315-tree-prompt{break-inside:avoid}
+ .cs315-worksheet .cs315-tree-prompt{max-width:300px}
+ .cs315-worksheet .cs315-tree-answer{grid-template-rows:repeat(3,58px)}
+ .cs315-worksheet:has(.cs315-tree-prompt) .cs315-worksheet-work{min-height:72px}
+ .cs315-tree-answer>div:not(.cs315-tree-branches){background:#fff}
+ .cs315-tree-branches svg,.cs315-tree-prompt svg g{stroke:#000}
+ .cs315-tree-prompt svg rect{fill:#fff;stroke:#000}
+ .cs315-tree-prompt svg text{fill:#000}
+}
 .cs315-draw-cell{width:5em;max-width:100%}
 .cs315-draw-cell input{display:block;width:100%;min-width:0;margin-block:4px;text-align:center;padding-inline:4px}
 .cs315-draw-cell input[aria-invalid="false"]{border-color:var(--green)}
@@ -291,9 +309,10 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.07.8</span></h3>
+      <h3>Version <span id="appVersion">2026.12.07.9</span></h3>
       <h4><time datetime="2026-12-07">December 7, 2026</time></h4>
       <ul>
+        <li>CS 315 Trees adds drawn traversal questions, BST validity and update practice, and printable tree worksheets.</li>
         <li>CS 315 Hash Tables adds size-10 multiplier formulas, four Draw it worksheets, and practice on probe cycles, perfect hashing, and lookup cost.</li>
         <li>CS 315 exam practice adds a timed or untimed exam, printable Draw it questions, a timed mixed-format speed round, and a saved Review again list.</li>
         <li>CS 315 exam practice adds 15 guided hash table questions, five videos, and printable Draw it practice for hash tables and linked lists.</li>
@@ -3476,6 +3495,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261207wfaashi"></script>
-<script src="courses/integration.js?v=20261207hashformulas"></script>
+<script src="courses/integration.js?v=20261207trees"></script>
 </body>
 </html>
