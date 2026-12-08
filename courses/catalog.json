@@ -358,6 +358,23 @@
       "reviewBy": "2026-12-09",
       "rights": "Original summaries only. Source remains copyrighted; no exam questions copied."
     },
+    "hsiwfa": {
+      "publisher": "Health & Safety Institute (HSI)",
+      "title": "Wilderness First Aid",
+      "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
+      "version": "Public program overview",
+      "sections": [
+        "Course overview",
+        "Prerequisite",
+        "Certification Period",
+        "Course Length"
+      ],
+      "status": "verified",
+      "effective": "Current program listing, checked 2026-12-07",
+      "checked": "2026-12-07",
+      "reviewBy": "2027-03-07",
+      "rights": "Public program information summarized in original wording."
+    },
     "ahafirstaid": {
       "publisher": "American Heart Association / American Red Cross",
       "title": "2024 Guidelines for First Aid",
@@ -37005,12 +37022,12 @@
     {
       "id": "wfa",
       "code": "Wilderness First Aid",
-      "name": "Provider-neutral safety introduction",
-      "version": "Provider-neutral recognition and prevention, November 2026",
+      "name": "ASHI / HSI program reference and safety review",
+      "version": "ASHI / HSI program reference, December 2026",
       "status": "partial",
-      "notice": "General first-aid recognition and prevention only. The learner's WFA provider is unknown. This is not a complete WFA course, a treatment protocol, or a skills qualification. Use emergency services and your instructor's current guidance.",
+      "notice": "Review selected wilderness first-aid recognition and prevention topics. StudyGOAT provides independent review and follow-up for supervised training.",
       "gaps": [
-        "Provider and syllabus remain unknown; reconcile provider-specific expectations when identified",
+        "Full ASHI / HSI materials and qualified instructor review are needed before adding provider-specific skills or treatment instruction",
         "Supervised patient assessment, evacuation planning, wounds, bleeding, fractures and spinal injury skills",
         "Anaphylaxis recognition and provider-specific medication skills with qualified review",
         "Complete environmental illness assessment and treatment; selected recognition/prevention only",
@@ -38898,77 +38915,85 @@
         {
           "id": "wfa_assessment",
           "title": "Primary and secondary assessment",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Ask your actual instructor to teach and assess the patient-assessment sequence, documentation and reassessment expectations.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         },
         {
           "id": "wfa_allergy",
           "title": "Allergies and anaphylaxis",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Review recognition and the provider-authorized response with your instructor, including medication training and your personal action plan where applicable.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         },
         {
           "id": "wfa_spinal",
           "title": "Head, neck and spinal concerns",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Complete the provider-specific practical session and discuss movement and evacuation decisions with the instructor.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         },
         {
           "id": "wfa_burns",
           "title": "Burns",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Complete the provider reading and supervised care scenarios; record the provider decision rules and limits.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         },
         {
           "id": "wfa_heat",
           "title": "Heat-related emergencies",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Review the existing recognition lesson, then complete your provider's assessment, treatment and evacuation practice.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         },
         {
           "id": "wfa_bones",
           "title": "Bone and joint injuries",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Practice the provider's assessment and stabilization skills under qualified supervision.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         },
         {
           "id": "wfa_cold",
           "title": "Cold-related emergencies",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Review the existing hypothermia/frostbite recognition lessons, then complete the provider's field-care and evacuation instruction.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         },
         {
           "id": "wfa_wounds",
           "title": "Wounds and infection",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Complete provider-specific assessment, bleeding/wound care and infection-monitoring training with instructor feedback.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         },
         {
           "id": "wfa_altitude",
           "title": "Altitude-related illness",
-          "url": "https://www.redcross.org/take-a-class/cpr/wilderness-sports",
+          "url": "https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid",
           "assignment": "Review the existing recognition lesson and your provider's escalation and evacuation guidance. Include a trip-specific communication plan.",
           "topics": [],
-          "kind": "training-provider follow-up assignment"
+          "kind": "ASHI / HSI instructor follow-up"
         }
       ],
-      "readingPlanNotice": "These topics organize follow-up with your actual WFA provider. The Red Cross page is a public curriculum example, not an assumption that Red Cross is your provider. Checking a row records preparation only and cannot sign off a medical skill."
+      "readingPlanNotice": "Use these topics to plan follow-up with an ASHI / HSI instructor. The official program overview describes the course. Use your course materials for the assigned topics. Checking a row records your review.",
+      "providerInfo": {
+        "name": "American Safety and Health Institute (ASHI)",
+        "summary": "HSI lists Wilderness First Aid as a 16-hour course with adult CPR and AED as a prerequisite and a two-year certification period. Check the dates on your own card.",
+        "ref": {
+          "source": "hsiwfa",
+          "section": "Course overview"
+        }
+      }
     },
     {
       "id": "technician",

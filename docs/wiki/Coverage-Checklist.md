@@ -84,7 +84,7 @@ Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 origi
 | Security+ | Deeper coverage within each objective, platform-specific configuration/investigation labs, independently validated full-exam blueprint, current exam version/availability confirmation. |
 | FAA drone curriculum | Element-by-element instructional review of all 176 codes, broader official testing-supplement chart practice, more advanced weather/performance/aircraft-specific procedures, independent review and a full-exam blueprint. |
 | CAP | Complete objective-by-objective leadership instruction, complete aerospace module objective coverage beyond the seven selected foundation banks, current CAPR 60-1 reconciliation and the Achievement 16 chapter discrepancy. Unit approvals and supervised activities remain external. |
-| WFA | Identify the actual provider/syllabus, obtain qualified review, and complete supervised assessment, treatment, medication and evacuation training. |
+| WFA | Use the ASHI / HSI course materials, obtain qualified review, and complete supervised assessment, treatment, medication and evacuation training. |
 | Technician | Independent review of teaching/explanations and supervised equipment, installation and safety instruction. All published groups/items have implemented guided study. |
 | Every driving jurisdiction | Full authored handbook coverage, current licensing/legal/edition reconciliation and independent review. A full-manual link or checked reading task does not supply those missing lessons. Supervised driving and road tests remain external. |
 

@@ -1,6 +1,8 @@
 # Provider-neutral environmental recognition review
 
-Review date: November 13, 2026. The user does not know their WFA provider. This release therefore adds general recognition/prevention material without inferring NOLS or another provider. WFA remains partial and no provider-specific treatment qualification is claimed.
+Review date: November 13, 2026. At that review, the provider was unconfirmed, so the lessons focused on general recognition and prevention. WFA remains partial and no provider-specific treatment qualification is claimed.
+
+On December 7, 2026, StudyGOAT added American Safety and Health Institute (ASHI) as the provider reference and linked the official HSI program overview. The public overview supports program details and instructor follow-up. The original lesson sources remain the basis for the recognition content.
 
 | Source | Version and selected sections |
 | --- | --- |
