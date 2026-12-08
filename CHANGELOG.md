@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.5`.
+Build `2026.12.07.6`.
+
+- CS 315 exam practice adds 15 guided hash table questions, five videos, and printable Draw it practice for hash tables and linked lists.
 
 - Wilderness First Aid now lists ASHI as the provider reference and links to HSI’s program information and instructor follow-up.
 
