@@ -519,6 +519,98 @@ async function checkSearch(browser){
   }finally{await page.close();}
 }
 
+
+async function checkCs315Assessment(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    async function startInOrder(name){
+      await view.getByRole('button',{name,exact:true}).evaluate(button=>{
+        const random=Math.random;
+        try{Math.random=()=>0.99999;button.click();}finally{Math.random=random;}
+      });
+    }
+    await click('Exam mode');
+    assert(!(await view.getByRole('checkbox',{name:'Use a timer'}).isChecked()));
+    await startInOrder('Start exam');
+    assert.deepEqual(await page.evaluate(()=>S.cs315Lab.assessments.paperExam.items.map(item=>item.kind)),
+      [...Array(20).fill('mc'),...Array(5).fill('draw')]);
+    assert.equal(await view.getByRole('timer').count(),0);
+    assert.equal(await view.getByText('Show hint',{exact:true}).count(),0);
+    const wrong=await page.evaluate(()=>S.cs315Lab.assessments.paperExam.items[0].order.findIndex(index=>index!==0));
+    await view.getByRole('radio').nth(wrong).check();
+    assert.equal(await view.locator('.answer-correct').count(),0);
+    await click('Next');
+    await click('Previous');
+    assert(await view.getByRole('radio').nth(wrong).isChecked());
+    await page.evaluate(()=>{
+      for(let i=0;i<24;i++)[...view.querySelectorAll('button')].find(button=>button.textContent==='Next').click();
+    });
+    assert.equal(await view.getByRole('button',{name:'Check answer'}).count(),0);
+    assert.equal(await view.getByText('Worked answer',{exact:true}).count(),0);
+    assert.equal(await view.locator('.cs315-worksheet-box').count(),2);
+    await view.getByRole('textbox',{name:'Node 1'}).fill('12');
+    await view.getByRole('textbox',{name:'Node 2'}).fill('30');
+    await click('Back to practice');
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await click('Resume exam');
+    assert.equal(await view.getByRole('textbox',{name:'Node 2'}).inputValue(),'30');
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 4 / 100'}).waitFor();
+    assert.equal(await view.locator('details').count(),25);
+    assert.match(await view.locator('details').first().innerText(),/Hint:|Correct answer:/);
+    await click('Review again');
+    assert.equal(await view.locator('details').count(),24);
+    await click('Back to practice');
+    await click('Completed attempts');
+    await view.getByRole('button',{name:/Exam mode.*1 \/ 25/}).click();
+    await view.getByRole('heading',{name:'Score: 4 / 100'}).waitFor();
+    await click('Back to completed attempts');
+    await click('Back to practice');
+    await click('Kahoot-style speed round');
+    await startInOrder('Start speed round');
+    assert.deepEqual(await page.evaluate(()=>S.cs315Lab.assessments.speed.items.map(item=>item.kind)),
+      ['mc','mc','mc','multi','multi','tf','tf','draw']);
+    await view.getByRole('timer').waitFor();
+    for(let i=0;i<3;i++)await click('Next');
+    await page.evaluate(()=>{window.correctChimes=0;window.playCorrectChime=()=>window.correctChimes++;});
+    await view.getByRole('checkbox').nth(0).check();
+    await view.getByRole('checkbox').nth(1).check();
+    await click('Check answer');
+    await view.getByText('Correct.',{exact:true}).waitFor();
+    assert(await view.getByRole('checkbox').first().isDisabled());
+    assert.equal(await page.evaluate(()=>window.correctChimes),1);
+    await click('Next');
+    await view.getByRole('checkbox').nth(0).check();
+    await click('Check answer');
+    assert(await view.getByText('Review again after the round.',{exact:true}).isVisible());
+    assert.equal(await page.evaluate(()=>window.correctChimes),1);
+    await click('Next');
+    await view.getByRole('radio',{name:'True',exact:true}).check();
+    await click('Check answer');
+    await view.getByText('Correct.',{exact:true}).waitFor();
+    await page.evaluate(()=>{S.cs315Lab.assessments.speed.end=Date.now()-1;});
+    await view.getByRole('heading',{name:'Score: 25 / 100'}).waitFor();
+    await view.getByText('2 / 8 correct. Time ran out.',{exact:true}).waitFor();
+    await click('Back to practice');
+    await click('Exam mode');
+    await view.getByRole('checkbox',{name:'Use a timer'}).check();
+    await view.getByRole('spinbutton',{name:'Minutes'}).fill('1');
+    await click('Start exam');
+    await view.getByRole('timer').waitFor();
+    await page.evaluate(()=>{S.cs315Lab.assessments.paperExam.end=Date.now()-1;});
+    await view.getByRole('heading',{name:'Score: 0 / 100'}).waitFor();
+    await view.getByText('0 / 25 correct. Time ran out.',{exact:true}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close();}
+}
+
 async function checkDrawIt(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -549,13 +641,16 @@ async function checkDrawIt(browser){
       }
       return questions;
     });
-    assert.equal(seen.length,15);
+    assert.equal(seen.length,28);
     assert(seen.every(([,hint,feedback])=>hint==='Show hint'&&feedback.startsWith('Correct. ')));
-    assert.match(seen.at(-1)[0],/load factor/);
+    assert.match(seen[14][0],/load factor/);
+    assert.match(seen[15][0],/key \* 2/);
+    assert(seen.some(([prompt])=>prompt.includes('perfect for this set')));
+    assert.match(seen.at(-1)[0],/lookup cost/);
     assert.equal(await page.evaluate(()=>S.cs315Lab.session.ids.join(',')),mixed,'The ordered round keeps the other quiz intact');
     await page.getByRole('button',{name:'Back to practice',exact:true}).click();
     await page.getByRole('button',{name:'Draw it',exact:true}).click();
-    const draw=page.locator('.cs315-draw'),fields=draw.locator('input');
+    const draw=page.locator('.cs315-draw'),fields=draw.locator('input[inputmode="numeric"]');
     const check=draw.getByRole('button',{name:'Check',exact:true});
     assert.equal(await fields.count(),10);
     await draw.getByRole('button',{name:'23',exact:true}).click();
@@ -583,7 +678,11 @@ async function checkDrawIt(browser){
       ['Hash tables: Quadratic probing',[[0,'13'],[3,'20'],[6,'6']]],
       ['Hash tables: Double hashing',[[1,'13'],[3,'48'],[4,'20'],[6,'6']]],
       ['Linked lists: Insert a node',[[0,'12'],[1,'21'],[2,'30']]],
-      ['Linked lists: Delete a node',[[0,'12'],[1,'30']]]
+      ['Linked lists: Delete a node',[[0,'12'],[1,'30']]],
+      ['Hash tables: Linear probing with key * 2',[[2,'1'],[3,'11'],[4,'21']]],
+      ['Hash tables: Quadratic probing with key * 3',[[2,'31'],[3,'1'],[4,'11'],[7,'21']]],
+      ['Hash tables: Double hashing with key * 3 step',[[1,'31'],[2,'1'],[5,'11'],[8,'21']]],
+      ['Hash tables: Double hashing with a repeating path',[[0,'12'],[2,'32'],[4,'2'],[6,'22'],[8,'42']]]
     ]){
       await select.selectOption({label:name});
       for(const [index,key] of expected)await fields.nth(index).fill(key);
@@ -591,8 +690,530 @@ async function checkDrawIt(browser){
       assert.equal(await draw.locator('input[aria-invalid="true"]').count(),0,name);
       assert(await draw.locator('p.answer-correct').isVisible(),name);
     }
+    assert.match(await draw.locator('ol li').last().innerText(),/52.*slot 4 repeats.*no reachable empty slot/);
+    await page.emulateMedia({media:'print'});
+    assert.match(await worksheet.innerText(),/H2\(key\) = \(key \* 3\) % 10/);
+    assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),10);
+    assert(!/no reachable empty slot/.test(await worksheet.innerText()));
+    await page.emulateMedia({media:'screen'});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }finally{await page.close()}
+}
+
+
+
+
+
+async function checkAvlPractice(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('AVL rotation practice');
+    await view.getByText('Question 1 / 13 · AVL trees',{exact:true}).waitFor();
+    await view.getByText('Show hint',{exact:true}).click();
+    await view.getByText('Count the number of levels a search can visit.',{exact:true}).waitFor();
+    await view.getByRole('radio',{name:'O(log n)',exact:true}).check();
+    await click('Check answer');
+    await view.getByText('Correct.',{exact:true}).waitFor();
+    await click('Next');
+    await click('Back to practice');
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await click('Resume AVL rotation practice');
+    const answers=[
+      ['Balance is -1, so this node is balanced',null],
+      ['The first one with a subtree height difference greater than 1',null],
+      ['Right at 50',50],['Left at 20',20],['Left at 20, then right at 50',50],['Right at 45, then left at 15',15],
+      ['One right rotation at the unbalanced node',null],['Follow the left child without rotating',null]
+    ];
+    for(const [answer,root] of answers){
+      if(root)await view.getByRole('img',{name:new RegExp('^Root '+root)}).waitFor();
+      await view.getByRole('radio',{name:answer,exact:true}).check();
+      await click('Check answer');
+      await view.getByText('Correct.',{exact:true}).waitFor();
+      await click('Next');
+    }
+    const multi=[
+      ['Left 3, right 2','Left 2, right 2'],
+      ['Left-Left','Right-Right'],
+      ['For Left-Right, rotate left at the left child','For Right-Left, rotate right at the right child'],
+      ['A search follows one path using BST comparisons','A rotation preserves the inorder order of the keys','The worst-case search cost is logarithmic']
+    ];
+    for(const [index,choices] of multi.entries()){
+      for(const choice of choices)await view.getByRole('checkbox',{name:choice,exact:true}).check();
+      await click('Check answer');
+      await view.getByText(index===0?'Review again after the round.':'Correct.',{exact:true}).waitFor();
+      await click(index===multi.length-1?'Finish':'Next');
+    }
+    await view.getByRole('heading',{name:'Score: 92 / 100'}).waitFor();
+    await click('Review again');
+    assert.equal(await view.locator('details').count(),1);
+    await click('Retry missed questions');
+    for(const choice of [...multi[0],'Left 0, right 0'])await view.getByRole('checkbox',{name:choice,exact:true}).check();
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await click('Review again');
+    await view.getByText('No questions to review.',{exact:true}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close();}
+}
+
+async function checkStackQueueTracing(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Big O code reading');
+    const earlier=await page.evaluate(()=>S.cs315Lab.bigoCodeSession.ids);
+    await click('Back to practice');
+    await click('Stack and queue tracing');
+    await view.getByText('Question 1 / 13 · Stacks and queues',{exact:true}).waitFor();
+    await click('Stack: 9. Queue: 7.');
+    await click('Next question');
+    assert.match(await view.locator('pre.code').innerText(),/printf.*pop/);
+    await view.getByText('Show hint',{exact:true}).click();
+    await view.getByText(/Cross out a popped value/).waitFor();
+    await click('Back to practice');
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await click('Resume stack and queue tracing');
+    await view.getByText('Question 2 / 13 · Stacks and queues',{exact:true}).waitFor();
+    const answers=['8 6 3','12 12 4','9 12 4','3, 6','if (top < 0)','6 2 8','31 31 46',
+      'Slot 0; front value 70','42 17','Report full','30 20 40','9 2'];
+    for(const [index,answer] of answers.entries()){
+      assert(await view.locator('pre.code').isVisible());
+      await click(answer);
+      assert.match(await view.locator('p.answer-correct').innerText(),/^Correct\./);
+      await click(index===answers.length-1?'See results':'Next question');
+    }
+    await view.getByRole('heading',{name:'13 / 13'}).waitFor();
+    assert.equal(await view.locator('details pre.code').count(),12);
+    assert.deepEqual(await page.evaluate(()=>S.cs315Lab.bigoCodeSession.ids),earlier);
+    await click('Completed attempts');
+    await view.getByRole('button',{name:/Stack and queue tracing.*13 \/ 13/}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close();}
+}
+
+async function checkBigOCode(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Mixed five questions');
+    const mixed=await page.evaluate(()=>S.cs315Lab.session.ids);
+    await click('Back to practice');
+    await click('Big O code reading');
+    await view.getByText('Question 1 / 14 · Big O',{exact:true}).waitFor();
+    assert.match(await view.locator('pre.code').innerText(),/int i = 6; i < 6/);
+    await view.getByText('Show hint',{exact:true}).click();
+    await view.getByText(/Write the first value of i/).waitFor();
+    await click('0');
+    await click('Next question');
+    await click('Back to practice');
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await click('Resume Big O code reading');
+    const answers=['Θ(1)','1','Θ(1)','Θ(n)','1, 2, 4, 8, 16','Θ(log n)','20, 10, 5, 2','Θ(n)',
+      'Θ(n)','10','Θ(n log n)','Θ(n)','Θ(1)'];
+    for(const [index,label] of answers.entries()){
+      assert(await view.locator('pre.code').isVisible(),'Every code trace renders as a code block');
+      await click(label);
+      assert.match(await view.locator('p.answer-correct').innerText(),/^Correct\./);
+      await click(index===answers.length-1?'See results':'Next question');
+    }
+    await view.getByRole('heading',{name:'14 / 14'}).waitFor();
+    assert.equal(await view.locator('details pre.code').count(),14);
+    assert.deepEqual(await page.evaluate(()=>S.cs315Lab.session.ids),mixed);
+    await click('Completed attempts');
+    await view.getByRole('button',{name:/Big O code reading.*14 \/ 14/}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close();}
+}
+
+async function checkCs315CheatSheet(browser,savePdf){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');learnHome();});
+    const view=page.locator('#view');
+    await view.getByRole('button',{name:'Printable cheat sheet',exact:true}).click();
+    const preview=view.getByRole('region',{name:'Live print preview'});
+    const print=view.getByRole('button',{name:'Print cheat sheet',exact:true});
+    const choices=view.getByRole('group',{name:'Include on your sheet'});
+    const extras=view.getByRole('group',{name:'Optional extras'});
+    const required=['Big O growth order','Read loops by hand','Tree traversals','Hash formulas','Hash search and deletion',
+      'AVL rotations','Stacks and queues','Linked list insert','Linked list delete','Linked list reverse'];
+    for(const name of required){
+      assert(await choices.getByRole('checkbox',{name,exact:true}).isChecked());
+      assert(await preview.getByRole('heading',{name,exact:true}).isVisible());
+    }
+    assert.match(await preview.innerText(),/newNode->next = p->next/);
+    await preview.getByRole('heading',{name:'Hash formulas',exact:true}).waitFor();
+    const optional=['Factorial growth','Selection sort','Heap sort'];
+    for(const name of optional)assert(!(await extras.getByRole('checkbox',{name,exact:true}).isChecked()));
+    assert.doesNotMatch(await preview.innerText(),/selection sort|heap sort|O\(n!\)/i);
+    const hash=choices.getByRole('checkbox',{name:'Hash formulas',exact:true});
+    await hash.uncheck();
+    assert.equal(await preview.getByRole('heading',{name:'Hash formulas',exact:true}).count(),0);
+    await view.getByRole('button',{name:'Back',exact:true}).click();
+    await view.getByRole('heading',{name:/Learning path/}).waitFor();
+    await page.evaluate(()=>cs315Lab.home());
+    await view.getByRole('button',{name:'Cheat sheet',exact:true}).click();
+    assert(!(await hash.isChecked()));
+    await hash.check();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.evaluate(()=>{window.printCalls=0;window.print=()=>window.printCalls++;});
+    await print.click();
+    assert.equal(await page.evaluate(()=>window.printCalls),1);
+
+    async function verifyPrint(){
+      await page.emulateMedia({media:'print'});
+      assert(!(await print.isVisible()));
+      assert(await preview.isVisible());
+      assert(await preview.locator('.cs315-note-sheet').evaluate(sheet=>{
+        return sheet.scrollHeight<=sheet.clientHeight+1&&sheet.scrollWidth<=sheet.clientWidth+1;
+      }));
+      const pdf=await page.pdf({preferCSSPageSize:true});
+      const syntax=pdf.toString('latin1');
+      assert.equal((syntax.match(/\/Type \/Page\b/g)||[]).length,1);
+      assert.match(syntax,/\/MediaBox\s*\[0 0 720 576\]/);
+      await page.emulateMedia({media:'screen'});
+      return pdf;
+    }
+    const defaultPdf=await verifyPrint();
+    if(savePdf)await savePdf(defaultPdf);
+    for(const name of optional){
+      await extras.getByRole('checkbox',{name,exact:true}).check();
+      assert(await preview.getByRole('heading',{name,exact:true}).isVisible());
+    }
+    assert.match(await preview.innerText(),/O\(n!\)/);
+    await verifyPrint();
+    for(const box of await view.getByRole('checkbox').all())await box.uncheck();
+    assert(await print.isDisabled());
+    assert(await preview.getByText('Choose an item to start your sheet.').isVisible());
+  }finally{await page.close();}
+}
+
+async function checkCs315Remaining(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Remaining topics');
+    assert.match(await view.locator('pre.code').innerText(),/trace\(n - 1\)/);
+    await click('Back to practice');
+    await click('Resume remaining topics');
+    const answers=['2 1 0 1 2','3','12 and 14','101','{2}','10',
+      'In the parent as a separator and in the right leaf as a data key','7, 11, 15, 19'];
+    for(const [index,answer] of answers.entries()){
+      await view.getByRole('radio',{name:answer,exact:true}).check();
+      await click('Check answer');
+      assert.equal(await view.locator('.answer-correct').innerText(),'Correct.');
+      await click(index===answers.length-1?'Finish':'Next');
+    }
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await click('Back to practice');
+    await click('Draw it');
+    const draw=view.locator('.cs315-draw');
+    const picker=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    const inputs=draw.locator('.cs315-draw-cell input');
+    const worksheet=view.locator('.cs315-worksheet');
+    const exercises=[
+      ['Sorting: Bubble pass',[3,7,2,5,8],/Swap 8 with 2/],
+      ['Sorting: Insertion step',[2,4,6,9,8],/Shift 9 right/],
+      ['Sorting: Merge two runs',[1,2,7,7,10,12],/Take the left 7 first/],
+      ['Sorting: Quick sort partition',[2,4,5,8,6],/Swap the pivot 5/],
+      ['Linked lists: Insert at the front',[9,14,26],/Set HEAD to 9/],
+      ['Linked lists: Insert at the back',[15,23,31],/Update tail/],
+      ['Linked lists: Reverse a list',[28,12,5],/Move HEAD to 28/],
+      ['Linked lists: Append in a circular list',[3,6,8,3],/last arrow goes from 8 back to 3/],
+      ['Huffman: Build a tree',[18,7,11,3,4,5,6],/codes are A = 00/]
+    ];
+    for(const [label,values,worked] of exercises){
+      await picker.selectOption({label});
+      assert.equal(await inputs.count(),values.length);
+      for(const [index,value] of values.entries())await inputs.nth(index).fill(String(index===0?99:value));
+      await click('Check');
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),1);
+      await inputs.first().fill(String(values[0]));
+      await click('Check');
+      const count=values.length;
+      assert.equal(await draw.locator('p.answer-correct').innerText(),count+' / '+count+' boxes correct.');
+      assert(await draw.getByText(worked).isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.emulateMedia({media:'print'});
+      assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),count);
+      assert.equal(await worksheet.getByText(worked).count(),0);
+      const pdf=await page.pdf({format:'Letter'});
+      assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+      await page.emulateMedia({media:'screen'});
+    }
+    await page.evaluate(()=>{
+      S.cs315Lab.assessments={paperExam:{mode:'paperExam',items:[{kind:'draw',id:31}],index:0,answers:{},checked:false,end:null}};
+      cs315Lab.home();
+    });
+    await click('Resume exam');
+    assert.equal(await draw.locator('.cs315-tree-answer input').count(),7);
+    assert.equal(await view.getByText('Show hint').count(),0);
+    for(const [index,value] of exercises.at(-1)[1].entries())await inputs.nth(index).fill(String(value));
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await view.getByText(/Correct: Build a Huffman tree/).click();
+    assert(await view.getByText(/codes are A = 00/).isVisible());
+  }finally{await page.close();}
+}
+
+async function checkCs315ShortFacts(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Short facts');
+    await view.getByText('Show hint',{exact:true}).click();
+    assert(await view.getByText('Think of the keys as dividers between children.').isVisible());
+    const answers=['5','Middle leaf: [24, 30, 35]','18','There is no confirmed expansion','1/4',
+      'Expected O(log n), worst-case O(n)','Complete shape and every parent is at most each child',
+      'Swap 16 with 4','The problem is in both P and NP','Yes. Set y to true.'];
+    for(const answer of answers){
+      await view.getByRole('radio',{name:answer,exact:true}).check();
+      await click('Check answer');
+      assert.equal(await view.locator('.answer-correct').innerText(),'Correct.');
+      await click('Next');
+    }
+    const checks=view.getByRole('checkbox');
+    assert.equal(await checks.count(),4);
+    await checks.nth(0).check();
+    await click('Back to practice');
+    await click('Resume short facts');
+    assert(await checks.nth(0).isChecked());
+    await checks.nth(1).check();
+    await click('Check answer');
+    assert(await view.getByText('Review again after the round.').isVisible());
+    await click('Next');
+    for(const index of [0,2,3])await checks.nth(index).check();
+    await click('Check answer');
+    assert.equal(await view.locator('.answer-correct').innerText(),'Correct.');
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 92 / 100'}).waitFor();
+    assert(await view.getByText(/The halting problem is undecidable/).isVisible());
+    await click('Review again');
+    assert(await view.getByText(/Which decision problems are in NP/).isVisible());
+    await click('Back to practice');
+    await click('Draw it');
+    const draw=view.locator('.cs315-draw');
+    const select=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    const fields=draw.locator('.cs315-tree-answer input');
+    const worksheet=view.locator('.cs315-worksheet');
+    const exercises=[
+      ['Heaps: Insert into a min-heap',['3','10','6','19','13','11','8'],/Swap 3 with the root/,/Root 6/],
+      ['Heaps: Remove the minimum',['4','6','7','9','12','10',''],/Swap with 6/,/Root 2/]
+    ];
+    for(const [label,values,worked,root] of exercises){
+      await select.selectOption({label});
+      await draw.getByRole('img',{name:root}).waitFor();
+      assert.equal(await fields.count(),7);
+      for(const [index,value] of values.entries())await fields.nth(index).fill(index===0?'99':value);
+      await click('Check');
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),1);
+      await fields.nth(0).fill(values[0]);
+      await click('Check');
+      assert.match(await draw.locator('p.answer-correct').innerText(),/^7 \/ 7/);
+      assert(await draw.getByText(worked).isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.emulateMedia({media:'print'});
+      assert.equal(await worksheet.getByRole('img',{name:root}).count(),1);
+      assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),7);
+      assert.equal(await worksheet.getByText(worked).count(),0);
+      const pdf=await page.pdf({format:'Letter'});
+      assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+      await page.emulateMedia({media:'screen'});
+    }
+    await page.evaluate(()=>{
+      S.cs315Lab.assessments={paperExam:{mode:'paperExam',items:[{kind:'draw',id:22}],index:0,answers:{},checked:false,end:null}};
+      cs315Lab.home();
+    });
+    await click('Resume exam');
+    assert(await fields.nth(6).isVisible());
+    assert.equal(await view.getByText('Show hint').count(),0);
+    for(const [index,value] of exercises[1][1].entries())await fields.nth(index).fill(value);
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await view.getByText(/Correct: Remove the minimum/).click();
+    assert(await view.getByText(/Swap with 6/).isVisible());
+  }finally{await page.close();}
+}
+
+async function checkCs315Graphs(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Graph questions');
+    await click('R to Q');
+    await click('Next question');
+    await click('Back to practice');
+    await click('Resume graph questions');
+    await view.getByRole('heading',{name:/Can J reach G/}).waitFor();
+    const answers=['No','BFS','3','8','B to D (4)','Skip P to R','Dijkstra','It returns 3 even though the shortest cost is 1'];
+    for(const [index,answer] of answers.entries()){
+      await click(answer);
+      assert.match(await view.locator('p.answer-correct').innerText(),/^Correct\./);
+      await click(index===answers.length-1?'See results':'Next question');
+    }
+    await view.getByRole('heading',{name:'9 / 9'}).waitFor();
+    await click('Back to practice');
+    await click('Draw it');
+    const draw=view.locator('.cs315-draw');
+    const picker=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    const worksheet=view.locator('.cs315-worksheet');
+    const exercises=[
+      ['Graphs: BFS order',['a','b','c','d','e'],/C next/],
+      ['Graphs: DFS order',['A','B','D','C','E'],/Return to D/],
+      ['Graphs: Dijkstra distances',['0','3','2','5','6'],/Improve D to 5/]
+    ];
+    for(const [label,values,step] of exercises){
+      await picker.selectOption({label});
+      const graph=draw.getByRole('img',{name:/Undirected graph/});
+      await graph.waitFor();
+      assert.equal(await graph.locator('circle').count(),5);
+      assert.equal(await graph.locator('rect').count(),label.includes('Dijkstra')?6:0);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      const fields=draw.locator('.cs315-draw-cell input');
+      assert.equal(await fields.count(),5);
+      for(const [index,value] of values.entries())await fields.nth(index).fill(index===3?'99':value);
+      await click('Check');
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),1);
+      await fields.nth(3).fill(values[3]);
+      await click('Check');
+      assert.match(await draw.locator('p.answer-correct').innerText(),/^5 \/ 5/);
+      assert(await draw.getByText(step).isVisible());
+      await page.emulateMedia({media:'print'});
+      assert.equal(await worksheet.getByRole('img',{name:/Undirected graph/}).count(),1);
+      assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),5);
+      assert.equal(await worksheet.getByText(step).count(),0);
+      const pdf=await page.pdf({format:'Letter'});
+      assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+      await page.emulateMedia({media:'screen'});
+    }
+    await page.evaluate(()=>{
+      S.cs315Lab.assessments={paperExam:{mode:'paperExam',items:[{kind:'draw',id:20}],index:0,answers:{},checked:false,end:null}};
+      cs315Lab.home();
+    });
+    await click('Resume exam');
+    await draw.getByRole('img',{name:/weight 6/}).waitFor();
+    assert.equal(await draw.getByText(/infinity/).count(),0);
+    for(const [index,value] of exercises.at(-1)[1].entries())await draw.locator('.cs315-draw-cell input').nth(index).fill(value);
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await view.getByText(/Correct: Run Dijkstra/).click();
+    assert(await view.getByText(/Improve D to 5/).isVisible());
+  }finally{await page.close();}
+}
+
+async function checkCs315Trees(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Tree questions');
+    await view.getByRole('heading',{name:/Read this tree in inorder/}).waitFor();
+    assert.match(await view.getByRole('img',{name:/Root 40/}).getAttribute('aria-label'),/40: left 20, right 60/);
+    const seen=await page.evaluate(()=>{
+      const s=S.cs315Lab.treeSession,questions=[];
+      const click=label=>[...view.querySelectorAll('button')].find(button=>button.textContent===label).click();
+      for(const id of s.ids){
+        questions.push({prompt:view.querySelector('h2').textContent,diagram:!!view.querySelector('svg[role="img"]')});
+        view.querySelectorAll('.card > button')[s.options[id].indexOf(0)+1].click();
+        click(s.index===s.ids.length-1?'See results':'Next question');
+      }
+      return questions;
+    });
+    assert.equal(seen.length,9);
+    assert(seen.every(({diagram})=>diagram));
+    await view.getByRole('heading',{name:'9 / 9'}).waitFor();
+    await click('Back to practice');
+    await click('Draw it');
+    const draw=view.locator('.cs315-draw'),select=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    const all=[
+      ['Trees: Inorder',[10,20,30,40,50,60]],
+      ['Trees: Preorder',[40,20,10,30,60,50]],
+      ['Trees: Postorder',[10,30,20,50,60,40]],
+      ['Trees: Valid BST check',[1,null]],
+      ['Trees: Find the BST violation',[0,45]],
+      ['Trees: BST insert',[40,20,60,10,30,50,70]],
+      ['Trees: BST delete a leaf',[40,20,60,null,30,50,70]],
+      ['Trees: BST delete with one child',[40,10,60,null,null,50,70]],
+      ['Trees: BST delete with two children',[50,20,60,10,30,null,70]]
+    ];
+    async function fill(values){
+      const inputs=draw.getByRole('textbox');
+      assert.equal(await inputs.count(),values.length);
+      for(const [i,value] of values.entries())if(value!==null)await inputs.nth(i).fill(String(value));
+    }
+    for(const [name,values] of all){
+      await select.selectOption({label:name});
+      await draw.getByRole('img',{name:/Root 40/}).waitFor();
+      await fill(values);
+      await draw.getByRole('button',{name:'Check',exact:true}).click();
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),0,name);
+      assert.match(await draw.locator('p.answer-correct').innerText(),new RegExp(values.length+' / '+values.length));
+      assert(await draw.getByRole('heading',{name:'Worked answer'}).isVisible());
+    }
+    const worksheet=view.locator('.cs315-worksheet');
+    await page.emulateMedia({media:'print'});
+    assert(await worksheet.isVisible());
+    assert(!(await draw.isVisible()));
+    assert.equal(await worksheet.locator('.cs315-tree-answer .cs315-worksheet-box').count(),7);
+    assert(!(await page.locator('#nav').isVisible()));
+    assert(await worksheet.locator('.cs315-tree-answer').evaluate(tree=>{
+      const cells=[...tree.querySelectorAll('.cs315-worksheet-box')].map(box=>box.parentElement.getBoundingClientRect());
+      return cells.every((cell,i)=>cells.slice(i+1).every(next=>
+        cell.right<=next.left||next.right<=cell.left||cell.bottom<=next.top||next.bottom<=cell.top));
+    }));
+    assert.equal(await worksheet.getByRole('img',{name:/Root 40/}).count(),1);
+    assert.equal(await worksheet.getByRole('heading',{name:'Worked answer'}).count(),0);
+    const pdf=await page.pdf({format:'Letter'});
+    assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+    await page.emulateMedia({media:'screen'});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.evaluate(()=>{
+      S.cs315Lab.assessments={paperExam:{mode:'paperExam',items:[{kind:'draw',id:17}],index:0,answers:{},checked:false,end:null}};
+      cs315Lab.home();
+    });
+    await click('Resume exam');
+    assert.equal(await draw.locator('.cs315-tree-answer input').count(),7);
+    assert.equal(await draw.getByRole('heading',{name:'Worked answer'}).count(),0);
+    await fill(all.at(-1)[1]);
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+  }finally{await page.close();}
 }
 
 async function checkHashingLessons(browser){
@@ -638,6 +1259,21 @@ async function checkHashingLessons(browser){
       return true;
     });
     assert(verified,'Generated deletion traces match independent probe arithmetic');
+    const key13=await page.evaluate(()=>{
+      const random=Math.random,rolls=[0.9,0.9];
+      try{
+        Math.random=()=>rolls.shift()??random();
+        return genHashFunctions();
+      }finally{Math.random=random;}
+    });
+    assert.match(key13.prompt,/Insert 13/);
+    assert.equal(key13.answer,'Slot 5');
+    assert.equal(new Set(key13.choices).size,4);
+    await page.getByRole('button',{name:'Hash functions & cost',exact:true}).click();
+    await page.getByRole('checkbox',{name:'Predict mode'}).uncheck();
+    assert.match(await page.locator('.stepbox').innerText(),/both 1 and 11 start at slot 2/);
+    await page.getByRole('button',{name:'Practice this',exact:false}).click();
+    assert.match(await page.locator('#qc .prompt').innerText(),/Size 10.*key \*/);
   }finally{await page.close()}
 }
 
@@ -993,7 +1629,8 @@ async function checkStudyAudio(browser){
   const cramPrompt=await page.locator('#view h2').textContent();
   const choices=await page.locator('#view .card > button').allTextContents();
   const options=choices.slice(1,choices.findIndex(text=>text.includes("I don't know")));
-  const spokenQuestion=[cramPrompt,...options.map((text,i)=>'Option '+(i+1)+': '+text)].join('. ');
+  const diagram=await page.locator('#view .cs315-tree-prompt svg').evaluateAll(nodes=>nodes[0]?.getAttribute('aria-label')||'');
+  const spokenQuestion=[cramPrompt,diagram,...options.map((text,i)=>'Option '+(i+1)+': '+text)].filter(Boolean).join('. ');
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   assert.equal(await page.getByRole('button',{name:'Read explanation'}).count(),0);
   await page.getByRole('button',{name:'Read question'}).click();
@@ -1144,6 +1781,15 @@ async function checkStudyAudio(browser){
     await checkFinalReview(browser);
     await checkHashingLessons(browser);
     await checkDrawIt(browser);
+    await checkCs315Assessment(browser);
+    await checkCs315Trees(browser);
+    await checkCs315Graphs(browser);
+    await checkCs315ShortFacts(browser);
+    await checkCs315Remaining(browser);
+    await checkCs315CheatSheet(browser);
+    await checkBigOCode(browser);
+    await checkStackQueueTracing(browser);
+    await checkAvlPractice(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

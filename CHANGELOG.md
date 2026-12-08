@@ -2,7 +2,29 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.6`.
+Build `2026.12.07.17`.
+
+- CS 315 Draw it worksheets print with complete answer boxes. Correct assessment answers play a chime, and B-tree and Sets have updated videos.
+
+- CS 315 adds a one-page printable cheat sheet with selectable notes, C pointer steps, and a live 10-by-8-inch preview.
+
+- CS 315 adds recursion traces, Huffman tree building, sets and B+ tree questions, and printable sorting and linked-list drills.
+
+- CS 315 Short facts adds B-tree, skip-list, heap, and P vs. NP practice, plus printable min-heap insert and remove drills.
+
+- CS 315 exam practice adds graph questions and printable BFS, DFS, and Dijkstra worksheets with worked answers.
+
+- CS 315 exam practice adds illustrated AVL rotation questions and select-all practice on search cost, balance, and rebalancing.
+
+- CS 315 exam practice adds 13 stack and queue traces for LIFO, FIFO, push, pop, printed output, and circular queues.
+
+- CS 315 Big O code reading adds 14 C traces for loop conditions, array indexing, doubling, halving, nested loops, and if/else paths.
+
+- CS 315 Trees adds drawn traversal questions, BST validity and update practice, and printable tree worksheets.
+
+- CS 315 Hash Tables adds size-10 multiplier formulas, four Draw it worksheets, and practice on probe cycles, perfect hashing, and lookup cost.
+
+- CS 315 exam practice adds a timed or untimed exam, printable Draw it questions, a timed mixed-format speed round, and a saved Review again list.
 
 - CS 315 exam practice adds 15 guided hash table questions, five videos, and printable Draw it practice for hash tables and linked lists.
 

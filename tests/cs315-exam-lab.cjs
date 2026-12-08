@@ -7,6 +7,7 @@ class El {
   appendChild(c){this.children.push(c);return c;}
   replaceChildren(){this.children=[];}
   setAttribute(){}
+  querySelector(tag){return new El(tag);}
   set textContent(x){this.text=x;}
   get textContent(){return this.text||'';}
 }
@@ -20,6 +21,8 @@ const ctx={document:{createElement:tag=>new El(tag)},view,nav,window:{},console,
   applyExtras(){},pick:items=>items[0],esc:String,
   Q:(prompt,viz,answer,wrong,why)=>({prompt,viz,answer,wrong,why}),
   step:(viz,text,ask)=>({viz,text,ask}),
+  treeSVG:()=>'<svg></svg>',
+  allNodes:root=>{const visit=n=>n?[n,...visit(n.l),...visit(n.r)]:[];return visit(root);},
   askQ:(q,a,c)=>({q,a,c}),
   markQuestionForReview(topic,id){ctx.marked.push({topic,id});}
 };
