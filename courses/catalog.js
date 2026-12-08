@@ -15901,7 +15901,12 @@ window.STUDYGOAT_CATALOG = {
             }
           ]
         }
-      ]
+      ],
+      "exam": {
+        "mode": "practice",
+        "count": 10,
+        "minutes": 10
+      }
     },
     {
       "id": "dodcui",
@@ -16273,7 +16278,12 @@ window.STUDYGOAT_CATALOG = {
           ]
         }
       ],
-      "kind": "government"
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 6,
+        "minutes": 10
+      }
     },
     {
       "id": "dodcyber",
@@ -16645,7 +16655,12 @@ window.STUDYGOAT_CATALOG = {
           ]
         }
       ],
-      "kind": "government"
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 6,
+        "minutes": 10
+      }
     },
     {
       "id": "supplychain",
@@ -17017,7 +17032,12 @@ window.STUDYGOAT_CATALOG = {
           ]
         }
       ],
-      "kind": "government"
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 6,
+        "minutes": 10
+      }
     },
     {
       "id": "faa107",

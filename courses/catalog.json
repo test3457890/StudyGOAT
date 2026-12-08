@@ -15900,7 +15900,12 @@
             }
           ]
         }
-      ]
+      ],
+      "exam": {
+        "mode": "practice",
+        "count": 10,
+        "minutes": 10
+      }
     },
     {
       "id": "dodcui",
@@ -16272,7 +16277,12 @@
           ]
         }
       ],
-      "kind": "government"
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 6,
+        "minutes": 10
+      }
     },
     {
       "id": "dodcyber",
@@ -16644,7 +16654,12 @@
           ]
         }
       ],
-      "kind": "government"
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 6,
+        "minutes": 10
+      }
     },
     {
       "id": "supplychain",
@@ -17016,7 +17031,12 @@
           ]
         }
       ],
-      "kind": "government"
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 6,
+        "minutes": 10
+      }
     },
     {
       "id": "faa107",
