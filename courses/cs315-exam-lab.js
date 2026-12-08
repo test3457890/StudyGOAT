@@ -76,6 +76,25 @@ function installCs315ExamLab() {
     ['Hash tables','Bucket 3 uses separate chaining and holds 10 → 17 → 24 → NULL. What remains after deleting 17?','10 → 24 → NULL','10 → DEL → 24 → NULL','Unlink the middle node by pointing 10 to 24. Tombstones are for open addressing.',['17 → 24 → NULL','24 → NULL'],'hash'],
     ['Hash tables','An open-addressed search probes DEL, then an occupied slot with a different key, then a never-used slot. Where does it stop?','At the never-used slot','At DEL','A never-used slot ends this unsuccessful search early. Tombstones and nonmatching keys keep it going.',['At the occupied slot','Only after probing every slot'],'hash']
   );
+  const firstHashPaperRow=rows.length;
+  rows.push(
+    ["Hash tables","Size 7, key 25. What is the home slot?","4","3","7 fits into 25 three times. The remainder is 4.",["5","0"],"hash","int size = 7;\nint key = 25;\nint slot = key % size;","Write 25 as a multiple of 7 plus a remainder."],
+    ["Hash tables","Size 7, key 14. What is the home slot?","0","2","14 is exactly divisible by 7, so the remainder is 0.",["6","7"],"hash","int slot = 14 % 7;","A whole-number division can leave no remainder."],
+    ["Hash tables","Size 10, key 47. What is the home slot?","7","4","The largest multiple of 10 below 47 is 40. The difference is 7.",["0","9"],"hash","int slot = 47 % 10;","Use the remainder, not the quotient."],
+    ["Hash tables","Size 10, linear probing. Insert 23 into an empty table. Which slot takes it?","Slot 3","Slot 2","23 % 10 is 3. Slot 3 is empty, so the first probe places 23.",["Slot 4","Slot 0"],"hash","int h = 23 % 10;\nint i = 0;\nint slot = (h + i) % 10;","Start with i = 0."],
+    ["Hash tables","Size 10, linear probing. Slot 3 holds 23. Insert 43. Which slots do you try?","3, 4","4 only","43 starts at slot 3. It collides with 23, then goes in empty slot 4.",["3, 5","4, 3"],"hash",null,"43 and 23 have the same remainder."],
+    ["Hash tables","Size 10, linear probing. Insert 23, 43, 13, 33 in that order. What is in slots 3 through 6?","23, 43, 13, 33","33, 13, 43, 23","All four keys start at slot 3. Each one takes the first vacant slot after the keys already inserted.",["23, 13, 43, 33","23, 33, 43, 13"],"hash","int keys[] = {23, 43, 13, 33};\nint size = 10;\n// For each key, try (key % size + i) % size.","Make a table and write one key at a time."],
+    ["Hash tables","Size 7, quadratic probing. Home is 2. Which slots do probes i = 0, 1, 2 check?","2, 3, 6","2, 3, 0","Use offsets 0, 1, and 4 from the same home slot. Their sums with 2 are 2, 3, and 6.",["2, 3, 4","2, 4, 6"],"hash","int h = 2;\nint slot = (h + i * i) % 7;","Recalculate from the home slot every time."],
+    ["Hash tables","Size 7, quadratic probing. Insert 6, 13, 20 into an empty table. Where does 20 land?","Slot 3","Slot 1","20 checks slot 6, then slot 0. Both are occupied. At i = 2, (6 + 4) % 7 is the empty slot 3.",["Slot 0","Slot 4"],"hash","int h = 20 % 7;\nint slot = (h + i * i) % 7;","For i = 2, add 4 to home 6."],
+    ["Hash tables","Size 11, double hashing. What are h1 and h2 for key 29?","h1 = 7, h2 = 6","h1 = 7, h2 = 1","29 % 11 is 7. The remainder of 29 divided by 7 is 1, so h2 is 7 minus 1.",["h1 = 3, h2 = 6","h1 = 6, h2 = 7"],"hash","int key = 29;\nint h1 = key % 11;\nint h2 = 7 - (key % 7);","Compute the two remainders separately."],
+    ["Hash tables","Size 11, double hashing. Slot 7 holds 18 and slot 2 holds 24. Insert 29. What is its first empty slot?","Slot 8","Slot 2","h1 is 7 and h2 is 6. Probe 0 checks 7, probe 1 checks 2, and probe 2 checks 8.",["Slot 7","Slot 9"],"hash","int h1 = 29 % 11;\nint h2 = 7 - (29 % 7);\nint slot = (h1 + i * h2) % 11;","The step size stays 6 for every probe of 29."],
+    ["Hash tables","Size 10, linear probing. Slots 3 and 4 hold 23 and 43. Search for 43. What happens?","FOUND at slot 4","NOT FOUND at slot 3","Slot 3 holds a different key, so the search continues to slot 4 and finds 43.",["FOUND at slot 3","NOT FOUND at slot 4"],"hash",null,"Start at 43 % 10 and compare each key."],
+    ["Hash tables","Size 10, linear probing. Slots 3 and 4 hold 23 and 43. Slot 5 has never been used. Search for 13. Where does it stop?","NOT FOUND at slot 5","NOT FOUND at slot 3","Neither occupied slot matches. A never-used slot at 5 ends the search.",["FOUND at slot 4","NOT FOUND after checking all 10 slots"],"hash","if (state[slot] == EMPTY) {\n    return NOT_FOUND;\n}","A different key does not end the search."],
+    ["Hash tables","Size 10, linear probing. Slot 3 holds 23 and slot 4 holds 43. Why does setting slot 3 to EMPTY after deleting 23 break search for 43?","Search stops at slot 3","Search skips slot 4 when it sees 43","43 hashes to 3. An EMPTY marker there stops the probe before it reaches the actual key.",["43 now hashes to slot 4","43 is erased when 23 is erased"],"hash",null,"Start the search for 43 at its original home slot."],
+    ["Hash tables","After deleting 23, slot 3 is marked DELETED. Slot 4 still holds 43. What should search for 43 do at slot 3?","Keep probing","Stop and report NOT FOUND","A DELETED slot is a tombstone. It preserves the search path, so the next probe can find 43.",["Treat 23 as present","Restart from slot 0"],"hash","if (state[slot] == DELETED) {\n    continue;\n}","DELETED is different from a never-used slot."],
+    ["Hash tables","A table has 10 slots. Four hold live keys, two are marked DELETED, and the rest are empty. What is the load factor for live keys?","0.4","0.6","Divide the 4 live keys by the 10 total slots. The tombstones may lengthen probes but do not count as live keys.",["0.2","2.5"],"hash","double load = (double) live_keys / size;","Count live keys, then divide by total capacity."]
+  );
+  const hashPaperIds=Array.from({length:rows.length-firstHashPaperRow},(_,i)=>firstHashPaperRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
     if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
@@ -122,6 +141,10 @@ function installCs315ExamLab() {
     button(actions,'Cumulative final review (25)',()=>start('exam'));
     button(actions,'Mixed five questions',()=>start('quiz'));
     button(actions,'Write C code',codingHome);
+    button(actions,'Draw it',drawIt);
+    const resumeHash=p.hashSession&&!p.hashSession.finished;
+    button(actions,resumeHash?'Resume hash table questions':'Hash table questions',
+      ()=>resumeHash?resume('hashSession'):begin('hash',hashPaperIds));
     button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
@@ -145,7 +168,7 @@ function installCs315ExamLab() {
     currentSlot=slot;drawQuestion();
   }
   function begin(mode,ids){
-    currentSlot=mode==='cram'?'cramSession':'session';
+    currentSlot={cram:'cramSession',hash:'hashSession'}[mode]||'session';
     const p=state();
     recoverReview(p,p[currentSlot]);
     const options=Object.fromEntries(ids.map(id=>[
@@ -230,6 +253,11 @@ function installCs315ExamLab() {
     const prompt=r[1];
     element('h2',card,prompt);
     questionCode(card,r[7]);
+    if(r[8]&&s.mode!=='exam'){
+      const hint=element('details',card);
+      element('summary',hint,'Show hint');
+      element('p',hint,r[8]);
+    }
     const order=s.options[id];
     const options=order.map(option=>optionText(r,option));
     options.forEach((text,i)=>{const b=button(card,text,()=>choose(i));b.disabled=choice!==undefined;});
@@ -276,9 +304,9 @@ function installCs315ExamLab() {
     });
   }
   function recoverReview(p,session) {
-    if(!session?.finished)return;
+    if(!session?.finished||session.mode==='hash')return;
     // Quiz and exam share a slot, so only the last completion in that slot can match.
-    const attempt=p.attempts.slice().reverse().find(a=>(a.mode==='cram')===(session.mode==='cram'));
+    const attempt=p.attempts.slice().reverse().find(a=>a.mode!=='hash'&&(a.mode==='cram')===(session.mode==='cram'));
     if(!attempt||attempt.review||attempt.mode!==session.mode||attempt.total!==session.ids.length)return;
     const review=reviewAnswers(session);
     if(attempt.score===review.filter(q=>q.answer===0).length)attempt.review=review;
@@ -292,7 +320,7 @@ function installCs315ExamLab() {
     element('h2',card,'Completed attempts');
     button(card,'Back to practice',homeLab);
     if(!p.attempts.length)element('p',card,'Complete a quiz, exam, or Final Cram round to see it here.');
-    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram'};
+    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions'};
     const list=element('ul',card);
     for(const attempt of p.attempts.slice().reverse()){
       const item=element('li',list);
@@ -332,6 +360,127 @@ function installCs315ExamLab() {
       element('p',d,r[4]);
       window.studyUpgrades?.addReadAloud?.(d,()=>[r[1],answers,r[4]].join(' '),'Read review',{groupLabel:'Question review playback'});
     });
+  }
+
+  const drawExercises=[
+    {name:'Hash tables: Linear probing',method:'linear',size:10,keys:[23,43,13,33]},
+    {name:'Hash tables: Quadratic probing',method:'quadratic',size:7,keys:[6,13,20]},
+    {name:'Hash tables: Double hashing',method:'double',size:7,keys:[6,13,20,48]},
+    {name:'Linked lists: Insert a node',prompt:'Start with HEAD → 12 → 30 → NULL. Insert 21 after 12.',
+      order:[12,21,30],steps:['Set 21.next to 30 so the tail stays connected.','Set 12.next to 21. HEAD still points to 12. The last node points to NULL.']},
+    {name:'Linked lists: Delete a node',prompt:'Start with HEAD → 12 → 21 → 30 → NULL. Delete 21.',
+      order:[12,30],steps:['Set 12.next to 30 so the link skips 21.','Remove 21. HEAD still points to 12 and 30.next is NULL.']}
+  ];
+
+  function drawingSetup(exercise){
+    const {method,size,keys}=exercise;
+    if(!method)return {
+      title:exercise.name,prompt:exercise.prompt,answers:exercise.order,steps:exercise.steps,linked:true
+    };
+    const answers=Array(size).fill(null);
+    const steps=keys.map(key=>{
+      const {s,h,h2}=probeSeq(key,size,method);
+      const trace=[];
+      for(const slot of s){
+        if(answers[slot]===null){
+          answers[slot]=key;trace.push(`slot ${slot} was empty, place ${key}`);break;
+        }
+        trace.push(`slot ${slot} held ${answers[slot]}`);
+      }
+      return `${key} · Home ${h}${method==='double'?', step '+h2:''}: ${trace.join(' → ')}.`;
+    });
+    return {title:exercise.name,answers,steps,keys,
+      prompt:`Size ${size}. H(key) = key % ${size}. ${hashProbeRule(method,size)}. Insert in order: ${keys.join(', ')}.`};
+  }
+
+  function drawIt(){
+    shell();
+    const card=element('div',view);card.className='card cs315-draw';
+    button(card,'Back to practice',homeLab);
+    element('h2',card,'Draw it');
+    const picker=element('select',element('label',card,'Exercise'));
+    drawExercises.forEach((exercise,index)=>{element('option',picker,exercise.name).value=String(index);});
+    const area=element('div',card);
+    const worksheet=element('section',view);worksheet.className='cs315-worksheet';
+    picker.onchange=()=>renderDrawing(drawingSetup(drawExercises[Number(picker.value)]),area,worksheet);
+    picker.onchange();
+  }
+
+  function renderDrawing(exercise,area,worksheet){
+    area.replaceChildren();worksheet.replaceChildren();
+    element('p',area,exercise.prompt);
+    element('p',area,exercise.linked?'Fill in the node values in arrow order.':
+      'Type keys into the boxes, or tap a key and then a box. Leave unused boxes blank.');
+    let selected=null;
+    const keys=element('div',area);keys.className='row';
+    if(exercise.keys){
+      keys.setAttribute('role','group');keys.setAttribute('aria-label','Keys to place');
+      const buttons=exercise.keys.map(key=>{
+        const keyButton=button(keys,String(key),()=>{
+          selected=selected===key?null:key;
+          buttons.forEach((item,i)=>item.setAttribute('aria-pressed',String(exercise.keys[i]===selected)));
+        });
+        keyButton.setAttribute('aria-pressed','false');
+        return keyButton;
+      });
+    }
+    const grid=element('div',area);grid.className='cs315-draw-grid';
+    if(exercise.linked)element('span',grid,'HEAD →');
+    const fields=exercise.answers.map((_,index)=>{
+      const cell=element('div',grid);cell.className='cs315-draw-cell';
+      const label=element('label',cell,exercise.linked?'Node '+(index+1):'['+index+']');
+      const field=element('input',label);field.inputMode='numeric';field.autocomplete='off';
+      const verdict=element('span',cell);verdict.id='cs315-draw-verdict-'+index;
+      field.setAttribute('aria-describedby',verdict.id);
+      if(exercise.linked)element('span',grid,'→');
+      return {field,verdict};
+    });
+    if(exercise.linked)element('span',grid,'NULL');
+    const actions=element('div',area);actions.className='row';
+    button(actions,'Check',()=>{
+      let correct=0;
+      fields.forEach(({field,verdict},index)=>{
+        const raw=field.value.trim(),expected=exercise.answers[index];
+        const ok=expected===null?raw==='':/^\d+$/.test(raw)&&Number(raw)===expected;
+        field.setAttribute('aria-invalid',String(!ok));
+        verdict.textContent=ok?'Correct':'Check';
+        verdict.className=ok?'good':'bad';
+        if(ok)correct++;
+      });
+      result.textContent=correct+' / '+fields.length+' boxes correct.';
+      result.className=correct===fields.length?'answer-correct':'';
+      solution.hidden=false;
+      if(correct===fields.length&&!wasCorrect)window.playCorrectChime?.();
+      wasCorrect=correct===fields.length;
+    });
+    button(actions,'Print worksheet',()=>window.print());
+    const result=element('p',area);result.setAttribute('role','status');
+    const solution=element('div',area);solution.hidden=true;
+    element('h3',solution,'Worked answer');
+    const order=element('ol',solution);
+    exercise.steps.forEach(text=>element('li',order,text));
+    let wasCorrect=false;
+    fields.forEach(({field,verdict})=>{
+      field.oninput=()=>{
+        field.removeAttribute('aria-invalid');verdict.textContent='';
+        result.textContent='';result.className='';wasCorrect=false;
+      };
+      field.onclick=()=>{
+        if(selected!==null){field.value=String(selected);field.oninput();}
+      };
+    });
+
+    element('h2',worksheet,exercise.title);
+    element('p',worksheet,exercise.prompt);
+    element('p',worksheet,exercise.linked?'Write the node values and draw the arrows, including HEAD and NULL.':'Fill the boxes and write the probe sequence for each key.');
+    const blanks=element('div',worksheet);blanks.className='cs315-worksheet-grid';
+    blanks.style.setProperty('--worksheet-columns',String(exercise.answers.length));
+    exercise.answers.forEach((_,index)=>{
+      const box=element('div',blanks);
+      if(!exercise.linked)element('span',box,'['+index+']');
+      element('div',box).className='cs315-worksheet-box';
+    });
+    element('div',worksheet).className='cs315-worksheet-work';
   }
   function codingHome() {
     shell();const card=element('div',view);card.className='card';button(card,'Back to practice',homeLab);

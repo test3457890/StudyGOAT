@@ -519,6 +519,82 @@ async function checkSearch(browser){
   }finally{await page.close();}
 }
 
+async function checkDrawIt(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');learn('hash',0);});
+    const videoIds=await page.locator('.vidbox a[href*="watch?v="]').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('v')));
+    assert.deepEqual(videoIds,['shs0KM3wKv8','KyUTuwz_b7Q','fwkDJWRqs54','zeMa9sg-VJM','BoZbu1cR0no','H5e9V5x92vI','7eLDTtbzX4M']);
+    await page.getByText('Search uses the same path as insert. Stop when you find the key (FOUND) or hit an empty box (NOT FOUND).',{exact:true}).waitFor();
+    await page.evaluate(()=>cs315Lab.home());
+    await page.getByRole('button',{name:'Mixed five questions',exact:true}).click();
+    const mixed=await page.evaluate(()=>S.cs315Lab.session.ids.join(','));
+    await page.getByRole('button',{name:'Back to practice',exact:true}).click();
+    await page.getByRole('button',{name:'Hash table questions',exact:true}).click();
+    await page.getByRole('heading',{name:'Size 7, key 25. What is the home slot?'}).waitFor();
+    assert.match(await page.locator('#view pre.code').innerText(),/key % size/);
+    await page.getByText('Show hint',{exact:true}).click();
+    await page.getByText('Write 25 as a multiple of 7 plus a remainder.',{exact:true}).waitFor();
+    const seen=await page.evaluate(()=>{
+      const session=S.cs315Lab.hashSession,questions=[];
+      const click=label=>[...view.querySelectorAll('button')].find(b=>b.textContent===label).click();
+      for(const id of session.ids){
+        const heading=view.querySelector('h2').textContent;
+        const hint=view.querySelector('details summary').textContent;
+        view.querySelectorAll('.card > button')[session.options[id].indexOf(0)+1].click();
+        questions.push([heading,hint,view.querySelector('p.answer-correct').textContent]);
+        click(session.index===session.ids.length-1?'See results':'Next question');
+      }
+      return questions;
+    });
+    assert.equal(seen.length,15);
+    assert(seen.every(([,hint,feedback])=>hint==='Show hint'&&feedback.startsWith('Correct. ')));
+    assert.match(seen.at(-1)[0],/load factor/);
+    assert.equal(await page.evaluate(()=>S.cs315Lab.session.ids.join(',')),mixed,'The ordered round keeps the other quiz intact');
+    await page.getByRole('button',{name:'Back to practice',exact:true}).click();
+    await page.getByRole('button',{name:'Draw it',exact:true}).click();
+    const draw=page.locator('.cs315-draw'),fields=draw.locator('input');
+    const check=draw.getByRole('button',{name:'Check',exact:true});
+    assert.equal(await fields.count(),10);
+    await draw.getByRole('button',{name:'23',exact:true}).click();
+    await fields.nth(3).click();
+    assert.equal(await fields.nth(3).inputValue(),'23');
+    await check.click();
+    assert.equal(await fields.nth(3).getAttribute('aria-invalid'),'false');
+    assert.equal(await fields.nth(4).getAttribute('aria-invalid'),'true');
+    for(const [index,key] of [[4,'43'],[5,'13'],[6,'33']])await fields.nth(index).fill(key);
+    await check.click();
+    assert.match(await draw.locator('p.answer-correct').innerText(),/10 \/ 10/);
+    assert.match(await draw.locator('ol').innerText(),/slot 3 held 23 → slot 4 was empty, place 43/);
+    await page.evaluate(()=>{window.print=()=>{window.printRequested=true;};});
+    await draw.getByRole('button',{name:'Print worksheet'}).click();
+    assert(await page.evaluate(()=>window.printRequested));
+    await page.emulateMedia({media:'print'});
+    const worksheet=page.locator('.cs315-worksheet');
+    assert(await worksheet.isVisible());
+    assert(!(await draw.isVisible()));
+    assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),10);
+    assert(!/Worked answer|slot 3 held/.test(await worksheet.innerText()));
+    await page.emulateMedia({media:'screen'});
+    const select=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    for(const [name,expected] of [
+      ['Hash tables: Quadratic probing',[[0,'13'],[3,'20'],[6,'6']]],
+      ['Hash tables: Double hashing',[[1,'13'],[3,'48'],[4,'20'],[6,'6']]],
+      ['Linked lists: Insert a node',[[0,'12'],[1,'21'],[2,'30']]],
+      ['Linked lists: Delete a node',[[0,'12'],[1,'30']]]
+    ]){
+      await select.selectOption({label:name});
+      for(const [index,key] of expected)await fields.nth(index).fill(key);
+      await check.click();
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),0,name);
+      assert(await draw.locator('p.answer-correct').isVisible(),name);
+    }
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close()}
+}
+
 async function checkHashingLessons(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1067,6 +1143,7 @@ async function checkStudyAudio(browser){
     await checkSearch(browser);
     await checkFinalReview(browser);
     await checkHashingLessons(browser);
+    await checkDrawIt(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
