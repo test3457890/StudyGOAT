@@ -378,7 +378,15 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.08.2</span></h3>
+      <h3>Version <span id="appVersion">2026.12.08.3</span></h3>
+      <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
+      <ul>
+        <li>Added Network+ N10-009 exam preparation with five domains, 25 introductory lessons, 50 original questions, and explicit remaining gaps.</li>
+        <li>Added supplemental DoD CUI, DoD Cyber Awareness Challenge and cyber supply chain risk preparation with nine lessons and 18 original questions.</li>
+        <li>Generated a full 64-course inventory with separate academic and NCVEC scopes, category navigation, and a detailed state and DC directory.</li>
+      </ul>
+    </section>
+    <section>
       <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
       <ul>
         <li>CS 315 Hash table practice has a clearer layout for formulas, slots, and typed answers on desktop and mobile.</li>
@@ -3285,7 +3293,7 @@ function trQuiz(id){const r=S.reviews.find(x=>x.id===id);const qs=shuffle(r.item
 const MAXF=15,MAXB=12;let BLD={cid:null,files:[],busy:false,ctl:null,log:[]};
 const batchesOf=cid=>Object.keys(CUSTOM.batches).filter(k=>CUSTOM.batches[k].course===cid).map(k=>CUSTOM.batches[k]).sort((a,b)=>a.n-b.n);
 function builderCourseGroups(){const tracks=new Map((window.STUDYGOAT_CATALOG?.tracks||[]).map(t=>[t.id,t])),ids=Object.keys(COURSES),driving=id=>{const t=tracks.get(id);return !!(t&&(t.jurisdiction||id==='drivingfoundations'))};
- const groups=[['Classes',ids.filter(id=>!tracks.has(id))],['Certifications',ids.filter(id=>tracks.has(id)&&!driving(id))],['Driving prep',ids.filter(driving)]];
+ const groups=[['Classes',ids.filter(id=>!tracks.has(id))],['Certifications',ids.filter(id=>tracks.has(id)&&!driving(id)&&tracks.get(id).kind!=='government')],['Government training prep',ids.filter(id=>tracks.get(id)?.kind==='government')],['Driving prep',ids.filter(driving)]];
  return `<div class="builder-groups">${groups.filter(([,list])=>list.length).map(([label,list],i)=>`<details class="builder-group" ${i===0?'open':''}><summary>${label} (${list.length})</summary><div class="row">${list.map(id=>`<button data-course-id="${id}" onclick="builder('${id}')">${COURSES[id].icon} ${esc(COURSES[id].code)}</button>`).join('')}</div></details>`).join('')}</div>`}
 function searchBuilderCourses(){
  const list=view.querySelector('.builder-groups');
@@ -3585,7 +3593,7 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 /*V2-END*/
 applySet();hud();menu();v2Init();
 </script>
-<script src="courses/catalog.js?v=20261207wfaashi"></script>
-<script src="courses/integration.js?v=20261208hashlayout"></script>
+<script src="courses/catalog.js?v=20261208networkgov"></script>
+<script src="courses/integration.js?v=20261208networkgov"></script>
 </body>
 </html>

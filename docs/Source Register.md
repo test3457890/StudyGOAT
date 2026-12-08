@@ -163,3 +163,14 @@ These links support official-reading assignments. Complete edition, licensing an
 
 
 November 13 lighting review: 50 selected state sources and locators are recorded under drivingLighting and sources in the catalog. Numeric dimming pairs are asserted for 40 states only. See Driving Lighting Review.md for the exact mapping. Security+ weights come from the SY0-701 objectives PDF page 3; FAA area ranges come from ACS Appendix 1, PDF page 27. CAP aerospace foundations use public NASA/FAA/CISA/NIST sources and original questions, not controlled CAP test items.
+
+## December 8, 2026 additions
+
+| StudyGOAT track | Official source | Scope and check |
+| --- | --- | --- |
+| CompTIA Network+ N10-009 V9 | [CompTIA certification and objectives](https://www.comptia.org/en-us/certifications/network/) | Five published domains, 25 headings, version 6.0 objectives baseline; detailed subobjective coverage partial |
+| DoD Mandatory CUI prep | [CDSE IF141.16](https://www.cdse.edu/Training/eLearning/IF141/) | Official issuing provider; supplemental handling and reporting scenarios only |
+| DoD Cyber Awareness Challenge prep | [DoD Cyber Exchange 2026](https://www.cyber.mil/cyber-awareness-challenge) | Official issuing provider; supplemental scenarios only |
+| Cyber Supply Chain Risk Management prep | [CISA workforce training guide](https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20Workforce%20Training%20Guide_508c.pdf) and [CISA publication mentioning FedVTE public training](https://www.cisa.gov/sites/default/files/publications/Security%2520Convergence%2520-%2520Achieving%2520Integrated%2520Security%25202022%2520Edition.final_.pdf) | Current course listing and exact enrollment route unconfirmed; labeled by topic |
+
+All new lessons and questions are original. Official credit remains with the issuing provider.

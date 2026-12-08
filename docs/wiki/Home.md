@@ -36,7 +36,7 @@ Explore how StudyGOAT organizes courses and study activities. Help improve accur
 ## Current project status
 
 <!-- STUDYGOAT SUMMARY START -->
-Catalog updated 2026-11-23. 57 sourced tracks contain 568 lessons and 1534 original questions, excluding the original academic learning modules. All sourced tracks remain partial. All 50 states and DC have selected jurisdiction-specific lessons. The shared national course is counted once, not once per jurisdiction. Full-manual reading checklists and official links are available for all 51 jurisdictions. Reading assignments do not expand the selected built-in question coverage. No complete certification or state permit course is claimed. Technician also offers 409 separate public-domain NCVEC questions out of 409; these are excluded from the original-question counts above.
+Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 602 guided lessons and 1602 original questions; these two totals exclude academic modules and the separate NCVEC pool. The November 23 snapshot was 57 sourced tracks, 568 lessons and 1,534 original questions. All 50 states and DC have selected partial courses, and the shared national foundations count once. Full-manual reading checklists and official links are available for all 51 jurisdictions; reading assignments do not increase built-in practice coverage. Technician also has 409 of 409 public-domain NCVEC pool questions, separate from original StudyGOAT questions. All certification, government and driving tracks remain partial; official completion or licensing requires the issuing provider.
 <!-- STUDYGOAT SUMMARY END -->
 
 The [roadmap](https://github.com/test3457890/StudyGOAT/wiki/Roadmap) separates existing capabilities from proposals. A public GitHub repository does not automatically mean the GitHub Pages website is live.
@@ -49,3 +49,12 @@ Repository: https://github.com/test3457890/StudyGOAT
 
 
 The Wiki and GitHub Pages application are published. See the [Coverage Checklist](https://github.com/test3457890/StudyGOAT/wiki/Coverage-Checklist) for the state directory, official reading sources and open verification tasks. Source references and missing coverage are also visible inside the application.
+
+## New December 2026 study paths
+
+- [CompTIA Network+ N10-009](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Network-Plus.md)
+- [DoD Mandatory Controlled Unclassified Information (CUI) Training prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/DoD-CUI-Training-Prep.md)
+- [DoD Cyber Awareness Challenge prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/DoD-Cyber-Awareness-Prep.md)
+- [Cyber Supply Chain Risk Management prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Cyber-Supply-Chain-Risk-Prep.md)
+
+The government modules are supplemental prep. Complete the official training with the issuing provider to receive credit. The supply chain module uses a topic name while current FedVTE listing details are checked.

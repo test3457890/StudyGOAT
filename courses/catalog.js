@@ -3113,6 +3113,92 @@ window.STUDYGOAT_CATALOG = {
       "checked": "2026-11-13",
       "reviewBy": "2026-12-13",
       "rights": "U.S. federal regulation; original educational summaries and fictional scenarios."
+    },
+    "net009": {
+      "publisher": "CompTIA",
+      "title": "Network+ N10-009 V9 certification exam objectives",
+      "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652",
+      "version": "N10-009 V9, objectives document 6.0",
+      "sections": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original teaching summaries and scenarios; no official assessment items reproduced."
+    },
+    "cuitraining": {
+      "publisher": "CDSE",
+      "title": "DoD Mandatory Controlled Unclassified Information (CUI) Training",
+      "url": "https://www.cdse.edu/Training/eLearning/IF141/",
+      "version": "IF141.16",
+      "sections": [
+        "Handling",
+        "Marking",
+        "Reporting"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original teaching summaries and scenarios; no official assessment items reproduced."
+    },
+    "cyberchallenge": {
+      "publisher": "DoD Cyber Exchange",
+      "title": "Cyber Awareness Challenge 2026",
+      "url": "https://www.cyber.mil/cyber-awareness-challenge",
+      "version": "2026",
+      "sections": [
+        "Phishing",
+        "Reporting",
+        "Devices"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original teaching summaries and scenarios; no official assessment items reproduced."
+    },
+    "scrm": {
+      "publisher": "CISA",
+      "title": "Cybersecurity Workforce Training Guide: Cyber Supply Chain Risk Management",
+      "url": "https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20Workforce%20Training%20Guide_508c.pdf",
+      "version": "CISA training guide; course listing availability unconfirmed",
+      "sections": [
+        "Cyber Supply Chain Risk Management",
+        "Procurement",
+        "Incident coordination"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original teaching summaries and scenarios; no official assessment items reproduced."
     }
   },
   "tracks": [
@@ -12825,6 +12911,4113 @@ window.STUDYGOAT_CATALOG = {
           "security701_assessment_06": "5"
         }
       }
+    },
+    {
+      "id": "network009",
+      "code": "CompTIA Network+ N10-009",
+      "name": "Networking exam preparation",
+      "version": "N10-009 V9, objectives document 6.0",
+      "status": "partial",
+      "notice": "Independent exam prep mapped to all 25 published objective headings across five domains. Two original questions and one worked lesson per heading provide an introduction, not complete bullet-level coverage or official exam readiness.",
+      "coverageSummary": "25/25 objective headings introduced; detailed bullet coverage and performance-based assessment remain partial",
+      "gaps": [
+        "All 25 objective headings have introductory lessons and questions, but none has complete bullet-level coverage.",
+        "Additional device configuration, packet analysis, cabling and wireless labs, and performance-based practice.",
+        "Independent technical review and check of any future CompTIA objective revision.",
+        "Current registration availability must be confirmed on the live CompTIA certification page before booking."
+      ],
+      "objectives": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5"
+      ],
+      "domainWeights": [
+        {
+          "name": "Networking Concepts",
+          "percent": 23
+        },
+        {
+          "name": "Network Implementation",
+          "percent": 20
+        },
+        {
+          "name": "Network Operations",
+          "percent": 19
+        },
+        {
+          "name": "Network Security",
+          "percent": 14
+        },
+        {
+          "name": "Network Troubleshooting",
+          "percent": 24
+        }
+      ],
+      "topics": [
+        {
+          "id": "network009_1_1",
+          "name": "OSI model",
+          "objectives": [
+            "1.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.1"
+            }
+          ],
+          "notes": [
+            "A switch forwards frames at layer 2; a router makes IP forwarding decisions at layer 3. Follow an application request down the stack and back up at the receiver."
+          ],
+          "gloss": [
+            [
+              "OSI model",
+              "A switch forwards frames at layer 2; a router makes IP forwarding decisions at layer 3. Follow an application request down the stack and back up at the receiver."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "OSI model",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "idea": [
+                "A switch forwards frames at layer 2; a router makes IP forwarding decisions at layer 3. Follow an application request down the stack and back up at the receiver."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A switch forwards frames at layer 2; a router makes IP forwarding decisions at layer 3. Follow an application request down the stack and back up at the receiver."
+                },
+                {
+                  "text": "Worked decision: MAC-based frame forwarding is a layer 2 function."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_1_01",
+              "q": "A switch makes a forwarding decision using a destination MAC address. Which OSI layer is most directly involved?",
+              "c": [
+                "Data link",
+                "Network",
+                "Transport",
+                "Application"
+              ],
+              "why": "MAC-based frame forwarding is a layer 2 function.",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_1_02",
+              "q": "In a practice review of osi model, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_2",
+          "name": "Network devices and functions",
+          "objectives": [
+            "1.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.2"
+            }
+          ],
+          "notes": [
+            "A router joins IP networks; a switch joins local segments; a firewall applies traffic policy; a load balancer distributes service requests. Choose by the function required."
+          ],
+          "gloss": [
+            [
+              "Network devices and functions",
+              "A router joins IP networks; a switch joins local segments; a firewall applies traffic policy; a load balancer distributes service requests. Choose by the function required."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Network devices and functions",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "idea": [
+                "A router joins IP networks; a switch joins local segments; a firewall applies traffic policy; a load balancer distributes service requests. Choose by the function required."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A router joins IP networks; a switch joins local segments; a firewall applies traffic policy; a load balancer distributes service requests. Choose by the function required."
+                },
+                {
+                  "text": "Worked decision: A load balancer distributes requests across service instances."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_2_01",
+              "q": "Several web servers need incoming requests distributed among them. Which device function fits?",
+              "c": [
+                "Load balancer",
+                "Router only",
+                "Repeater",
+                "Patch panel"
+              ],
+              "why": "A load balancer distributes requests across service instances.",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_2_02",
+              "q": "In a practice review of network devices and functions, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_3",
+          "name": "Cloud and virtual networks",
+          "objectives": [
+            "1.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.3"
+            }
+          ],
+          "notes": [
+            "A virtual private cloud provides an isolated logical network in cloud infrastructure. Network security groups filter traffic, while gateways connect networks."
+          ],
+          "gloss": [
+            [
+              "Cloud and virtual networks",
+              "A virtual private cloud provides an isolated logical network in cloud infrastructure. Network security groups filter traffic, while gateways connect networks."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Cloud and virtual networks",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "idea": [
+                "A virtual private cloud provides an isolated logical network in cloud infrastructure. Network security groups filter traffic, while gateways connect networks."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A virtual private cloud provides an isolated logical network in cloud infrastructure. Network security groups filter traffic, while gateways connect networks."
+                },
+                {
+                  "text": "Worked decision: A security group is a cloud traffic filtering control."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_3_01",
+              "q": "A cloud workload needs its inbound traffic limited to HTTPS. Which control is closest to that workload?",
+              "c": [
+                "Network security group",
+                "Unmanaged hub",
+                "Fiber transceiver",
+                "Patch panel"
+              ],
+              "why": "A security group is a cloud traffic filtering control.",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_3_02",
+              "q": "In a practice review of cloud and virtual networks, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_4",
+          "name": "Ports, protocols and traffic",
+          "objectives": [
+            "1.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.4"
+            }
+          ],
+          "notes": [
+            "DNS resolves names, DHCP allocates configuration, HTTPS protects browser traffic, and SSH provides encrypted remote administration. Match service to purpose before memorizing ports."
+          ],
+          "gloss": [
+            [
+              "Ports, protocols and traffic",
+              "DNS resolves names, DHCP allocates configuration, HTTPS protects browser traffic, and SSH provides encrypted remote administration. Match service to purpose before memorizing ports."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Ports, protocols and traffic",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "idea": [
+                "DNS resolves names, DHCP allocates configuration, HTTPS protects browser traffic, and SSH provides encrypted remote administration. Match service to purpose before memorizing ports."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "DNS resolves names, DHCP allocates configuration, HTTPS protects browser traffic, and SSH provides encrypted remote administration. Match service to purpose before memorizing ports."
+                },
+                {
+                  "text": "Worked decision: DNS supplies name resolution; an address alone does not prove DNS works."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_4_01",
+              "q": "A client has an IP address but cannot resolve hostnames. Which service should be checked first?",
+              "c": [
+                "DNS",
+                "DHCP lease allocation",
+                "NTP",
+                "SSH"
+              ],
+              "why": "DNS supplies name resolution; an address alone does not prove DNS works.",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_4_02",
+              "q": "In a practice review of ports, protocols and traffic, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_5",
+          "name": "Media and transceivers",
+          "objectives": [
+            "1.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.5"
+            }
+          ],
+          "notes": [
+            "Copper, fiber and wireless media have different reach and interference properties. Select a supported transceiver and connector for both endpoints and the distance."
+          ],
+          "gloss": [
+            [
+              "Media and transceivers",
+              "Copper, fiber and wireless media have different reach and interference properties. Select a supported transceiver and connector for both endpoints and the distance."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Media and transceivers",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "idea": [
+                "Copper, fiber and wireless media have different reach and interference properties. Select a supported transceiver and connector for both endpoints and the distance."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Copper, fiber and wireless media have different reach and interference properties. Select a supported transceiver and connector for both endpoints and the distance."
+                },
+                {
+                  "text": "Worked decision: Fiber carries light and avoids electrical interference on the link."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_5_01",
+              "q": "A long building-to-building link is exposed to electrical interference. Which medium is a sensible first choice?",
+              "c": [
+                "Fiber optic cable",
+                "Unshielded copper only",
+                "Telephone cord",
+                "Coaxial TV lead"
+              ],
+              "why": "Fiber carries light and avoids electrical interference on the link.",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_5_02",
+              "q": "In a practice review of media and transceivers, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_6",
+          "name": "Topologies and architectures",
+          "objectives": [
+            "1.6"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.6"
+            }
+          ],
+          "notes": [
+            "A star connects endpoints to a central device; mesh adds redundant paths; spine-leaf supports predictable data-center east-west paths. Identify failure domains."
+          ],
+          "gloss": [
+            [
+              "Topologies and architectures",
+              "A star connects endpoints to a central device; mesh adds redundant paths; spine-leaf supports predictable data-center east-west paths. Identify failure domains."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Topologies and architectures",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "idea": [
+                "A star connects endpoints to a central device; mesh adds redundant paths; spine-leaf supports predictable data-center east-west paths. Identify failure domains."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A star connects endpoints to a central device; mesh adds redundant paths; spine-leaf supports predictable data-center east-west paths. Identify failure domains."
+                },
+                {
+                  "text": "Worked decision: The desks attach to a central switching point."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_6_01",
+              "q": "A branch office has one central switch connecting all desks. What topology best describes it?",
+              "c": [
+                "Star",
+                "Full mesh",
+                "Ring",
+                "Bus"
+              ],
+              "why": "The desks attach to a central switching point.",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_6_02",
+              "q": "In a practice review of topologies and architectures, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_7",
+          "name": "IPv4 and subnetting",
+          "objectives": [
+            "1.7"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.7"
+            }
+          ],
+          "notes": [
+            "For 192.0.2.130/26, the mask is 255.255.255.192 and blocks advance by 64. The address lies in 192.0.2.128–191: network .128, broadcast .191, usable .129–190 (62 hosts)."
+          ],
+          "gloss": [
+            [
+              "IPv4 and subnetting",
+              "For 192.0.2.130/26, the mask is 255.255.255.192 and blocks advance by 64. The address lies in 192.0.2.128–191: network .128, broadcast .191, usable .129–190 (62 hosts)."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "IPv4 and subnetting",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "idea": [
+                "For 192.0.2.130/26, the mask is 255.255.255.192 and blocks advance by 64. The address lies in 192.0.2.128–191: network .128, broadcast .191, usable .129–190 (62 hosts)."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "For 192.0.2.130/26, the mask is 255.255.255.192 and blocks advance by 64. The address lies in 192.0.2.128–191: network .128, broadcast .191, usable .129–190 (62 hosts)."
+                },
+                {
+                  "text": "Worked decision: A /26 creates 64-address blocks; .130 is in the .128–.191 block."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_7_01",
+              "q": "A host is 192.0.2.130/26. Which address is its subnet network ID?",
+              "c": [
+                "192.0.2.128",
+                "192.0.2.0",
+                "192.0.2.130",
+                "192.0.2.192"
+              ],
+              "why": "A /26 creates 64-address blocks; .130 is in the .128–.191 block.",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_7_02",
+              "q": "In a practice review of ipv4 and subnetting, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_8",
+          "name": "Modern networking environments",
+          "objectives": [
+            "1.8"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.8"
+            }
+          ],
+          "notes": [
+            "IPv6, SDN, overlay networks, zero-trust access and infrastructure as code change how networks are managed. Separate the control plane from data forwarding."
+          ],
+          "gloss": [
+            [
+              "Modern networking environments",
+              "IPv6, SDN, overlay networks, zero-trust access and infrastructure as code change how networks are managed. Separate the control plane from data forwarding."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Modern networking environments",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "idea": [
+                "IPv6, SDN, overlay networks, zero-trust access and infrastructure as code change how networks are managed. Separate the control plane from data forwarding."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "IPv6, SDN, overlay networks, zero-trust access and infrastructure as code change how networks are managed. Separate the control plane from data forwarding."
+                },
+                {
+                  "text": "Worked decision: A controller-defined policy is characteristic of SDN."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_8_01",
+              "q": "A controller centrally defines forwarding policy for many devices. Which idea is illustrated?",
+              "c": [
+                "Software-defined networking",
+                "Passive cabling",
+                "Analog modulation",
+                "Half-duplex Ethernet"
+              ],
+              "why": "A controller-defined policy is characteristic of SDN.",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_8_02",
+              "q": "In a practice review of modern networking environments, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_2_1",
+          "name": "Routing",
+          "objectives": [
+            "2.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.1"
+            }
+          ],
+          "notes": [
+            "A router selects the most specific matching destination prefix, then considers route preference and next hop. In a table with 10.20.0.0/16 via A and 10.20.30.0/24 via B, traffic to 10.20.30.8 uses B."
+          ],
+          "gloss": [
+            [
+              "Routing",
+              "A router selects the most specific matching destination prefix, then considers route preference and next hop. In a table with 10.20.0.0/16 via A and 10.20.30.0/24 via B, traffic to 10.20.30.8 uses B."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Routing",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "idea": [
+                "A router selects the most specific matching destination prefix, then considers route preference and next hop. In a table with 10.20.0.0/16 via A and 10.20.30.0/24 via B, traffic to 10.20.30.8 uses B."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A router selects the most specific matching destination prefix, then considers route preference and next hop. In a table with 10.20.0.0/16 via A and 10.20.30.0/24 via B, traffic to 10.20.30.8 uses B."
+                },
+                {
+                  "text": "Worked decision: Longest prefix match chooses /24 before /16."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_1_01",
+              "q": "Routes to 10.20.0.0/16 via A and 10.20.30.0/24 via B exist. Which next hop serves 10.20.30.8?",
+              "c": [
+                "B, the /24 route",
+                "A, the /16 route",
+                "Both at once by default",
+                "Neither route"
+              ],
+              "why": "Longest prefix match chooses /24 before /16.",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_1_02",
+              "q": "In a practice review of routing, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_2_2",
+          "name": "Switching",
+          "objectives": [
+            "2.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.2"
+            }
+          ],
+          "notes": [
+            "An access port carries one VLAN; an 802.1Q trunk can carry multiple tagged VLANs. A switch learns source MAC addresses per VLAN. If two offices share a switch but need separated broadcasts, assign distinct VLANs and route between them when authorized."
+          ],
+          "gloss": [
+            [
+              "Switching",
+              "An access port carries one VLAN; an 802.1Q trunk can carry multiple tagged VLANs. A switch learns source MAC addresses per VLAN. If two offices share a switch but need separated broadcasts, assign distinct VLANs and route between them when authorized."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Switching",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "idea": [
+                "An access port carries one VLAN; an 802.1Q trunk can carry multiple tagged VLANs. A switch learns source MAC addresses per VLAN. If two offices share a switch but need separated broadcasts, assign distinct VLANs and route between them when authorized."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "An access port carries one VLAN; an 802.1Q trunk can carry multiple tagged VLANs. A switch learns source MAC addresses per VLAN. If two offices share a switch but need separated broadcasts, assign distinct VLANs and route between them when authorized."
+                },
+                {
+                  "text": "Worked decision: VLANs isolate layer 2 broadcast domains."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_2_01",
+              "q": "Two departments need separate layer 2 broadcast domains on one switch. What is a suitable design?",
+              "c": [
+                "Separate VLANs",
+                "One unmanaged hub",
+                "Duplicate IP addresses",
+                "Disable the switch uplink"
+              ],
+              "why": "VLANs isolate layer 2 broadcast domains.",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_2_02",
+              "q": "In a practice review of switching, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_2_3",
+          "name": "Wireless",
+          "objectives": [
+            "2.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.3"
+            }
+          ],
+          "notes": [
+            "Plan channel and band use, signal coverage, authentication and guest isolation. A crowded 2.4 GHz channel may cause contention; a clean 5 GHz channel can improve throughput within its shorter coverage range. WPA3 with supported clients improves protection."
+          ],
+          "gloss": [
+            [
+              "Wireless",
+              "Plan channel and band use, signal coverage, authentication and guest isolation. A crowded 2.4 GHz channel may cause contention; a clean 5 GHz channel can improve throughput within its shorter coverage range. WPA3 with supported clients improves protection."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Wireless",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "idea": [
+                "Plan channel and band use, signal coverage, authentication and guest isolation. A crowded 2.4 GHz channel may cause contention; a clean 5 GHz channel can improve throughput within its shorter coverage range. WPA3 with supported clients improves protection."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Plan channel and band use, signal coverage, authentication and guest isolation. A crowded 2.4 GHz channel may cause contention; a clean 5 GHz channel can improve throughput within its shorter coverage range. WPA3 with supported clients improves protection."
+                },
+                {
+                  "text": "Worked decision: Separate guest traffic and enforce permitted routes."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_3_01",
+              "q": "A guest SSID must not reach the internal management LAN. What should be configured?",
+              "c": [
+                "Guest isolation and network policy",
+                "A shared administrator password",
+                "The same VLAN as management",
+                "Disable all encryption"
+              ],
+              "why": "Separate guest traffic and enforce permitted routes.",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_3_02",
+              "q": "In a practice review of wireless, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_2_4",
+          "name": "Physical installations",
+          "objectives": [
+            "2.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.4"
+            }
+          ],
+          "notes": [
+            "Check rack space, power budgets, cooling, cable pathways, labeling and grounding requirements before installation. A PoE switch must have adequate total power for all powered devices."
+          ],
+          "gloss": [
+            [
+              "Physical installations",
+              "Check rack space, power budgets, cooling, cable pathways, labeling and grounding requirements before installation. A PoE switch must have adequate total power for all powered devices."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Physical installations",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "idea": [
+                "Check rack space, power budgets, cooling, cable pathways, labeling and grounding requirements before installation. A PoE switch must have adequate total power for all powered devices."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Check rack space, power budgets, cooling, cable pathways, labeling and grounding requirements before installation. A PoE switch must have adequate total power for all powered devices."
+                },
+                {
+                  "text": "Worked decision: Eight times 20 W is 160 W, exceeding the 120 W budget."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_4_01",
+              "q": "Eight access points each require 20 W and a switch has a 120 W PoE budget. What is the planning issue?",
+              "c": [
+                "The budget is 40 W short",
+                "The budget exceeds demand by 40 W",
+                "PoE does not use a budget",
+                "The cable type alone adds 40 W"
+              ],
+              "why": "Eight times 20 W is 160 W, exceeding the 120 W budget.",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_4_02",
+              "q": "In a practice review of physical installations, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_1",
+          "name": "Documentation and change",
+          "objectives": [
+            "3.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.1"
+            }
+          ],
+          "notes": [
+            "Keep diagrams, IP inventories and approved changes current. Record a rollback plan before modifying a production switch."
+          ],
+          "gloss": [
+            [
+              "Documentation and change",
+              "Keep diagrams, IP inventories and approved changes current. Record a rollback plan before modifying a production switch."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Documentation and change",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "idea": [
+                "Keep diagrams, IP inventories and approved changes current. Record a rollback plan before modifying a production switch."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Keep diagrams, IP inventories and approved changes current. Record a rollback plan before modifying a production switch."
+                },
+                {
+                  "text": "Worked decision: A reviewed change and rollback procedure reduce recovery time."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_1_01",
+              "q": "A production VLAN change is scheduled. What should be prepared before implementation?",
+              "c": [
+                "Documented change and rollback plan",
+                "Only a verbal promise",
+                "Delete the network diagram",
+                "Disable monitoring permanently"
+              ],
+              "why": "A reviewed change and rollback procedure reduce recovery time.",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_1_02",
+              "q": "In a practice review of documentation and change, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_2",
+          "name": "Monitoring",
+          "objectives": [
+            "3.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.2"
+            }
+          ],
+          "notes": [
+            "Establish a baseline and compare latency, loss, utilization and logs over time. An alert without context may be a false lead."
+          ],
+          "gloss": [
+            [
+              "Monitoring",
+              "Establish a baseline and compare latency, loss, utilization and logs over time. An alert without context may be a false lead."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Monitoring",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "idea": [
+                "Establish a baseline and compare latency, loss, utilization and logs over time. An alert without context may be a false lead."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Establish a baseline and compare latency, loss, utilization and logs over time. An alert without context may be a false lead."
+                },
+                {
+                  "text": "Worked decision: Historical measurements show normal variation."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_2_01",
+              "q": "A link alert reports 90% utilization. What helps establish whether this is abnormal?",
+              "c": [
+                "Historical baseline",
+                "A single screenshot alone",
+                "The port label only",
+                "Ignoring peak-hour patterns"
+              ],
+              "why": "Historical measurements show normal variation.",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_2_02",
+              "q": "In a practice review of monitoring, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_3",
+          "name": "Disaster recovery",
+          "objectives": [
+            "3.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.3"
+            }
+          ],
+          "notes": [
+            "Back up device configurations and practice restoration; know RTO and RPO separately. RTO is time to restore service, RPO is acceptable data loss."
+          ],
+          "gloss": [
+            [
+              "Disaster recovery",
+              "Back up device configurations and practice restoration; know RTO and RPO separately. RTO is time to restore service, RPO is acceptable data loss."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Disaster recovery",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "idea": [
+                "Back up device configurations and practice restoration; know RTO and RPO separately. RTO is time to restore service, RPO is acceptable data loss."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Back up device configurations and practice restoration; know RTO and RPO separately. RTO is time to restore service, RPO is acceptable data loss."
+                },
+                {
+                  "text": "Worked decision: Recovery time objective measures the target restoration time."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_3_01",
+              "q": "An outage plan allows four hours to restore the network. Which metric describes that target?",
+              "c": [
+                "RTO",
+                "RPO",
+                "MTU",
+                "TTL"
+              ],
+              "why": "Recovery time objective measures the target restoration time.",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_3_02",
+              "q": "In a practice review of disaster recovery, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_4",
+          "name": "Network services",
+          "objectives": [
+            "3.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.4"
+            }
+          ],
+          "notes": [
+            "DHCP offers addressing, DNS resolves names, and NTP synchronizes clocks. Verify client settings and server reachability before changing service configuration."
+          ],
+          "gloss": [
+            [
+              "Network services",
+              "DHCP offers addressing, DNS resolves names, and NTP synchronizes clocks. Verify client settings and server reachability before changing service configuration."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Network services",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "idea": [
+                "DHCP offers addressing, DNS resolves names, and NTP synchronizes clocks. Verify client settings and server reachability before changing service configuration."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "DHCP offers addressing, DNS resolves names, and NTP synchronizes clocks. Verify client settings and server reachability before changing service configuration."
+                },
+                {
+                  "text": "Worked decision: A self-assigned link-local address suggests DHCP configuration or reachability trouble."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_4_01",
+              "q": "New clients receive self-assigned 169.254 addresses. Which service path should be investigated?",
+              "c": [
+                "DHCP",
+                "DNS only",
+                "NTP only",
+                "SMTP"
+              ],
+              "why": "A self-assigned link-local address suggests DHCP configuration or reachability trouble.",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_4_02",
+              "q": "In a practice review of network services, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_5",
+          "name": "Network management",
+          "objectives": [
+            "3.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.5"
+            }
+          ],
+          "notes": [
+            "Use controlled configuration access, backups, logging, monitoring and approved automation. Limit management interfaces to authorized networks."
+          ],
+          "gloss": [
+            [
+              "Network management",
+              "Use controlled configuration access, backups, logging, monitoring and approved automation. Limit management interfaces to authorized networks."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Network management",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "idea": [
+                "Use controlled configuration access, backups, logging, monitoring and approved automation. Limit management interfaces to authorized networks."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use controlled configuration access, backups, logging, monitoring and approved automation. Limit management interfaces to authorized networks."
+                },
+                {
+                  "text": "Worked decision: Management access should be restricted to authorized paths."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_5_01",
+              "q": "A switch management interface is reachable from the public guest VLAN. What is the priority?",
+              "c": [
+                "Restrict management access",
+                "Turn off all logging",
+                "Share the admin account",
+                "Leave the path open for convenience"
+              ],
+              "why": "Management access should be restricted to authorized paths.",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_5_02",
+              "q": "In a practice review of network management, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_4_1",
+          "name": "Security concepts",
+          "objectives": [
+            "4.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.1"
+            }
+          ],
+          "notes": [
+            "Apply least privilege, segmentation, encryption and physical controls to the relevant asset. Classify what must be protected before choosing controls."
+          ],
+          "gloss": [
+            [
+              "Security concepts",
+              "Apply least privilege, segmentation, encryption and physical controls to the relevant asset. Classify what must be protected before choosing controls."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Security concepts",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "idea": [
+                "Apply least privilege, segmentation, encryption and physical controls to the relevant asset. Classify what must be protected before choosing controls."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Apply least privilege, segmentation, encryption and physical controls to the relevant asset. Classify what must be protected before choosing controls."
+                },
+                {
+                  "text": "Worked decision: The narrow required flow limits unnecessary access."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_1_01",
+              "q": "A printer needs only access to a print server. Which rule best expresses least privilege?",
+              "c": [
+                "Permit only required printer-server flows",
+                "Permit all internal traffic",
+                "Disable authentication for the VLAN",
+                "Publish the printer to the internet"
+              ],
+              "why": "The narrow required flow limits unnecessary access.",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_1_02",
+              "q": "In a practice review of security concepts, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_4_2",
+          "name": "Threats and attacks",
+          "objectives": [
+            "4.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.2"
+            }
+          ],
+          "notes": [
+            "Recognize spoofing, rogue access points, denial of service and interception. Preserve evidence and follow reporting procedures instead of testing a suspicious device casually."
+          ],
+          "gloss": [
+            [
+              "Threats and attacks",
+              "Recognize spoofing, rogue access points, denial of service and interception. Preserve evidence and follow reporting procedures instead of testing a suspicious device casually."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Threats and attacks",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "idea": [
+                "Recognize spoofing, rogue access points, denial of service and interception. Preserve evidence and follow reporting procedures instead of testing a suspicious device casually."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Recognize spoofing, rogue access points, denial of service and interception. Preserve evidence and follow reporting procedures instead of testing a suspicious device casually."
+                },
+                {
+                  "text": "Worked decision: A possible rogue AP should be handled through authorized investigation."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_2_01",
+              "q": "An unknown SSID imitates the office network. What should a technician do first?",
+              "c": [
+                "Report and investigate through approved process",
+                "Connect with admin credentials",
+                "Advertise it to coworkers",
+                "Disable all access points blindly"
+              ],
+              "why": "A possible rogue AP should be handled through authorized investigation.",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_2_02",
+              "q": "In a practice review of threats and attacks, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_4_3",
+          "name": "Security controls",
+          "objectives": [
+            "4.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.3"
+            }
+          ],
+          "notes": [
+            "Use NAC, ACLs, secure management and segmentation where appropriate. Verify control behavior from allowed and denied paths."
+          ],
+          "gloss": [
+            [
+              "Security controls",
+              "Use NAC, ACLs, secure management and segmentation where appropriate. Verify control behavior from allowed and denied paths."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Security controls",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "idea": [
+                "Use NAC, ACLs, secure management and segmentation where appropriate. Verify control behavior from allowed and denied paths."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use NAC, ACLs, secure management and segmentation where appropriate. Verify control behavior from allowed and denied paths."
+                },
+                {
+                  "text": "Worked decision: Access control and segmentation constrain the path."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_3_01",
+              "q": "A contractor device should access only a designated service segment. Which control fits?",
+              "c": [
+                "Network access policy and segmentation",
+                "A shared local admin password",
+                "A public management port",
+                "No device inventory"
+              ],
+              "why": "Access control and segmentation constrain the path.",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_3_02",
+              "q": "In a practice review of security controls, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_1",
+          "name": "Troubleshooting method",
+          "objectives": [
+            "5.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.1"
+            }
+          ],
+          "notes": [
+            "Identify symptoms, establish a theory, test it, plan and implement a fix, verify full functionality, and document findings. Change one factor at a time when possible."
+          ],
+          "gloss": [
+            [
+              "Troubleshooting method",
+              "Identify symptoms, establish a theory, test it, plan and implement a fix, verify full functionality, and document findings. Change one factor at a time when possible."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Troubleshooting method",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "idea": [
+                "Identify symptoms, establish a theory, test it, plan and implement a fix, verify full functionality, and document findings. Change one factor at a time when possible."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Identify symptoms, establish a theory, test it, plan and implement a fix, verify full functionality, and document findings. Change one factor at a time when possible."
+                },
+                {
+                  "text": "Worked decision: First determine where and how broadly the fault appears."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_1_01",
+              "q": "A user reports no network access. What comes before replacing the switch?",
+              "c": [
+                "Gather symptoms and scope",
+                "Replace every cable",
+                "Reboot all routers",
+                "Close the ticket"
+              ],
+              "why": "First determine where and how broadly the fault appears.",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_1_02",
+              "q": "In a practice review of troubleshooting method, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_2",
+          "name": "Physical and interface faults",
+          "objectives": [
+            "5.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.2"
+            }
+          ],
+          "notes": [
+            "Check link state, negotiated speed, errors and cable condition. A port with increasing CRC errors merits physical inspection before changing routes."
+          ],
+          "gloss": [
+            [
+              "Physical and interface faults",
+              "Check link state, negotiated speed, errors and cable condition. A port with increasing CRC errors merits physical inspection before changing routes."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Physical and interface faults",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "idea": [
+                "Check link state, negotiated speed, errors and cable condition. A port with increasing CRC errors merits physical inspection before changing routes."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Check link state, negotiated speed, errors and cable condition. A port with increasing CRC errors merits physical inspection before changing routes."
+                },
+                {
+                  "text": "Worked decision: CRC errors commonly indicate a physical or interface problem."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_2_01",
+              "q": "A switch port is up but CRC errors rise quickly. What should be checked first?",
+              "c": [
+                "Cable and interface physical path",
+                "DNS records",
+                "Email filters",
+                "Application theme"
+              ],
+              "why": "CRC errors commonly indicate a physical or interface problem.",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_2_02",
+              "q": "In a practice review of physical and interface faults, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_3",
+          "name": "Service faults",
+          "objectives": [
+            "5.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.3"
+            }
+          ],
+          "notes": [
+            "Follow the dependency chain: address, gateway, DNS, service endpoint. If ping by IP works but hostname lookup fails, isolate DNS before routing."
+          ],
+          "gloss": [
+            [
+              "Service faults",
+              "Follow the dependency chain: address, gateway, DNS, service endpoint. If ping by IP works but hostname lookup fails, isolate DNS before routing."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Service faults",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "idea": [
+                "Follow the dependency chain: address, gateway, DNS, service endpoint. If ping by IP works but hostname lookup fails, isolate DNS before routing."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Follow the dependency chain: address, gateway, DNS, service endpoint. If ping by IP works but hostname lookup fails, isolate DNS before routing."
+                },
+                {
+                  "text": "Worked decision: Successful IP reachability with failed name access points toward resolution."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_3_01",
+              "q": "A host reaches 203.0.113.10 by IP but not by its hostname. Which test narrows the fault?",
+              "c": [
+                "Query the configured DNS resolver",
+                "Replace the monitor",
+                "Change the keyboard",
+                "Reset all switch VLANs"
+              ],
+              "why": "Successful IP reachability with failed name access points toward resolution.",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_3_02",
+              "q": "In a practice review of service faults, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_4",
+          "name": "Performance faults",
+          "objectives": [
+            "5.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.4"
+            }
+          ],
+          "notes": [
+            "Compare loss, latency, jitter, utilization and wireless signal against baseline. Congestion and interference require different remedies."
+          ],
+          "gloss": [
+            [
+              "Performance faults",
+              "Compare loss, latency, jitter, utilization and wireless signal against baseline. Congestion and interference require different remedies."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Performance faults",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "idea": [
+                "Compare loss, latency, jitter, utilization and wireless signal against baseline. Congestion and interference require different remedies."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Compare loss, latency, jitter, utilization and wireless signal against baseline. Congestion and interference require different remedies."
+                },
+                {
+                  "text": "Worked decision: Load-correlated loss is consistent with congestion, to be tested against metrics."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_4_01",
+              "q": "Voice calls break up only during peak utilization and loss rises. What is a likely first hypothesis?",
+              "c": [
+                "Congestion on a shared path",
+                "A DNS typo alone",
+                "A wrong screen resolution",
+                "A dead keyboard"
+              ],
+              "why": "Load-correlated loss is consistent with congestion, to be tested against metrics.",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_4_02",
+              "q": "In a practice review of performance faults, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_5",
+          "name": "Troubleshooting tools",
+          "objectives": [
+            "5.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.5"
+            }
+          ],
+          "notes": [
+            "Select ping for reachability, traceroute for path clues, nslookup/dig for DNS, packet capture for traffic details, and cable testers for media. Follow authorization."
+          ],
+          "gloss": [
+            [
+              "Troubleshooting tools",
+              "Select ping for reachability, traceroute for path clues, nslookup/dig for DNS, packet capture for traffic details, and cable testers for media. Follow authorization."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Troubleshooting tools",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "idea": [
+                "Select ping for reachability, traceroute for path clues, nslookup/dig for DNS, packet capture for traffic details, and cable testers for media. Follow authorization."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Select ping for reachability, traceroute for path clues, nslookup/dig for DNS, packet capture for traffic details, and cable testers for media. Follow authorization."
+                },
+                {
+                  "text": "Worked decision: Traceroute displays hop-by-hop responses, subject to filtering."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_5_01",
+              "q": "A technician needs to see which hop stops responding along a route. Which tool provides path clues?",
+              "c": [
+                "Traceroute",
+                "Text editor",
+                "Disk defragmenter",
+                "Screenshot tool"
+              ],
+              "why": "Traceroute displays hop-by-hop responses, subject to filtering.",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_5_02",
+              "q": "In a practice review of troubleshooting tools, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dodcui",
+      "code": "DoD Mandatory CUI Training prep",
+      "name": "Supplemental preparation",
+      "version": "Public guidance reviewed December 2026",
+      "status": "partial",
+      "notice": "Supplemental prep only. Review handling, marking and reporting before opening the official CDSE course. Official completion credit comes from the issuing provider.",
+      "coverageSummary": "Three selected themes; original scenarios; supplemental prep only",
+      "gaps": [
+        "This short course cannot reproduce the 11 official training requirements or the provider assessment.",
+        "Complete the issuing provider training and follow your organization’s policy for credit and reporting."
+      ],
+      "objectives": [
+        "Handling",
+        "Marking",
+        "Reporting"
+      ],
+      "topics": [
+        {
+          "id": "dodcui_1",
+          "name": "CUI handling",
+          "objectives": [
+            "Handling"
+          ],
+          "refs": [
+            {
+              "source": "cuitraining",
+              "section": "Handling"
+            }
+          ],
+          "notes": [
+            "Use authorized systems, recipients and dissemination controls for CUI; an unclassified label does not mean unrestricted sharing."
+          ],
+          "gloss": [
+            [
+              "CUI handling",
+              "Use authorized systems, recipients and dissemination controls for CUI; an unclassified label does not mean unrestricted sharing."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "CUI handling",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Handling"
+                }
+              ],
+              "idea": [
+                "Use authorized systems, recipients and dissemination controls for CUI; an unclassified label does not mean unrestricted sharing."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use authorized systems, recipients and dissemination controls for CUI; an unclassified label does not mean unrestricted sharing."
+                },
+                {
+                  "text": "Worked decision: Personal email is not automatically an approved CUI channel."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_1_01",
+              "q": "A teammate asks you to send a CUI file to a personal email so they can work at home. What should you do?",
+              "c": [
+                "Use an authorized workflow and verify access",
+                "Send it because it is unclassified",
+                "Remove the marking and send it",
+                "Post a public link"
+              ],
+              "why": "Personal email is not automatically an approved CUI channel.",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Handling"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_1_02",
+              "q": "In a practice review of cui handling, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Handling"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcui_2",
+          "name": "CUI identification and markings",
+          "objectives": [
+            "Marking"
+          ],
+          "refs": [
+            {
+              "source": "cuitraining",
+              "section": "Marking"
+            }
+          ],
+          "notes": [
+            "Check the governing category and agency instructions before applying or changing CUI markings; ask the designated official when uncertain."
+          ],
+          "gloss": [
+            [
+              "CUI identification and markings",
+              "Check the governing category and agency instructions before applying or changing CUI markings; ask the designated official when uncertain."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "CUI identification and markings",
+              "objectives": [
+                "Marking"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Marking"
+                }
+              ],
+              "idea": [
+                "Check the governing category and agency instructions before applying or changing CUI markings; ask the designated official when uncertain."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Check the governing category and agency instructions before applying or changing CUI markings; ask the designated official when uncertain."
+                },
+                {
+                  "text": "Worked decision: Missing markings do not make sensitive content unrestricted."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_2_01",
+              "q": "A document appears to contain CUI but has no marking. What is the best action?",
+              "c": [
+                "Consult the designated CUI authority and protect it pending guidance",
+                "Publish it because it has no banner",
+                "Invent a classification level",
+                "Delete the original"
+              ],
+              "why": "Missing markings do not make sensitive content unrestricted.",
+              "objectives": [
+                "Marking"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Marking"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_2_02",
+              "q": "In a practice review of cui identification and markings, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Marking"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Marking"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcui_3",
+          "name": "CUI mishandling reports",
+          "objectives": [
+            "Reporting"
+          ],
+          "refs": [
+            {
+              "source": "cuitraining",
+              "section": "Reporting"
+            }
+          ],
+          "notes": [
+            "Follow the component reporting procedure promptly if CUI is misdirected or exposed; preserve relevant facts and avoid spreading the content further."
+          ],
+          "gloss": [
+            [
+              "CUI mishandling reports",
+              "Follow the component reporting procedure promptly if CUI is misdirected or exposed; preserve relevant facts and avoid spreading the content further."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "CUI mishandling reports",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Reporting"
+                }
+              ],
+              "idea": [
+                "Follow the component reporting procedure promptly if CUI is misdirected or exposed; preserve relevant facts and avoid spreading the content further."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Follow the component reporting procedure promptly if CUI is misdirected or exposed; preserve relevant facts and avoid spreading the content further."
+                },
+                {
+                  "text": "Worked decision: Prompt reporting enables authorized containment and review."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_3_01",
+              "q": "You sent a CUI attachment to the wrong internal distribution list. What should happen next?",
+              "c": [
+                "Report promptly through the designated channel",
+                "Wait for someone else to notice",
+                "Forward it again to explain",
+                "Erase all evidence"
+              ],
+              "why": "Prompt reporting enables authorized containment and review.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_3_02",
+              "q": "In a practice review of cui mishandling reports, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "kind": "government"
+    },
+    {
+      "id": "dodcyber",
+      "code": "DoD Cyber Awareness Challenge prep",
+      "name": "Supplemental preparation",
+      "version": "Public guidance reviewed December 2026",
+      "status": "partial",
+      "notice": "Supplemental prep only. Open the official DoD Cyber Exchange course for current training. Official completion credit comes from the issuing provider.",
+      "coverageSummary": "Three selected themes; original scenarios; supplemental prep only",
+      "gaps": [
+        "The annual course content and organization-specific rules may differ from these examples.",
+        "Complete the issuing provider training and follow your organization’s policy for credit and reporting."
+      ],
+      "objectives": [
+        "Phishing",
+        "Reporting",
+        "Devices"
+      ],
+      "topics": [
+        {
+          "id": "dodcyber_1",
+          "name": "Phishing and impersonation",
+          "objectives": [
+            "Phishing"
+          ],
+          "refs": [
+            {
+              "source": "cyberchallenge",
+              "section": "Phishing"
+            }
+          ],
+          "notes": [
+            "Check unexpected requests through a trusted channel, including messages that appear to come from a coworker or help desk."
+          ],
+          "gloss": [
+            [
+              "Phishing and impersonation",
+              "Check unexpected requests through a trusted channel, including messages that appear to come from a coworker or help desk."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Phishing and impersonation",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Phishing"
+                }
+              ],
+              "idea": [
+                "Check unexpected requests through a trusted channel, including messages that appear to come from a coworker or help desk."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Check unexpected requests through a trusted channel, including messages that appear to come from a coworker or help desk."
+                },
+                {
+                  "text": "Worked decision: Unsolicited MFA prompts can indicate credential abuse."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_1_01",
+              "q": "A message asks you to approve an unexpected MFA prompt. What is the safest action?",
+              "c": [
+                "Deny and report through approved channels",
+                "Approve to stop the notifications",
+                "Share the one-time code",
+                "Reply with a password"
+              ],
+              "why": "Unsolicited MFA prompts can indicate credential abuse.",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Phishing"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_1_02",
+              "q": "In a practice review of phishing and impersonation, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Phishing"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyber_2",
+          "name": "Cyber incident reporting",
+          "objectives": [
+            "Reporting"
+          ],
+          "refs": [
+            {
+              "source": "cyberchallenge",
+              "section": "Reporting"
+            }
+          ],
+          "notes": [
+            "Report suspicious links, lost devices and unusual account activity through your organization’s designated channel promptly."
+          ],
+          "gloss": [
+            [
+              "Cyber incident reporting",
+              "Report suspicious links, lost devices and unusual account activity through your organization’s designated channel promptly."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Cyber incident reporting",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Reporting"
+                }
+              ],
+              "idea": [
+                "Report suspicious links, lost devices and unusual account activity through your organization’s designated channel promptly."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Report suspicious links, lost devices and unusual account activity through your organization’s designated channel promptly."
+                },
+                {
+                  "text": "Worked decision: Early reporting supports investigation and containment."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_2_01",
+              "q": "You clicked a suspicious link on a work device. What is the best next step?",
+              "c": [
+                "Report it promptly and follow incident instructions",
+                "Hide it because nothing appeared",
+                "Forward it to friends",
+                "Factory reset without approval"
+              ],
+              "why": "Early reporting supports investigation and containment.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_2_02",
+              "q": "In a practice review of cyber incident reporting, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyber_3",
+          "name": "Safe device and information handling",
+          "objectives": [
+            "Devices"
+          ],
+          "refs": [
+            {
+              "source": "cyberchallenge",
+              "section": "Devices"
+            }
+          ],
+          "notes": [
+            "Use approved devices, updates and storage. Do not connect unknown removable media or move work data to unapproved services."
+          ],
+          "gloss": [
+            [
+              "Safe device and information handling",
+              "Use approved devices, updates and storage. Do not connect unknown removable media or move work data to unapproved services."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Safe device and information handling",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Devices"
+                }
+              ],
+              "idea": [
+                "Use approved devices, updates and storage. Do not connect unknown removable media or move work data to unapproved services."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use approved devices, updates and storage. Do not connect unknown removable media or move work data to unapproved services."
+                },
+                {
+                  "text": "Worked decision: Unknown media can create an avoidable exposure."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_3_01",
+              "q": "You find an unknown USB drive in a shared office. What should you do?",
+              "c": [
+                "Follow the local reporting procedure without plugging it in",
+                "Plug it into a work laptop",
+                "Copy its files to personal cloud storage",
+                "Give it to an unverified visitor"
+              ],
+              "why": "Unknown media can create an avoidable exposure.",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Devices"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_3_02",
+              "q": "In a practice review of safe device and information handling, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Devices"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "kind": "government"
+    },
+    {
+      "id": "supplychain",
+      "code": "Cyber Supply Chain Risk Management prep",
+      "name": "Supplemental preparation",
+      "version": "Public guidance reviewed December 2026",
+      "status": "partial",
+      "notice": "Supplemental prep only. CISA’s training guide names a Cyber Supply Chain Risk Management course associated with FedVTE; current listing and exact enrollment route remain unconfirmed. This module is labeled by topic. Official completion credit comes from the issuing provider.",
+      "coverageSummary": "Three selected themes; original scenarios; supplemental prep only",
+      "gaps": [
+        "Current FedVTE offering, title and enrollment link need direct confirmation; no claim of official course equivalence.",
+        "Complete the issuing provider training and follow your organization’s policy for credit and reporting."
+      ],
+      "objectives": [
+        "Cyber Supply Chain Risk Management",
+        "Procurement",
+        "Incident coordination"
+      ],
+      "topics": [
+        {
+          "id": "supplychain_1",
+          "name": "Supplier risk",
+          "objectives": [
+            "Cyber Supply Chain Risk Management"
+          ],
+          "refs": [
+            {
+              "source": "scrm",
+              "section": "Cyber Supply Chain Risk Management"
+            }
+          ],
+          "notes": [
+            "Identify critical suppliers, their dependencies and the effect of compromise or disruption on a service. Reassess throughout the relationship."
+          ],
+          "gloss": [
+            [
+              "Supplier risk",
+              "Identify critical suppliers, their dependencies and the effect of compromise or disruption on a service. Reassess throughout the relationship."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Supplier risk",
+              "objectives": [
+                "Cyber Supply Chain Risk Management"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Cyber Supply Chain Risk Management"
+                }
+              ],
+              "idea": [
+                "Identify critical suppliers, their dependencies and the effect of compromise or disruption on a service. Reassess throughout the relationship."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Identify critical suppliers, their dependencies and the effect of compromise or disruption on a service. Reassess throughout the relationship."
+                },
+                {
+                  "text": "Worked decision: A downstream dependency can affect integrity and continuity."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_1_01",
+              "q": "A key software supplier depends on one unreviewed update distributor. What should the risk team examine?",
+              "c": [
+                "The distributor dependency and update trust path",
+                "Only the supplier logo",
+                "Only the contract date",
+                "The office furniture"
+              ],
+              "why": "A downstream dependency can affect integrity and continuity.",
+              "objectives": [
+                "Cyber Supply Chain Risk Management"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Cyber Supply Chain Risk Management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_1_02",
+              "q": "In a practice review of supplier risk, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Cyber Supply Chain Risk Management"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Cyber Supply Chain Risk Management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "supplychain_2",
+          "name": "Risk-aware procurement",
+          "objectives": [
+            "Procurement"
+          ],
+          "refs": [
+            {
+              "source": "scrm",
+              "section": "Procurement"
+            }
+          ],
+          "notes": [
+            "Include security requirements, evidence requests, update practices, incident notification and exit provisions in procurement review."
+          ],
+          "gloss": [
+            [
+              "Risk-aware procurement",
+              "Include security requirements, evidence requests, update practices, incident notification and exit provisions in procurement review."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Risk-aware procurement",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Procurement"
+                }
+              ],
+              "idea": [
+                "Include security requirements, evidence requests, update practices, incident notification and exit provisions in procurement review."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Include security requirements, evidence requests, update practices, incident notification and exit provisions in procurement review."
+                },
+                {
+                  "text": "Worked decision: Evidence and contract requirements help assess supplier claims."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_2_01",
+              "q": "A vendor promises secure updates but offers no process or evidence. What is a useful next step?",
+              "c": [
+                "Request documented controls and assess the gap",
+                "Assume the promise is sufficient",
+                "Skip security review for speed",
+                "Give full production access immediately"
+              ],
+              "why": "Evidence and contract requirements help assess supplier claims.",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Procurement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_2_02",
+              "q": "In a practice review of risk-aware procurement, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Procurement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "supplychain_3",
+          "name": "Supplier incident coordination",
+          "objectives": [
+            "Incident coordination"
+          ],
+          "refs": [
+            {
+              "source": "scrm",
+              "section": "Incident coordination"
+            }
+          ],
+          "notes": [
+            "Define who contacts the supplier and internal responders, what evidence is shared, and how affected services are isolated and restored."
+          ],
+          "gloss": [
+            [
+              "Supplier incident coordination",
+              "Define who contacts the supplier and internal responders, what evidence is shared, and how affected services are isolated and restored."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Supplier incident coordination",
+              "objectives": [
+                "Incident coordination"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Incident coordination"
+                }
+              ],
+              "idea": [
+                "Define who contacts the supplier and internal responders, what evidence is shared, and how affected services are isolated and restored."
+              ],
+              "recipe": [
+                "Identify the observed facts and the intended outcome.",
+                "Apply the relevant rule or dependency.",
+                "Verify the result and record any unresolved condition."
+              ],
+              "oops": [
+                "Do not infer completion or authorization from a practice score."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Define who contacts the supplier and internal responders, what evidence is shared, and how affected services are isolated and restored."
+                },
+                {
+                  "text": "Worked decision: Coordinated inventory and containment limit downstream impact."
+                },
+                {
+                  "text": "Check the assumptions, then use the official source for the full scope."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_3_01",
+              "q": "A vendor reports a compromised update package. What should your team do first?",
+              "c": [
+                "Activate the incident plan and coordinate affected inventory and containment",
+                "Deploy the package everywhere",
+                "Wait for a marketing statement",
+                "Erase supplier records"
+              ],
+              "why": "Coordinated inventory and containment limit downstream impact.",
+              "objectives": [
+                "Incident coordination"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Incident coordination"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_3_02",
+              "q": "In a practice review of supplier incident coordination, what is the best next step after applying the concept?",
+              "c": [
+                "Verify the result and document remaining uncertainty",
+                "Assume the first hypothesis is proven",
+                "Ignore conflicting observations",
+                "Treat this practice as official credit"
+              ],
+              "why": "Verification and documentation are part of a defensible technical workflow.",
+              "objectives": [
+                "Incident coordination"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Incident coordination"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "kind": "government"
     },
     {
       "id": "faa107",
@@ -93572,7 +97765,7 @@ window.STUDYGOAT_CATALOG = {
       ]
     }
   ],
-  "updated": "2026-11-23",
+  "updated": "2026-12-08",
   "technicianPool": {
     "version": "2026-2030-feb19-text-v1",
     "title": "NCVEC Technician question pool study and practice exams",

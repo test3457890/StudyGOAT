@@ -59,8 +59,12 @@ for(const [file,kinds] of Object.entries(status.managed)){
 }
 for(const file of Object.keys(status.managed).filter(f=>status.managed[f].includes('TABLE'))){
  const text=fs.readFileSync(file,'utf8');
- for(const t of data.tracks){const row=text.split('\n').filter(l=>l.startsWith(`| ${t.code} |`));assert.equal(row.length,1,`${file} ${t.id} duplicated or absent`);const cells=row[0].split('|').map(s=>s.trim());assert.equal(Number(cells[2]),t.topics.reduce((n,p)=>n+p.lessons.length,0));assert.equal(Number(cells[3]),t.topics.reduce((n,p)=>n+p.bank.length,0));}
+ for(const t of data.tracks.filter(t=>!t.jurisdiction)){const row=text.split('\n').filter(l=>l.startsWith(`| ${t.code} |`));assert.equal(row.length,1,`${file} ${t.id} duplicated or absent`);const cells=row[0].split('|').map(s=>s.trim());assert.equal(Number(cells[2]),t.topics.reduce((n,p)=>n+p.lessons.length,0));assert.equal(Number(cells[3]),t.topics.reduce((n,p)=>n+p.bank.length,0));}
+ for(const name of ['CS 315','CPSC 222','CISE 320'])assert(text.includes(`| ${name} |`));
 }
+const directory=fs.readFileSync('docs/wiki/Coverage-Checklist.md','utf8');
+for(const j of data.drivingJurisdictions)assert(directory.includes(`| ${j.name} |`),j.name);
+assert.equal(status.counts(data).builtIn,64);
 console.log('PASS: generated documentation matches catalog; per-track counts occur once');
 
 // Public-domain pool subset is independently counted, with an explicit exclusion inventory.

@@ -29,3 +29,12 @@
 - [All State Driving Prep](https://github.com/test3457890/StudyGOAT/wiki/All-State-Driving-Prep)
 
 - [Saved study paths](https://github.com/test3457890/StudyGOAT/wiki/Study-Paths)
+
+## New December 2026 study paths
+
+- [CompTIA Network+ N10-009](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Network-Plus.md)
+- [DoD Mandatory Controlled Unclassified Information (CUI) Training prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/DoD-CUI-Training-Prep.md)
+- [DoD Cyber Awareness Challenge prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/DoD-Cyber-Awareness-Prep.md)
+- [Cyber Supply Chain Risk Management prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Cyber-Supply-Chain-Risk-Prep.md)
+
+The government modules are supplemental prep. Complete the official training with the issuing provider to receive credit. The supply chain module uses a topic name while current FedVTE listing details are checked.

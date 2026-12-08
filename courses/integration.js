@@ -49,7 +49,7 @@ function certQuestion(topic, b) {
 }
 function registerCertificationCourses() {
   for (const t of CERT.tracks) {
-    COURSES[t.id] = {code:t.code,name:t.name,icon:BADGE('Learn','#77d8c0'),prof:`${t.version} · ${t.status}`,color:'#77d8c0',kind:'certification',foot:t.notice};
+    COURSES[t.id] = {code:t.code,name:t.name,icon:BADGE('Learn','#77d8c0'),prof:`${t.version} · ${t.status}`,color:'#77d8c0',kind:t.kind||'certification',foot:t.notice};
     for (const p of t.topics) {
       BANK[p.id] = p.bank.map(b => ({...b, why:certQuestion(p,b).why}));
       GLOSS[p.id] = p.gloss;
@@ -446,7 +446,7 @@ function openCourseCategory(category,search=''){
   for(const card of cards){
     const id=card.dataset.libraryCourse;
     const track=CERT.tracks.find(t=>t.id===id);
-    const match=current==='classes'?!track:!!track&&!track.jurisdiction;
+    const match=current==='classes'?!track:current==='government'?track?.kind==='government':!!track&&!track.jurisdiction&&track.kind!=='government';
     if(!match)continue;
     if(current==='classes'){
       const line=card.querySelector('.muted'),st=courseStats(id);
@@ -454,7 +454,7 @@ function openCourseCategory(category,search=''){
     }
     kept.set(id,card);
   }
-  const title=current==='classes'?'Classes':'Certifications';
+  const title=current==='classes'?'Classes':current==='government'?'Government training prep':'Certifications';
   view.innerHTML=`<div class="card"><div class="row"><button onclick="menu()">Back to categories</button><button id="manageCourseCategory">Organize courses</button></div><h2>${title}</h2><label>Search ${title.toLowerCase()} <input id="courseSearch" type="search" placeholder="Search by name or course code"></label><p id="courseSearchStatus" role="status"></p></div><div class="menu" id="categoryCourses"></div>`;
   const grid=document.getElementById('categoryCourses'),input=document.getElementById('courseSearch');
   input.value=search;
@@ -480,7 +480,7 @@ function enableCourseSearch(){
   const courses=Object.entries(COURSES).flatMap(([id,course])=>{
     if(window.libraryTools?.hiddenCourse(id))return [];
     const track=tracks.get(id),location=CERT.drivingJurisdictions.find(state=>state.track===id);
-    const group=track?.jurisdiction?'Driving Tests':track?'Certifications':'Classes';
+    const group=track?.jurisdiction?'Driving Tests':track?.kind==='government'?'Government training prep':track?'Certifications':'Classes';
     return [{label:course.code+' · '+course.name,group,
       terms:[id,course.code,course.name,group,location?.name||'',location?.code||''],
       open:()=>enterCourse(id)}];
@@ -519,10 +519,11 @@ menu=function(){
   rememberBrowsePage('menu',menu);
   screen='menu';LS=null;quiz=null;cur=null;activePrep=null;if(EX?.timer)clearInterval(EX.timer);drawNav();
   const classes=Object.keys(COURSES).filter(id=>!CERT.tracks.some(t=>t.id===id));
-  const certifications=CERT.tracks.filter(t=>!t.jurisdiction).map(t=>t.id);
+  const certifications=CERT.tracks.filter(t=>!t.jurisdiction&&t.kind!=='government').map(t=>t.id);
+  const government=CERT.tracks.filter(t=>t.kind==='government').map(t=>t.id);
   const classCount=(window.libraryTools?.ordered('classes',classes)||classes).length;
   const certCount=(window.libraryTools?.ordered('certifications',certifications)||certifications).length;
-  view.innerHTML=`<div class="card"><h2>What are you studying?</h2><label class="course-search-label">Search all courses <input id="allCourseSearch" type="search" autocomplete="off" placeholder="Course name, code, or state"></label></div><div class="menu" id="courseCategories"><button class="card" onclick="openCourseCategory('classes')"><h2>Classes</h2><p>${classCount} classes · University and custom courses</p></button><button class="card" onclick="openCourseCategory('certifications')"><h2>Certifications</h2><p>${certCount} study programs · Includes FAA Part 107 drone prep and CAP</p></button><button class="card" onclick="openCourseCategory('driving')"><h2>Driving Tests</h2><p>All 50 states and DC · National foundations available everywhere · ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdiction-specific partial courses</p></button></div>`;
+  view.innerHTML=`<div class="card"><h2>What are you studying?</h2><label class="course-search-label">Search all courses <input id="allCourseSearch" type="search" autocomplete="off" placeholder="Course name, code, or state"></label></div><div class="menu" id="courseCategories"><button class="card" onclick="openCourseCategory('classes')"><h2>Classes</h2><p>${classCount} classes · University and custom courses</p></button><button class="card" onclick="openCourseCategory('certifications')"><h2>Certifications</h2><p>${certCount} study programs · Includes FAA Part 107 drone prep and CAP</p></button><button class="card" onclick="openCourseCategory('government')"><h2>Government training prep</h2><p>${government.length} supplemental courses; official credit comes from the provider</p></button><button class="card" onclick="openCourseCategory('driving')"><h2>Driving Tests</h2><p>All 50 states and DC · National foundations available everywhere · ${CERT.drivingJurisdictions.filter(j=>j.track).length} jurisdiction-specific partial courses</p></button></div>`;
   document.getElementById('courseCategories').previousElementSibling.insertAdjacentHTML('beforeend','<section class="all-course-results" id="allCourseResults" aria-label="Course search results" hidden><p id="allCourseStatus" role="status"></p><div class="menu" id="allCourseMatches"></div></section>');
   enableCourseSearch();
   addReleaseNotesButton();

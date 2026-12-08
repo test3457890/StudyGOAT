@@ -52,7 +52,7 @@ const path = require('node:path');
 
     await page.getByRole('button', { name: /Upload & build/ }).click();
     const groups = page.locator('.builder-group');
-    assert.deepEqual(await groups.locator('summary').allInnerTexts(), ['Classes (3)', 'Certifications (5)', 'Driving prep (52)']);
+    assert.deepEqual(await groups.locator('summary').allInnerTexts(), ['Classes (3)', 'Certifications (6)', 'Government training prep (3)', 'Driving prep (52)']);
     assert.equal(await groups.nth(0).getAttribute('open'), '');
     assert.equal(await groups.nth(1).getAttribute('open'), null);
     await page.screenshot({ path: '../studygoat-builder-grouped.png' });
