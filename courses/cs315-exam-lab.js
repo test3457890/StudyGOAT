@@ -198,6 +198,18 @@ function installCs315ExamLab() {
     ['P vs. NP','Is the SAT formula (x OR y) AND (NOT x OR y) satisfiable?','Yes. Set y to true.','No. x would have to be both true and false.','When y is true, it makes both clauses true. Either value of x then works.',['Yes. Set y to false and x to true.','Yes. Set both x and y to false.'],'pvsnp',null,'Try a value for y that makes both parentheses true.']
   );
   const shortFactIds=Array.from({length:rows.length-firstShortFactRow},(_,i)=>firstShortFactRow+i);
+  const firstRemainingRow=rows.length;
+  rows.push(
+    ['Recursion','What prints when trace(2) runs?','2 1 0 1 2','2 1 0','The first print runs on the way down. The call at 0 prints 0 and returns. The waiting calls then print 1 and 2.',['0 1 2','2 1 1 2'],'recur','void trace(int n) {\n    printf("%d ", n);\n    if (n == 0) return;\n    trace(n - 1);\n    printf("%d ", n);\n}','Draw an arrow down for each call and an arrow up for each return.'],
+    ['Recursion','What does steps(9) return in C?','3','4','Integer division gives 9, 4, 2, 1. The call with 1 returns 0. Each of the three waiting calls adds 1.',['2','8'],'recur','int steps(int n) {\n    if (n <= 1) return 0;\n    return 1 + steps(n / 2);\n}','List the arguments first. C integer division drops the fraction here.'],
+    ['Huffman','The remaining Huffman nodes have weights 6, 8, and 12. After the next merge, what weights remain?','12 and 14','8 and 18','Merge the two smallest available nodes, 6 and 8. Put their parent of weight 14 back with the untouched 12.',['6 and 20','26 only'],'huffman',null,'Circle the smallest two weights, even if one is already a subtree.'],
+    ['Huffman','Use left = 0 and right = 1. A leaf is reached by going right, left, right from the root. What is its code?','101','010','Write one bit per edge, in the same order you walk from root to leaf.',['110','011'],'huffman',null,'Start at the root. Read the edges in order.'],
+    ['Sets','A = {2, 5, 8} and B = {5, 7, 8, 9}. What is A minus B?','{2}','{7, 9}','Start with A. Remove 5 and 8 because they are also in B.',['{5, 8}','{2, 7, 9}'],'sets',null,'The order of the sets tells you where to start.'],
+    ['Sets','A and B each contain 6 items. Exactly 2 items are in both. How many distinct items are in their union?','10','12','The two shared items were counted twice in 6 + 6. Subtract 2 to count each once.',['8','4'],'sets',null,'Count the overlap only once.'],
+    ['B+ trees','A B+ leaf splits into [5, 9] and [12, 16]. Use the first key of the right leaf as the separator. Where is 12 afterward?','In the parent as a separator and in the right leaf as a data key','Only in the parent','The parent gets a copy of 12 to guide searches. The right leaf keeps the actual entry.',['Only in the left leaf','Only in the right leaf'],'bplus',null,'Distinguish the key that guides a search from the leaf entry it points toward.'],
+    ['B+ trees','Linked B+ leaves hold [4, 7], [11, 15], and [19, 23]. Which keys are in the inclusive range 7 through 19?','7, 11, 15, 19','11, 15','Start at 7 and follow the leaf links. Include 19, then stop before 23.',['7, 11, 15','7, 11, 15, 19, 23'],'bplus',null,'Inclusive means include both endpoints if present.']
+  );
+  const remainingIds=Array.from({length:rows.length-firstRemainingRow},(_,i)=>firstRemainingRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
     if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
@@ -265,6 +277,7 @@ function installCs315ExamLab() {
     button(actions,resumeGraph?'Resume graph questions':'Graph questions',
       ()=>resumeGraph?resume('graphSession'):begin('graphs',graphIds));
     button(actions,p.assessments?.shortFacts?'Resume short facts':'Short facts',shortFactsPractice);
+    button(actions,p.assessments?.remaining?'Resume remaining topics':'Remaining topics',remainingPractice);
     button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
@@ -570,6 +583,49 @@ function installCs315ExamLab() {
         'The children of 12 are now 9 and 6. Swap with 6. The resulting array is [4, 6, 7, 9, 12, 10].']}
   );
 
+  drawExercises.push(
+    {title:'Sorting: Bubble pass',prompt:'Start with [7, 3, 8, 2, 5]. Run one bubble-sort pass from left to right.',
+      answers:[3,7,2,5,8],directions:'Write the array after one full pass.',hint:'Compare neighbors and swap if the left value is larger.',
+      steps:['Swap 7 and 3. Keep 7 and 8 in place when you compare them.', 'Swap 8 with 2, then 8 with 5.',
+        'The largest value, 8, now sits at the end. Stop after this pass.']},
+    {title:'Sorting: Insertion step',prompt:'Start with [2, 6, 9, 4, 8]. The first three values are already sorted. Insert 4 into that sorted part.',
+      answers:[2,4,6,9,8],directions:'Write the entire array after inserting 4. Leave the last value as it is.',
+      hint:'Save 4 and shift larger values one spot right.',
+      steps:['Save 4. Shift 9 right, then shift 6 right.', 'Stop at 2 because it is smaller than 4. Write 4 immediately after 2.',
+        'The sorted part is now [2, 4, 6, 9]. Index 4 still holds 8.']},
+    {title:'Sorting: Merge two runs',prompt:'Merge [2, 7, 12] and [1, 7, 10]. For equal values, take the one from the left run first.',
+      answers:[1,2,7,7,10,12],directions:'Write the merged array from smallest to largest.',
+      hint:'Compare only the first unmerged value from each run.',
+      steps:['Take 1 from the right run, then 2 from the left.', 'Both runs now start with 7. Take the left 7 first, then the right 7.',
+        'Take 10 from the right. The right run is empty, so copy the remaining 12.']},
+    {title:'Sorting: Quick sort partition',prompt:'Start with [8, 2, 6, 4, 5]. Use the last value, 5, as the pivot. Scan left to right and swap every value at most 5 into the next slot on the left. Then swap the pivot into the first slot after that group.',
+      answers:[2,4,5,8,6],directions:'Write the array after this partition only.',
+      hint:'Track the next free position in the group on the left.',
+      steps:['Skip 8. Swap 2 into index 0, giving [2, 8, 6, 4, 5].', 'Skip 6. Swap 4 into index 1, giving [2, 4, 6, 8, 5].',
+        'Swap the pivot 5 with the value 6 at index 2. The two sides have not been recursively sorted yet.']},
+    {title:'Linked lists: Insert at the front',prompt:'Start with HEAD → 14 → 26 → NULL. Insert 9 at the front.',
+      answers:[9,14,26],linked:true,hint:'Keep the old first node reachable.',
+      steps:['Set 9.next to the current HEAD, which points to 14.', 'Set HEAD to 9. The 26.next link remains NULL.']},
+    {title:'Linked lists: Insert at the back',prompt:'Start with HEAD → 15 → 23 → NULL. A tail pointer points to 23. Append 31.',
+      answers:[15,23,31],linked:true,hint:'Update the old tail link and the tail pointer.',
+      steps:['Set 31.next to NULL.', 'Set 23.next to 31. Update tail to point to 31. HEAD still points to 15.']},
+    {title:'Linked lists: Reverse a list',prompt:'Start with HEAD → 5 → 12 → 28 → NULL. Reverse the links in place.',
+      answers:[28,12,5],linked:true,hint:'Save the old next pointer before overwriting it.',
+      steps:['Save 12, then point 5.next to NULL.', 'Save 28, then point 12.next to 5.',
+        'Save the final NULL, then point 28.next to 12. Move HEAD to 28.']},
+    {title:'Linked lists: Append in a circular list',prompt:'HEAD points to 3, and the list goes 3 → 6 → 3. Append 8 after 6, keeping the list circular.',
+      answers:[3,6,8,3],labels:['Head','Second','Tail','Tail points to'],
+      directions:'Write the three node values and the target of the tail link. On paper, draw the last arrow to its target.',
+      hint:'The final link should complete the cycle back to the head.',
+      steps:['Set 8.next to HEAD, which points to 3.', 'Set 6.next to 8. The new tail is 8, and the last arrow goes from 8 back to 3.']},
+    {title:'Huffman: Build a tree',prompt:'Build a Huffman tree for A = 3, B = 4, C = 5, D = 6. Each time, merge the two lightest nodes. Put the lighter node on the left.',
+      answers:[18,7,11,3,4,5,6],labels:['Root','Left child','Right child','Left-left leaf','Left-right leaf','Right-left leaf','Right-right leaf'],
+      treeAnswers:true,directions:'Fill each node with its weight. On paper, also label each leaf with its letter.',
+      hint:'Put each merged node back into the pool before choosing the next two.',
+      steps:['Merge A (3) and B (4) into 7. The pool is now 5, 6, 7.', 'Merge C (5) and D (6) into 11. The pool is now 7 and 11.',
+        'Merge 7 and 11 into the root of weight 18. With left = 0 and right = 1, the codes are A = 00, B = 01, C = 10, D = 11.']}
+  );
+
   function heapDrawing(exercise){
     const {name,prompt,heap,insertKey,hint,steps}=exercise;
     const updated=heap.slice();
@@ -669,6 +725,7 @@ function installCs315ExamLab() {
   }
 
   function drawingSetup(exercise){
+    if(exercise.answers)return exercise;
     if(exercise.tree)return treeDrawing(exercise);
     if(exercise.heap)return heapDrawing(exercise);
     if(exercise.graph)return graphDrawing(exercise);
@@ -704,7 +761,7 @@ function installCs315ExamLab() {
     button(card,'Back to practice',homeLab);
     element('h2',card,'Draw it');
     const picker=element('select',element('label',card,'Exercise'));
-    drawExercises.forEach((exercise,index)=>{element('option',picker,exercise.name).value=String(index);});
+    drawExercises.forEach((exercise,index)=>{element('option',picker,exercise.name||exercise.title).value=String(index);});
     const area=element('div',card);
     const worksheet=element('section',view);worksheet.className='cs315-worksheet';
     picker.onchange=()=>renderDrawing(drawingSetup(drawExercises[Number(picker.value)]),area,worksheet);
@@ -813,7 +870,7 @@ function installCs315ExamLab() {
   }
 
 
-  const assessmentNames={paperExam:'Exam mode',speed:'Kahoot-style speed round',retry:'Review again',avl:'AVL rotation practice',shortFacts:'Short facts'};
+  const assessmentNames={paperExam:'Exam mode',speed:'Kahoot-style speed round',retry:'Review again',avl:'AVL rotation practice',shortFacts:'Short facts',remaining:'Remaining topics'};
   const avlMulti=[
     {"kind":"multi","title":"AVL trees","prompt":"Select all left and right height pairs that are balanced at this node.","options":["Left 3, right 2","Left 2, right 2","Left 1, right 3","Left 0, right 0"],"correct":[0,1,3],"hint":"Check whether the absolute height difference is at most 1.","why":"The differences for the selected pairs are 1, 0, and 0. The pair 1 and 3 has difference 2."},
     {"kind":"multi","title":"AVL trees","prompt":"After insertion, which cases use just one rotation at the first unbalanced node? Select all that apply.","options":["Left-Left","Left-Right","Right-Right","Right-Left"],"correct":[0,2],"hint":"Which paths keep going in the same direction?","why":"Left-Left and Right-Right are straight paths. Left-Right and Right-Left each need a child rotation first."},
@@ -903,6 +960,12 @@ function installCs315ExamLab() {
     startAssessment('shortFacts',assessmentChoices(shortFactIds).concat(npMulti.map((_,id)=>({kind:'npMulti',id}))));
   }
 
+  function remainingPractice(){
+    const saved=state().assessments?.remaining;
+    if(saved){renderAssessment(saved);return;}
+    startAssessment('remaining',assessmentChoices(remainingIds));
+  }
+
   function assessmentSetup(mode){
     const saved=state().assessments?.[mode];
     if(saved){renderAssessment(saved);return;}
@@ -968,7 +1031,7 @@ function installCs315ExamLab() {
     element('h3',card,question.prompt);
     if(question.kind!=='draw'&&question.tree)drawTreePrompt(card,question.tree);
     questionCode(card,question.code);
-    const guided=session.mode==='avl'||session.mode==='shortFacts';
+    const guided=['avl','shortFacts','remaining'].includes(session.mode);
     if(guided&&!session.checked){
       const hint=element('details',card);
       element('summary',hint,'Show hint');

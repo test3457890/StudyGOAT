@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.14`.
+Build `2026.12.07.15`.
+
+- CS 315 adds recursion traces, Huffman tree building, sets and B+ tree questions, and printable sorting and linked-list drills.
 
 - CS 315 Short facts adds B-tree, skip-list, heap, and P vs. NP practice, plus printable min-heap insert and remove drills.
 

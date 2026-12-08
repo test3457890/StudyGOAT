@@ -838,6 +838,78 @@ async function checkBigOCode(browser){
   }finally{await page.close();}
 }
 
+async function checkCs315Remaining(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Remaining topics');
+    assert.match(await view.locator('pre.code').innerText(),/trace\(n - 1\)/);
+    await click('Back to practice');
+    await click('Resume remaining topics');
+    const answers=['2 1 0 1 2','3','12 and 14','101','{2}','10',
+      'In the parent as a separator and in the right leaf as a data key','7, 11, 15, 19'];
+    for(const [index,answer] of answers.entries()){
+      await view.getByRole('radio',{name:answer,exact:true}).check();
+      await click('Check answer');
+      assert.equal(await view.locator('.answer-correct').innerText(),'Correct.');
+      await click(index===answers.length-1?'Finish':'Next');
+    }
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await click('Back to practice');
+    await click('Draw it');
+    const draw=view.locator('.cs315-draw');
+    const picker=draw.getByRole('combobox',{name:'Exercise',exact:true});
+    const inputs=draw.locator('.cs315-draw-cell input');
+    const worksheet=view.locator('.cs315-worksheet');
+    const exercises=[
+      ['Sorting: Bubble pass',[3,7,2,5,8],/Swap 8 with 2/],
+      ['Sorting: Insertion step',[2,4,6,9,8],/Shift 9 right/],
+      ['Sorting: Merge two runs',[1,2,7,7,10,12],/Take the left 7 first/],
+      ['Sorting: Quick sort partition',[2,4,5,8,6],/Swap the pivot 5/],
+      ['Linked lists: Insert at the front',[9,14,26],/Set HEAD to 9/],
+      ['Linked lists: Insert at the back',[15,23,31],/Update tail/],
+      ['Linked lists: Reverse a list',[28,12,5],/Move HEAD to 28/],
+      ['Linked lists: Append in a circular list',[3,6,8,3],/last arrow goes from 8 back to 3/],
+      ['Huffman: Build a tree',[18,7,11,3,4,5,6],/codes are A = 00/]
+    ];
+    for(const [label,values,worked] of exercises){
+      await picker.selectOption({label});
+      assert.equal(await inputs.count(),values.length);
+      for(const [index,value] of values.entries())await inputs.nth(index).fill(String(index===0?99:value));
+      await click('Check');
+      assert.equal(await draw.locator('input[aria-invalid="true"]').count(),1);
+      await inputs.first().fill(String(values[0]));
+      await click('Check');
+      const count=values.length;
+      assert.equal(await draw.locator('p.answer-correct').innerText(),count+' / '+count+' boxes correct.');
+      assert(await draw.getByText(worked).isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.emulateMedia({media:'print'});
+      assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),count);
+      assert.equal(await worksheet.getByText(worked).count(),0);
+      const pdf=await page.pdf({format:'Letter'});
+      assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+      await page.emulateMedia({media:'screen'});
+    }
+    await page.evaluate(()=>{
+      S.cs315Lab.assessments={paperExam:{mode:'paperExam',items:[{kind:'draw',id:31}],index:0,answers:{},checked:false,end:null}};
+      cs315Lab.home();
+    });
+    await click('Resume exam');
+    assert.equal(await draw.locator('.cs315-tree-answer input').count(),7);
+    assert.equal(await view.getByText('Show hint').count(),0);
+    for(const [index,value] of exercises.at(-1)[1].entries())await inputs.nth(index).fill(String(value));
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 100 / 100'}).waitFor();
+    await view.getByText(/Correct: Build a Huffman tree/).click();
+    assert(await view.getByText(/codes are A = 00/).isVisible());
+  }finally{await page.close();}
+}
+
 async function checkCs315ShortFacts(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1626,6 +1698,7 @@ async function checkStudyAudio(browser){
     await checkCs315Trees(browser);
     await checkCs315Graphs(browser);
     await checkCs315ShortFacts(browser);
+    await checkCs315Remaining(browser);
     await checkBigOCode(browser);
     await checkStackQueueTracing(browser);
     await checkAvlPractice(browser);
