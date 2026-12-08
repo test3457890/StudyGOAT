@@ -1,8 +1,10 @@
 # Wilderness First Aid
 
-Updated November 13, 2026. Twelve lessons and 36 original questions cover selected provider-neutral scene safety, emergency communication, heat awareness, hypothermia, frostbite, lightning and altitude-illness recognition/prevention.
+Updated December 7, 2026. Twelve lessons and 36 original questions cover selected provider-neutral scene safety, emergency communication, heat awareness, hypothermia, frostbite, lightning and altitude-illness recognition/prevention.
 
-The learner's provider is unknown. NOLS was an early course-outline reference, not a confirmed provider or an endorsement. These materials do not complete a WFA course, teach every treatment protocol or assess physical skills. Study results do not confer certification.
+American Safety and Health Institute (ASHI) is the training provider referenced here. HSI lists a 16-hour course, adult CPR and AED as a prerequisite, and a two-year certification period. Use the dates on your card for your own credential. [Official HSI course overview](https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid)
+
+Use StudyGOAT for independent review and the saved study path to plan follow-up with an instructor.
 
 ## Available practice
 
@@ -23,4 +25,4 @@ New material was checked November 13, 2026 against [CDC hypothermia guidance](ht
 
 ## Remaining work
 
-Confirm the provider and reconcile its syllabus when identified. Supervised patient assessment, evacuation planning, bleeding/wound care, fractures, spinal injury, anaphylaxis and medication skills still need appropriate instruction and qualified review. Complete environmental assessment/treatment and physical skills testing remain with the training provider. There is no universal WFA examination represented here.
+Use the ASHI / HSI course materials and qualified instructor review for provider-specific skills. Supervised patient assessment, evacuation planning, bleeding/wound care, fractures, spinal injury, anaphylaxis and medication skills still need appropriate instruction and qualified review. Complete environmental assessment/treatment and physical skills testing remain with the training provider. There is no universal WFA examination represented here.

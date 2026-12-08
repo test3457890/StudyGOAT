@@ -240,11 +240,16 @@ home = function() {
   if(CC==='technician')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="technicianPoolOpen()">Study all 409 NCVEC questions</button><p>All 35 groups now have guided lessons. Complete public-domain question pool, diagrams and 409 original explanations. Separate 35-question practice exams and saved missed-question review.</p></div>');
   view.insertAdjacentHTML('afterbegin', certNotice()+`<div class="row program-home-actions"><button onclick="certSources()">${certTrack().curriculum?'All 16 chapters & coverage':'Sources & coverage'}</button><button onclick="examSetup()">Practice test</button></div>`);
 };
+function certSourceIds(t) {
+  const ids=new Set(t.topics.flatMap(p=>p.refs.map(r=>r.source)));
+  if(t.providerInfo)ids.add(t.providerInfo.ref.source);
+  return ids;
+}
 function certNotice() {
   const t=certTrack();
-  const used=new Set(t.topics.flatMap(p=>p.refs.map(r=>r.source)));
+  const used=certSourceIds(t);
   const stale=[...used].some(id=>new Date(CERT.sources[id].reviewBy+'T23:59:59Z')<new Date());
-  return `<div class="card"><h2>${esc(t.code)}: ${esc(t.status)} coverage</h2><p>${esc(t.notice)}</p><p class="hint">Sources checked ${esc(t.checked)}. ${stale?'Source review is overdue. Recheck official sources before relying on this content.':''} Independent study aid. No affiliation, credit, certification or pass guarantee.</p></div>`;
+  return `<div class="card"><h2>${esc(t.code)}: ${esc(t.status)} coverage</h2><p>${esc(t.notice)}</p>${t.providerInfo?`<p><strong>${esc(t.providerInfo.name)}</strong>. ${esc(t.providerInfo.summary)}</p><p>${certRefs([t.providerInfo.ref])}</p>`:''}<p class="hint">Sources checked ${esc(t.checked)}. ${stale?'Source review is overdue. Recheck official sources before relying on this content.':''} Independent study aid. No affiliation, credit, certification or pass guarantee.</p></div>`;
 }
 function securityLab(id){
   if(CC!=='security701')return;const lab=CERT.securityLabs.find(l=>l.id===id);if(!lab)return;
@@ -288,7 +293,7 @@ function studyRoute(){
   technicianPoolStopTimer();screen='readingplan';LS=null;cur=null;quiz=null;activePrep=null;
   if(EX?.timer)clearInterval(EX.timer);EX=null;drawNav();
   const progress=S.readingPlans?.[t.id]||{};
-  view.innerHTML=`<div class="card"><button onclick="home()">Back to course</button><h2>${esc(t.code)} study path</h2><p>${esc(t.readingPlanNotice)}</p><p id="routeProgress" role="status" aria-live="polite"></p><p>Checks record your own reading and preparation. They do not grade your work or award a credential.</p></div><div id="readingAssignments">${t.readingPlan.map((r,i)=>`<section class="card"><label><input id="routeCheck_${i}" type="checkbox" ${progress[r.id]?'checked':''} onchange="toggleRoute(${i},this.checked)"> Reviewed: ${esc(r.title)}</label><details><summary>Open assignment and study tools</summary><p>${esc(r.assignment)}</p><p>${esc(r.kind)}</p><p><a href="${esc(r.url)}" target="_blank" rel="noopener">Open official reading for ${esc(r.title)}</a></p>${r.topics.map(id=>{const p=certTopic(id);return p?`<h3>${esc(p.name)}</h3>${p.lessons.map((l,j)=>`<button onclick="learn('${id}',${j})">${esc(l.t)}</button>`).join('')}`:'';}).join('')}${r.topics.some(id=>certTopic(id)?.bank.length)?`<button onclick="startRoutePractice(${i})">Practice selected lessons for ${esc(r.title)}</button>`:''}${r.poolGroup?`<button onclick="startPoolGroup('${r.poolGroup}')">Practice every ${esc(r.poolGroup)} pool item</button>`:''}</details></section>`).join('')}</div>`;
+  view.innerHTML=`<div class="card"><button onclick="home()">Back to course</button><h2>${esc(t.code)} study path</h2><p>${esc(t.readingPlanNotice)}</p>${t.providerInfo?`<p>${certRefs([t.providerInfo.ref])}</p>`:''}<p id="routeProgress" role="status" aria-live="polite"></p><p>Checks record your own reading and preparation. They do not grade your work or award a credential.</p></div><div id="readingAssignments">${t.readingPlan.map((r,i)=>`<section class="card"><label><input id="routeCheck_${i}" type="checkbox" ${progress[r.id]?'checked':''} onchange="toggleRoute(${i},this.checked)"> Reviewed: ${esc(r.title)}</label><details><summary>Open assignment and study tools</summary><p>${esc(r.assignment)}</p><p>${esc(r.kind)}</p>${t.providerInfo?'':`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Open official reading for ${esc(r.title)}</a></p>`}${r.topics.map(id=>{const p=certTopic(id);return p?`<h3>${esc(p.name)}</h3>${p.lessons.map((l,j)=>`<button onclick="learn('${id}',${j})">${esc(l.t)}</button>`).join('')}`:'';}).join('')}${r.topics.some(id=>certTopic(id)?.bank.length)?`<button onclick="startRoutePractice(${i})">Practice selected lessons for ${esc(r.title)}</button>`:''}${r.poolGroup?`<button onclick="startPoolGroup('${r.poolGroup}')">Practice every ${esc(r.poolGroup)} pool item</button>`:''}</details></section>`).join('')}</div>`;
   window.choiceSearch?.addListSearch(document.getElementById('readingAssignments'),'section',{
     label:'Search reading assignments',noun:'assignment',minimum:5,fields:row=>[row.textContent]
   });
@@ -320,7 +325,7 @@ function startPoolGroup(group){
 
 function certSources() {
   screen='sources';LS=null;cur=null;quiz=null;activePrep=null;drawNav();const t=certTrack();
-  view.innerHTML=certNotice()+`<div class="card"><h3>Coverage checklist</h3><p>Listed objectives have introductory coverage only. A topic is not a complete objective.</p><div id="coverageTopics">${t.topics.map(p=>`<p>${esc(p.name)}: ${esc(p.objectives.join(', '))} · ${p.bank.length} checked questions<br>${certRefs(p.refs)}</p>`).join('')}</div><h3>Remaining work</h3><ul>${t.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul><h3>Source register</h3>${[...new Set(t.topics.flatMap(p=>p.refs.map(r=>r.source)))].map(id=>{const s=CERT.sources[id];return `<p>${certRefs([{source:id,section:s.sections.join(', ')}])}<br>${esc(s.version)} · Effective: ${esc(s.effective)}<br>Checked ${esc(s.checked)} · Review by ${esc(s.reviewBy)}<br>${esc(s.rights)}</p>`}).join('')}</div>`;
+  view.innerHTML=certNotice()+`<div class="card"><h3>Coverage checklist</h3><p>Listed objectives have introductory coverage only. A topic is not a complete objective.</p><div id="coverageTopics">${t.topics.map(p=>`<p>${esc(p.name)}: ${esc(p.objectives.join(', '))} · ${p.bank.length} checked questions<br>${certRefs(p.refs)}</p>`).join('')}</div><h3>Remaining work</h3><ul>${t.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul><h3>Source register</h3>${[...certSourceIds(t)].map(id=>{const s=CERT.sources[id];return `<p>${certRefs([{source:id,section:s.sections.join(', ')}])}<br>${esc(s.version)} · Effective: ${esc(s.effective)}<br>Checked ${esc(s.checked)} · Review by ${esc(s.reviewBy)}<br>${esc(s.rights)}</p>`}).join('')}</div>`;
   window.choiceSearch?.addListSearch(document.getElementById('coverageTopics'),':scope > p',{
     label:'Search coverage checklist',noun:'topic',minimum:5,fields:row=>[row.textContent]
   });

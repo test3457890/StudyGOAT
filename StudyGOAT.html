@@ -273,9 +273,10 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.07.4</span></h3>
+      <h3>Version <span id="appVersion">2026.12.07.5</span></h3>
       <h4><time datetime="2026-12-07">December 7, 2026</time></h4>
       <ul>
+        <li>Wilderness First Aid now lists ASHI as the provider reference and links to HSI’s program information and instructor follow-up.</li>
         <li>CS 315 Hash Tables has clearer probe formulas, deletion and search walkthroughs, four paper-trace drills with worked answers, and more exam questions.</li>
         <li>Correct answers show a green box and play a short chime in practice, study games, and graded certification labs. Mute the chime under Feedback sounds in Settings. Exams that hold feedback until the end show green boxes in review.</li>
         <li>Popups hold the page in place while you scroll inside them. Closing a popup returns you to the same spot.</li>
@@ -3413,7 +3414,7 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 /*V2-END*/
 applySet();hud();menu();v2Init();
 </script>
-<script src="courses/catalog.js?v=20261123faadetail"></script>
-<script src="courses/integration.js?v=20261207hashing"></script>
+<script src="courses/catalog.js?v=20261207wfaashi"></script>
+<script src="courses/integration.js?v=20261207wfaashi"></script>
 </body>
 </html>

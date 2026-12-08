@@ -138,7 +138,7 @@ Recorded and reviewed official source sections for the remaining 27 states and D
 - Remote ID: https://www.faa.gov/uas/getting_started/remote_id, page dated March 19, 2025, checked November 13, supports the three compliance pathways and their limits.
 - Technician: https://www.arrl.org/withdrawn-questions lists none for the 2026-2030 pool. The retained 409-item revised PDF, question keys, diagrams and original explanation registry are unchanged. New group summaries and walkthroughs remain original educational work, not independently approved instruction.
 - CAP: https://www.gocivilairpatrol.com/programs/cadets/library/cadet-audio lists seven aerospace modules. Current books are obtained through CAP eServices. The public Achievement 16 page still names chapter 14; the mismatch remains unresolved.
-- WFA: https://www.redcross.org/take-a-class/cpr/wilderness-sports supplies a public example of course topic areas only. It does not identify the learner's actual provider and supplies no treatment sign-off.
+- WFA: the [official HSI Wilderness First Aid overview](https://hsi.com/solutions/cpr-aed-first-aid-training/programs/wilderness-first-aid) is the program reference for ASHI / HSI instructor follow-up. The existing clinical sources support selected recognition and prevention lessons.
 - Security labs: existing NIST CSF 2.0 PR.AA, PR.PS/PR.IR and DE.CM/DE.AE references support access, protection and evidence-correlation principles. Exact packet rules, identities and configuration requirements are fictional exercise facts, not vendor commands or mandated production settings.
 
 ### Newly checked full-manual links

@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.4`.
+Build `2026.12.07.5`.
+
+- Wilderness First Aid now lists ASHI as the provider reference and links to HSI’s program information and instructor follow-up.
 
 - CS 315 Hash Tables has clearer probe formulas, deletion and search walkthroughs, four paper-trace drills with worked answers, and more exam questions.
 
