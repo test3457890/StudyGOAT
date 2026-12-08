@@ -46,6 +46,8 @@ Sources: [Quizlet Learn](https://help.quizlet.com/hc/en-us/articles/360030986971
 5. Run `npm test`, `npm run test:browser`, and `npm run screenshots:study` in a browser-capable environment. Inspect generated screenshots; the screenshot workflow commits only when it can capture the running app. If capture fails, say so and leave old images intact.
 6. Review any feedback notes the user chooses to provide. Notes are private in a browser unless exported; do not assume you can read them from GitHub.
 
+For Windows setup requests, follow the [install and pin walkthrough](Download%20and%20Study%20Guide.md#install-on-windows-and-pin-to-the-taskbar). Verify that the taskbar button opens the installed StudyGOAT window. The goat picker sets the page mascot and tab icon. Edge manages the installed app’s title-bar and taskbar icons. Use the [downloaded copy](Download%20and%20Study%20Guide.md#option-b-download-a-zip-and-open-it-locally) for offline study and preserve the user’s progress when switching profiles or app addresses.
+
 ## Evidence and open risks
 
 - Practice testing and distributed practice have strong evidence across many contexts: [Dunlosky et al. review](https://www.psychologicalscience.org/journals/pspi/1529100612453266/).

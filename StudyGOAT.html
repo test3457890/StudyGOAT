@@ -2413,9 +2413,9 @@ window.addEventListener('storage',event=>{
 });
 function settings(){const opening=!settingsDialog.open;if(opening){settingsReturnFocus=document.activeElement;settingsPausedExam=screen==='exam'&&EX&&EX.end?{exam:EX,at:Date.now()}:null;if(MODE==='blitz'&&BZ&&!BZ.locked)bzPause()}const s=S.set||(S.set={});
  settingsContent.innerHTML=`<div class="card"><div class="settings-head"><h2 id="settingsHeading">⚙️ Settings</h2><button type="button" onclick="closeSettings()" aria-label="Close settings">✕ Close</button></div>
- <fieldset class="goat-picker"><legend>Goat icon</legend><div class="goat-options">${GOAT_ICONS.map(([id,label])=>`
+ <fieldset class="goat-picker" aria-describedby="goatIconScope"><legend>Goat icon</legend><div class="goat-options">${GOAT_ICONS.map(([id,label])=>`
    <label class="goat-option"><input type="radio" id="goat-icon-${id}" name="goat-icon" value="${id}" ${id===selectedGoatIcon()?'checked':''} onchange="setS('goatIcon',this.value)">${goatIconHTML(id)}<span>${label}</span></label>
- `).join('')}</div></fieldset>
+ `).join('')}</div><p class="hint" id="goatIconScope">Changes the mascot and browser tab icon. The installed Windows app uses its install-time icon in the title bar and taskbar.</p></fieldset>
  <h3>📖 Readability</h3><div class="formrow reading-settings">
  <label>Font<select id="sFf" onchange="setS('ff',this.value)">${readingOptions(Object.fromEntries(Object.entries(READING_FONTS).map(([key,[name]])=>[key,name])),s.ff||'sys')}</select></label>
  <label>Theme<select onchange="setS('readingTheme',this.value)">${readingOptions(READING_THEMES,s.readingTheme||'dark')}</select></label>

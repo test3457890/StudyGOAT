@@ -83,7 +83,7 @@ In **Play**, use **Tree Traversal**, **Graph Explorer**, and **Sorting Steps** t
 
 ## Download and install
 
-StudyGOAT is a browser app, so the ZIP does not contain a Windows `.exe` installer. The easiest setup is to [open the hosted app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html); in Edge, choose **Apps → Install this site as an app** from the browser menu if you want a separate window and shortcut. The hosted copy receives published updates when reopened or refreshed.
+On Windows, open the [hosted StudyGOAT app](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) in Microsoft Edge. Choose **Settings and more (⋯) → More tools → Apps → Install this site as an app** for a separate window. From that window’s menu, choose **Pin to taskbar** to get a StudyGOAT button with the goat icon. See [the Windows setup guide](docs/Download%20and%20Study%20Guide.md#install-on-windows-and-pin-to-the-taskbar) for the full steps. The hosted copy receives published updates when reopened or refreshed.
 
 For an offline copy, use **Code → Download ZIP** on [GitHub](https://github.com/test3457890/StudyGOAT), extract the whole ZIP to a permanent folder, and open `StudyGOAT.html`. Keep its `courses` folder beside it. On Windows, right-click the ZIP and choose **Extract All**; on macOS or Linux, use the system archive extractor. There is no Node, Python, account, or AI key requirement for built-in study. Downloading just `StudyGOAT.html` leaves out the course scripts.
 

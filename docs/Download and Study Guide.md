@@ -11,7 +11,6 @@ Use **Organize courses** in the class or certification list to move courses earl
 ## Option A: Open the hosted app (easiest way to keep progress)
 
 1. Open [StudyGOAT](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) in a normal Firefox, Chrome, or Edge window. Bookmark that exact address. Avoid private or incognito browsing if you want results to stay saved.
-     In Edge, open **Settings and more (⋯) → Apps → Install this site as an app** for a separate StudyGOAT window and shortcut. Menu wording can vary by browser version. Use the hosted address for the shortcut so published updates appear when you reopen or refresh the app.
      A GitHub Pages update does not reload a study session already open in your browser. Finish the question or activity you are doing before refreshing, and use Settings → Download full backup for a separate copy of your progress.
 2. Choose a course from the library. The example below uses the built-in course library.
 
@@ -34,6 +33,17 @@ Use **Organize courses** in the class or certification list to move courses earl
 6. Your answers, scores, missed questions, game sessions and settings save as you work. Return to the **same bookmarked address in the same browser** and select **Resume lesson** to return to the last walkthrough step. Coding Teacher and Math Tutor reopen the latest chat for the course. The resume shortcut and tutor transcript are stored in that browser. In **Settings**, use **Check browser saving** and **Download my progress (.json)** to keep a private backup of your study progress.
 
    [![Progress backup and restore in Settings](screenshots/guide-progress-backup.png)](screenshots/guide-progress-backup.png)
+
+### Install on Windows and pin to the taskbar
+
+1. Open the [hosted StudyGOAT page](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) in Microsoft Edge.
+2. In Edge, choose **Settings and more (⋯) → More tools → Apps → Install this site as an app**, then select **Install**. Windows registers StudyGOAT as an app and Edge opens it in a separate window.
+3. Select **Pin to taskbar** if the installation offers it. You can also choose **⋯ → Pin to taskbar** in the installed StudyGOAT window. In Edge’s [installed-app settings](https://support.microsoft.com/en-us/edge/install-manage-or-uninstall-apps-in-microsoft-edge), open `edge://apps`, choose **StudyGOAT → Details**, and select **Pin to taskbar**.
+4. Open the goat button from the taskbar and confirm it returns to the StudyGOAT window. If an earlier local launcher left a separate Chrome icon, check which window it opens before removing that pin.
+
+The installed app uses the hosted address and the Edge profile you installed it from. If you studied in a different browser, profile, or a downloaded copy, use [the backup and restore steps](#moving-or-restoring-progress) to move your progress.
+
+If you’re asking an AI to set it up, you can say “Open the official StudyGOAT site in Edge, install it as a Windows app, pin the StudyGOAT goat icon to my taskbar, and verify the pin opens the app window.”
 
 ## Prepare for a CS 315 exam
 
@@ -58,7 +68,9 @@ The hosted URL, the local `file:` page and `localhost` are separate browser stor
 
 ## Choose a goat icon
 
-Open **Settings → Goat icon** and select a goat. The choice updates StudyGOAT's mascot and browser icon, and it is saved for the next session. Open StudyGOAT windows at the same address in the same browser profile share the choice.
+Open **Settings → Goat icon** and select a goat. The choice updates StudyGOAT’s mascot and the browser tab icon. Open StudyGOAT windows at the same address in the same browser profile share the choice.
+
+Edge uses the icon stored when you installed the app for its window title bar and Windows taskbar button. Those two icons can look different from your selected goat in StudyGOAT.
 
 For a Windows shortcut you created yourself, right-click the shortcut and choose **Properties → Shortcut → Change Icon**. Browse to StudyGOAT's `assets` folder and select `goat-classic.ico`, `goat-logo.ico`, `goat-gold.ico`, or `goat-alpine.ico`. Windows stores this shortcut icon separately. To match a new goat selection, change the shortcut icon again.
 
