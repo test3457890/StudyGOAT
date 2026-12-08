@@ -11,6 +11,10 @@ StudyGOAT helps students study a topic at a time rather than relying on one long
 5. Use Play for a faster review of definitions.
 6. Try Mixed Quiz or Exam after covering several topics.
 
+## Prepare for the CS 315 final
+
+Open **CPSC 315 exam practice** from the course. Try **Exam mode** to practice under a timer or **Draw it** to print pencil worksheets. Use **Cheat sheet** to choose the notes for your 10-by-8-inch landscape page. Finish by revisiting missed questions in **Review again**. [CS 315 screenshots](https://github.com/test3457890/StudyGOAT/blob/main/docs/screenshots/README.md#cs-315-exam-practice-and-paper-study).
+
 ## Before a class exam
 
 - Check the professor's slides, assignments, and exam scope first.

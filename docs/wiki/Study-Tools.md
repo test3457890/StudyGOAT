@@ -14,9 +14,17 @@ Practice a selected topic or answer questions across multiple topics. The built-
 
 Use a dedicated exam practice mode with configurable question selections and supported question types. Practice exams are study aids, not official or proctored certification exams.
 
-## Quiz Prep
+## CS 315 exam practice
 
-In CS 315, **Exam practice → Search practice topics** starts a focused round. **Final Cram** prioritizes topics to revisit, and **Completed attempts** lets you reopen saved rounds with question details. The regular CS 315 Practice Test stores its own history under **Completed tests**. Older entries may have a score only.
+Open **Classes → CS 315 → CPSC 315 exam practice**.
+
+- **Exam mode** gives you 25 questions, including five Draw it exercises. Turn on the timer if you want one. Hints and explanations appear after you finish. The final score is out of 100, and misses go to **Review again**.
+- **Kahoot-style speed round** gives you eight questions in three minutes. It mixes multiple choice, select all, True or False, and Draw it.
+- **Draw it** checks your boxes and shows the worked steps. **Print worksheet** opens a one-page blank worksheet for pencil practice.
+- **Cheat sheet** lets you choose notes and print one 10-inch-wide by 8-inch-tall landscape page. You can also open it from **Learn → Printable cheat sheet**. Print at actual size to keep the sheet dimensions. Choices reset when you reload the app.
+- **Search practice topics** starts a focused round. **Final Cram** helps you revisit misses. **Completed attempts** reopens saved results and question details. The separate **Practice Test** keeps its own **Completed tests** history.
+
+## Quiz Prep
 
 Organize review around an upcoming quiz or exam and choose the topics you want to study.
 
