@@ -35,6 +35,16 @@ Use **Organize courses** in the class or certification list to move courses earl
 
    [![Progress backup and restore in Settings](screenshots/guide-progress-backup.png)](screenshots/guide-progress-backup.png)
 
+## Prepare for a CS 315 exam
+
+Open **Classes → CS 315 → CPSC 315 exam practice**.
+
+1. Choose **Exam mode** for 25 questions with an optional timer. Hints, explanations, and your score appear when you finish. Open **Review again** for the questions you missed.
+2. Use **Draw it** for tracing on screen. Choose **Print worksheet** for blank answer boxes and use **Check** to see the worked answer afterward.
+3. Open **Cheat sheet**, tick the notes you want, then select **Print cheat sheet**. The preview is one landscape page, 10 inches wide by 8 inches tall. Use actual size in the print dialog to retain those dimensions. Choices reset after a reload.
+
+[See the exam, worksheets, and cheat sheet in the screenshot gallery](screenshots/README.md#cs-315-exam-practice-and-paper-study).
+
 ## Option B: Download a ZIP and open it locally
 
 1. Visit the [StudyGOAT GitHub repository](https://github.com/test3457890/StudyGOAT/tree/main). Select **Code → Download ZIP**. Save the ZIP, then extract it into a folder you will keep. On Windows, right-click the ZIP and choose **Extract All**; on macOS or Linux, use the system archive extractor. Do not study from inside the compressed ZIP.

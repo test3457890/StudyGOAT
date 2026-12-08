@@ -21,6 +21,8 @@ Explore how StudyGOAT organizes courses and study activities. Help improve accur
 
 - [Getting Started](https://github.com/test3457890/StudyGOAT/wiki/Getting-Started)
 - [Study Tools](https://github.com/test3457890/StudyGOAT/wiki/Study-Tools)
+- [CS 315 exam practice and paper study](https://github.com/test3457890/StudyGOAT/wiki/Study-Tools#cs-315-exam-practice)
+- [StudyGOAT release notes](https://github.com/test3457890/StudyGOAT/blob/main/CHANGELOG.md)
 - [StudyGOAT for Students](https://github.com/test3457890/StudyGOAT/wiki/For-Students)
 - [Ethical Hacking and Penetration Testing study guide](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/CISE-320-Ethical-Hacking.md)
 - [StudyGOAT for Certifications](https://github.com/test3457890/StudyGOAT/wiki/For-Certifications)

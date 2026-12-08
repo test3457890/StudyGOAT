@@ -28,7 +28,23 @@ Select an image to open it at full size.
 | --- | --- |
 | [![Course library on a phone-width screen](phone-course-library.webp)](phone-course-library.webp) |  |
 
-## New study modes (captured from the running app)
+## CS 315 exam practice and paper study
+
+Captured from build `2026.12.07.17` after [PR #85](https://github.com/test3457890/StudyGOAT/pull/85).
+
+| Exam setup with timer enabled | Big O code reading |
+| --- | --- |
+| [![CS 315 Exam mode setup with the two-hour timer enabled](cs315-exam-mode.webp)](cs315-exam-mode.webp) | [![Big O question showing a formatted C loop](cs315-big-o-trace.webp)](cs315-big-o-trace.webp) |
+
+| Graph traversal Draw it | Printable BST worksheet |
+| --- | --- |
+| [![BFS graph, graded answer boxes, and worked answer](cs315-draw-it.webp)](cs315-draw-it.webp) | [![Blank BST insertion worksheet in print layout](cs315-print-worksheet.webp)](cs315-print-worksheet.webp) |
+
+| Printable cheat sheet builder | In-app What’s new |
+| --- | --- |
+| [![CS 315 cheat sheet checklist and live print preview](cs315-cheat-sheet.webp)](cs315-cheat-sheet.webp) | [![StudyGOAT release notes for build 2026.12.07.17](cs315-whats-new.webp)](cs315-whats-new.webp) |
+
+## Additional study modes
 
 | Daily review | Updated guided lesson |
 | --- | --- |

@@ -24,7 +24,7 @@ The driving-preparation library also serves as a broad regression-testing surfac
 
 ## Screenshots
 
-Captured from the current app with a fresh browser profile and built-in study material. The phone image uses a narrow browser viewport. [View all 28 screenshots](docs/screenshots/README.md).
+Screenshots use fresh browser profiles and built-in study material. See the [CS 315 exam tools](docs/screenshots/README.md#cs-315-exam-practice-and-paper-study) and [full gallery](docs/screenshots/README.md).
 
 | Course library | Guided finite-state machine lesson |
 | --- | --- |
@@ -46,13 +46,18 @@ Captured from the current app with a fresh browser profile and built-in study ma
 
 The ethical hacking learning module contains 11 chapter topics, guided lessons, 22 flashcards and 44 original questions aligned to the chapter structure of Santos and Gregg's *CEH Certified Ethical Hacker Cert Guide*, fifth edition (© 2026). Use **Learn**, **Practice**, **Today**, **Recall Sprint** and **Build exam**; progress and backups work the same way as other courses. [Chapter coverage and study steps](docs/wiki/CISE-320-Ethical-Hacking.md) explain what is included and what remains unverified against the original course syllabus. These are original introductory questions, not textbook or instructor test questions.
 
-## Data structures and algorithms practice
+## CS 315 data structures and algorithms practice
 
-The data structures and algorithms practice area includes the following topics, selected with reference to seven supplied university quiz screenshots: Big O, linked lists and recursion, BSTs and traversals, sets and Huffman coding, shortest paths and spanning trees, AVL trees, skip lists, and B-trees. Choose a five-question topic set, a mixed set, or a 25-question cumulative review. The cumulative set reveals explanations at the end. These are original practice prompts, not official questions or a prediction of the final.
+Open **Classes → CS 315 → CPSC 315 exam practice**. Choose a focused topic, a mixed set, or a 25-question cumulative review. The original study prompts cover Big O, hashing, stacks and queues, linked lists, sorting, recursion, trees, graphs, and the remaining final review topics.
 
 **Write C code** provides short C function prompts and reference solutions in a rule-and-example format informed by supplied university study sheets. Drafts save as you type. There is no C compiler or automatic grading; compare your code to the reference and test the listed edge cases. A discrete mathematics study sheet informed the explanation format, not the algorithms subject matter.
 
-CS 315 exam practice includes 77 applied questions across 21 topics in addition to the earlier question bank and four C writing exercises. Use **Search practice topics** for a focused round or **Final Cram** to revisit misses. Use **Completed attempts** for the original choices, code, answers, and explanations when that record includes question details. The regular CS 315 Practice Test has its own **Completed tests** history. Under **Videos**, search for Sorting to find the course’s quicksort resources.
+- **Exam mode** combines multiple choice and Draw it with an optional timer. Get a score out of 100, explanations, and a **Review again** list after finishing.
+- **Kahoot-style speed round** mixes four question types in three minutes.
+- **Draw it** checks answers, shows the worked steps, and prints a blank one-page worksheet for pencil practice.
+- **Cheat sheet** builds a printable 10-inch-wide by 8-inch-tall landscape page from the notes you select.
+
+Use **Final Cram** to revisit misses, or **Completed attempts** to reopen saved results. The separate **Practice Test** uses **Completed tests**. Under **Videos**, search for Sorting, Hash Tables, B-Trees, or Sets to find the updated resources. [CS 315 study steps](docs/Download%20and%20Study%20Guide.md#prepare-for-a-cs-315-exam).
 
 Browser progress belongs to the browser profile and page address. **Settings → Download full backup** saves progress and custom course material. Keep a private copy on another drive or device so it survives loss of this PC or its browser data. The public app has no StudyGOAT sign-in. [Backup and restore guide](docs/Download%20and%20Study%20Guide.md#moving-or-restoring-progress)
 
