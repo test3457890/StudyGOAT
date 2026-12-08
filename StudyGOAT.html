@@ -291,9 +291,10 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.07.7</span></h3>
+      <h3>Version <span id="appVersion">2026.12.07.8</span></h3>
       <h4><time datetime="2026-12-07">December 7, 2026</time></h4>
       <ul>
+        <li>CS 315 Hash Tables adds size-10 multiplier formulas, four Draw it worksheets, and practice on probe cycles, perfect hashing, and lookup cost.</li>
         <li>CS 315 exam practice adds a timed or untimed exam, printable Draw it questions, a timed mixed-format speed round, and a saved Review again list.</li>
         <li>CS 315 exam practice adds 15 guided hash table questions, five videos, and printable Draw it practice for hash tables and linked lists.</li>
         <li>Wilderness First Aid now lists ASHI as the provider reference and links to HSI’s program information and instructor follow-up.</li>
@@ -503,11 +504,19 @@ function genLLDelete(){const vals=uniq(5,1,60);const i=1+rnd(3);const d=vals[i];
  `prev (${vals[i-1]}) skips over ${d}: prev->next = cur->next, which is ${vals[i+1]}. Then free(cur). Result: ${res.join(' → ')}.`)}
 
 /* ---------- hash tables ---------- */
-function probeSeq(k,m,method){const h=k%m,R=m===7?5:7,h2=R-(k%R),f=i=>method==='linear'?i:method==='quadratic'?i*i:i*h2;const s=[];for(let i=0;i<m;i++)s.push((h+f(i))%m);return{h,h2,R,s}}
+function probeSeq(k,m,method,{homeFactor=1,stepFactor}={}){
+ const h=(k*homeFactor)%m,R=m===7?5:7;
+ const h2=stepFactor===undefined?R-(k%R):(k*stepFactor)%m;
+ const offset=i=>method==='linear'?i:method==='quadratic'?i*i:i*h2;
+ const s=Array.from({length:m},(_,i)=>(h+offset(i))%m);
+ return {h,h2,R,s};
+}
 
-function hashProbeRule(method,m){
+function hashProbeRule(method,m,{stepFactor}={}){
  const offset={linear:'i',quadratic:'i²',double:'i × H2(key)'}[method];
- const second=method==='double'?`, H2(key) = ${m===7?5:7} − (key % ${m===7?5:7})`:'';
+ const R=m===7?5:7;
+ const step=stepFactor===undefined?`${R} − (key % ${R})`:`(key * ${stepFactor}) % ${m}`;
+ const second=method==='double'?`, H2(key) = ${step}`:'';
  return `P(i, key) = (H(key) + ${offset}) % ${m}${second}`;
 }
 function hashTrace(table,key,method){
@@ -1179,6 +1188,33 @@ function mkHashPaper(first){
   <details><summary>Check your paper trace</summary><p>All three keys hash to bucket ${bucket}. Write ${a} → ${b} → ${c} → NULL. Delete ${b} by linking ${a} straight to ${c}. The final chain is ${a} → ${c} → NULL. Search examines ${a} and then ${c} within this bucket.</p></details>`));
  return [opening,...drills];
 }
+function genHashFunctions(){
+ const method=pick(['linear','quadratic','double']),size=10;
+ const homeFactor=method==='quadratic'?3:2,stepFactor=method==='double'?3:undefined;
+ const options={homeFactor,stepFactor},first=1+rnd(3),key=first+10;
+ const {h,s}=probeSeq(key,size,method,options);
+ const table=Array(size).fill(null);table[h]=first;
+ return Q(`Size 10, H(key) = (key * ${homeFactor}) % 10. ${hashProbeRule(method,size,options)}. Insert ${key}. Which slot takes it?`,
+  htViz(table),`Slot ${s[1]}`,[h,(s[1]+1)%size,(s[1]+2)%size].map(slot=>'Slot '+slot),
+  `Home ${h} is occupied by ${first}. Probe i = 1 reaches empty slot ${s[1]}.`);
+}
+function mkHashFunctions(){
+ const table=Array(10).fill(null);
+ const options={homeFactor:2,stepFactor:3};
+ const path=probeSeq(11,10,'double',options).s;
+ table[2]=1;
+ const first=step(htViz(table,{2:'taken'}),'<b>Start with the home slot.</b> With size 10 and H(key) = (key * 2) % 10, both 1 and 11 start at slot 2. For 11, write 11 × 2 = 22, then 22 % 10 = 2.',
+   askQ('What is the home slot for 11?',2,[1,3]));
+ table[path[1]]=11;
+ return [first,
+  step(htViz(table,{[path[1]]:'place'}),`<b>Then calculate the step.</b> H2(11) = (11 * 3) % 10 = 3. For i = 1, (2 + 1 × 3) % 10 = ${path[1]}. Slot ${path[1]} is empty, so put 11 there.`,
+   askQ('Which slot takes 11 after the collision?',path[1],[2,3])),
+  step('', '<b>Check the step for size 10.</b> A step of 3 can reach all ten slots. A step of 6 starting at 4 checks 4, 0, 6, 2, 8, then repeats. A step of 0 keeps checking the home slot. Stop at the probe limit if you cannot reach an empty slot.',
+   askQ('Can step 6 reach all ten slots?','No, it reaches five',['Yes, it reaches ten'])),
+  step(htViz([null,1,null,null,4,null,6,null,null,null]),'<b>Perfect hashing.</b> For the fixed set {1, 4, 6}, key % 10 places each key in a different slot. That function is perfect for these keys. Another key such as 11 can still map to an occupied slot, so compare the stored key during lookup.'),
+  step('', '<b>Count the work.</b> Each checked slot costs one probe. With good hashing and a controlled load, expected lookup is O(1). In the worst case, many colliding keys can make it O(n) for n keys.')
+ ];
+}
 function mkTravL(kind){return()=>{const r=randTree(6+rnd(2));const o=trav(r,kind);const lab={};const rule={pre:'<b>Preorder:</b> visit the node, then left subtree, then right subtree. (Visit when you first arrive.)',in:'<b>Inorder:</b> left subtree, then the node, then right subtree. (Visit when you come back from the left.)',post:'<b>Postorder:</b> left subtree, then right subtree, then the node. (Visit when you leave for the last time.)'}[kind];
  const S=[step(treeSVG(r),rule+' A trick: trace a line around the outside of the tree, starting left of the root.')];
  o.forEach((k,i)=>{lab[k]='#'+(i+1);const n=allNodes(r).find(x=>x.k===k);const why=kind==='pre'?'Visit it as soon as we arrive.':kind==='in'?(n.l?'Its left subtree is finished, so visit it now.':'It has no left child, so visit it right away.'):(n.l||n.r?'Both of its subtrees are finished, so visit it now.':'It is a leaf, so visit it.');
@@ -1240,6 +1276,10 @@ LESSONS.hash.push(
   recipe:['Write the formula given in the problem.','Show i = 0, then substitute each new i into the original home-slot formula.','Mark occupied slots with the key, never-used slots with —, and deleted slots with DEL.'],
   oops:['Adding offsets to the last slot.','Writing only your final slot without showing how you reached it.']}
 );
+LESSONS.hash.push({t:'Hash functions & cost',make:mkHashFunctions,gen:genHashFunctions,
+ idea:['The problem gives you the formula. Multiply first, then take the remainder.'],
+ recipe:['Find the home slot with H.','For double hashing, calculate H2 once per key.','Write a row for every checked slot, including the one that places the key.'],
+ oops:['Assuming every nonzero step can reach every slot.','Assuming a perfect hash works for keys outside its fixed set.']});
 const TYPED_EXIST={hash:[0,1],heap:[0,1],avl:[1,2,4],skip:[0,1],btree:[0],sets:[0,1],ll:[1]};
 for(const id in TYPED_EXIST)for(const i of TYPED_EXIST[id])if(TOPICS[id].gens[i])TOPICS[id].gens[i]=typed(TOPICS[id].gens[i]);
 TOPICS.graph.gens[0]=()=>{const q=genGraph();if(!/\(/.test(q.answer))q.typeable=true;return q};TOPICS.graph.gens[1]=TOPICS.graph.gens[0];TOPICS.graph.gens[2]=TOPICS.graph.gens[0];
@@ -3436,6 +3476,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261207wfaashi"></script>
-<script src="courses/integration.js?v=20261207exammode"></script>
+<script src="courses/integration.js?v=20261207hashformulas"></script>
 </body>
 </html>

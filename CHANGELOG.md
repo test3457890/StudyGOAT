@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.7`.
+Build `2026.12.07.8`.
+
+- CS 315 Hash Tables adds size-10 multiplier formulas, four Draw it worksheets, and practice on probe cycles, perfect hashing, and lookup cost.
 
 - CS 315 exam practice adds a timed or untimed exam, printable Draw it questions, a timed mixed-format speed round, and a saved Review again list.
 

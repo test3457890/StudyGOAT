@@ -94,6 +94,21 @@ function installCs315ExamLab() {
     ["Hash tables","After deleting 23, slot 3 is marked DELETED. Slot 4 still holds 43. What should search for 43 do at slot 3?","Keep probing","Stop and report NOT FOUND","A DELETED slot is a tombstone. It preserves the search path, so the next probe can find 43.",["Treat 23 as present","Restart from slot 0"],"hash","if (state[slot] == DELETED) {\n    continue;\n}","DELETED is different from a never-used slot."],
     ["Hash tables","A table has 10 slots. Four hold live keys, two are marked DELETED, and the rest are empty. What is the load factor for live keys?","0.4","0.6","Divide the 4 live keys by the 10 total slots. The tombstones may lengthen probes but do not count as live keys.",["0.2","2.5"],"hash","double load = (double) live_keys / size;","Count live keys, then divide by total capacity."]
   );
+  rows.push(
+    ["Hash tables","Size 10, h(key) = (key * 2) % 10. Where does key 11 start?","Slot 2","Slot 1","Multiply first. 11 times 2 is 22, and 22 % 10 is 2.",["Slot 3","Slot 0"],"hash","int h = (11 * 2) % 10;","Find the remainder after multiplying."],
+    ["Hash tables","Size 10, h(key) = (key * 3) % 10. Which pair starts in the same slot?","1 and 11","1 and 2","The products are 3 and 33. Both leave remainder 3 when divided by 10.",["2 and 3","3 and 11"],"hash","int h1 = (1 * 3) % 10;\nint h11 = (11 * 3) % 10;","A collision means two home slots are equal."],
+    ["Hash tables","Size 10, h(key) = (key * 2) % 10. Insert 1, 11, 21 with linear probing. Where does 21 land?","Slot 4","Slot 2","All three start at 2. The first two fill slots 2 and 3. The next empty box is slot 4.",["Slot 3","Slot 6"],"hash","int h = (21 * 2) % 10;\nint slot = (h + i) % 10;","Write the earlier keys in the table first."],
+    ["Hash tables","Size 10, h(key) = (key * 3) % 10. Insert 1, 11, 21, 31 with quadratic probing. Where does 31 land?","Slot 2","Slot 7","The first three occupy 3, 4, and 7. At i = 3, (3 + 9) % 10 is 2.",["Slot 8","Slot 0"],"hash","int h = (31 * 3) % 10;\nint slot = (h + i * i) % 10;","Add i squared to home 3 every time."],
+    ["Hash tables","Size 10, h1(key) = (key * 2) % 10 and h2(key) = (key * 3) % 10. What are 11's home and step?","Home 2, step 3","Home 3, step 2","22 % 10 gives home 2. Separately, 33 % 10 gives step 3. Key 1 has the same home and step.",["Home 2, step 7","Home 1, step 3"],"hash","int key = 11;\nint h1 = (key * 2) % 10;\nint h2 = (key * 3) % 10;","Compute the products and remainders separately."],
+    ["Hash tables","Use h1 = (key * 2) % 10 and h2 = (key * 3) % 10. Double-hash 1, 11, 21, 31 into an empty size-10 table. Where does 31 land?","Slot 1","Slot 8","All four have home 2 and step 3. The first three take 2, 5, and 8. The fourth wraps to (2 + 9) % 10 = 1.",["Slot 4","Slot 9"],"hash","int slot = (h1 + i * h2) % 10;","Trace 2, then add the step for each new probe."],
+    ["Hash tables","Size 10, double hashing. For key 20, h2 = (20 * 3) % 10 = 0. What happens if its home is taken?","Every probe returns to its home","It moves one box at a time","Increasing i does not change i * 0. Without a probe limit or another step, the search cannot move past home.",["It visits every slot","It jumps six slots"],"hash",null,"Multiply any probe number by zero."],
+    ["Hash tables","Size 10, double hashing. Home is 4 and step is 6. How many distinct slots can this key reach before repeating?","5","10","The path is 4, 0, 6, 2, 8, then 4 again. An odd slot may be empty but is unreachable with this step.",["6","2"],"hash","int slot = (4 + i * 6) % 10;","Write probes until the home slot comes back."],
+    ["Hash tables","Double hashing uses size 10, h1 = (key * 2) % 10 and h2 = (key * 3) % 10. Slots 2 and 8 hold 1 and 21. Slot 5 is DELETED. Where does a search for 21 stop?","FOUND at slot 8","NOT FOUND at slot 5","The path is 2, 5, 8. A different key or a DELETED marker tells search to continue. The key matches at 8.",["FOUND at slot 2","NOT FOUND at slot 1"],"hash",null,"Start at home 2 and keep stepping by 3."],
+    ["Hash tables","Size 10, home 2 and step 3. A search checks slot 2 (occupied), slot 5 (DELETED), then slot 8 (never used). Where does it stop?","NOT FOUND at slot 8","NOT FOUND at slot 5","A DELETED mark preserves the probe path. A never-used slot is where this unsuccessful search stops.",["FOUND at slot 2","NOT FOUND after all ten probes"],"hash",null,"Separate an empty box from a tombstone."],
+    ["Hash tables","Keys are fixed at {1, 4, 6}. Which function is perfect for this set in a size-10 table?","key % 10","(key * 2) % 10","The first function produces 1, 4, and 6, all distinct. Multiplying by 2 produces a collision between 1 and 6.",["(key * 5) % 10","(key % 3)"],"hash",null,"Compute the slot of every key for each function."],
+    ["Hash tables","A key can be reached only after four collisions during insertion. How many probes did the insertion use?","5","4","Each collision costs one probe, and checking the final empty slot costs one more.",["6","1"],"hash",null,"Count the check that actually places the key."],
+    ["Hash tables","For n keys in a hash table, which statement about lookup cost is correct?","Expected O(1) with good hashing and controlled load; worst case O(n)","Always O(1), even with many collisions","A good distribution keeps probe sequences or chains short on average. Many colliding keys can make a lookup check a number of entries proportional to n.",["Always O(log n)","Expected O(n²)"],"hash",null,"Think about what happens if many keys collide."]
+  );
   const hashPaperIds=Array.from({length:rows.length-firstHashPaperRow},(_,i)=>firstHashPaperRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
@@ -374,28 +389,38 @@ function installCs315ExamLab() {
     {name:'Linked lists: Insert a node',prompt:'Start with HEAD → 12 → 30 → NULL. Insert 21 after 12.',
       order:[12,21,30],steps:['Set 21.next to 30 so the tail stays connected.','Set 12.next to 21. HEAD still points to 12. The last node points to NULL.']},
     {name:'Linked lists: Delete a node',prompt:'Start with HEAD → 12 → 21 → 30 → NULL. Delete 21.',
-      order:[12,30],steps:['Set 12.next to 30 so the link skips 21.','Remove 21. HEAD still points to 12 and 30.next is NULL.']}
+      order:[12,30],steps:['Set 12.next to 30 so the link skips 21.','Remove 21. HEAD still points to 12 and 30.next is NULL.']},
+    {name:'Hash tables: Linear probing with key * 2',method:'linear',size:10,homeFactor:2,keys:[1,11,21]},
+    {name:'Hash tables: Quadratic probing with key * 3',method:'quadratic',size:10,homeFactor:3,keys:[1,11,21,31]},
+    {name:'Hash tables: Double hashing with key * 3 step',method:'double',size:10,homeFactor:2,stepFactor:3,keys:[1,11,21,31]},
+    {name:'Hash tables: Double hashing with a repeating path',method:'double',size:10,homeFactor:2,stepFactor:3,keys:[2,12,22,32,42,52]}
   ];
 
   function drawingSetup(exercise){
-    const {method,size,keys}=exercise;
+    const {method,size,keys,homeFactor=1}=exercise;
     if(!method)return {
       title:exercise.name,prompt:exercise.prompt,answers:exercise.order,steps:exercise.steps,linked:true
     };
     const answers=Array(size).fill(null);
     const steps=keys.map(key=>{
-      const {s,h,h2}=probeSeq(key,size,method);
-      const trace=[];
+      const {s,h,h2}=probeSeq(key,size,method,exercise);
+      const trace=[],seen=new Set();
+      let placed=false;
       for(const slot of s){
+        if(method==='double'&&seen.has(slot)){
+          trace.push(`slot ${slot} repeats`);break;
+        }
+        seen.add(slot);
         if(answers[slot]===null){
-          answers[slot]=key;trace.push(`slot ${slot} was empty, place ${key}`);break;
+          answers[slot]=key;trace.push(`slot ${slot} was empty, place ${key}`);placed=true;break;
         }
         trace.push(`slot ${slot} held ${answers[slot]}`);
       }
+      if(!placed)trace.push('no reachable empty slot');
       return `${key} · Home ${h}${method==='double'?', step '+h2:''}: ${trace.join(' → ')}.`;
     });
     return {title:exercise.name,answers,steps,keys,
-      prompt:`Size ${size}. H(key) = key % ${size}. ${hashProbeRule(method,size)}. Insert in order: ${keys.join(', ')}.`};
+      prompt:`Size ${size}. H(key) = ${homeFactor===1?'key':`(key * ${homeFactor})`} % ${size}. ${hashProbeRule(method,size,exercise)}. Insert in order: ${keys.join(', ')}.${exercise.stepFactor===undefined?'':' If a probe path repeats without an empty slot, leave that key out.'}`};
   }
 
   function drawIt(){
@@ -577,7 +602,7 @@ function installCs315ExamLab() {
     }
     button(card,isExam?'Start exam':'Start speed round',()=>{
       const drawings=drawExercises.map((_,id)=>({kind:'draw',id}));
-      const items=isExam?assessmentChoices(cumulativeIds(20)).concat(drawings):
+      const items=isExam?assessmentChoices(cumulativeIds(20)).concat(shuffled(drawings).slice(0,5)):
         assessmentChoices(shuffled(finalIds).slice(0,3))
           .concat(speedQuestions.map(({kind},id)=>({kind,id})),shuffled(drawings).slice(0,1));
       const duration=isExam?(timed.checked?Math.min(180,Math.max(1,Number(minutes.value)||120)):0):3;

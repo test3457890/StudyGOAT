@@ -635,9 +635,12 @@ async function checkDrawIt(browser){
       }
       return questions;
     });
-    assert.equal(seen.length,15);
+    assert.equal(seen.length,28);
     assert(seen.every(([,hint,feedback])=>hint==='Show hint'&&feedback.startsWith('Correct. ')));
-    assert.match(seen.at(-1)[0],/load factor/);
+    assert.match(seen[14][0],/load factor/);
+    assert.match(seen[15][0],/key \* 2/);
+    assert(seen.some(([prompt])=>prompt.includes('perfect for this set')));
+    assert.match(seen.at(-1)[0],/lookup cost/);
     assert.equal(await page.evaluate(()=>S.cs315Lab.session.ids.join(',')),mixed,'The ordered round keeps the other quiz intact');
     await page.getByRole('button',{name:'Back to practice',exact:true}).click();
     await page.getByRole('button',{name:'Draw it',exact:true}).click();
@@ -669,7 +672,11 @@ async function checkDrawIt(browser){
       ['Hash tables: Quadratic probing',[[0,'13'],[3,'20'],[6,'6']]],
       ['Hash tables: Double hashing',[[1,'13'],[3,'48'],[4,'20'],[6,'6']]],
       ['Linked lists: Insert a node',[[0,'12'],[1,'21'],[2,'30']]],
-      ['Linked lists: Delete a node',[[0,'12'],[1,'30']]]
+      ['Linked lists: Delete a node',[[0,'12'],[1,'30']]],
+      ['Hash tables: Linear probing with key * 2',[[2,'1'],[3,'11'],[4,'21']]],
+      ['Hash tables: Quadratic probing with key * 3',[[2,'31'],[3,'1'],[4,'11'],[7,'21']]],
+      ['Hash tables: Double hashing with key * 3 step',[[1,'31'],[2,'1'],[5,'11'],[8,'21']]],
+      ['Hash tables: Double hashing with a repeating path',[[0,'12'],[2,'32'],[4,'2'],[6,'22'],[8,'42']]]
     ]){
       await select.selectOption({label:name});
       for(const [index,key] of expected)await fields.nth(index).fill(key);
@@ -677,6 +684,12 @@ async function checkDrawIt(browser){
       assert.equal(await draw.locator('input[aria-invalid="true"]').count(),0,name);
       assert(await draw.locator('p.answer-correct').isVisible(),name);
     }
+    assert.match(await draw.locator('ol li').last().innerText(),/52.*slot 4 repeats.*no reachable empty slot/);
+    await page.emulateMedia({media:'print'});
+    assert.match(await worksheet.innerText(),/H2\(key\) = \(key \* 3\) % 10/);
+    assert.equal(await worksheet.locator('.cs315-worksheet-box').count(),10);
+    assert(!/no reachable empty slot/.test(await worksheet.innerText()));
+    await page.emulateMedia({media:'screen'});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }finally{await page.close()}
 }
@@ -724,6 +737,11 @@ async function checkHashingLessons(browser){
       return true;
     });
     assert(verified,'Generated deletion traces match independent probe arithmetic');
+    await page.getByRole('button',{name:'Hash functions & cost',exact:true}).click();
+    await page.getByRole('checkbox',{name:'Predict mode'}).uncheck();
+    assert.match(await page.locator('.stepbox').innerText(),/both 1 and 11 start at slot 2/);
+    await page.getByRole('button',{name:'Practice this',exact:false}).click();
+    assert.match(await page.locator('#qc .prompt').innerText(),/Size 10.*key \*/);
   }finally{await page.close()}
 }
 
