@@ -211,6 +211,45 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .cs315-draw-cell input{display:block;width:100%;min-width:0;margin-block:4px;text-align:center;padding-inline:4px}
 .cs315-draw-cell input[aria-invalid="false"]{border-color:var(--green)}
 .cs315-draw-cell input[aria-invalid="true"]{border-color:var(--red)}
+.cs315-hash{padding:clamp(14px,3vw,26px)}
+.hash-back,.hash-new{background:transparent;border:1px solid var(--line);color:var(--text)}
+.hash-back{padding:7px 12px;margin-bottom:14px}
+.hash-header,.hash-exercise-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px 16px}
+.hash-header h2,.hash-exercise-header h3{margin:0;line-height:1.25}
+.hash-header p,.hash-task{margin:5px 0 0}
+.hash-header .hash-score{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:.85em}
+.hash-score strong{color:var(--blue);font-variant-numeric:tabular-nums}
+.hash-modes{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.hash-modes button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:transparent}
+.hash-modes [aria-pressed="true"]{background:var(--blue);color:var(--reading-on-accent,#071523);border-color:var(--blue)}
+.hash-exercise{min-width:0;padding:clamp(12px,2vw,20px);border:1px solid var(--line);border-radius:14px;background:var(--reading-inset,#0c1525)}
+.hash-new{padding:7px 11px}
+.hash-rules{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;min-width:0}
+.hash-rules code{max-width:100%;padding:5px 8px;border-radius:6px;background:var(--reading-surface,#203555);color:var(--text);font-size:.85em;overflow-wrap:anywhere}
+.hash-board.viz{padding:0;margin:14px 0 16px;background:transparent}
+.hash-board .ht{width:100%;table-layout:fixed}
+.hash-board .ht td{min-width:0;height:2.8em;padding:3px 2px;background:var(--reading-card,#18243a);overflow-wrap:anywhere}
+.hash-board .ht tr:first-child td{height:auto;padding-block:3px;background:transparent}
+.hash-response{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px 16px;margin:0}
+.hash-fields{display:flex;flex:1 1 16rem;flex-wrap:wrap;gap:10px;min-width:0}
+.hash-fields label{display:grid;gap:4px;flex:0 1 8em;min-width:min(100%,7em);color:var(--muted);font-size:.9em}
+.hash-fields input{width:100%;min-width:0;min-height:2.45em;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--reading-card,#18243a);color:var(--text);font:inherit;font-size:1.1em;text-align:center}
+.hash-fields input[aria-invalid="false"]{border-color:var(--green)}
+.hash-fields input[aria-invalid="true"]{border-color:var(--red)}
+.cs315-hash :where(button,input):focus-visible{outline:2px solid var(--reading-outline,var(--blue));outline-offset:3px}
+.hash-response .primary{padding-inline:20px}
+.hash-feedback{margin:0}
+.hash-feedback:not(:empty){margin-top:14px}
+.hash-feedback.bad{padding:10px 12px;border:1px solid var(--red);border-radius:8px;background:var(--reading-incorrect,#401d30);color:var(--text)}
+.hash-worked{margin-top:14px}
+.hash-worked h3{margin:0 0 4px}
+.hash-worked ol{margin:0;padding-inline-start:24px}
+.hash-worked li+li{margin-top:5px}
+@media(max-width:560px){
+ .hash-fields{flex-basis:100%}
+ .hash-fields label{flex:1 1 7em}
+ .hash-response .primary{width:100%}
+}
 .cs315-worksheet{display:none}
 @media print{
  body:has(#view > .cs315-worksheet) .app > :not(#view),
@@ -339,7 +378,13 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.08.1</span></h3>
+      <h3>Version <span id="appVersion">2026.12.08.2</span></h3>
+      <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
+      <ul>
+        <li>CS 315 Hash table practice has a clearer layout for formulas, slots, and typed answers on desktop and mobile.</li>
+      </ul>
+    </section>
+    <section>
       <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
       <ul>
         <li>CS 315 adds generated hash table practice with typed answers and worked steps for linear and quadratic probing, double hashing, chaining, and deletion and search.</li>
@@ -3541,6 +3586,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261207wfaashi"></script>
-<script src="courses/integration.js?v=20261208hashpractice"></script>
+<script src="courses/integration.js?v=20261208hashlayout"></script>
 </body>
 </html>

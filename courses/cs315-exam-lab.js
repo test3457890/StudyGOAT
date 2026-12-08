@@ -908,7 +908,7 @@ function installCs315ExamLab() {
     const probeMethod=method==='deletion'?'linear':method;
     const make=(keys,homeFactor)=>{
       const formula='H(key) = '+(homeFactor===1?'key':`(key * ${homeFactor})`)+` % ${size}`;
-      const prompt=`${title}. ${formula}. Insert ${keys.join(', ')} in order.`;
+      const prompt=`Insert ${keys.join(' → ')} in order.`;
       if(method==='chaining'){
         const table=Array(size).fill(null),steps=[],fields=[];
         for(const key of keys){
@@ -917,9 +917,10 @@ function installCs315ExamLab() {
           fields.push({label:`Key ${key} bucket`,answer:slot});
           steps.push(`Key ${key} hashes to bucket ${slot}. Append it to that bucket’s list.`);
         }
-        return {prompt:prompt+' Which bucket takes each key?',fields,steps,table};
+        return {title,prompt:prompt+' Which bucket takes each key?',rules:[formula],fields,steps,table};
       }
       const options={method:probeMethod,size,keys,homeFactor,stepFactor:method==='double'?3:undefined};
+      const rules=[formula,hashProbeRule(probeMethod,size,options)];
       const {answers:table,steps}=drawingSetup(options);
       const slots=keys.map(key=>table.indexOf(key));
       if(slots.includes(-1))return null;
@@ -930,11 +931,11 @@ function installCs315ExamLab() {
         const path=probes.slice(0,probes.indexOf(targetSlot)+1);
         steps.push(`Mark slot ${deletedSlot} DEL after removing ${removed}.`,
           `Search for ${target} through slots ${path.join(' → ')}. DEL keeps the probe path open.`);
-        return {prompt:`${prompt} Delete ${removed}, then search for ${target}.`,steps,table,
+        return {title,prompt:`${prompt} Delete ${removed}, then search for ${target}.`,rules,steps,table,
           fields:[{label:`Slot where ${target} is found`,answer:targetSlot},
             {label:'Slots checked',answer:path.length,min:1,max:size}]};
       }
-      return {prompt:`${prompt} ${hashProbeRule(probeMethod,size,options)}. Where does each key land?`,
+      return {title,prompt:prompt+' Where does each key land?',rules,
         fields:keys.map((key,index)=>({label:`Key ${key} slot`,answer:slots[index]})),steps,table};
     };
     if(starter)return make([2,12],1);
@@ -953,36 +954,49 @@ function installCs315ExamLab() {
 
   function hashPractice(){
     shell();
-    const card=element('div',view);card.className='card cs315-draw';
-    button(card,'Back to practice',homeLab);
-    element('h2',card,'Hash table practice');
-    element('p',card,'Trace the size-10 table on paper, then enter the slots. Worked steps appear after you check.');
-    const modes=element('div',card);modes.className='row';
+    const card=element('div',view);card.className='card cs315-hash';
+    button(card,'Back to practice',homeLab).className='hash-back';
+    const header=element('div',card);header.className='hash-header';
+    const intro=element('div',header);
+    element('h2',intro,'Hash table practice');
+    element('p',intro,'Trace the size-10 table, then check your answers.').className='muted';
+    const score=element('p',header);score.className='hash-score';score.setAttribute('role','status');
+    const tally=element('strong',score);
+    element('span',score,' all correct this visit');
+    const modes=element('div',card);modes.className='hash-modes';
     modes.setAttribute('role','group');modes.setAttribute('aria-label','Hash practice mode');
     let mode='double',correct=0,checked=0;
     const controls=hashPracticeModes.map(([id,label])=>button(modes,label,()=>{mode=id;render();}));
-    button(card,'New problem',()=>render(false,true));
-    const score=element('p',card);score.setAttribute('role','status');
-    const area=element('div',card);
+    const exercise=element('section',card);exercise.className='hash-exercise';
+    exercise.setAttribute('aria-labelledby','hashPracticeTitle');
+    const exerciseHeader=element('div',exercise);exerciseHeader.className='hash-exercise-header';
+    const title=element('h3',exerciseHeader);title.id='hashPracticeTitle';
+    button(exerciseHeader,'New problem',()=>render(false,true)).className='hash-new';
+    const area=element('div',exercise);
     function render(starter=false,focus=false){
       controls.forEach((control,i)=>control.setAttribute('aria-pressed',String(hashPracticeModes[i][0]===mode)));
-      score.textContent=`${correct} of ${checked} all correct this visit`;
+      tally.textContent=`${correct} of ${checked}`;
       area.replaceChildren();
       const problem=hashPracticeProblem(mode,starter);
-      element('p',area,problem.prompt);
-      const diagram=element('div',area);diagram.className='viz';
+      title.textContent=problem.title;
+      element('p',area,problem.prompt).className='hash-task';
+      const rules=element('div',area);rules.className='hash-rules';
+      rules.setAttribute('role','group');rules.setAttribute('aria-label','Hash formulas');
+      problem.rules.forEach(rule=>element('code',rules,rule));
+      const diagram=element('div',area);diagram.className='viz hash-board';
       diagram.innerHTML=htViz(Array(10).fill(null));
-      const form=element('form',area);
-      const grid=element('div',form);grid.className='cs315-draw-grid';
+      diagram.querySelector('table').setAttribute('aria-label','Empty hash table slots 0 to 9');
+      const form=element('form',area);form.className='hash-response';
+      const grid=element('div',form);grid.className='hash-fields';
       const inputs=problem.fields.map(({label})=>{
-        const field=element('div',grid);field.className='cs315-draw-cell';
-        const input=element('input',element('label',field,label));
+        const input=element('input',element('label',grid,label));
         input.inputMode='numeric';input.autocomplete='off';
         input.oninput=()=>input.removeAttribute('aria-invalid');
         return input;
       });
       const check=element('button',form,'Check');check.type='submit';
-      const feedback=element('p',area);feedback.setAttribute('role','status');
+      check.className='primary';
+      const feedback=element('p',area);feedback.className='hash-feedback';feedback.setAttribute('role','status');
       form.onsubmit=event=>{
         event.preventDefault();
         if(check.disabled)return;
@@ -992,6 +1006,7 @@ function installCs315ExamLab() {
         if(invalid!==-1){
           const {label,min=0,max=9}=problem.fields[invalid];
           inputs[invalid].setAttribute('aria-invalid','true');inputs[invalid].focus();
+          feedback.classList.add('bad');
           feedback.textContent=`${label}: enter a number from ${min} to ${max}.`;
           return;
         }
@@ -1003,11 +1018,14 @@ function installCs315ExamLab() {
         const allRight=results.every(({right})=>right);
         checked++;if(allRight)correct++;
         check.disabled=true;
-        score.textContent=`${correct} of ${checked} all correct this visit`;
+        tally.textContent=`${correct} of ${checked}`;
+        feedback.className='hash-feedback '+(allRight?'answer-correct':'bad');
         feedback.textContent=(allRight?'All correct. ':'Not quite. ')+results.map(({detail})=>detail).join('. ');
         diagram.innerHTML=htViz(problem.table);
-        element('h3',area,'Worked steps');
-        const steps=element('ol',area);
+        diagram.querySelector('table').setAttribute('aria-label','Solved hash table slots 0 to 9');
+        const worked=element('section',area);worked.className='hash-worked';
+        element('h3',worked,'Worked steps');
+        const steps=element('ol',worked);
         problem.steps.forEach(step=>element('li',steps,step));
       };
       if(focus)inputs[0].focus();

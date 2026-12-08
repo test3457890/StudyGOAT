@@ -2,6 +2,12 @@
 
 ## December 8, 2026
 
+Build `2026.12.08.2`.
+
+- CS 315 Hash table practice has a clearer layout for formulas, slots, and typed answers on desktop and mobile.
+
+## December 8, 2026
+
 Build `2026.12.08.1`.
 
 - CS 315 adds generated hash table practice with typed answers and worked steps for linear and quadratic probing, double hashing, chaining, and deletion and search.
