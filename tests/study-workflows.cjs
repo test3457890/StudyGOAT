@@ -519,6 +519,92 @@ async function checkSearch(browser){
   }finally{await page.close();}
 }
 
+
+async function checkCs315Assessment(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    async function startInOrder(name){
+      await view.getByRole('button',{name,exact:true}).evaluate(button=>{
+        const random=Math.random;
+        try{Math.random=()=>0.99999;button.click();}finally{Math.random=random;}
+      });
+    }
+    await click('Exam mode');
+    assert(!(await view.getByRole('checkbox',{name:'Use a timer'}).isChecked()));
+    await startInOrder('Start exam');
+    assert.deepEqual(await page.evaluate(()=>S.cs315Lab.assessments.paperExam.items.map(item=>item.kind)),
+      [...Array(20).fill('mc'),...Array(5).fill('draw')]);
+    assert.equal(await view.getByRole('timer').count(),0);
+    assert.equal(await view.getByText('Show hint',{exact:true}).count(),0);
+    const wrong=await page.evaluate(()=>S.cs315Lab.assessments.paperExam.items[0].order.findIndex(index=>index!==0));
+    await view.getByRole('radio').nth(wrong).check();
+    assert.equal(await view.locator('.answer-correct').count(),0);
+    await click('Next');
+    await click('Previous');
+    assert(await view.getByRole('radio').nth(wrong).isChecked());
+    await page.evaluate(()=>{
+      for(let i=0;i<24;i++)[...view.querySelectorAll('button')].find(button=>button.textContent==='Next').click();
+    });
+    assert.equal(await view.getByRole('button',{name:'Check answer'}).count(),0);
+    assert.equal(await view.getByText('Worked answer',{exact:true}).count(),0);
+    assert.equal(await view.locator('.cs315-worksheet-box').count(),2);
+    await view.getByRole('textbox',{name:'Node 1'}).fill('12');
+    await view.getByRole('textbox',{name:'Node 2'}).fill('30');
+    await click('Back to practice');
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await click('Resume exam');
+    assert.equal(await view.getByRole('textbox',{name:'Node 2'}).inputValue(),'30');
+    await click('Finish');
+    await view.getByRole('heading',{name:'Score: 4 / 100'}).waitFor();
+    assert.equal(await view.locator('details').count(),25);
+    assert.match(await view.locator('details').first().innerText(),/Hint:|Correct answer:/);
+    await click('Review again');
+    assert.equal(await view.locator('details').count(),24);
+    await click('Back to practice');
+    await click('Completed attempts');
+    await view.getByRole('button',{name:/Exam mode.*1 \/ 25/}).click();
+    await view.getByRole('heading',{name:'Score: 4 / 100'}).waitFor();
+    await click('Back to completed attempts');
+    await click('Back to practice');
+    await click('Kahoot-style speed round');
+    await startInOrder('Start speed round');
+    assert.deepEqual(await page.evaluate(()=>S.cs315Lab.assessments.speed.items.map(item=>item.kind)),
+      ['mc','mc','mc','multi','multi','tf','tf','draw']);
+    await view.getByRole('timer').waitFor();
+    for(let i=0;i<3;i++)await click('Next');
+    await view.getByRole('checkbox').nth(0).check();
+    await view.getByRole('checkbox').nth(1).check();
+    await click('Check answer');
+    await view.getByText('Correct.',{exact:true}).waitFor();
+    assert(await view.getByRole('checkbox').first().isDisabled());
+    await click('Next');
+    await click('Next');
+    await view.getByRole('radio',{name:'True',exact:true}).check();
+    await click('Check answer');
+    await view.getByText('Correct.',{exact:true}).waitFor();
+    await page.evaluate(()=>{S.cs315Lab.assessments.speed.end=Date.now()-1;});
+    await view.getByRole('heading',{name:'Score: 25 / 100'}).waitFor();
+    await view.getByText('2 / 8 correct. Time ran out.',{exact:true}).waitFor();
+    await click('Back to practice');
+    await click('Exam mode');
+    await view.getByRole('checkbox',{name:'Use a timer'}).check();
+    await view.getByRole('spinbutton',{name:'Minutes'}).fill('1');
+    await click('Start exam');
+    await view.getByRole('timer').waitFor();
+    await page.evaluate(()=>{S.cs315Lab.assessments.paperExam.end=Date.now()-1;});
+    await view.getByRole('heading',{name:'Score: 0 / 100'}).waitFor();
+    await view.getByText('0 / 25 correct. Time ran out.',{exact:true}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close();}
+}
+
 async function checkDrawIt(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1144,6 +1230,7 @@ async function checkStudyAudio(browser){
     await checkFinalReview(browser);
     await checkHashingLessons(browser);
     await checkDrawIt(browser);
+    await checkCs315Assessment(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

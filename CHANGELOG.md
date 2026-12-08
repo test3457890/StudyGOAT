@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.6`.
+Build `2026.12.07.7`.
+
+- CS 315 exam practice adds a timed or untimed exam, printable Draw it questions, a timed mixed-format speed round, and a saved Review again list.
 
 - CS 315 exam practice adds 15 guided hash table questions, five videos, and printable Draw it practice for hash tables and linked lists.
 

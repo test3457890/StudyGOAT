@@ -182,6 +182,9 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .release-footer{text-align:center;margin-top:10px}
 .cs315-practice-actions{gap:12px}
 .cs315-draw select{display:block;margin:8px 0;max-width:100%}
+.cs315-assessment-options{display:grid;gap:8px;margin:12px 0}
+.cs315-assessment-options label{display:flex;align-items:baseline;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.cs315-assessment-options input{flex:none}
 .cs315-draw [aria-pressed="true"]{background:var(--blue);color:var(--reading-on-accent,#071523)}
 .cs315-draw-grid{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-block:16px}
 .cs315-draw-cell{width:5em;max-width:100%}
@@ -288,9 +291,10 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.07.6</span></h3>
+      <h3>Version <span id="appVersion">2026.12.07.7</span></h3>
       <h4><time datetime="2026-12-07">December 7, 2026</time></h4>
       <ul>
+        <li>CS 315 exam practice adds a timed or untimed exam, printable Draw it questions, a timed mixed-format speed round, and a saved Review again list.</li>
         <li>CS 315 exam practice adds 15 guided hash table questions, five videos, and printable Draw it practice for hash tables and linked lists.</li>
         <li>Wilderness First Aid now lists ASHI as the provider reference and links to HSI’s program information and instructor follow-up.</li>
         <li>CS 315 Hash Tables has clearer probe formulas, deletion and search walkthroughs, four paper-trace drills with worked answers, and more exam questions.</li>
@@ -3432,6 +3436,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261207wfaashi"></script>
-<script src="courses/integration.js?v=20261207draw"></script>
+<script src="courses/integration.js?v=20261207exammode"></script>
 </body>
 </html>

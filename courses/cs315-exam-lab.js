@@ -139,6 +139,9 @@ function installCs315ExamLab() {
     const actions=element('div',card);actions.className='row cs315-practice-actions';
     button(actions,'Final Cram',cramHome);
     button(actions,'Cumulative final review (25)',()=>start('exam'));
+    button(actions,p.assessments?.paperExam?'Resume exam':'Exam mode',()=>assessmentSetup('paperExam'));
+    button(actions,p.assessments?.speed?'Resume speed round':'Kahoot-style speed round',()=>assessmentSetup('speed'));
+    button(actions,'Review again',reviewAgain);
     button(actions,'Mixed five questions',()=>start('quiz'));
     button(actions,'Write C code',codingHome);
     button(actions,'Draw it',drawIt);
@@ -176,20 +179,21 @@ function installCs315ExamLab() {
     ]));
     p[currentSlot]={mode,ids,options,index:0,selected:{},finished:false};save();drawQuestion();
   }
+  function cumulativeIds(count){
+    const pool=shuffled(rows.map((_,id)=>id));
+    const required=finalTopics.map(label=>pool.find(id=>rows[id][0]===label)).filter(id=>id!==undefined);
+    const included=new Set(required);
+    const extras=pool.filter(id=>!included.has(id)&&(finalTopics.includes(rows[id][0])||rows[id][0]==='Graphs'));
+    return shuffled(required.concat(extras.slice(0,count-required.length)));
+  }
   function start(mode,topic) {
+    if(mode==='exam'){begin(mode,cumulativeIds(25));return;}
     const pool=shuffled(topic?topicRows.get(topic):rows.map((_,id)=>id));
-    if(mode==='exam'){
-      const required=finalTopics.map(label=>pool.find(id=>rows[id][0]===label)).filter(id=>id!==undefined);
-      const included=new Set(required);
-      const extras=pool.filter(id=>!included.has(id)&&(finalTopics.includes(rows[id][0])||rows[id][0]==='Graphs'));
-      begin(mode,shuffled(required.concat(extras.slice(0,25-required.length))));
-    }else{
-      if(topic){
-        const answers=state().answers;
-        pool.sort((a,b)=>(answers[a]?.at??0)-(answers[b]?.at??0));
-      }
-      begin(mode,pool.slice(0,5));
+    if(topic){
+      const answers=state().answers;
+      pool.sort((a,b)=>(answers[a]?.at??0)-(answers[b]?.at??0));
     }
+    begin(mode,pool.slice(0,5));
   }
   function need(id){
     const answer=state().answers[id];
@@ -306,7 +310,7 @@ function installCs315ExamLab() {
   function recoverReview(p,session) {
     if(!session?.finished||session.mode==='hash')return;
     // Quiz and exam share a slot, so only the last completion in that slot can match.
-    const attempt=p.attempts.slice().reverse().find(a=>a.mode!=='hash'&&(a.mode==='cram')===(session.mode==='cram'));
+    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&a.mode!=='hash'&&(a.mode==='cram')===(session.mode==='cram'));
     if(!attempt||attempt.review||attempt.mode!==session.mode||attempt.total!==session.ids.length)return;
     const review=reviewAnswers(session);
     if(attempt.score===review.filter(q=>q.answer===0).length)attempt.review=review;
@@ -320,7 +324,7 @@ function installCs315ExamLab() {
     element('h2',card,'Completed attempts');
     button(card,'Back to practice',homeLab);
     if(!p.attempts.length)element('p',card,'Complete a quiz, exam, or Final Cram round to see it here.');
-    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions'};
+    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',...assessmentNames};
     const list=element('ul',card);
     for(const attempt of p.attempts.slice().reverse()){
       const item=element('li',list);
@@ -328,12 +332,13 @@ function installCs315ExamLab() {
       const label=modes[attempt.mode]+' · '+date+' · '+attempt.score+' / '+attempt.total;
       if(attempt.review)button(item,label,()=>drawResults(attempt,true));
       else element('span',item,label+' · Score only');
-      if(attempt.review)item.setAttribute('data-review-topics',attempt.review.map(q=>rows[q.id]?.[0]).join(' '));
+      if(attempt.review)item.setAttribute('data-review-topics',attempt.review.map(q=>attempt.assessment?assessmentQuestion(q.ref).title:rows[q.id]?.[0]).join(' '));
     }
     window.choiceSearch?.addListSearch(list,'li',{label:'Search completed attempts',noun:'attempt',minimum:5,
       fields:item=>[item.textContent,item.getAttribute('data-review-topics')||'']});
   }
   function drawResults(attempt,fromHistory=false) {
+    if(attempt.assessment){assessmentResults(attempt,fromHistory);return;}
     shell();
     const card=element('div',view);card.className='card';
     element('h2',card,attempt.score+' / '+attempt.total);
@@ -406,21 +411,23 @@ function installCs315ExamLab() {
     picker.onchange();
   }
 
-  function renderDrawing(exercise,area,worksheet){
-    area.replaceChildren();worksheet.replaceChildren();
-    element('p',area,exercise.prompt);
+  function drawBoxCorrect(raw,expected){
+    const value=String(raw).trim();
+    return expected===null?value==='':/^\d+$/.test(value)&&Number(value)===expected;
+  }
+  function drawFields(exercise,area,values=[],onChange=()=>{},locked=false){
     element('p',area,exercise.linked?'Fill in the node values in arrow order.':
       'Type keys into the boxes, or tap a key and then a box. Leave unused boxes blank.');
     let selected=null;
-    const keys=element('div',area);keys.className='row';
     if(exercise.keys){
+      const keys=element('div',area);keys.className='row';
       keys.setAttribute('role','group');keys.setAttribute('aria-label','Keys to place');
       const buttons=exercise.keys.map(key=>{
         const keyButton=button(keys,String(key),()=>{
           selected=selected===key?null:key;
           buttons.forEach((item,i)=>item.setAttribute('aria-pressed',String(exercise.keys[i]===selected)));
         });
-        keyButton.setAttribute('aria-pressed','false');
+        keyButton.setAttribute('aria-pressed','false');keyButton.disabled=locked;
         return keyButton;
       });
     }
@@ -430,18 +437,49 @@ function installCs315ExamLab() {
       const cell=element('div',grid);cell.className='cs315-draw-cell';
       const label=element('label',cell,exercise.linked?'Node '+(index+1):'['+index+']');
       const field=element('input',label);field.inputMode='numeric';field.autocomplete='off';
+      field.value=values[index]||'';field.disabled=locked;
       const verdict=element('span',cell);verdict.id='cs315-draw-verdict-'+index;
       field.setAttribute('aria-describedby',verdict.id);
       if(exercise.linked)element('span',grid,'→');
       return {field,verdict};
     });
     if(exercise.linked)element('span',grid,'NULL');
+    fields.forEach(({field,verdict})=>{
+      field.oninput=()=>{
+        field.removeAttribute('aria-invalid');verdict.textContent='';
+        onChange(fields.map(({field:box})=>box.value));
+      };
+      field.onclick=()=>{
+        if(selected!==null){field.value=String(selected);field.oninput();}
+      };
+    });
+    return fields;
+  }
+  function drawWorksheet(exercise,worksheet){
+    worksheet.replaceChildren();
+    element('h2',worksheet,exercise.title);
+    element('p',worksheet,exercise.prompt);
+    element('p',worksheet,exercise.linked?'Write the node values and draw the arrows, including HEAD and NULL.':'Fill the boxes and write the probe sequence for each key.');
+    const blanks=element('div',worksheet);blanks.className='cs315-worksheet-grid';
+    blanks.style.setProperty('--worksheet-columns',String(exercise.answers.length));
+    exercise.answers.forEach((_,index)=>{
+      const box=element('div',blanks);
+      if(!exercise.linked)element('span',box,'['+index+']');
+      element('div',box).className='cs315-worksheet-box';
+    });
+    element('div',worksheet).className='cs315-worksheet-work';
+  }
+  function renderDrawing(exercise,area,worksheet){
+    area.replaceChildren();
+    element('p',area,exercise.prompt);
+    const fields=drawFields(exercise,area,[],()=>{
+      result.textContent='';result.className='';wasCorrect=false;
+    });
     const actions=element('div',area);actions.className='row';
     button(actions,'Check',()=>{
       let correct=0;
       fields.forEach(({field,verdict},index)=>{
-        const raw=field.value.trim(),expected=exercise.answers[index];
-        const ok=expected===null?raw==='':/^\d+$/.test(raw)&&Number(raw)===expected;
+        const ok=drawBoxCorrect(field.value,exercise.answers[index]);
         field.setAttribute('aria-invalid',String(!ok));
         verdict.textContent=ok?'Correct':'Check';
         verdict.className=ok?'good':'bad';
@@ -460,27 +498,230 @@ function installCs315ExamLab() {
     const order=element('ol',solution);
     exercise.steps.forEach(text=>element('li',order,text));
     let wasCorrect=false;
-    fields.forEach(({field,verdict})=>{
-      field.oninput=()=>{
-        field.removeAttribute('aria-invalid');verdict.textContent='';
-        result.textContent='';result.className='';wasCorrect=false;
-      };
-      field.onclick=()=>{
-        if(selected!==null){field.value=String(selected);field.oninput();}
-      };
-    });
+    drawWorksheet(exercise,worksheet);
+  }
 
-    element('h2',worksheet,exercise.title);
-    element('p',worksheet,exercise.prompt);
-    element('p',worksheet,exercise.linked?'Write the node values and draw the arrows, including HEAD and NULL.':'Fill the boxes and write the probe sequence for each key.');
-    const blanks=element('div',worksheet);blanks.className='cs315-worksheet-grid';
-    blanks.style.setProperty('--worksheet-columns',String(exercise.answers.length));
-    exercise.answers.forEach((_,index)=>{
-      const box=element('div',blanks);
-      if(!exercise.linked)element('span',box,'['+index+']');
-      element('div',box).className='cs315-worksheet-box';
+
+  const assessmentNames={paperExam:'Exam mode',speed:'Kahoot-style speed round',retry:'Review again'};
+  const speedQuestions=[
+    {kind:'multi',title:'Linked lists',prompt:'To insert a new node just after prev, which pointer updates are needed? Select all that apply.',
+      options:['newNode->next = prev->next','prev->next = newNode','head = newNode','prev = NULL'],correct:[0,1],
+      hint:'Keep the old successor reachable before changing prev.',why:'The new node first keeps the old next link. Then prev links to the new node.'},
+    {kind:'multi',title:'Hash tables',prompt:'With open addressing, which events make a search stop? Select all that apply.',
+      options:['The key matches','The slot has never been used','The slot is marked DELETED','The probe limit is reached'],correct:[0,1,3],
+      hint:'An empty slot and a deleted slot have different meanings.',why:'A hit is FOUND. A never-used slot or hitting the limit without a match means NOT FOUND.'},
+    {kind:'tf',title:'Stacks and queues',prompt:'A queue removes the oldest item still in the queue.',options:['True','False'],correct:[0],
+      hint:'Think about who leaves first in a line.',why:'A queue uses FIFO. The first item added is the first item removed.'},
+    {kind:'tf',title:'Trees',prompt:'An inorder traversal of a BST with distinct keys visits them in descending order.',options:['True','False'],correct:[1],
+      hint:'Inorder goes left, node, right.',why:'Smaller keys are on the left, so inorder visits the keys in ascending order.'}
+  ];
+  const topicHints={
+    'Big O':'Count how many times the main operation runs as n grows.',
+    'Linked lists':'Draw the nodes and label the pointers before changing a link.',
+    'Stacks and queues':'Write which end receives new items and which end removes them.',
+    'Recursion':'Find the base case and trace a small call one frame at a time.',
+    'Sorting':'Trace one pass and record the items that are already in place.',
+    'Hash tables':'Write the home slot and the probe or bucket rule.',
+    'Trees':'Label the root and follow the rule one subtree at a time.',
+    'BST':'Compare to the current node before choosing a subtree.',
+    'Heaps':'Check the parent-child rule and the shape of the tree.',
+    'Huffman':'Write the weights in order and identify the two smallest.',
+    'Graph traversal':'Track the next vertex to visit and the vertices already seen.',
+    'Minimum spanning trees':'Check which edges connect different parts of the tree.',
+    'Shortest paths':'Write the current distance before comparing a new route.',
+    'A*':'Separate the cost so far from the estimate to the goal.',
+    'AVL trees':'Compare subtree heights from the changed node back to the root.',
+    'Skip lists':'Follow the search from the highest level downward.',
+    'B-trees':'Compare the key to the separators in the current node.',
+    'B+ trees':'Trace the search path until you reach a leaf.',
+    'P vs. NP':'Distinguish finding a solution from checking a proposed solution.'
+  };
+
+  function assessmentQuestion(ref){
+    if(ref.kind==='draw'){
+      const exercise=drawingSetup(drawExercises[ref.id]);
+      const hint=exercise.linked?'Find the predecessor and write where its next pointer should go.':
+        'For each key, begin at i = 0 and write down every slot you try.';
+      return {...exercise,kind:'draw',hint};
+    }
+    if(ref.kind!=='mc')return speedQuestions[ref.id];
+    const [title,prompt,answer,wrong,why,more=[],,code,hint]=rows[ref.id];
+    const options=[answer,wrong,...more];
+    const order=ref.order||options.map((_,i)=>i);
+    return {kind:'mc',title,prompt,code,hint:hint||topicHints[title]||'Draw or trace a small example.',why,
+      options:order.map(i=>options[i]),correct:[order.indexOf(0)]};
+  }
+
+  function assessmentChoices(ids){
+    return ids.map(id=>({kind:'mc',id,order:shuffled(Array.from({length:2+(rows[id][5]?.length||0)},(_,i)=>i))}));
+  }
+
+  function assessmentSetup(mode){
+    const saved=state().assessments?.[mode];
+    if(saved){renderAssessment(saved);return;}
+    shell();
+    const card=element('div',view);card.className='card';
+    button(card,'Back to practice',homeLab);
+    element('h2',card,assessmentNames[mode]);
+    const isExam=mode==='paperExam';
+    element('p',card,isExam?'25 questions. Multiple choice and Draw it. Hints and explanations appear after you finish.':
+      '8 questions in 3 minutes. Multiple choice, select all, True or False, and Draw it.');
+    let timed,minutes;
+    if(isExam){
+      const label=element('label',card);
+      timed=element('input',label);timed.type='checkbox';
+      label.append(' Use a timer');
+      minutes=element('input',element('label',card,' Minutes '));
+      minutes.type='number';minutes.min='1';minutes.max='180';minutes.value='120';minutes.disabled=true;
+      timed.onchange=()=>{minutes.disabled=!timed.checked;};
+    }
+    button(card,isExam?'Start exam':'Start speed round',()=>{
+      const drawings=drawExercises.map((_,id)=>({kind:'draw',id}));
+      const items=isExam?assessmentChoices(cumulativeIds(20)).concat(drawings):
+        assessmentChoices(shuffled(finalIds).slice(0,3))
+          .concat(speedQuestions.map(({kind},id)=>({kind,id})),shuffled(drawings).slice(0,1));
+      const duration=isExam?(timed.checked?Math.min(180,Math.max(1,Number(minutes.value)||120)):0):3;
+      startAssessment(mode,shuffled(items),duration);
     });
-    element('div',worksheet).className='cs315-worksheet-work';
+  }
+
+  function startAssessment(mode,items,minutes=0){
+    const p=state();
+    const session={mode,items,index:0,answers:{},checked:false,end:minutes?Date.now()+minutes*60000:null};
+    (p.assessments??={})[mode]=session;
+    save();renderAssessment(session);
+  }
+
+  function expired(session){return session.end!==null&&Date.now()>=session.end;}
+  function assessmentCorrect(question,answer){
+    if(!answer)return false;
+    if(question.kind==='draw')return question.answers.every((expected,i)=>drawBoxCorrect(answer[i]||'',expected));
+    return answer.length===question.correct.length&&question.correct.every(i=>answer.includes(i));
+  }
+
+  function renderAssessment(session){
+    if(expired(session)){finishAssessment(session);return;}
+    const question=assessmentQuestion(session.items[session.index]);
+    shell();
+    const card=element('div',view);card.className='card cs315-draw';
+    button(card,'Back to practice',homeLab);
+    element('h2',card,assessmentNames[session.mode]);
+    element('p',card,`Question ${session.index+1} / ${session.items.length} · ${question.title}`);
+    if(session.end!==null){
+      const clock=element('p',card);clock.setAttribute('role','timer');
+      const tick=()=>{
+        if(!card.isConnected){clearInterval(interval);return;}
+        const seconds=Math.max(0,Math.ceil((session.end-Date.now())/1000));
+        clock.textContent=`Time left: ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+        if(expired(session)){clearInterval(interval);finishAssessment(session);}
+      };
+      const interval=setInterval(tick,250);tick();
+      if(!card.isConnected)return;
+    }
+    element('h3',card,question.prompt);
+    questionCode(card,question.code);
+    const answer=session.answers[session.index];
+    const saveAnswer=value=>{
+      if(expired(session)){finishAssessment(session);return;}
+      session.answers[session.index]=value;save();
+    };
+    if(question.kind==='draw'){
+      drawFields(question,card,answer,saveAnswer,session.checked);
+      const worksheet=element('section',view);worksheet.className='cs315-worksheet';
+      drawWorksheet(question,worksheet);
+      button(card,'Print worksheet',()=>window.print());
+    }else{
+      const choices=element('div',card);choices.className='cs315-assessment-options';
+      const inputs=question.options.map((option,i)=>{
+        const label=element('label',choices);
+        const input=element('input',label);input.type=question.kind==='multi'?'checkbox':'radio';
+        input.name='assessment-answer';input.checked=answer?.includes(i)||false;input.disabled=session.checked;
+        label.append(' '+option);return input;
+      });
+      inputs.forEach(input=>{input.onchange=()=>saveAnswer(inputs.flatMap((choice,i)=>choice.checked?[i]:[]));});
+    }
+    window.studyUpgrades?.addReadAloud?.(card,()=>[question.prompt,...(question.options||[])].join('. '),'Read question');
+    const actions=element('div',card);actions.className='row';
+    if(session.mode==='paperExam'&&session.index>0){
+      button(actions,'Previous',()=>{session.index--;save();renderAssessment(session);});
+    }
+    if(session.mode!=='paperExam'){
+      const check=button(actions,'Check answer',()=>{
+        if(expired(session)){finishAssessment(session);return;}
+        session.checked=true;save();renderAssessment(session);
+        if(assessmentCorrect(question,answer))window.playCorrectChime?.();
+      });
+      check.disabled=session.checked;
+      if(session.checked){
+        const ok=assessmentCorrect(question,answer),status=element('p',card,ok?'Correct.':'Review again after the round.');
+        status.setAttribute('role','status');status.className=ok?'answer-correct':'';
+      }
+    }
+    const last=session.index===session.items.length-1;
+    button(actions,last?'Finish':'Next',()=>{
+      if(last||expired(session)){finishAssessment(session);return;}
+      session.index++;session.checked=false;save();renderAssessment(session);
+    });
+  }
+
+  function assessmentKey(ref){return ref.kind+'|'+ref.id;}
+  function finishAssessment(session){
+    const p=state();
+    if(p.assessments?.[session.mode]!==session)return;
+    const queue=p.reviewAgain??={};
+    const review=session.items.map((ref,index)=>{
+      const answer=session.answers[index]??null;
+      const correct=assessmentCorrect(assessmentQuestion(ref),answer);
+      const key=assessmentKey(ref),entry={ref,answer,correct};
+      if(correct)delete queue[key];else queue[key]=entry;
+      return entry;
+    });
+    const score=review.filter(entry=>entry.correct).length;
+    const attempt={assessment:true,mode:session.mode,score,total:review.length,at:Date.now(),review,timedOut:expired(session)};
+    p.assessments[session.mode]=null;
+    p.attempts.push(attempt);save();assessmentResults(attempt);
+  }
+
+  function renderAssessmentReview(parent,entry){
+    const q=assessmentQuestion(entry.ref);
+    const detail=element('details',parent);detail.open=!entry.correct;
+    const summary=element('summary',detail,(entry.correct?'Correct: ':'Review: ')+q.prompt);
+    if(entry.correct)summary.className='answer-correct';
+    questionCode(detail,q.code);
+    const format=values=>q.kind==='draw'?values.map((value,i)=>`${q.linked?'Node '+(i+1):'['+i+']'}: ${value??'blank'}`).join(', '):
+      values.map(i=>q.options[i]).join(', ');
+    const yours=q.kind==='draw'&&entry.answer?Array.from({length:q.answers.length},(_,i)=>entry.answer[i]||null):entry.answer;
+    element('p',detail,'Your answer: '+(format(yours||[])||'Skipped'));
+    element('p',detail,'Correct answer: '+format(q.kind==='draw'?q.answers:q.correct));
+    element('p',detail,'Hint: '+q.hint);
+    if(q.steps){
+      const steps=element('ol',detail);q.steps.forEach(text=>element('li',steps,text));
+    }else element('p',detail,q.why);
+    window.studyUpgrades?.addReadAloud?.(detail,()=>[q.prompt,'Your answer: '+(format(yours||[])||'Skipped'),
+      'Correct answer: '+format(q.kind==='draw'?q.answers:q.correct),'Hint: '+q.hint,...(q.steps||[q.why])].join('. '),
+    'Read review',{groupLabel:'Assessment review playback'});
+  }
+
+  function assessmentResults(attempt,fromHistory=false){
+    shell();
+    const card=element('div',view);card.className='card';
+    element('h2',card,`Score: ${Math.round(attempt.score*100/attempt.total)} / 100`);
+    element('p',card,`${attempt.score} / ${attempt.total} correct.${attempt.timedOut?' Time ran out.':''}`);
+    button(card,fromHistory?'Back to completed attempts':'Back to practice',fromHistory?attemptHistory:homeLab);
+    button(card,'Review again',reviewAgain);
+    attempt.review.forEach(entry=>renderAssessmentReview(card,entry));
+  }
+
+  function reviewAgain(){
+    shell();
+    const p=state(),entries=Object.values(p.reviewAgain||{}),card=element('div',view);card.className='card';
+    button(card,'Back to practice',homeLab);
+    element('h2',card,'Review again');
+    if(!entries.length){element('p',card,'No questions to review.');return;}
+    const saved=p.assessments?.retry;
+    button(card,saved?'Resume retry':'Retry missed questions',()=>saved?renderAssessment(saved):
+      startAssessment('retry',entries.map(entry=>entry.ref)));
+    entries.forEach(entry=>renderAssessmentReview(card,entry));
   }
   function codingHome() {
     shell();const card=element('div',view);card.className='card';button(card,'Back to practice',homeLab);
