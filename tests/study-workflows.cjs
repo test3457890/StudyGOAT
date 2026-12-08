@@ -695,6 +695,47 @@ async function checkDrawIt(browser){
 }
 
 
+
+async function checkBigOCode(browser){
+  const page=await browser.newPage({viewport:{width:390,height:820}});
+  try{
+    await page.goto('file://'+path.resolve('StudyGOAT.html'));
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    const view=page.locator('#view');
+    const click=name=>view.getByRole('button',{name,exact:true}).click();
+    await click('Mixed five questions');
+    const mixed=await page.evaluate(()=>S.cs315Lab.session.ids);
+    await click('Back to practice');
+    await click('Big O code reading');
+    await view.getByText('Question 1 / 14 · Big O',{exact:true}).waitFor();
+    assert.match(await view.locator('pre.code').innerText(),/int i = 6; i < 6/);
+    await view.getByText('Show hint',{exact:true}).click();
+    await view.getByText(/Write the first value of i/).waitFor();
+    await click('0');
+    await click('Next question');
+    await click('Back to practice');
+    await page.reload();
+    await page.waitForFunction(()=>window.cs315Lab);
+    await page.evaluate(()=>{enterCourse('cs315');cs315Lab.home();});
+    await click('Resume Big O code reading');
+    const answers=['Θ(1)','1','Θ(1)','Θ(n)','1, 2, 4, 8, 16','Θ(log n)','20, 10, 5, 2','Θ(n)',
+      'Θ(n)','10','Θ(n log n)','Θ(n)','Θ(1)'];
+    for(const [index,label] of answers.entries()){
+      assert(await view.locator('pre.code').isVisible(),'Every code trace renders as a code block');
+      await click(label);
+      assert.match(await view.locator('p.answer-correct').innerText(),/^Correct\./);
+      await click(index===answers.length-1?'See results':'Next question');
+    }
+    await view.getByRole('heading',{name:'14 / 14'}).waitFor();
+    assert.equal(await view.locator('details pre.code').count(),14);
+    assert.deepEqual(await page.evaluate(()=>S.cs315Lab.session.ids),mixed);
+    await click('Completed attempts');
+    await view.getByRole('button',{name:/Big O code reading.*14 \/ 14/}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }finally{await page.close();}
+}
+
 async function checkCs315Trees(browser){
   const page=await browser.newPage({viewport:{width:390,height:820}});
   try{
@@ -1328,6 +1369,7 @@ async function checkStudyAudio(browser){
     await checkDrawIt(browser);
     await checkCs315Assessment(browser);
     await checkCs315Trees(browser);
+    await checkBigOCode(browser);
     console.log('Browser: progress restore, breaks, SVG, CISE 320 course and exam grading passed');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -123,6 +123,24 @@ function installCs315ExamLab() {
     ["BST","Delete root 40. Use the inorder successor. Which key becomes the new root?","50","30","The successor is the smallest key in the right subtree. Start at 60, then go left to 50. Move 50 to the root and remove its old copy.",["60","70"],"bst",null,"Go right once, then left as far as possible.",[40,20,60,10,30,50,70]]
   );
   const treePaperIds=Array.from({length:rows.length-firstTreeRow},(_,i)=>firstTreeRow+i);
+  const firstBigOCodeRow=rows.length;
+  rows.push(
+    ["Big O","How many times does work() run?","0","1","The loop starts at 6. Its first test is 6 < 6, which is false, so the body never runs.",["5","6"],"bigo","for (int i = 6; i < 6; i++) {\n    work();\n}","Write the first value of i and test the condition before tracing the body."],
+    ["Big O","For n >= 0, what is the tight running time of this whole snippet?","Θ(1)","Θ(n)","i is initialized to n. The first test i < n fails for every n. The setup and test take constant time.",["Θ(log n)","Θ(n²)"],"bigo","for (size_t i = n; i < n; i++) {\n    work();\n}\nfinish();","work() and finish() each take constant time. Which call actually runs?"],
+    ["Big O","How many times does work() run here?","1","0","A do-while loop executes its body before it tests the condition. It runs once, then 0 > 0 fails.",["2","The loop never stops"],"bigo","int k = 0;\ndo {\n    work();\n} while (k > 0);","Check whether the condition is tested before or after the body."],
+    ["Big O","The array has n elements, and n is at least 1. What is the tight running time of reading its last element?","Θ(1)","Θ(n)","The index n - 1 gives one array location directly. The code does not scan the earlier elements.",["Θ(log n)","Θ(n²)"],"bigo","int last = a[n - 1];","Count how many elements are read."],
+    ["Big O","For an array with n elements, what is the tight running time?","Θ(n)","Θ(1)","Each indexing operation is constant time, but the loop reads one element per iteration and runs n times.",["Θ(log n)","Θ(n²)"],"bigo","size_t positives = 0;\nfor (size_t i = 0; i < n; i++) {\n    if (a[i] > 0) positives++;\n}","Separate the cost of a single read from the number of reads."],
+    ["Big O","Which values of i reach work(i)?","1, 2, 4, 8, 16","1, 2, 4, 8","The body runs while i < 20. After i = 16, doubling gives 32, which fails the test.",["1, 2, 4, 8, 16, 32","2, 4, 8, 16"],"bigo","for (int i = 1; i < 20; i *= 2) {\n    work(i);\n}","Start at 1 and double until the first value that fails the condition."],
+    ["Big O","For n >= 2, what is the tight running time if work() is constant time?","Θ(log n)","Θ(n)","After i takes the values 1, 2, 4, 8, and so on, it passes n / 2 after a logarithmic number of steps.",["Θ(1)","Θ(n log n)"],"bigo","for (size_t i = 1; i <= n / 2; i *= 2) {\n    work();\n}","How many doublings does it take to pass n / 2?"],
+    ["Big O","Starting at k = 20, which values are passed to work(k)?","20, 10, 5, 2","20, 10, 5, 2, 1","Integer division drops the fractional part. After 2 becomes 1, k > 1 fails before work runs again.",["20, 10, 5, 3","10, 5, 2"],"bigo","int k = 20;\nwhile (k > 1) {\n    work(k);\n    k /= 2;\n}","Write the value before dividing. In C, 5 / 2 is 2 for integers."],
+    ["Big O","For n > 0, what is the tight running time if work() is constant time?","Θ(n)","Θ(log n)","The update subtracts the fixed value 2. About n / 2 iterations are still proportional to n.",["Θ(1)","Θ(n²)"],"bigo","for (int k = n; k > 0; k -= 2) {\n    work();\n}","Subtracting 2 is different from dividing by 2."],
+    ["Big O","What is the tight running time if work() is constant time?","Θ(n)","Θ(n²)","The outer loop runs n times. The inner loop runs exactly 4 times each pass, so the total is 4n.",["Θ(log n)","Θ(1)"],"bigo","for (size_t i = 0; i < n; i++) {\n    for (int j = 0; j < 4; j++) {\n        work();\n    }\n}","Only one loop limit grows with n."],
+    ["Big O","For n = 5, how many times is work() called?","10","25","The inner loop runs 0, 1, 2, 3, and 4 times as i goes from 0 through 4. Their sum is 10.",["15","5"],"bigo","for (size_t i = 0; i < n; i++) {\n    for (size_t j = 0; j < i; j++) {\n        work();\n    }\n}","Write a separate inner-loop count for each value of i."],
+    ["Big O","For n >= 2, what is the tight running time if work() is constant time?","Θ(n log n)","Θ(n²)","The outer loop runs n times. Each pass starts the inner loop at n and halves it until 1, so multiply n by log n.",["Θ(n)","Θ(log n)"],"bigo","for (size_t i = 0; i < n; i++) {\n    for (size_t k = n; k > 1; k /= 2) {\n        work();\n    }\n}","Check where k is initialized. Does it start at n on each pass?"],
+    ["Big O","The flag can be true or false. What is the tight worst-case time when work() is constant time?","Θ(n)","Θ(1)","Only one branch runs. The true branch scans n items, while the false branch performs one call. The larger reachable cost is linear.",["Θ(n²)","Θ(log n)"],"bigo","if (scan) {\n    for (size_t i = 0; i < n; i++) {\n        work();\n    }\n} else {\n    work();\n}","Compare the two possible paths. Do not add them."],
+    ["Big O","Assume n > 0. What is the tight running time for this input condition?","Θ(1)","Θ(n²)","Because n is positive, the if branch runs. The nested loops are in the unreachable else branch for these inputs.",["Θ(n)","Θ(log n)"],"bigo","if (n > 0) {\n    work();\n} else {\n    for (size_t i = 0; i < n; i++) {\n        for (size_t j = 0; j < n; j++) {\n            work();\n        }\n    }\n}","Use the question's assumption before counting either branch."]
+  );
+  const bigoCodeIds=Array.from({length:rows.length-firstBigOCodeRow},(_,i)=>firstBigOCodeRow+i);
   const bounds=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
   for(const row of rows){
     if(row[0]==='Big O'&&!row[5])row[5]=bounds.filter(value=>value!==row[2]&&value!==row[3]).slice(0,2);
@@ -179,6 +197,9 @@ function installCs315ExamLab() {
     const resumeTree=p.treeSession&&!p.treeSession.finished;
     button(actions,resumeTree?'Resume tree questions':'Tree questions',
       ()=>resumeTree?resume('treeSession'):begin('tree',treePaperIds));
+    const resumeBigO=p.bigoCodeSession&&!p.bigoCodeSession.finished;
+    button(actions,resumeBigO?'Resume Big O code reading':'Big O code reading',
+      ()=>resumeBigO?resume('bigoCodeSession'):begin('bigoCode',bigoCodeIds));
     button(actions,'Completed attempts',attemptHistory);
     if(p.session&&!p.session.finished)button(actions,'Resume saved questions',()=>resume('session'));
     const topics=element('div',card);topics.className='cs315-practice-topics';
@@ -202,7 +223,7 @@ function installCs315ExamLab() {
     currentSlot=slot;drawQuestion();
   }
   function begin(mode,ids){
-    currentSlot={cram:'cramSession',hash:'hashSession',tree:'treeSession'}[mode]||'session';
+    currentSlot={cram:'cramSession',hash:'hashSession',tree:'treeSession',bigoCode:'bigoCodeSession'}[mode]||'session';
     const p=state();
     recoverReview(p,p[currentSlot]);
     const options=Object.fromEntries(ids.map(id=>[
@@ -340,9 +361,9 @@ function installCs315ExamLab() {
     });
   }
   function recoverReview(p,session) {
-    if(!session?.finished||['hash','tree'].includes(session.mode))return;
+    if(!session?.finished||['hash','tree','bigoCode'].includes(session.mode))return;
     // Quiz and exam share a slot, so only the last completion in that slot can match.
-    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&!['hash','tree'].includes(a.mode)&&(a.mode==='cram')===(session.mode==='cram'));
+    const attempt=p.attempts.slice().reverse().find(a=>!a.assessment&&!['hash','tree','bigoCode'].includes(a.mode)&&(a.mode==='cram')===(session.mode==='cram'));
     if(!attempt||attempt.review||attempt.mode!==session.mode||attempt.total!==session.ids.length)return;
     const review=reviewAnswers(session);
     if(attempt.score===review.filter(q=>q.answer===0).length)attempt.review=review;
@@ -356,7 +377,7 @@ function installCs315ExamLab() {
     element('h2',card,'Completed attempts');
     button(card,'Back to practice',homeLab);
     if(!p.attempts.length)element('p',card,'Complete a quiz, exam, or Final Cram round to see it here.');
-    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',tree:'Tree questions',...assessmentNames};
+    const modes={exam:'Cumulative final review',quiz:'Practice quiz',cram:'Final Cram',hash:'Hash table questions',tree:'Tree questions',bigoCode:'Big O code reading',...assessmentNames};
     const list=element('ul',card);
     for(const attempt of p.attempts.slice().reverse()){
       const item=element('li',list);

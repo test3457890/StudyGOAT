@@ -2,7 +2,9 @@
 
 ## December 7, 2026
 
-Build `2026.12.07.9`.
+Build `2026.12.07.10`.
+
+- CS 315 Big O code reading adds 14 C traces for loop conditions, array indexing, doubling, halving, nested loops, and if/else paths.
 
 - CS 315 Trees adds drawn traversal questions, BST validity and update practice, and printable tree worksheets.
 
