@@ -263,6 +263,7 @@ function installCs315Walkthroughs() {
     if(raw.heap)return heapDrawing(raw,labels);
     if(raw.listArgs)return linkedDrawing(raw,labels);
     if(raw.weights)return huffmanDrawing(raw,labels);
+    if(raw.graph)return graphTrace({graph:raw.graph,mode:raw.algorithm==='dijkstra'?'dij':raw.algorithm,labels});
   }
 
   function treeFacts({root, kind, target}) {
@@ -450,9 +451,146 @@ function installCs315Walkthroughs() {
     return t.finish(current===-Infinity?'-∞':current);
   }
 
+  function graphTrace({graph, mode, target, candidates, labels, origin='A'}) {
+    const neighbors=new Map();
+    for(const [a,b,weight] of graph.edges){
+      if(!neighbors.has(a))neighbors.set(a,[]);
+      if(!neighbors.has(b))neighbors.set(b,[]);
+      neighbors.get(a).push([b,weight]);
+      neighbors.get(b).push([a,weight]);
+    }
+    const vertices=[...neighbors.keys()].sort();
+    for(const list of neighbors.values())list.sort(([a],[b])=>a.localeCompare(b));
+    const visual={...graph, weighted:mode==='bfs'||mode==='dfs'?false:graph.weighted};
+    const t=trace(graphSVG(visual),'Start with the graph shown.');
+    if(mode==='bfs'||mode==='dfs'){
+      const out=[],seen=new Set(),edges=[];
+      function visit(vertex,waiting,from){
+        seen.add(vertex);
+        out.push(vertex);
+        if(from)edges.push(from+vertex);
+        t.add(graphSVG(visual,edges)+picture([['Visit',vertex],['Output',...out],['Next candidates',...display(waiting)]]),
+          mode==='bfs'?'Use the queue to visit nearer layers first.':'Follow the first unvisited neighbor alphabetically before backing up.');
+      }
+      if(mode==='dfs'){
+        function search(vertex,from){
+          visit(vertex,neighbors.get(vertex).map(([v])=>v).filter(v=>!seen.has(v)),from);
+          for(const [v] of neighbors.get(vertex))if(!seen.has(v))search(v,vertex);
+        }
+        search(origin,null);
+      }else{
+        const queue=[[origin,null]],enqueued=new Set([origin]);
+        while(queue.length){
+          const [vertex,from]=queue.shift();
+          for(const [v] of neighbors.get(vertex))if(!enqueued.has(v)){enqueued.add(v);queue.push([v,vertex]);}
+          visit(vertex,queue.map(([v])=>v),from);
+        }
+      }
+      return labels?drawResult(t,out,labels):t.finish(out.join(', '));
+    }
+    if(mode==='dij'){
+      const distances=Object.fromEntries(vertices.map(v=>[v,v===origin?0:Infinity]));
+      const open=new Set(vertices);
+      const view=(vertex)=>graphSVG(graph)+picture([['Vertex',...vertices],['Distance',...vertices.map(v=>distances[v]===Infinity?'∞':distances[v])],['Inspect',vertex]]);
+      while(open.size){
+        const u=[...open].sort((a,b)=>distances[a]-distances[b])[0];
+        open.delete(u);
+        t.add(view(u),'Finalize the unvisited vertex with the smallest distance so far.');
+        for(const [v,w] of neighbors.get(u)){
+          if(distances[u]+w<distances[v]){
+            distances[v]=distances[u]+w;
+            t.add(view(v),`Going through ${u} gives a shorter distance to ${v}.`);
+          }
+        }
+      }
+      return labels?drawResult(t,vertices.map(v=>distances[v]),labels):t.finish(distances[target]);
+    }
+    const components=new Map(vertices.map(v=>[v,v]));
+    const chosen=[];
+    for(const edge of graph.edges.slice().sort((a,b)=>a[2]-b[2])){
+      const [u,v,w]=edge,a=components.get(u),b=components.get(v);
+      const joins=a!==b;
+      if(joins){
+        chosen.push(edge);
+        for(const vertex of vertices)if(components.get(vertex)===b)components.set(vertex,a);
+      }
+      t.add(graphSVG(graph,chosen.map(([x,y])=>x+y))+picture([['Edge',u+' to '+v],['Weight',w],['Decision',joins?'add':'skip']]),
+        joins?'Add the lightest edge that joins two separate components.':'Skip this edge because it would close a cycle.');
+      if(chosen.length===vertices.length-1)break;
+    }
+    const chosenNames=chosen.map(ename);
+    return t.finish(mode==='mst'?chosen.reduce((sum,e)=>sum+e[2],0):candidates.find(edge=>!chosenNames.includes(edge)));
+  }
+
+  function recursion({n,kind}) {
+    const settings={
+      factorial:[1,1,1,(k,value)=>k*value],calls:[1,1,0,(_,value)=>value+1],
+      evenSum:[1,1,2,(k,value)=>value+2*k],sum:[0,1,0,(k,value)=>value+k],
+      powers:[0,1,1,(_,value)=>2*value],strideSum:[0,2,0,(k,value)=>value+k],
+      before:[0,1,0],after:[0,1,0]
+    };
+    const [limit,stride,base,combine]=settings[kind];
+    const calls=[],output=[];
+    const view=(value='pending')=>picture([['Call stack',...display(calls)],['Output',...display(output)],['Return',value]]);
+    const t=trace(view(),'Start before the first function call.');
+    for(let k=n;k>limit;k-=stride){
+      calls.push(k);
+      if(kind==='before')output.push(k);
+      t.add(view(),kind==='before'?`Print ${k} before making the smaller call.`:`Call with ${k} and wait for a smaller result.`);
+    }
+    calls.push(n-calls.length*stride);
+    t.add(view(base),'The base case stops the calls.');
+    calls.pop();
+    let value=base;
+    while(calls.length){
+      const k=calls.pop();
+      if(kind==='after')output.push(k);
+      if(combine)value=combine(k,value);
+      if(kind!=='before')t.add(view(value),kind==='after'?`Print ${k} after its smaller call returns.`:`Use the returned value to finish the call for ${k}.`);
+    }
+    return t.finish(combine?value:output.join(' '),view(combine?value:'done'));
+  }
+
+  function setTrace({A,B,pool,name}) {
+    const out=[];
+    const view=(value='pending')=>picture([['A',...A],['B',...B],['Inspect',value],['Kept',...display(out)]]);
+    const t=trace(view(),'Start with the two sets and an empty result.');
+    for(const v of pool){
+      const a=A.includes(v),b=B.includes(v);
+      if(!a&&!b)continue;
+      const keep=name.includes('union')?a||b:name.includes('intersection')?a&&b:
+        name==='A - B'?a&&!b:name==='B - A'?b&&!a:a!==b;
+      if(keep)out.push(v);
+      t.add(view(v),`${v} is in ${a&&b?'both sets':a?'A only':'B only'}, so ${keep?'keep':'skip'} it.`);
+    }
+    return t.finish(out.length?'{'+out.join(', ')+'}':'{ } (empty)');
+  }
+
+  function pointerTrace({kind,a,b,k}) {
+    const view=(rows)=>picture(rows);
+    const t=trace(view([['Start',kind===4?'list = NULL':a]]),'Start with the caller’s variables.');
+    const cases=[
+      [['ptr','&num'],['num after dereference',a+1],['num after addition',a+1+b]],
+      [['p','&x'],['caller x after *p assignment',k]],
+      [['local copy v',a],['local v after assignment',k],['caller x',a]],
+      [['p initially','&a'],['p after reassignment','&b'],['caller a',a],['caller b',k]],
+      [['local head','copy of list'],['local head after allocation','new node'],['caller list','NULL']]
+    ];
+    const rules=[
+      'An address lets the pointer write to the original variable.',
+      'Writing through p follows the address into the caller.',
+      'Changing a copied parameter leaves the caller unchanged.',
+      'A dereference writes to the variable currently pointed to.',
+      'Changing the copied head pointer leaves the caller’s pointer unchanged.'
+    ];
+    const rows=cases[kind];
+    for(let i=0;i<rows.length;i++)t.add(view(rows.slice(0,i+1)),i===0?rules[kind]:'Track which variable changes.');
+    return t.finish([a+1+b,k,a,`${a} ${k}`,'Yes, still NULL'][kind]);
+  }
+
   const families = {hashHome, hashPositions, hashTable, hashChain, hashLoad, hashParameters,
     treeFacts, treeFormula, expressionOrder, postfixValue, tagMatch, stackPermutation, queueIndex,
-    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch};
+    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch, graphTrace, recursion, setTrace, pointerTrace};
   function compute(family, data) { return families[family](data); }
   window.CS315Walk = {picture, trace, attach, compute, drawing};
 }
