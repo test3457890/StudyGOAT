@@ -2214,15 +2214,24 @@ function startQuiz(ids,pid,restart=false){
  drawQuiz({order:order.slice(0,10),i:0,res:[],ids,pid:pid||null});
 }
 function drawQuiz(saved){
- quiz=saved;activePrep=quiz.pid;screen=quiz.pid?'prep':'quiz';LS=null;drawNav();
+ quiz=saved;quiz.history=Array.isArray(quiz.history)?quiz.history:[];activePrep=quiz.pid;screen=quiz.pid?'prep':'quiz';LS=null;drawNav();
  view.innerHTML=prepBar()+'<div class="card" id="qc"></div>';
  const go=()=>{
   if(quiz.i>=quiz.order.length)return endQuiz();
-  quiz.question=quiz.question||genQ(quiz.order[quiz.i]);
+  const previous=quiz.history[quiz.i];
+  quiz.question=quiz.question||previous?.question||genQ(quiz.order[quiz.i]);
   show(quiz.question,()=>{
-   quiz.i++;quiz.question=null;quiz.feedback=null;go();
+   if(quiz.returnTo!==undefined&&quiz.returnTo!==null){
+    quiz.i=quiz.returnTo;quiz.returnTo=null;
+   }else quiz.i++;
+   quiz.question=null;quiz.feedback=null;go();
   });
-  if(quiz.feedback){
+  if(previous&&!quiz.feedback){
+   const {ok,pick,unknown,bonus}=previous.feedback;
+   quiz.feedback=previous.feedback;
+   if(cur._typed)document.getElementById('tin').value=unknown?'':pick;
+   finish(ok,pick,unknown,bonus);
+  }else if(quiz.feedback){
    const {ok,pick,unknown,bonus}=quiz.feedback;
    if(cur._typed)document.getElementById('tin').value=unknown?'':pick;
    finish(ok,pick,unknown,bonus);
@@ -2230,6 +2239,12 @@ function drawQuiz(saved){
   saveQuiz();
  };
  go();
+}
+function quizBack(){
+ if(!quiz||!answered||quiz.i<=0||!quiz.history?.[quiz.i-1])return;
+ quiz.returnTo=quiz.returnTo??quiz.i;
+ quiz.i--;quiz.question=null;quiz.feedback=null;
+ drawQuiz(quiz);
 }
 function endQuiz(){try{localStorage.removeItem(quizStorageKey(CC));}catch(e){}const q=quiz;const r=q.res.filter(x=>x.ok).length;const miss=[...new Set(q.res.filter(x=>!x.ok).map(x=>x.t))];const P=q.pid?getPrep(q.pid):null;
  if(P){(P.scores=P.scores||[]).push({r,n:q.res.length});if(P.scores.length>8)P.scores.shift();save()}
@@ -2283,7 +2298,7 @@ function show(q,next,head){cur=q;answered=false;nextFn=next;q._typed=q._typed??w
  qc.innerHTML=`${top}<span class="tag">${esc(t.icon)} ${esc(t.name)}</span><div class="prompt" id="quizPrompt" role="heading" aria-level="3" tabindex="-1">${q.prompt}</div>${q.diagramMissing?'<p class="hint">This question was transferred as text. Its original diagram is on the source device.</p>':''}${q.viz?`<div class="viz">${q.viz}</div>`:''}
  ${q._typed?`<div class="typed"><input id="tin" aria-label="Your answer" aria-describedby="quizPrompt" autocomplete="off" spellcheck="false" placeholder="Type your answer, like ${hintFor(q.answer)}"><button class="primary" onclick="answerTyped()">Check</button></div><div class="hint">Separate items with commas or spaces. Brackets are optional.</div>`
  :`<div class="choices" role="group" aria-labelledby="quizPrompt">${q.choices.map((c,i)=>`<button data-i="${i}" onclick="answer(${i})"><span class="k">${i+1}.</span> ${c}</button>`).join('')}</div>`}
-  <div id="quizAnnouncement" class="visually-hidden" role="status"></div><div class="fb" id="fb"></div><div class="row"><button id="unknownBtn" onclick="answerUnknown()">🤷 I don't know</button><button class="primary" id="nx" style="display:none" onclick="nextFn()">Next →</button><button id="lessonBtn" style="display:none" onclick="learn('${q.topic}',0)">📘 Review the lesson</button><button onclick="askTutorQ()">🧑‍🏫 Ask the tutor</button></div>`;
+  <div id="quizAnnouncement" class="visually-hidden" role="status"></div><div class="fb" id="fb"></div><div class="row"><button id="prevQ" onclick="quizBack()" style="display:\${quiz&&quiz.history?.[quiz.i-1]?'':'none'}" disabled>← Previous</button><button id="unknownBtn" onclick="answerUnknown()">🤷 I don't know</button><button class="primary" id="nx" style="display:none" onclick="nextFn()">Next →</button><button id="lessonBtn" style="display:none" onclick="learn('${q.topic}',0)">📘 Review the lesson</button><button onclick="askTutorQ()">🧑‍🏫 Ask the tutor</button></div>`;
  const ti=document.getElementById('tin');if(ti)ti.focus();else if(movingWithinQuiz)document.getElementById('quizPrompt').focus()}
 function answer(i){if(answered||!cur||cur._typed)return;const c=cur.choices[i];const bs=document.querySelectorAll('.choices button');
  bs.forEach(b=>{b.disabled=true;const v=cur.choices[+b.dataset.i];if(v===cur.answer)b.classList.add('right');else if(+b.dataset.i===i)b.classList.add('wrong')});finish(c===cur.answer,c)}
@@ -2346,7 +2361,12 @@ function finish(ok,pick,unknown,restoredBonus){
   if(ok){S.streak++;S.best=Math.max(S.best,S.streak);S.xp+=10+bonus}else S.streak=0;
   bumpDay();
   if(rev){if(ok)S.missed=(S.missed||[]).filter(m=>m.id!==cur.id);rev.res.push(ok)}else if(!ok)recordMiss(cur,cur._typed?pick:stripH(pick));
-  if(quiz){quiz.res.push({t:cur.topic,ok});quiz.feedback={ok,pick,unknown,bonus};}
+  if(quiz){
+   quiz.res.push({t:cur.topic,ok});
+   quiz.history=Array.isArray(quiz.history)?quiz.history:[];
+   quiz.history[quiz.i]={question:cur,feedback:{ok,pick,unknown,bonus}};
+   quiz.feedback={ok,pick,unknown,bonus};
+  }
   save();if(quiz)saveQuiz();hud();
  }else if(cur._typed){
   const input=document.getElementById('tin');input.disabled=true;if(!unknown)input.classList.add(ok?'okIn':'badIn');
@@ -2363,6 +2383,7 @@ function finish(ok,pick,unknown,restoredBonus){
   const announcement=document.getElementById('quizAnnouncement');
   if(announcement)announcement.textContent=fb.querySelector('.verdict').textContent;
   document.getElementById('unknownBtn').disabled=true;
+ const prev=document.getElementById('prevQ');if(prev)prev.disabled=false;
  const nx=document.getElementById('nx');nx.style.display='';document.getElementById('lessonBtn').style.display=ok?'none':'';nx.focus()}
 document.addEventListener('keydown',e=>{if(!cur||screen==='learn'||screen==='exam'||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;const inInput=document.activeElement&&document.activeElement.tagName==='INPUT';
  if(document.activeElement?.closest('.study-audio,dialog,textarea,select,[contenteditable]'))return;
