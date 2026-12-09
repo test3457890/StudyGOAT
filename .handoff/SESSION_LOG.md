@@ -114,3 +114,8 @@
 - Started from published `28fb7e7`. Reused the existing Git fast-forward updater for clones and added a ZIP update path that keeps the app file at the existing address. The ZIP installer stages a commit-specific GitHub archive and can recover interrupted replacements.
 - Tested updating a disposable older ZIP copy from the official GitHub repo, preserving a local backup and reporting the current revision on a second launch. Windows fixtures also exercised a locked-file rollback. Unit, catalog and Chromium checks passed locally.
 - Next action: verify the GitHub check results on the updater draft and publish only with release approval.
+
+## 2026-12-09 — Bounded the required updater PR check
+
+- The push workflow passed the pool, catalog, unit, Chromium and Windows updater checks at `355e41d`. The required PR check on the same file tree stalled at the Chromium step.
+- Set a 15-minute limit on the Linux verification job in `.github/workflows/verify.yml`. Next action: verify the new run on [PR #100](https://github.com/test3457890/StudyGOAT/pull/100), merge after the required checks pass, and confirm the GitHub Pages deployment.
