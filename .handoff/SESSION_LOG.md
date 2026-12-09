@@ -51,3 +51,10 @@
 - Next action: finish Chromium and GitHub Actions and confirm the draft is ready for a release decision.
 
 - Combined expansion commit `facc35a63b1a4b4a8380e9cfd9e2a0939b2889fb` was pushed to PR #92. Incorporated main's mixed-quiz back navigation at `2dae31ac04fc354cb4883efe0b33ac658f60cc3e` and reran release checks against that base.
+
+## 2026-12-08 — Reviewed Training Expansion provider sources
+
+- Branched `docs/training-expansion-source-review` from the published PR #92 merge `4967439a36ddd0fa4a02666e2ae2f23839c824d6`. This is a draft follow-up to the catalog release.
+- Aligned the PS113.16 label with CDSE, distinguished the historical DHS/CISA supply-chain title from two related current NICCS listings, and recorded the remaining AttackIQ, Qualys, and SANS verification gaps.
+- Updated the catalog metadata, generated inventory, provider notes and title-search regression. Unit and content tests passed locally. Course IDs, lessons, question objects and the Technician pool match the published catalog.
+- Next action: verify the follow-up Chromium and Actions results, align the public Wiki notes and leave the repository changes in draft.

@@ -4,7 +4,7 @@ Application: https://test3457890.github.io/StudyGOAT/StudyGOAT.html
 
 Separate Wiki: https://github.com/test3457890/StudyGOAT/wiki
 
-The [latest verified GitHub Pages release](https://github.com/test3457890/StudyGOAT/pull/90) is build `2026.12.08.3`, which added Network+ and the three supplemental government and supply-chain tracks. The Cisco and 30-module expansion is build `2026.12.08.4` in draft PR #92.
+The [latest verified GitHub Pages release](https://github.com/test3457890/StudyGOAT/pull/92) is build `2026.12.08.4`, which added the Cisco and 30-module training expansion. [Build `2026.12.08.3`](https://github.com/test3457890/StudyGOAT/pull/90) added Network+ and the three supplemental government and supply-chain tracks.
 
 [PR #85](https://github.com/test3457890/StudyGOAT/pull/85) published CS 315 Exam mode, Draw it worksheets, and a selectable one-page cheat sheet. Build `2026.12.07.17` was verified on GitHub Pages. See the [new screenshots](screenshots/README.md#cs-315-exam-practice-and-paper-study) and [release notes](../CHANGELOG.md).
 

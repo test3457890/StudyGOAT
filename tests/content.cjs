@@ -84,6 +84,9 @@ const expansionGroups={
  'Technical cybersecurity':['cisco_netbasics','cisco_endpoint','cisco_defense','cisco_threat','ibm_cyberfund','attackiq_attck','opswat_icip','centri_btja','qualys_vmdr','ms_defenderxdr'],
  'Emergency management':['fema_is100','fema_is200','fema_is700','fema_is800','fema_is230','fema_is120','fema_is130','fema_is907','fema_is906','fema_is915']
 };
+const personnel=data.tracks.find(track=>track.id==='dcsa_personnel');
+assert.equal(personnel.providerTitle,'Introduction to National Security for Security Practitioners PS113.16');
+assert.equal(personnel.code,personnel.providerTitle+' prep');
 for(const [collection,ids] of Object.entries(expansionGroups)){
  const tracks=data.tracks.filter(track=>track.collection===collection);
  assert.deepEqual(tracks.map(track=>track.id),ids);

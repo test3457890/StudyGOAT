@@ -70,6 +70,13 @@ await page.evaluate(()=>openCourseCategory('certifications'));assert.equal(await
 await page.locator('#courseSearch').fill('FAA');assert.equal(await page.locator('.course').count(),1);
 await page.locator('.course').click();assert.equal(await page.evaluate(()=>CC),'faa107');
 await page.getByRole('button',{name:'Go to main menu'}).click();assert.equal(await page.locator('#courseCategories button').count(),4);
+await page.locator('#courseCategories button').filter({hasText:'Government training prep'}).click();
+await page.locator('#courseSearch').fill('PS113.16');
+assert.equal(await page.locator('#categoryCourses .course').count(),1);
+const ps113=page.locator('#categoryCourses [data-library-course="dcsa_personnel"]');
+assert.match(await ps113.innerText(),/Introduction to National Security for Security Practitioners PS113\.16 prep/);
+await ps113.press('Enter');assert.equal(await page.evaluate(()=>CC),'dcsa_personnel');
+await page.getByRole('button',{name:'Go to main menu'}).click();
 // The state directory must not inherit a university course's title or course-only tools.
 await page.evaluate(()=>{enterCourse('cpsc222');drivingDirectory();});
 assert.equal((await page.locator('#ttl').innerText()).replace(/\s+/g,' ').trim(),'🐐 StudyGOAT');
