@@ -20,3 +20,12 @@ In CS 315 Exam practice, open **Mixed five questions** and choose **I don’t kn
 ### Regression checks
 
 For control changes, run `node tests/spacing.cjs` and `npm run test:browser`. Add the actual state to the spacing audit when the bug depends on user interaction. Record browser and viewport coverage in the handoff. The Chromium audit covers its enumerated states. Menus or overlays outside those states and other browser engines require separate verification.
+
+## Release notes and practice controls
+
+- Group updates under one heading per calendar date in the app and GitHub changelog. Keep the actual dates for older entries. Check both views before publishing.
+- For any question sequence, test Previous on an unanswered question, then return to it. Keep the same prompt, draft answer and saved feedback. A replay must never change scores, streaks or review history.
+- Test the first, middle and final items, then reload a saved session. Keep Next gated until the activity is answered, checked or explicitly skipped.
+- Check the correct, incorrect and I don't know paths separately. Try the sound with feedback sounds enabled and disabled. Verify that the revealed answer and explanation can be read aloud, and that speech stops when leaving the item.
+- Walk through the exact reported question on desktop and a phone-width viewport. A visual walkthrough needs the actual inputs. A text explanation should state the rule and connect it to the answer.
+- Check examination settings too. Review controls must respect when answers may be revealed and keep the intended timer behavior.
