@@ -588,9 +588,78 @@ function installCs315Walkthroughs() {
     return t.finish([a+1+b,k,a,`${a} ${k}`,'Yes, still NULL'][kind]);
   }
 
+  const growthOrder=['1','log n','n','n log n','n²','n³','2ⁿ','n!'];
+  const bound=term=>'O('+term+')';
+  function loopGrowth({code,index}) {
+    const t=trace(codeViz(code),'Start with the given code and count its repeated work.');
+    const count=[
+      n=>Array.from({length:n},(_,i)=>i),
+      n=>Array.from({length:n},(_,i)=>`i=${i}: ${n}`),
+      n=>StudyWalk.loopFrom(1,x=>x<=n,x=>x*2).visited,
+      n=>StudyWalk.loopFrom(n,x=>x>1,x=>Math.floor(x/3)).visited,
+      n=>[`First loop: ${n}`,`Nested loops: ${n*n}`],
+      ()=>Array.from({length:10},(_,i)=>i),
+      n=>[`Outer: 10`,`Middle: ${n}`,`Inner: ${n}`],
+      n=>[n],
+      n=>StudyWalk.loopFrom(n,x=>x>0,x=>x-1).visited,
+      n=>Array.from({length:n},(_,i)=>`i=${i}: ${StudyWalk.loopFrom(1,j=>j<n,j=>j*2).visited.join(', ')}`),
+      n=>Array.from({length:Math.floor(n/2)},(_,i)=>i),
+      n=>[`Outer: ${n}`,`Middle: ${n}`,`Inner: ${n}`],
+      n=>Array.from({length:n},(_,i)=>`i=${i}: ${i}`),
+      n=>StudyWalk.loopFrom(1,i=>i<n,i=>i*2).visited
+    ][index];
+    const growth=['n','n²','log n','log n','n²','1','n²','1','n','n log n','n','n³','n²','log n'][index];
+    const notes=[
+      'Increase i by one on each trip.','Each outer trip starts another full inner loop.',
+      'Doubling reaches the limit with few trips.','Integer division by three removes a fixed fraction each trip.',
+      'Consecutive loops add their work.','The upper bound stays at ten.',
+      'The outer bounds differ by ten for any n.','The body sets n to zero, so the next condition fails.',
+      'Subtracting one needs one trip per starting unit.','The outer loop repeats an inner loop that doubles.',
+      'Halving the upper bound changes the count by a constant factor.',
+      'Every combination of i, j and k runs one action.',
+      'Each inner loop does i trips, so add the growing counts.',
+      'Multiplying i by two doubles it each trip.'
+    ];
+    for(const n of [4,8]){
+      t.add(picture([['Input n',n],['Trips or counts',...count(n)]]),notes[index]);
+    }
+    t.add(picture([['Growth term',growth]]),'Keep the largest growth term and drop constant factors.');
+    return t.finish(bound(growth));
+  }
+
+  function simplifyGrowth({formula}) {
+    const terms=formula.split(' + ');
+    const ranks=terms.map(term=>{
+      const simplified=term.replace(/^\d+(?:\.\d+)?\s*(?=n|log)/,'').replace(/\/\d+$/,'');
+      return /^\d+(?:\.\d+)?$/.test(simplified)?0:growthOrder.indexOf(simplified);
+    });
+    const max=Math.max(...ranks);
+    const t=trace(picture([['Terms',...terms]]),'Start by separating the terms.');
+    t.add(picture([['Terms',...terms],['Growth',...ranks.map(i=>growthOrder[i])]]),'Compare growth rates and ignore constant multipliers.');
+    return t.finish(bound(growthOrder[max]),picture([['Dominant term',terms[ranks.indexOf(max)]]]));
+  }
+
+  function logarithm({value}) {
+    const t=trace(picture([['Target',value],['Start',1]]),'Start from one and count doublings.');
+    let exponent=0;
+    for(let power=1;power<value;){
+      power*=2;
+      exponent++;
+      t.add(picture([['Target',value],['Power',power],['Doublings',exponent]]),'Double the current number and add one to the count.');
+    }
+    return t.finish(exponent);
+  }
+
+  function growthCompare({options,fast}) {
+    const t=trace(picture([['Choices',...options]]),'Start with the choices shown.');
+    const ordered=options.slice().sort((a,b)=>growthOrder.findIndex(x=>bound(x)===a)-growthOrder.findIndex(x=>bound(x)===b));
+    t.add(picture([['Slowest growth to fastest growth',...ordered]]),'Less growth means less work for large inputs.');
+    return t.finish(fast?ordered[0]:ordered.at(-1));
+  }
+
   const families = {hashHome, hashPositions, hashTable, hashChain, hashLoad, hashParameters,
     treeFacts, treeFormula, expressionOrder, postfixValue, tagMatch, stackPermutation, queueIndex,
-    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch, graphTrace, recursion, setTrace, pointerTrace};
+    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch, graphTrace, recursion, setTrace, pointerTrace, loopGrowth, simplifyGrowth, logarithm, growthCompare};
   function compute(family, data) { return families[family](data); }
   window.CS315Walk = {picture, trace, attach, compute, drawing};
 }
