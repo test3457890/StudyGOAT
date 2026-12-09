@@ -546,7 +546,7 @@ function installCs315ExamLab() {
     if(feedback&&s.mode!=='exam'){
       window.studyUpgrades?.addReadAloud?.(card,()=>feedback,'Read explanation',{groupLabel:'Explanation playback'});
     }
-    if(feedback&&!correct&&s.mode!=='exam')offerLabWalk(card,r);
+    if(feedback&&!correct&&s.mode!=='exam')offerLabWalk(card,id);
     const next=button(card,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
   }
   function relatedRows(id) {
@@ -554,8 +554,51 @@ function installCs315ExamLab() {
     const related=group.filter(candidate=>candidate!==id);
     return shuffled(related.length?related:rows.map((_,i)=>i).filter(i=>i!==id)).slice(0,5);
   }
-  function offerLabWalk(parent,r,retry){
-    window.StudyWalk?.offer(parent,()=>StudyWalk.explanation({
+  // These row IDs are permanent because saved attempts use the same indices.
+  const hashRowWalks={
+    92:['hashTable',{size:7,keys:[12,19,26],output:'index'}],
+    168:['hashTable',{size:11,entries:{2:'occupied',3:'occupied'},keys:[13],method:'quadratic',output:'number'}],
+    169:['hashLoad',{size:8,keys:24}],
+    170:['hashPositions',{size:7,home:6,stride:3,count:3,output:'last'}],
+    171:['hashPositions',{size:10,home:1,stride:4,untilRepeat:true,output:'count'}],
+    172:['hashChain',{size:5,keys:[7,12,8],bucket:2}],
+    200:['hashTable',{size:7,keys:[6,13,20]}],
+    201:['hashTable',{size:7,entries:{6:'DEL',0:13,1:20},keys:[20],action:'search',output:'indices'}],
+    202:['hashTable',{size:7,entries:{6:'DEL',0:13},keys:[20],output:'reserved'}],
+    203:['hashPositions',{size:7,home:6,method:'quadratic',count:3}],
+    204:['hashPositions',{size:7,home:13%7,stride:5-(13%5),count:3,output:'slot'}],
+    207:['hashHome',{size:7,key:25}],
+    208:['hashHome',{size:7,key:14}],
+    209:['hashHome',{size:10,key:47}],
+    210:['hashTable',{size:10,keys:[23]}],
+    211:['hashTable',{size:10,entries:{3:23},keys:[43],output:'indices'}],
+    212:['hashTable',{size:10,keys:[23,43,13,33],output:'slice',slice:[3,7]}],
+    213:['hashPositions',{size:7,home:2,method:'quadratic',count:3}],
+    214:['hashTable',{size:7,keys:[6,13,20],method:'quadratic'}],
+    215:['hashParameters',{size:11,key:29,prime:7}],
+    216:['hashTable',{size:11,entries:{7:18,2:24},keys:[29],method:'double'}],
+    217:['hashTable',{size:10,entries:{3:23,4:43},keys:[43],action:'search',output:'search'}],
+    218:['hashTable',{size:10,entries:{3:23,4:43},keys:[13],action:'search',output:'search'}],
+    219:['hashTable',{size:10,entries:{4:43},keys:[43],action:'search',output:'stop'}],
+    220:['hashTable',{size:10,entries:{3:'DEL',4:43},keys:[43],action:'search',output:'keep'}],
+    221:['hashLoad',{size:10,keys:4,deleted:2}],
+    222:['hashHome',{size:10,key:11,factor:2,prefix:'Slot '}],
+    224:['hashTable',{size:10,keys:[1,11,21],options:{homeFactor:2}}],
+    225:['hashTable',{size:10,keys:[1,11,21,31],method:'quadratic',options:{homeFactor:3}}],
+    226:['hashParameters',{size:10,key:11,homeFactor:2,stepFactor:3,style:'labels'}],
+    227:['hashTable',{size:10,keys:[1,11,21,31],method:'double',options:{homeFactor:2,stepFactor:3}}],
+    229:['hashPositions',{size:10,home:4,stride:6,untilRepeat:true,output:'count'}],
+    230:['hashTable',{size:10,entries:{2:1,5:'DEL',8:21},keys:[21],method:'double',options:{homeFactor:2,stepFactor:3},action:'search',output:'search'}],
+    231:['hashTable',{size:10,entries:{2:'occupied',5:'DEL'},keys:[11],method:'double',options:{homeFactor:2,stepFactor:3},action:'search',output:'search'}]
+  };
+  function labRowTrace(id){
+    const spec=hashRowWalks[id];
+    return spec ? window.CS315Walk?.compute(...spec) : undefined;
+  }
+
+  function offerLabWalk(parent,id,retry){
+    const r=rows[id];
+    window.StudyWalk?.offer(parent,()=>labRowTrace(id)?.steps||StudyWalk.explanation({
       prompt:r[1],viz:r[9]?treeSVG(treeFromSlots(r[9])):r[7]?codeViz(r[7].split('\n')):'',
       answer:r[2],instructions:[r[4]]
     }),retry);
@@ -648,7 +691,7 @@ function installCs315ExamLab() {
       const answers='Your answer: '+yours+'. Correct: '+r[2]+'.';
       element('p',d,answers);
       element('p',d,r[4]);
-      if(!correct)offerLabWalk(d,r,()=>begin(attempt.mode==='cram'?'cram':'quiz',relatedRows(id)));
+      if(!correct)offerLabWalk(d,id,()=>begin(attempt.mode==='cram'?'cram':'quiz',relatedRows(id)));
       window.studyUpgrades?.addReadAloud?.(d,()=>[r[1],answers,r[4]].join(' '),'Read review',{groupLabel:'Question review playback'});
     });
   }
@@ -657,9 +700,9 @@ function installCs315ExamLab() {
     {name:'Hash tables: Linear probing',method:'linear',size:10,keys:[23,43,13,33]},
     {name:'Hash tables: Quadratic probing',method:'quadratic',size:7,keys:[6,13,20]},
     {name:'Hash tables: Double hashing',method:'double',size:7,keys:[6,13,20,48]},
-    {name:'Linked lists: Insert a node',prompt:'Start with HEAD → 12 → 30 → NULL. Insert 21 after 12.',
+    {name:'Linked lists: Insert a node',listArgs:["insert",[12,30],21,1],prompt:'Start with HEAD → 12 → 30 → NULL. Insert 21 after 12.',
       order:[12,21,30],steps:['Set 21.next to 30 so the tail stays connected.','Set 12.next to 21. HEAD still points to 12. The last node points to NULL.']},
-    {name:'Linked lists: Delete a node',prompt:'Start with HEAD → 12 → 21 → 30 → NULL. Delete 21.',
+    {name:'Linked lists: Delete a node',listArgs:["delete",[12,21,30],21,1],prompt:'Start with HEAD → 12 → 21 → 30 → NULL. Delete 21.',
       order:[12,30],steps:['Set 12.next to 30 so the link skips 21.','Remove 21. HEAD still points to 12 and 30.next is NULL.']},
     {name:'Hash tables: Linear probing with key * 2',method:'linear',size:10,homeFactor:2,keys:[1,11,21]},
     {name:'Hash tables: Quadratic probing with key * 3',method:'quadratic',size:10,homeFactor:3,keys:[1,11,21,31]},
@@ -738,41 +781,41 @@ function installCs315ExamLab() {
   );
 
   drawExercises.push(
-    {title:'Sorting: Bubble pass',prompt:'Start with [7, 3, 8, 2, 5]. Run one bubble-sort pass from left to right.',
+    {title:'Sorting: Bubble pass',sortArgs:["bubble",[7,3,8,2,5],1],prompt:'Start with [7, 3, 8, 2, 5]. Run one bubble-sort pass from left to right.',
       answers:[3,7,2,5,8],directions:'Write the array after one full pass.',hint:'Compare neighbors and swap if the left value is larger.',
       steps:['Swap 7 and 3. Keep 7 and 8 in place when you compare them.', 'Swap 8 with 2, then 8 with 5.',
         'The largest value, 8, now sits at the end. Stop after this pass.']},
-    {title:'Sorting: Insertion step',prompt:'Start with [2, 6, 9, 4, 8]. The first three values are already sorted. Insert 4 into that sorted part.',
+    {title:'Sorting: Insertion step',sortArgs:["insertion",[2,6,9,4,8],3],prompt:'Start with [2, 6, 9, 4, 8]. The first three values are already sorted. Insert 4 into that sorted part.',
       answers:[2,4,6,9,8],directions:'Write the entire array after inserting 4. Leave the last value as it is.',
       hint:'Save 4 and shift larger values one spot right.',
       steps:['Save 4. Shift 9 right, then shift 6 right.', 'Stop at 2 because it is smaller than 4. Write 4 immediately after 2.',
         'The sorted part is now [2, 4, 6, 9]. Index 4 still holds 8.']},
-    {title:'Sorting: Merge two runs',prompt:'Merge [2, 7, 12] and [1, 7, 10]. For equal values, take the one from the left run first.',
+    {title:'Sorting: Merge two runs',sortArgs:["merge",[2,7,12],[1,7,10]],prompt:'Merge [2, 7, 12] and [1, 7, 10]. For equal values, take the one from the left run first.',
       answers:[1,2,7,7,10,12],directions:'Write the merged array from smallest to largest.',
       hint:'Compare only the first unmerged value from each run.',
       steps:['Take 1 from the right run, then 2 from the left.', 'Both runs now start with 7. Take the left 7 first, then the right 7.',
         'Take 10 from the right. The right run is empty, so copy the remaining 12.']},
-    {title:'Sorting: Quick sort partition',prompt:'Start with [8, 2, 6, 4, 5]. Use the last value, 5, as the pivot. Scan left to right and swap every value at most 5 into the next slot on the left. Then swap the pivot into the first slot after that group.',
+    {title:'Sorting: Quick sort partition',sortArgs:["partition",[8,2,6,4,5]],prompt:'Start with [8, 2, 6, 4, 5]. Use the last value, 5, as the pivot. Scan left to right and swap every value at most 5 into the next slot on the left. Then swap the pivot into the first slot after that group.',
       answers:[2,4,5,8,6],directions:'Write the array after this partition only.',
       hint:'Track the next free position in the group on the left.',
       steps:['Skip 8. Swap 2 into index 0, giving [2, 8, 6, 4, 5].', 'Skip 6. Swap 4 into index 1, giving [2, 4, 6, 8, 5].',
         'Swap the pivot 5 with the value 6 at index 2. The two sides have not been recursively sorted yet.']},
-    {title:'Linked lists: Insert at the front',prompt:'Start with HEAD → 14 → 26 → NULL. Insert 9 at the front.',
+    {title:'Linked lists: Insert at the front',listArgs:["insert",[14,26],9,0],prompt:'Start with HEAD → 14 → 26 → NULL. Insert 9 at the front.',
       answers:[9,14,26],linked:true,hint:'Keep the old first node reachable.',
       steps:['Set 9.next to the current HEAD, which points to 14.', 'Set HEAD to 9. The 26.next link remains NULL.']},
-    {title:'Linked lists: Insert at the back',prompt:'Start with HEAD → 15 → 23 → NULL. A tail pointer points to 23. Append 31.',
+    {title:'Linked lists: Insert at the back',listArgs:["insert",[15,23],31,2],prompt:'Start with HEAD → 15 → 23 → NULL. A tail pointer points to 23. Append 31.',
       answers:[15,23,31],linked:true,hint:'Update the old tail link and the tail pointer.',
       steps:['Set 31.next to NULL.', 'Set 23.next to 31. Update tail to point to 31. HEAD still points to 15.']},
-    {title:'Linked lists: Reverse a list',prompt:'Start with HEAD → 5 → 12 → 28 → NULL. Reverse the links in place.',
+    {title:'Linked lists: Reverse a list',listArgs:["reverse",[5,12,28]],prompt:'Start with HEAD → 5 → 12 → 28 → NULL. Reverse the links in place.',
       answers:[28,12,5],linked:true,hint:'Save the old next pointer before overwriting it.',
       steps:['Save 12, then point 5.next to NULL.', 'Save 28, then point 12.next to 5.',
         'Save the final NULL, then point 28.next to 12. Move HEAD to 28.']},
-    {title:'Linked lists: Append in a circular list',prompt:'HEAD points to 3, and the list goes 3 → 6 → 3. Append 8 after 6, keeping the list circular.',
+    {title:'Linked lists: Append in a circular list',listArgs:["circular",[3,6],8,2],prompt:'HEAD points to 3, and the list goes 3 → 6 → 3. Append 8 after 6, keeping the list circular.',
       answers:[3,6,8,3],labels:['Head','Second','Tail','Tail points to'],
       directions:'Write the three node values and the target of the tail link. On paper, draw the last arrow to its target.',
       hint:'The final link should complete the cycle back to the head.',
       steps:['Set 8.next to HEAD, which points to 3.', 'Set 6.next to 8. The new tail is 8, and the last arrow goes from 8 back to 3.']},
-    {title:'Huffman: Build a tree',prompt:'Build a Huffman tree for A = 3, B = 4, C = 5, D = 6. Each time, merge the two lightest nodes. Put the lighter node on the left.',
+    {title:'Huffman: Build a tree',weights:[["A",3],["B",4],["C",5],["D",6]],prompt:'Build a Huffman tree for A = 3, B = 4, C = 5, D = 6. Each time, merge the two lightest nodes. Put the lighter node on the left.',
       answers:[18,7,11,3,4,5,6],labels:['Root','Left child','Right child','Left-left leaf','Left-right leaf','Right-left leaf','Right-right leaf'],
       treeAnswers:true,directions:'Fill each node with its weight. On paper, also label each leaf with its letter.',
       hint:'Put each merged node back into the pool before choosing the next two.',
@@ -879,6 +922,12 @@ function installCs315ExamLab() {
   }
 
   function drawingSetup(exercise){
+    const result=baseDrawing(exercise);
+    const labels=result.answers.map((_,i)=>drawPosition(result,i));
+    return {...result,walk:()=>window.CS315Walk?.drawing(exercise,labels)};
+  }
+
+  function baseDrawing(exercise){
     if(exercise.answers)return exercise;
     if(exercise.tree)return treeDrawing(exercise);
     if(exercise.heap)return heapDrawing(exercise);
@@ -1155,6 +1204,7 @@ function installCs315ExamLab() {
     const result=element('p',area);result.setAttribute('role','status');
     const solution=element('div',area);solution.hidden=true;
     element('h3',solution,'Worked answer');
+    StudyWalk.offer(solution,()=>exercise.walk()?.steps||StudyWalk.explanation({prompt:exercise.prompt,answer:exercise.answers.join(', '),instructions:exercise.steps}));
     const order=element('ol',solution);
     exercise.steps.forEach(text=>element('li',order,text));
     let wasCorrect=false;
@@ -1410,7 +1460,7 @@ function installCs315ExamLab() {
     if(q.steps){
       const steps=element('ol',detail);q.steps.forEach(text=>element('li',steps,text));
     }else element('p',detail,q.why);
-    if(!entry.correct)window.StudyWalk?.offer(detail,()=>StudyWalk.explanation({
+    if(!entry.correct)window.StudyWalk?.offer(detail,()=>q.walk?.()?.steps||labRowTrace(entry.ref.kind==='mc'?entry.ref.id:null)?.steps||StudyWalk.explanation({
       prompt:q.prompt,
       viz:q.tree?treeSVG(treeFromSlots(q.tree)):q.graph?graphSVG(q.graph):q.code?codeViz(q.code.split('\n')):'',
       answer:format(q.kind==='draw'?q.answers:q.correct),why:esc(q.why||''),instructions:q.steps

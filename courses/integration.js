@@ -627,6 +627,11 @@ getPristine=function(){
     walkthrough.textContent=installPracticeWalkthroughs.toString()+';installPracticeWalkthroughs();';
     d.head.append(walkthrough);
   }
+  if(typeof installCs315Walkthroughs==='function'){
+    const cs315=d.createElement('script');
+    cs315.textContent=installCs315Walkthroughs.toString()+';installCs315Walkthroughs();';
+    d.head.append(cs315);
+  }
   const catalog=d.createElement('script');
   catalog.textContent='window.STUDYGOAT_CATALOG = '+JSON.stringify(CERT).replace(/</g,'\\u003c')+';';
   d.body.append(catalog);
