@@ -1,5 +1,10 @@
 # Latest verified tests
 
+## Training Expansion source review, draft PR #94
+
+- Source-review checkpoint `54a1277` passed the catalog build, generated documentation check, all eight unit and content scripts, and all nine Chromium scripts. A direct comparison with the published catalog confirmed that course IDs, lessons, original questions and the separate Technician pool are unchanged.
+- The public Wiki provider notes and supply-chain page were verified after the Wiki push. See [draft PR #94](https://github.com/test3457890/StudyGOAT/pull/94) for the unit and browser reruns after syncing the walkthrough changes from main.
+
 ## Build 2026.12.08.4, combined training expansion
 
 - Catalog build, generated documentation validation, all eight unit/content scripts and the independent 409-question PDF comparison passed. The draft contains 92 catalog tracks with 691 lessons and 1,812 original questions.

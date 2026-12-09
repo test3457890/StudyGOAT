@@ -63,3 +63,11 @@
 - Integrated main at `4967439` into the walkthrough branch at `2ff8a3c`. Resolved conflicts in the project state, session history and standalone export browser test.
 - Preserved main's catalog-derived course counts and Cisco entry check alongside the offline walkthrough check. The merged course catalog matches main.
 - On a phone-width Chromium viewport, checked the hash lab's collision and final placement, independently calculated the quicksort pivot index, and verified the stack's three printed values against its C operations.
+
+## 2026-12-08 — Reviewed Training Expansion provider sources
+
+- Branched `docs/training-expansion-source-review` from the published PR #92 merge `4967439a36ddd0fa4a02666e2ae2f23839c824d6`. This is a draft follow-up to the catalog release.
+- Aligned the PS113.16 label with CDSE, distinguished the historical DHS/CISA supply-chain title from two related current NICCS listings, and recorded the remaining AttackIQ, Qualys, and SANS verification gaps.
+- Updated the catalog metadata, generated inventory, provider notes and title-search regression. Unit and content tests passed locally. Course IDs, lessons, question objects and the Technician pool match the published catalog.
+- The public Wiki provider notes and supply-chain page were updated at `31ffa648a5f7d27c8e37d3f709ad141d06f9fb72`. Draft [PR #94](https://github.com/test3457890/StudyGOAT/pull/94) incorporates the walkthrough merge at `6dccabb` and keeps the independent module content unchanged.
+- Next action: check the unit and Chromium reruns for the combined version and review the remaining signed-in source checks.
