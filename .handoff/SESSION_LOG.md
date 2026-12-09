@@ -24,3 +24,9 @@
 - Added `NEXT_BUILD_NOTES.md` and linked it from project state and tasks. It records federal and DoD training, technical cybersecurity credentials, FEMA courses, SANS Cyber Academy, and the seven priorities. The catalog and application code are unchanged.
 - Verified that the live GitHub Pages app serves build `2026.12.08.2` with 57 catalog tracks. The four new tracks are in the draft.
 - Next action for this backlog: verify the Cisco Junior Cybersecurity Analyst Career Path and check for overlap with Network+.
+
+## 2026-12-08 — Expanded and prepared build 2026.12.08.3 for release
+
+- Started at draft head `bf5753d6e5eae826b802a0c71807cb34f7ee0d3c` with explicit authorization to publish. Expanded Network+ to five interactive cases, 30 guided lessons and 80 bank questions. Added four lessons and eight questions to each supplemental track.
+- The catalog build, documentation validation, unit checks and 409-item PDF comparison passed locally. Verified preservation of all 57 prior course tracks, the NCVEC pool, and the 73 earlier questions in the draft.
+- Files changed include the app and catalog, generated study status and course pages, source and release notes, and the browser and content tests. Next action: complete Chromium and Actions verification, merge the authorized PR, and verify the deployed Pages bundle before moving to Cisco intake.

@@ -73,12 +73,28 @@ for(const topic of network.topics){
  const objective=topic.objectives[0];
  assert(topic.remainingCoverage?.trim(),objective+' requires a documented coverage gap');
  assert(topic.lessons.every(lesson=>lesson.objectives.includes(objective)&&lesson.refs.some(ref=>ref.source==='net009'&&ref.section===objective)));
- assert(topic.bank.length>=2&&topic.bank.every(item=>item.objectives.includes(objective)&&item.refs.some(ref=>ref.source==='net009'&&ref.section===objective)));
+ assert(topic.bank.length>=3&&topic.bank.every(item=>item.objectives.includes(objective)&&item.refs.some(ref=>ref.source==='net009'&&ref.section===objective)));
+}
+const networkCases=network.topics.flatMap(topic=>topic.lessons).filter(lesson=>lesson.t.startsWith('Interactive case:'));
+assert.equal(networkCases.length,5);
+assert.equal(new Set(networkCases.map(lesson=>lesson.objectives[0][0])).size,5);
+for(const lesson of networkCases){
+ assert(lesson.steps[0].code);
+ const decisions=lesson.steps.filter(step=>step.ask);
+ assert.equal(decisions.length,3);
+ for(const step of decisions){
+  assert(step.text&&step.ask.q&&step.ask.a);
+  assert.equal(new Set([step.ask.a,...step.ask.wrong]).size,4);
+ }
 }
 for(const id of ['network009','dodcui','dodcyber','supplychain']){
  const track=data.tracks.find(track=>track.id===id);
  assert.equal(track.status,'partial');
  assert(track.topics.every(topic=>topic.bank.every(item=>!item.q.startsWith('In a practice review of '))));
+ if(id!=='network009'){
+  assert.equal(track.topics.length,7);
+  assert.equal(track.topics.flatMap(topic=>topic.bank).length,14);
+ }
 }
 console.log('PASS: generated documentation matches catalog; per-track counts occur once');
 
@@ -182,7 +198,18 @@ assert.equal(data.drivingLighting.states.filter(s=>s.frontFeet!==null&&s.rearFee
 for(const s of data.drivingLighting.states){const t=data.tracks.find(t=>t.jurisdiction===s.code),p=t.topics.find(p=>p.id===s.topic);assert.equal(p.lessons.length,2);assert.equal(p.bank.length,4);assert(data.sources[s.source]);assert(t.readingPlan.some(r=>r.topics?.includes(p.id)));}
 for(const [code,front,rear] of [['US-OK',1000,600],['US-OR',500,350],['US-NH',150,150]]){const s=data.drivingLighting.states.find(s=>s.code===code);assert.equal(s.frontFeet,front);assert.equal(s.rearFeet,rear);}
 assert.equal(data.drivingLighting.states.find(s=>s.code==='US-OH').frontFeet,null);
-for(const id of ['security701','faa107']){const t=data.tracks.find(t=>t.id===id),bp=t.practiceBlueprint,bank=t.topics.flatMap(p=>p.bank);assert.equal(bp.count,id==='security701'?90:60);assert.equal(bp.groups.reduce((n,g)=>n+g.count,0),bp.count);assert.deepEqual(Object.keys(bp.assignments).sort(),bank.map(b=>b.id).sort());for(const g of bp.groups){assert(bank.filter(b=>bp.assignments[b.id]===g.id).length>=g.count);if(g.publishedRange){const percent=100*g.count/bp.count;assert(percent>=g.publishedRange[0]&&percent<=g.publishedRange[1]);}}}
+for(const [id,count] of [['security701',90],['faa107',60],['network009',50]]){
+ const t=data.tracks.find(t=>t.id===id),bp=t.practiceBlueprint,bank=t.topics.flatMap(p=>p.bank);
+ assert.equal(bp.count,count);
+ assert.equal(bp.groups.reduce((n,g)=>n+g.count,0),count);
+ assert.deepEqual(Object.keys(bp.assignments).sort(),bank.map(b=>b.id).sort());
+ for(const g of bp.groups){
+  assert(bank.filter(b=>bp.assignments[b.id]===g.id).length>=g.count);
+  if(g.publishedRange){const percent=100*g.count/count;assert(percent>=g.publishedRange[0]&&percent<=g.publishedRange[1]);}
+ }
+}
+assert.deepEqual(network.practiceBlueprint.groups.map(group=>group.count),[12,10,9,7,12]);
+assert(network.topics.every(topic=>topic.bank.every(item=>network.practiceBlueprint.assignments[item.id]===topic.objectives[0][0])));
 assert.equal(cap.aerospaceModules.length,7);
 for(const [i,m] of cap.aerospaceModules.entries()){assert.equal(m.module,i+1);const topics=cap.topics.filter(t=>m.topics.includes(t.id));assert.equal(topics.flatMap(t=>t.lessons).length,2);assert.equal(topics.flatMap(t=>t.bank).length,8);assert(cap.readingPlan.some(r=>r.topics?.some(id=>m.topics.includes(id))));}
-console.log('PASS: 50 selected lighting units, state exceptions, weighted 90/60 allocations and seven aerospace banks');
+console.log('PASS: 50 selected lighting units, state exceptions, weighted 90/60/50 allocations and seven aerospace banks');

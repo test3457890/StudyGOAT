@@ -19,6 +19,31 @@ for(const id of ['network009','dodcui','dodcyber','supplychain']){
  await page.keyboard.press('ArrowRight');
  assert.match(await walkthrough.innerText(),/Walkthrough complete!/);
  assert((await walkthrough.locator('.stepbox').innerText()).length>35);
+ const cases=await page.evaluate(id=>{
+  const {topics}=window.STUDYGOAT_CATALOG.tracks.find(track=>track.id===id);
+  const selected=id==='network009'?topics:topics.slice(3,4);
+  return selected.flatMap(topic=>topic.lessons
+   .filter(lesson=>lesson.steps.some(step=>step.ask))
+   .map(lesson=>({topic:topic.id,title:lesson.t,steps:lesson.steps})));
+ },id);
+ assert.equal(cases.length,id==='network009'?5:1);
+ for(const exercise of cases){
+  await page.locator('#nav').getByRole('button',{name:'📘 Learn',exact:true}).click();
+  await page.locator(`.pathrow[data-topic-id="${exercise.topic}"]`).getByRole('button',{name:exercise.title,exact:true}).press('Enter');
+  await walkthrough.getByLabel('Predict mode').check();
+  for(const [index,step] of exercise.steps.entries()){
+   if(index)await walkthrough.getByRole('button',{name:'Next →'}).press('Enter');
+   if(step.ask){
+    assert(await walkthrough.locator('.askbox').isVisible());
+    assert.equal(await walkthrough.locator('.stepbox').count(),0);
+    assert.equal(await walkthrough.getByText('Walkthrough complete!').count(),0);
+    await walkthrough.locator('.choices button').filter({hasText:step.ask.a}).press('Enter');
+    assert.match(await walkthrough.locator('.askbox[role="status"]').innerText(),/You predicted it/);
+    assert.equal(await walkthrough.locator('.stepbox').innerText(),step.text);
+   }
+  }
+  assert.match(await walkthrough.innerText(),/Walkthrough complete!/);
+ }
  await page.getByRole('button',{name:'Sources & coverage'}).first().click();
  assert.match(await page.locator('#view h2').innerText(),/partial coverage/);
  assert.match(await page.locator('#coverageTopics a').first().getAttribute('href'),/^https:\/\//);
@@ -94,7 +119,7 @@ await page.evaluate(()=>certSources());assert.match(await page.locator('#view').
  await page.evaluate(()=>reviewMistakes());assert.match(await page.locator('#view').innerText(),/./);
 }
 // Weighted MC allocation, timer, results, and reset through the actual UI.
-for(const [id,n,minutes] of [['security701',90,90],['faa107',60,120]]){
+for(const [id,n,minutes] of [['security701',90,90],['faa107',60,120],['network009',50,55]]){
  await page.evaluate(id=>{enterCourse(id);examSetup()},id);
  await page.locator('#certMode').selectOption('weighted');await page.locator('#certMinutes').selectOption(String(minutes));
  await page.getByRole('button',{name:'Start practice',exact:true}).click();

@@ -9,11 +9,12 @@
 - Published and verified the draft previews on the GitHub Wiki. Canonical links distinguish the published app and the draft.
 - Added shared handoff files and fixed the Government training prep directory route.
 - Passed the local build, catalog and unit checks, all nine Chromium scripts and the official pool comparison. Verified every existing catalog track and pool item against main.
+- Expanded all 25 Network+ objective lessons, authored 25 more questions, added five interactive cases and a weighted practice option, and added four lessons and eight questions to each of the three supplemental tracks.
 
 ## Pending
 
-- Check the Verify study programs runs for the current PR head before review.
-- Additional device configuration, packet capture interpretation, physical/wireless exercises, interactive performance-based assessments and independent technical review remain future Network+ work.
+- Verify and merge the authorized PR, then check the live application catalog and update the public Wiki course pages.
+- Independent Network+ technical review, additional live device configuration and broader physical/wireless lab work remain future work.
 - Manual screen-reader and cross-browser reviews remain future work.
 
 ## Future catalog work

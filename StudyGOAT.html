@@ -381,8 +381,8 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <h3>Version <span id="appVersion">2026.12.08.3</span></h3>
       <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
       <ul>
-        <li>Added Network+ N10-009 exam preparation with five domains, 25 worked lessons, 55 original questions, and explicit remaining gaps.</li>
-        <li>Added supplemental DoD CUI, DoD Cyber Awareness Challenge and cyber supply chain risk preparation with nine lessons and 18 original questions.</li>
+        <li>Added Network+ N10-009 preparation with 30 guided lessons, including five interactive cases, and 80 original questions with a 50-question weighted practice option.</li>
+        <li>Added supplemental DoD CUI, DoD Cyber Awareness Challenge and cyber supply chain risk preparation with 21 lessons and 42 original questions.</li>
         <li>Generated a full 64-course inventory with separate academic and NCVEC scopes, category navigation, and a detailed state and DC directory.</li>
       </ul>
     </section>
@@ -2530,15 +2530,15 @@ function learn(id,li){screen='learn';cur=null;quiz=null;drawNav();S.done=S.done|
  <div class="split"><div class="card notes"><span class="tag">${esc(T.icon)} ${esc(T.name)}</span><h2>${L.t}</h2><h3>💡 Big idea</h3><ul>${L.idea.map(x=>`<li>${x}</li>`).join('')}</ul><h3>🧭 How to do it</h3><ol>${L.recipe.map(x=>`<li>${x}</li>`).join('')}</ol><h3>⚠️ Common mistakes</h3><ul>${L.oops.map(x=>`<li>${x}</li>`).join('')}</ul>${L.eli?`<button class="elib" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'🧸 Hide the simple version':'🧸 Explain it differently'">🧸 Explain it differently</button><div class="eli">${L.eli}</div>`:''}${resHTML(id,false)}</div>
  <div class="card" id="lc"></div></div>`;newExample()}
 function newExample(){const L=LESSONS[LS.id][LS.li];LS.steps=L.make(!LS.made);LS.made=true;LS.i=0;LS.ans={};drawStep()}
-function drawStep(){const st=LS.steps[LS.i],n=LS.steps.length,lc=document.getElementById('lc');const gate=LS.predict&&st.ask&&!LS.ans[LS.i];const a=LS.ans[LS.i];
+function drawStep(){const st=LS.steps[LS.i],n=LS.steps.length,lc=document.getElementById('lc');const gate=LS.predict&&st.ask&&!LS.ans[LS.i];const a=LS.ans[LS.i],complete=LS.i===n-1&&!gate;
  const prevViz=LS.i>0?LS.steps[LS.i-1].viz:st.viz;
   let askHTML='';if(gate){askHTML=`<div class="askbox"><b>🤔 Predict:</b> ${st.ask.q}<div class="choices">${st.ask.c.map((c,i)=>`<button onclick="predictAns(${i})"><span class="k">${i+1}.</span> ${c}</button>`).join('')}</div><div class="row"><button onclick="predictUnknown()">🤷 I don't know</button></div></div>`}
   else if(a){askHTML=`<div class="askbox${a.ok?' answer-correct':''}" role="status"><span class="${a.ok?'good':'bad'}" style="font-weight:800">${a.ok?'✓ You predicted it.':a.unknown?'I don\'t know — saved for review.':'✗ You picked "'+a.pick+'".'}</span> ${a.ok?'':'Answer: '+st.ask.a+'.'}</div>`}
  lc.innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><span class="hint">Step ${LS.i+1} of ${n}</span><label class="toggle"><input type="checkbox" ${LS.predict?'checked':''} onchange="LS.predict=this.checked;drawStep()"> Predict mode</label></div><div class="prog"><span style="width:${100*(LS.i+1)/n}%"></span></div>
  ${(gate?prevViz:st.viz)?`<div class="viz">${gate?prevViz:st.viz}</div>`:''}${askHTML}${gate?'':`<div class="stepbox">${st.text}</div>`}
- <div class="row"><button onclick="stepGo(-1)" ${LS.i===0?'disabled':''}>← Back</button><button class="primary" onclick="stepGo(1)" ${gate||LS.i===n-1?'disabled':''}>Next →</button><button onclick="newExample()">🎲 New example</button><button onclick="practice('${LS.id}',LESSONS['${LS.id}'][${LS.li}].gen)">🎯 Practice this</button></div>
- ${LS.i===n-1?`<div class="fb show"><b class="good">Walkthrough complete!</b> Try <b>New example</b> with Predict mode on, then hit <b>Practice this</b> to test yourself.${LS.li+1<LESSONS[LS.id].length?` <button style="margin-left:8px" onclick="learn('${LS.id}',${LS.li+1})">Next lesson: ${LESSONS[LS.id][LS.li+1].t} →</button>`:''}</div>`:''}`;
- if(LS.i===n-1&&!S.done[doneKey(LS.id,LS.li)]){S.done[doneKey(LS.id,LS.li)]=1;S.xp+=5;save();hud()}}
+ <div class="row"><button onclick="stepGo(-1)" ${LS.i===0?'disabled':''}>← Back</button><button class="primary" onclick="stepGo(1)" ${gate||complete?'disabled':''}>Next →</button><button onclick="newExample()">🎲 New example</button><button onclick="practice('${LS.id}',LESSONS['${LS.id}'][${LS.li}].gen)">🎯 Practice this</button></div>
+ ${complete?`<div class="fb show"><b class="good">Walkthrough complete!</b> Try <b>New example</b> with Predict mode on, then hit <b>Practice this</b> to test yourself.${LS.li+1<LESSONS[LS.id].length?` <button style="margin-left:8px" onclick="learn('${LS.id}',${LS.li+1})">Next lesson: ${LESSONS[LS.id][LS.li+1].t} →</button>`:''}</div>`:''}`;
+ if(complete&&!S.done[doneKey(LS.id,LS.li)]){S.done[doneKey(LS.id,LS.li)]=1;S.xp+=5;save();hud()}}
 function predictAns(i){const st=LS.steps[LS.i];const pick=st.ask.c[i];const ok=pick===st.ask.a;LS.ans[LS.i]={ok,pick};if(ok){S.xp+=2;save();hud();playCorrectChime()}drawStep()}
 function predictUnknown(){const st=LS?.steps[LS.i];if(!st?.ask||LS.ans[LS.i])return;LS.ans[LS.i]={ok:false,pick:"I don't know",unknown:true};recordMiss({topic:LS.id,prompt:st.ask.q,viz:st.viz||'',choices:st.ask.c,answer:st.ask.a,why:st.text||''});save();drawStep()}
 function stepGo(d){const st=LS.steps[LS.i];if(d>0&&LS.predict&&st.ask&&!LS.ans[LS.i])return;LS.i=Math.max(0,Math.min(LS.steps.length-1,LS.i+d));drawStep()}

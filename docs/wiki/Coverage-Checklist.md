@@ -1,7 +1,7 @@
 # Coverage checklist
 
 <!-- STUDYGOAT TABLE START -->
-Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 602 guided lessons and 1,607 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
+Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 619 guided lessons and 1,656 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
 
 ### Academic courses
 
@@ -16,7 +16,7 @@ Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 ca
 | Track | Lessons | Original questions | Coverage |
 | --- | ---: | ---: | --- |
 | Security+ SY0-701 | 53 | 172 | Selected foundations mapped to all 28 SY0-701 objectives; every objective remains partial |
-| CompTIA Network+ N10-009 | 25 | 55 | 25/25 objective headings mapped with worked examples and original questions; detailed and performance-based coverage remains partial |
+| CompTIA Network+ N10-009 | 30 | 80 | 25/25 objective headings mapped; five interactive cases and weighted practice; selected practical coverage |
 | FAA Part 107 | 61 | 210 | 17-task/176-code ACS inventory with detailed search and historical Figure 59 practice; selected rules, weather and operations |
 | CAP Cadet Study | 52 | 212 | Selected lessons in 16 Learn to Lead chapters and seven aerospace foundation banks |
 | Wilderness First Aid | 12 | 36 | Provider-neutral scene safety, heat/cold, lightning and altitude recognition |
@@ -26,9 +26,9 @@ Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 ca
 
 | Track | Lessons | Original questions | Coverage |
 | --- | ---: | ---: | --- |
-| DoD Mandatory CUI Training prep | 3 | 6 | Three selected themes; original scenarios; supplemental prep only |
-| DoD Cyber Awareness Challenge prep | 3 | 6 | Three selected themes; original scenarios; supplemental prep only |
-| Cyber Supply Chain Risk Management prep | 3 | 6 | Three selected themes; original scenarios; supplemental prep only |
+| DoD Mandatory CUI Training prep | 7 | 14 | Seven topic lessons and original scenarios; supplemental study |
+| DoD Cyber Awareness Challenge prep | 7 | 14 | Seven topic lessons and original scenarios; supplemental study |
+| Cyber Supply Chain Risk Management prep | 7 | 14 | Seven topic lessons and original scenarios; supplemental study |
 
 ### Driving programs
 

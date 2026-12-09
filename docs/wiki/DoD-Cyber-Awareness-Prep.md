@@ -3,10 +3,9 @@
 In StudyGOAT, open **Government training prep** and choose **DoD Cyber Awareness Challenge prep**. Use **Learn** for worked examples and **Practice** for original questions.
 
 <!-- STUDYGOAT DODCYBER START -->
-Coverage: partial. 3 guided lessons and 6 original questions. Supplemental prep only. Open the official DoD Cyber Exchange course for current training. Official completion credit comes from the issuing provider.
+Coverage: partial. 7 guided lessons and 14 original questions. Selected scenarios on phishing, reporting, devices, identity, privacy, telework and social media. Follow the assigned official training route.
 
-- Three scenarios cover phishing, incident reporting and safe devices. The official Challenge covers additional areas such as identity, privacy, information security and telework.
-- Training schedules and completion routes depend on your role and organization.
+- The official Challenge includes further scenarios and role-specific requirements. Issuing-provider training is required for completion.
 <!-- STUDYGOAT DODCYBER END -->
 
 The official DoD Cyber Exchange currently identifies the course as **Cyber Awareness Challenge 2026**. Use the assigned completion route. [DoD Cyber Exchange course and credit instructions](https://www.cyber.mil/cyber-awareness-challenge) · [Public 2026 launch](https://dl.dod.cyber.mil/wp-content/uploads/trn/online/disa-cac-2026/cac-2026-web%20Public/launch.html)
