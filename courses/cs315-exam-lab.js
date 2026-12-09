@@ -556,6 +556,40 @@ function installCs315ExamLab() {
   }
   // These row IDs are permanent because saved attempts use the same indices.
   const labRowWalks={
+    36:["primNext",{"edges":[["B","C",4],["A","D",6]],"included":["A","B"]}],
+    39:["relax",{"from":"A","to":"B","fromDistance":3,"toDistance":9,"weight":2}],
+    87:["postfixValue",{"post":"8 3 - 2 *"}],
+    102:["graphTrace",{"mode":"bfs","graph":{"edges":[["A","B"],["A","C"],["B","D"],["C","E"]]}}],
+    104:["graphTrace",{"mode":"mst","graph":{"edges":[["A","B",1],["A","C",3],["B","C",2],["C","D",4],["B","D",6]]}}],
+    105:["primNext",{"edges":[["A","B",1],["A","C",3],["B","C",2],["C","D",4],["B","D",6]],"included":["A","B"]}],
+    108:["relax",{"from":"B","to":"A","fromDistance":2,"toDistance":7,"weight":1,"format":"predecessor"}],
+    113:["avlSequence",{"keys":[10,30,20]}],
+    134:["structureProgram",{"queue":["A","B","C"],"ops":[["dequeue"],["enqueue","D"],["dequeue",true],["dequeue",true]],"format":"comma"}],
+    136:["postfixValue",{"post":"12 4 2 * -"}],
+    157:["avlSequence",{"keys":[30,10,20]}],
+    179:["graphTrace",{"mode":"dfs","graph":{"edges":[["A","B"],["A","C"],["B","D"],["C","E"],["D","E"]]}}],
+    182:["graphTrace",{"mode":"mst","graph":{"edges":[["A","B",2],["A","C",5],["B","C",3],["B","D",6],["C","D",4]]}}],
+    183:["primNext",{"edges":[["A","B",1],["A","C",7],["B","D",4],["C","D",2]],"included":["A","B"]}],
+    186:["relax",{"from":"U","to":"V","fromDistance":7,"toDistance":9,"weight":4}],
+    244:["fixedLoop",{"start":6,"limit":6,"stride":1}],
+    245:["fixedLoop",{"start":6,"limit":6,"stride":1,"tight":"1"}],
+    246:["fixedLoop",{"start":0,"limit":0,"mode":"doOnce"}],
+    249:["fixedLoop",{"start":1,"limit":20,"mode":"double","output":"values"}],
+    250:["fixedLoop",{"start":1,"limit":9,"mode":"double","tight":"log n"}],
+    251:["fixedLoop",{"start":20,"limit":1,"mode":"halve","output":"values"}],
+    252:["fixedLoop",{"start":9,"limit":0,"stride":2,"mode":"subtract","tight":"n"}],
+    254:["fixedLoop",{"start":0,"limit":5,"mode":"triangle"}],
+    259:["structureProgram",{"ops":[["push",5],["push",8],["pop",true],["push",3],["push",6],["pop",true],["pop",true]]}],
+    260:["structureProgram",{"ops":[["push",4],["push",12],["peek"],["pop",true],["pop",true]]}],
+    261:["structureProgram",{"ops":[["push",4],["push",9],["pop",true],["push",12],["pop",true],["pop",true]]}],
+    262:["structureProgram",{"ops":[["push",3],["push",5],["pop"],["push",6],["push",7],["pop"]],"format":"stack"}],
+    264:["structureProgram",{"ops":[["enqueue",6],["enqueue",2],["dequeue",true],["enqueue",8],["dequeue",true],["dequeue",true]]}],
+    265:["structureProgram",{"ops":[["enqueue",31],["enqueue",46],["front"],["dequeue",true],["dequeue",true]]}],
+    267:["structureProgram",{"queue":[42,17],"ops":[["dequeue",true],["dequeue",true]]}],
+    269:["structureProgram",{"ops":[["push",10],["push",20],["push",30],["stackToQueue"],["stackToQueue"],["enqueue",40],["dequeue",true],["dequeue",true],["dequeue",true]]}],
+    270:["structureProgram",{"queue":[2,9],"ops":[["queueToStack"],["queueToStack"],["pop",true],["pop",true]]}],
+    283:["relax",{"from":"C","to":"B","fromDistance":2,"toDistance":6,"weight":1}],
+    285:["primNext",{"edges":[["A","C",7],["B","D",4],["C","D",1]],"included":["A","B"],"format":"words"}],
     31:['hashRule',{kind:'linear',input:['Home h','Table size'],answer:'(h+1)%size'}],
     93:['hashRule',{kind:'tombstone',input:['Search path','Deleted slot'],answer:'Continue probing'}],
     205:['hashRule',{kind:'chaining',input:['10 → 17 → 24 → NULL','Delete 17'],answer:'10 → 24 → NULL'}],
@@ -631,10 +665,14 @@ function installCs315ExamLab() {
     146:['huffmanFixed',{kind:'weighted',weights:[[8,1],[4,2],[2,2]]}],
     301:['huffmanFixed',{kind:'weights',weights:[6,8,12]}]
   };
-  for(const [id,spec] of Object.entries(labRowWalks))window.CS315Walk?.registerFixed(rows[id][1],spec);
+  for(const [id,[family,data]] of Object.entries(labRowWalks)){
+    window.CS315Walk?.registerFixed(rows[id][1],rows[id][2],rows[id][7],[family,family==='fixedLoop'?{...data,code:rows[id][7]}:data]);
+  }
   function labRowTrace(id){
     const spec=labRowWalks[id];
-    return spec ? window.CS315Walk?.compute(...spec) : undefined;
+    if(!spec)return;
+    const [family,data]=spec;
+    return window.CS315Walk?.compute(family,family==='fixedLoop'?{...data,code:rows[id][7]}:data);
   }
 
   function offerLabWalk(parent,id,retry){

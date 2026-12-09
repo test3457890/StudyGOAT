@@ -801,15 +801,99 @@ function installCs315Walkthroughs() {
     return t.finish(answer);
   }
 
+  function structureProgram({stack=[],queue=[],ops,format}) {
+    stack=stack.slice();
+    queue=queue.slice();
+    const output=[];
+    const view=()=>picture([['Stack (top at right)',...display(stack)],['Queue (front at left)',...display(queue)],['Output',...display(output)]]);
+    const t=trace(view(),'Start with the given stack and queue.');
+    for(const [op,value] of ops){
+      let note;
+      switch(op){
+        case 'push':stack.push(value);note=`Push ${value} onto the top.`;break;
+        case 'enqueue':queue.push(value);note=`Enqueue ${value} at the back.`;break;
+        case 'pop': {
+          const n=stack.pop();
+          if(value)output.push(n);
+          note=`Pop ${n}, the most recently added item still on the stack.`;
+          break;
+        }
+        case 'dequeue': {
+          const n=queue.shift();
+          if(value)output.push(n);
+          note=`Remove ${n}, the oldest item still in the queue.`;
+          break;
+        }
+        case 'peek':output.push(stack.at(-1));note='Read the top without removing it.';break;
+        case 'front':output.push(queue[0]);note='Read the front without removing it.';break;
+        case 'stackToQueue':queue.push(stack.pop());note='Move the stack top to the queue’s back.';break;
+        case 'queueToStack':stack.push(queue.shift());note='Move the queue front to the stack’s top.';break;
+      }
+      t.add(view(),note);
+    }
+    const answer=format==='stack'?stack.join(', '):format==='comma'?output.join(', '):output.join(' ');
+    return t.finish(answer);
+  }
+
+  function fixedLoop({start,limit,stride,mode,output='count',tight,code}) {
+    const view=values=>picture([[(tight?'Sample start':'Start'),start],[(tight?'Sample limit':'Limit'),limit],['Trips',...display(values)]]);
+    const t=trace(code?codeViz(code.split('\n')):view([]),'Start by checking the loop condition and update.');
+    const compare=mode==='halve'||mode==='subtract'?value=>value>limit:value=>value<limit;
+    const advance=mode==='halve'?value=>Math.floor(value/2):mode==='double'?value=>2*value:
+      mode==='subtract'?value=>value-stride:value=>value+stride;
+    const visited=[];
+    if(mode==='doOnce'){
+      visited.push(start);
+      t.add(view(visited),'A do-while body runs once before the first test.');
+    }else if(mode==='triangle'){
+      for(let i=0;i<limit;i++){
+        visited.push(i);
+        t.add(view(visited),`Outer trip ${i} runs the inner action ${i} times.`);
+      }
+    }else{
+      const results=StudyWalk.loopFrom(start,compare,advance);
+      for(const value of results.visited){
+        visited.push(value);
+        t.add(view(visited),mode==='halve'?'Integer division discards the fractional part.':
+          mode==='double'?'Double the variable before the next test.':
+          mode==='subtract'?'Subtract a fixed amount before testing again.':'Add the fixed stride before testing again.');
+      }
+      t.add(view(visited),`The condition fails when the variable reaches ${results.stop}.`);
+    }
+    const count=mode==='triangle'?visited.reduce((a,b)=>a+b,0):visited.length;
+    if(tight)t.add(picture([['Work growth',tight]]),'Ignore constant setup and count how the repeated work grows.');
+    return t.finish(tight?`Θ(${tight})`:output==='values'?visited.join(', '):count);
+  }
+
+  function primNext({edges,included,format}) {
+    const tree=new Set(included);
+    const t=trace(picture([['Already in tree',...included],['Edges',...edges.map(([a,b,w])=>`${a}–${b} (${w})`)]]),
+      'Start with the vertices already in the tree.');
+    const options=edges.filter(([a,b])=>tree.has(a)!==tree.has(b)).sort((a,b)=>a[2]-b[2]);
+    t.add(picture([['Crossing edges',...options.map(([a,b,w])=>`${a}–${b} (${w})`)]]),
+      'Compare only the edges with one endpoint inside the tree.');
+    const [[u,v,w]]=options;
+    return t.finish(format==='words'?`${u} to ${v} (${w})`:`${u}–${v}`);
+  }
+
+  function relax({from,to,fromDistance,toDistance,weight,format}) {
+    const view=(distance)=>picture([['Vertex',from,to],['Distance',fromDistance,distance],['Edge cost',weight]]);
+    const t=trace(view(toDistance),'Start with the known distances and this edge’s weight.');
+    const candidate=fromDistance+weight,better=candidate<toDistance;
+    t.add(picture([['Current',toDistance],['Candidate',candidate]]),'Add the incoming distance and edge cost, then compare.');
+    return t.finish(format==='predecessor'?`Distance ${candidate}, predecessor ${from}`:
+      better?candidate:'Neither V’s distance nor its predecessor',view(Math.min(candidate,toDistance)));
+  }
+
   const families = {hashHome, hashPositions, hashTable, hashChain, hashLoad, hashParameters,
     treeFacts, treeFormula, expressionOrder, postfixValue, tagMatch, stackPermutation, queueIndex,
-    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch, graphTrace, recursion, setTrace, pointerTrace, loopGrowth, simplifyGrowth, logarithm, growthCompare, sortFixed, heapFixed, btreeFixed, huffmanFixed, hashRule};
+    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch, graphTrace, recursion, setTrace, pointerTrace, loopGrowth, simplifyGrowth, logarithm, growthCompare, sortFixed, heapFixed, btreeFixed, huffmanFixed, hashRule, structureProgram, fixedLoop, primNext, relax};
   function compute(family, data) { return families[family](data); }
   const fixedQuestions=new Map();
-  const fixedKey=prompt=>stripH(prompt).replace(/\s+/g,' ').trim();
-  function registerFixed(prompt,spec) { fixedQuestions.set(fixedKey(prompt),spec); }
-  function attachFixed(question) {
-    const spec=fixedQuestions.get(fixedKey(question.prompt));
+  const fixedKey=(prompt,answer,code)=>JSON.stringify([stripH(prompt),stripH(answer),String(code||'').trim()]);
+  function registerFixed(prompt,answer,code,spec) { fixedQuestions.set(fixedKey(prompt,answer,code),spec); }
+  function attachFixed(question,code) {
+    const spec=fixedQuestions.get(fixedKey(question.prompt,question.answer,code));
     return spec ? attach(question,...spec) : question;
   }
   window.CS315Walk = {picture, trace, attach, compute, drawing, registerFixed, attachFixed};

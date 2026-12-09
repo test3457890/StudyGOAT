@@ -623,7 +623,7 @@ const BANK={
  ].map(([op,a])=>({q:`What is the Big O of: <b>${op}</b>?`,c:[a,...['O(1)','O(log n)','O(n)','O(n log n)'].filter(x=>x!==a)],why:{'O(1)':'Constant: one jump or one pointer change.','O(log n)':'You only walk one path down a balanced structure, about log n levels.','O(n)':'In the worst case you touch every element.','O(n log n)':'n operations, each costing O(log n).'}[a]}))
 };
 function fixedQuestion(b){return Q(b.q,b.code?codeViz(b.code.split('\n')):'',b.c[0],b.c.slice(1),b.why)}
-function bankQ(id){const question=fixedQuestion(pick(BANK[id]));return TOPICS[id]?.course==='cs315'?window.CS315Walk?.attachFixed(question)??question:question}
+function bankQ(id){const row=pick(BANK[id]);const question=fixedQuestion(row);return TOPICS[id]?.course==='cs315'?window.CS315Walk?.attachFixed(question,row.code)??question:question}
 
 /* ---------- linked lists ---------- */
 function llViz(vals){return '<div class="ll"><span class="muted">head</span> → '+vals.map(v=>`<span class="n">${v}</span>`).join(' → ')+' → <span class="muted">NULL</span></div>'}
