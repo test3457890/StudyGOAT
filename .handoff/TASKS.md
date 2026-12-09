@@ -8,10 +8,11 @@
 - Reused the catalog generator for README, publication status, the catalog and new course pages. Added source-derived counts, a direct CI check and objective regressions.
 - Published and verified the draft previews on the GitHub Wiki. Canonical links distinguish the published app and the draft.
 - Added shared handoff files and fixed the Government training prep directory route.
+- Passed the local build, catalog and unit checks, all nine Chromium scripts and the official pool comparison. Verified every existing catalog track and pool item against main.
 
 ## Pending
 
-- Confirm final Chromium suite and latest GitHub Actions results. Update draft PR #90 and the test record.
+- Check the Verify study programs runs for the current PR head before review.
 - Additional device configuration, packet capture interpretation, physical/wireless exercises, interactive performance-based assessments and independent technical review remain future Network+ work.
 - Manual screen-reader and cross-browser reviews remain future work.
 

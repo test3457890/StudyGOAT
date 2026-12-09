@@ -8,4 +8,5 @@
 - Four draft tracks are partial. Network+ has 25 mapped objective headings and 55 original questions. Each of the other tracks has three lessons and six original questions.
 - Modified files are in `courses/`, `docs/`, `tests/`, `StudyGOAT.html`, `README.md`, `CHANGELOG.md`, `package.json`, the verification workflow, the three root agent guides and `.handoff/`. Run `git diff --name-only d66d570..HEAD` for the exact list.
 - The public [Wiki preview](https://github.com/test3457890/StudyGOAT/wiki/Draft-Course-Preview) is live at Wiki commit `e140da051a7f2267a14220b7dca1daeda78930e1`. It points readers to the canonical published catalog and labels draft pages explicitly.
-- Next action: verify every browser script and the latest Actions runs on PR #90, then record the results and refresh the PR description.
+- Local verification is complete. See [latest tests](TEST_RESULTS.md) for the verified application SHA and GitHub Actions links.
+- Next action: confirm the PR head checks are green, then review the 25-row Network+ matrix and government source links in the draft.

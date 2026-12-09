@@ -12,3 +12,9 @@
 - During keyboard navigation testing, the Government training prep button opened Classes. `1f3be0a45bb5b27d3528c6aa3dc46d7bd9541970` corrects the route and adds coverage starting at the visible directory, through a worked lesson, source link and saved practice.
 - Updated the separately hosted Wiki at `e140da051a7f2267a14220b7dca1daeda78930e1`. Verified the remote Wiki ref and rendered preview pages. Catalog counts on the Wiki link to the source to prevent drift.
 - Next action: finish the Chromium and GitHub Actions checks and update PR #90 with the new verified scope.
+
+## 2026-12-08 — Verified final application tree locally
+
+- Latest application commit `1f3be0a45bb5b27d3528c6aa3dc46d7bd9541970` passed all nine Chromium scripts, the catalog build and consistency check, all eight unit/content scripts and the PDF pool comparison. The four new directory and keyboard lesson scenarios passed.
+- Confirmed the 57 existing track objects and the separate NCVEC pool match main. Clarified branch-specific counts and the public Wiki preview workflow in documentation.
+- Next action: check the current draft PR head in GitHub Actions and review the mapped lessons and public source links.

@@ -6,6 +6,8 @@ Separate Wiki: https://github.com/test3457890/StudyGOAT/wiki
 
 [PR #85](https://github.com/test3457890/StudyGOAT/pull/85) published CS 315 Exam mode, Draw it worksheets, and a selectable one-page cheat sheet. Build `2026.12.07.17` was verified on GitHub Pages. See the [new screenshots](screenshots/README.md#cs-315-exam-practice-and-paper-study) and [release notes](../CHANGELOG.md).
 
+The generated inventory describes the catalog on this branch. Use release and deployment evidence for the version running on GitHub Pages.
+
 <!-- STUDYGOAT SUMMARY START -->
 Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 602 guided lessons and 1,607 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
 <!-- STUDYGOAT SUMMARY END -->
