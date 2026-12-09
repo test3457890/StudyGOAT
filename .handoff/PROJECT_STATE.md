@@ -9,4 +9,6 @@
 - Modified files are in `courses/`, `docs/`, `tests/`, `StudyGOAT.html`, `README.md`, `CHANGELOG.md`, `package.json`, the verification workflow, the three root agent guides and `.handoff/`. Run `git diff --name-only d66d570..HEAD` for the exact list.
 - The public [Wiki preview](https://github.com/test3457890/StudyGOAT/wiki/Draft-Course-Preview) is live at Wiki commit `e140da051a7f2267a14220b7dca1daeda78930e1`. It points readers to the canonical published catalog and labels draft pages explicitly.
 - Local verification is complete. See [latest tests](TEST_RESULTS.md) for the verified application SHA and GitHub Actions links.
-- Next action: confirm the PR head checks are green, then review the 25-row Network+ matrix and government source links in the draft.
+- The [PR](https://github.com/test3457890/StudyGOAT/actions/runs/48202090362) and [push](https://github.com/test3457890/StudyGOAT/actions/runs/48202084381) verification runs passed at `2b36e53ec79097611a034a40fd09b9ffc0dd36c9`.
+- Deferred additions and priorities are in the [next build notes](NEXT_BUILD_NOTES.md).
+- Next action for the current draft: review the 25-row Network+ matrix and government course sources. For a later build, start with the Cisco career-path source and overlap check in the next build notes.

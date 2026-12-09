@@ -16,6 +16,10 @@
 - Additional device configuration, packet capture interpretation, physical/wireless exercises, interactive performance-based assessments and independent technical review remain future Network+ work.
 - Manual screen-reader and cross-browser reviews remain future work.
 
+## Future catalog work
+
+- [Next build notes](NEXT_BUILD_NOTES.md) preserve the proposed courses, seven priorities and SANS Cyber Academy lead for a later build.
+
 ## Blocked
 
 - Current exact DHS/CISA course listing and enrollment remain unconfirmed. Keep the module identified by topic until a current official listing is available.

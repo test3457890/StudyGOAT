@@ -18,3 +18,9 @@
 - Latest application commit `1f3be0a45bb5b27d3528c6aa3dc46d7bd9541970` passed all nine Chromium scripts, the catalog build and consistency check, all eight unit/content scripts and the PDF pool comparison. The four new directory and keyboard lesson scenarios passed.
 - Confirmed the 57 existing track objects and the separate NCVEC pool match main. Clarified branch-specific counts and the public Wiki preview workflow in documentation.
 - Next action: check the current draft PR head in GitHub Actions and review the mapped lessons and public source links.
+
+## 2026-12-08 — Saved future course intake
+
+- Added `NEXT_BUILD_NOTES.md` and linked it from project state and tasks. It records federal and DoD training, technical cybersecurity credentials, FEMA courses, SANS Cyber Academy, and the seven priorities. The catalog and application code are unchanged.
+- Verified that the live GitHub Pages app serves build `2026.12.08.2` with 57 catalog tracks. The four new tracks are in the draft.
+- Next action for this backlog: verify the Cisco Junior Cybersecurity Analyst Career Path and check for overlap with Network+.
