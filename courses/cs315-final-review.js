@@ -546,7 +546,7 @@ function installCs315FinalReview() {
     const viz=row.code?codeViz(row.code.split('\n')):'';
     const value=Q(row.q,viz,row.c[0],row.c.slice(1),row.why);
     value.sourceId=row.id;
-    return value;
+    return window.CS315Walk?.attachFixed(value)??value;
   }
   function lessonRows(unit,bank) {
     return (unit.lessons||[]).map(lesson=>({

@@ -555,7 +555,15 @@ function installCs315ExamLab() {
     return shuffled(related.length?related:rows.map((_,i)=>i).filter(i=>i!==id)).slice(0,5);
   }
   // These row IDs are permanent because saved attempts use the same indices.
-  const hashRowWalks={
+  const labRowWalks={
+    31:['hashRule',{kind:'linear',input:['Home h','Table size'],answer:'(h+1)%size'}],
+    93:['hashRule',{kind:'tombstone',input:['Search path','Deleted slot'],answer:'Continue probing'}],
+    205:['hashRule',{kind:'chaining',input:['10 → 17 → 24 → NULL','Delete 17'],answer:'10 → 24 → NULL'}],
+    206:['hashRule',{kind:'empty',input:['DEL','Different key','Never used'],answer:'At the never-used slot'}],
+    223:['hashRule',{kind:'collision',input:['(key × 3) % 10','Compare keys'],answer:'1 and 11'}],
+    228:['hashRule',{kind:'zero',input:['Key 20','Stride 0','Occupied home'],answer:'Every probe returns to its home'}],
+    232:['hashRule',{kind:'perfect',input:['Keys 1, 4, 6','Size 10'],answer:'key % 10'}],
+    233:['hashRule',{kind:'probes',input:['Four collisions','Then an empty slot'],answer:'5'}],
     92:['hashTable',{size:7,keys:[12,19,26],output:'index'}],
     168:['hashTable',{size:11,entries:{2:'occupied',3:'occupied'},keys:[13],method:'quadratic',output:'number'}],
     169:['hashLoad',{size:8,keys:24}],
@@ -589,10 +597,43 @@ function installCs315ExamLab() {
     227:['hashTable',{size:10,keys:[1,11,21,31],method:'double',options:{homeFactor:2,stepFactor:3}}],
     229:['hashPositions',{size:10,home:4,stride:6,untilRepeat:true,output:'count'}],
     230:['hashTable',{size:10,entries:{2:1,5:'DEL',8:21},keys:[21],method:'double',options:{homeFactor:2,stepFactor:3},action:'search',output:'search'}],
-    231:['hashTable',{size:10,entries:{2:'occupied',5:'DEL'},keys:[11],method:'double',options:{homeFactor:2,stepFactor:3},action:'search',output:'search'}]
+    231:['hashTable',{size:10,entries:{2:'occupied',5:'DEL'},keys:[11],method:'double',options:{homeFactor:2,stepFactor:3},action:'search',output:'search'}],
+    73:['sortFixed',{kind:'merge',left:[2,7],right:[1,5],limit:2}],
+    90:['sortFixed',{kind:'insertion',input:[3,7,2,5],passes:2}],
+    126:['sortFixed',{kind:'bubble',input:[4,1,3,2]}],
+    127:['sortFixed',{kind:'mergeRemaining',left:[2,7,9],right:[1,5,8],limit:3}],
+    95:['treeFormula',{kind:'parent',n:8}],
+    143:['treeFormula',{kind:'leaves',n:5}],
+    98:['heapFixed',{heap:[3,7,5,11,9],insertKey:2}],
+    99:['heapFixed',{heap:[2,6,4,9,8,7]}],
+    173:['heapFixed',{heap:[3,6,5,9,8],insertKey:2}],
+    174:['heapFixed',{heap:[12,9,10,4,6,8],action:'max'}],
+    176:['heapFixed',{heap:[2,6,4,9,8,7],action:'decrease',index:4,value:1}],
+    177:['heapFixed',{heap:Array(9).fill(null),action:'lastParent'}],
+    296:['heapFixed',{heap:[16,7,4],action:'smallerChild'}],
+    69:['btreeFixed',{kind:'range',keys:[10,20],target:15,format:'interval'}],
+    70:['btreeFixed',{kind:'split',keys:[4,8,12]}],
+    117:['btreeFixed',{kind:'split',keys:[24,28,35],parents:[20]}],
+    165:['btreeFixed',{kind:'range',keys:[12,30,48],target:44}],
+    166:['btreeFixed',{kind:'split',keys:[10,20],target:15}],
+    167:['btreeFixed',{kind:'capacity',order:5}],
+    289:['btreeFixed',{kind:'capacity',order:6}],
+    291:['btreeFixed',{kind:'split',keys:[12,18,24,31]}],
+    40:['huffmanFixed',{kind:'first',weights:[2,4,7,9]}],
+    41:['huffmanFixed',{kind:'pair',weights:[6,7,9]}],
+    42:['huffmanFixed',{kind:'decode',table:{A:'0',B:'10',C:'110',D:'111'},word:'101100'}],
+    43:['huffmanFixed',{kind:'length',table:{A:'0',B:'10',C:'110',D:'111'},word:'ABDA'}],
+    45:['huffmanFixed',{kind:'weighted',weights:[[5,3]]}],
+    100:['huffmanFixed',{kind:'total',weights:[1,1,3,5]}],
+    101:['huffmanFixed',{kind:'decode',table:{A:'0',B:'10',C:'110',D:'111'},word:'0110',style:'sentence'}],
+    144:['huffmanFixed',{kind:'decode',table:{A:'0',B:'10',C:'110',D:'111'},word:'110010111'}],
+    145:['huffmanFixed',{kind:'pair',weights:[5,7,11]}],
+    146:['huffmanFixed',{kind:'weighted',weights:[[8,1],[4,2],[2,2]]}],
+    301:['huffmanFixed',{kind:'weights',weights:[6,8,12]}]
   };
+  for(const [id,spec] of Object.entries(labRowWalks))window.CS315Walk?.registerFixed(rows[id][1],spec);
   function labRowTrace(id){
-    const spec=hashRowWalks[id];
+    const spec=labRowWalks[id];
     return spec ? window.CS315Walk?.compute(...spec) : undefined;
   }
 

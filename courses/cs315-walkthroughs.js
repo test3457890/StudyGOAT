@@ -182,18 +182,18 @@ function installCs315Walkthroughs() {
     return drawResult(t,Array.from({length:labels.length},(_,i)=>result[i]??null),labels,treeSVG(arrTree(result)));
   }
 
-  function mergeRuns(left,right) {
+  function mergeRuns(left,right,limit=Infinity) {
     const output=[];
     const view=(i,j)=>picture([['Left',...display(left.slice(i))],['Right',...display(right.slice(j))],['Output',...display(output)]]);
     const t=trace(view(0,0),'Start with two sorted runs and an empty output.');
     let i=0,j=0;
-    while(i<left.length||j<right.length){
+    while(output.length<limit&&(i<left.length||j<right.length)){
       const takeLeft=j>=right.length||(i<left.length&&left[i]<=right[j]);
       const value=takeLeft?left[i++]:right[j++];
       output.push(value);
       t.add(view(i,j),`Take ${value} from the ${takeLeft?'left':'right'} run, choosing the left on ties.`);
     }
-    return {t,output};
+    return {t,output,li:i,ri:j};
   }
 
   function sortDrawing({sortArgs:[kind,array,arg]},labels) {
@@ -524,7 +524,7 @@ function installCs315Walkthroughs() {
 
   function recursion({n,kind}) {
     const settings={
-      factorial:[1,1,1,(k,value)=>k*value],calls:[1,1,0,(_,value)=>value+1],
+      factorial:[1,1,1,(k,value)=>k*value],calls:[1,1,1,(_,value)=>value+1],
       evenSum:[1,1,2,(k,value)=>value+2*k],sum:[0,1,0,(k,value)=>value+k],
       powers:[0,1,1,(_,value)=>2*value],strideSum:[0,2,0,(k,value)=>value+k],
       before:[0,1,0],after:[0,1,0]
@@ -657,10 +657,161 @@ function installCs315Walkthroughs() {
     return t.finish(fast?ordered[0]:ordered.at(-1));
   }
 
+  function sortFixed({kind,left,right,input,limit,passes=1}) {
+    if(kind==='merge'||kind==='mergeRemaining'){
+      const {t,output,li,ri}=mergeRuns(left,right,limit);
+      const words={0:'Zero',1:'One',2:'Two',3:'Three',4:'Four'};
+      return t.finish(kind==='merge'?output.join(', '):
+        `${words[left.length-li]} on the left, ${words[right.length-ri].toLowerCase()} on the right`);
+    }
+    const frames=kind==='bubble'?mkBubbleFrom(input,passes,false):mkInsertionFrom(input,passes);
+    const result=kind==='bubble'?bubPasses(input,passes):insPasses(input,passes);
+    const t=trace(arrViz(input),'Start with the array shown.');
+    t.steps.push(...frames.slice(1));
+    return t.finish(arrStr(result),arrViz(result));
+  }
+
+  function heapFixed({heap,insertKey,action,index,value}) {
+    const t=trace(arrViz(heap),'Start with the heap in array order.');
+    if(action==='lastParent'){
+      const last=Math.floor((heap.length-2)/2);
+      t.add(arrViz(heap,{lab:{[last]:'parent'}}),'The last parent is the parent of the last occupied index.');
+      return t.finish(last);
+    }
+    if(action==='decrease'){
+      const arr=heap.slice();
+      arr[index]=value;
+      t.add(arrViz(arr,{lab:{[index]:'decreased'}}),'Replace the key at the index given.');
+      while(index>0){
+        const parent=Math.floor((index-1)/2);
+        if(arr[parent]<=arr[index])break;
+        [arr[index],arr[parent]]=[arr[parent],arr[index]];
+        index=parent;
+        t.add(arrViz(arr,{lab:{[index]:'moved up'}}),'Swap upward while the parent is larger.');
+      }
+      return t.finish(arrStr(arr));
+    }
+    if(action==='smallerChild'){
+      const [parent,...children]=heap;
+      const child=Math.min(...children);
+      t.add(arrViz(heap,{lab:{[heap.indexOf(child)]:'smaller child'}}),'Compare the parent with the smaller child first.');
+      return t.finish(`Swap ${parent} with ${child}`);
+    }
+    const remove=insertKey===undefined, sign=action==='max'?-1:1;
+    const {frames,heap:out}=StudyWalk.heapFrom((remove?heap:[...heap,insertKey]).map(x=>x*sign),remove);
+    for(const {heap:state,index:position,note} of frames.slice(remove?1:heap.length+1)){
+      const visual=arrViz(state.map(x=>x*sign),{lab:position===undefined?{}:{[position]:'changed'}});
+      t.add(visual,sign===1?note:'In a max-heap, move the largest child up when it exceeds its parent.');
+    }
+    return t.finish(arrStr(out.map(x=>x*sign)));
+  }
+
+  function btreeFixed({kind,keys=[],target,order,parents=[],format}) {
+    const t=trace(picture([['Parent',...display(parents)],['Node',...display(keys)],['Given',target??order??'split']]),
+      'Start with the keys and limits in the question.');
+    if(kind==='capacity'){
+      t.add(picture([['Maximum children',order],['Keys',order-1]]),'A key separates two adjacent child ranges.');
+      return t.finish(order-1);
+    }
+    if(kind==='range'){
+      const i=keys.filter(key=>key<target).length;
+      t.add(picture([['Keys',...keys],['Target',target],['Chosen child',i]]),'Follow the child whose two separators surround the target.');
+      return t.finish(format==='interval'?`Between ${keys[i-1]} and ${keys[i]}`:'Child '+i);
+    }
+    const sorted=[...keys,...(target===undefined?[]:[target])].sort((a,b)=>a-b);
+    const middle=Math.floor((sorted.length-1)/2), promoted=sorted[middle];
+    t.add(picture([['Sorted keys',...sorted],['Median',promoted]]),'Promote the middle key when the node overflows.');
+    return t.finish(parents.length?arrStr([...parents,promoted].sort((a,b)=>a-b)):promoted);
+  }
+
+  function huffmanFixed({kind,weights,table,word,style}) {
+    if(kind==='decode'){
+      const t=trace(picture([['Bits',word],['Output','empty']]),'Start at the first bit with an empty output.');
+      let pending='',out='';
+      for(let i=0;i<word.length;i++){
+        pending+=word[i];
+        const letter=Object.keys(table).find(key=>table[key]===pending);
+        if(letter)out+=letter;
+        t.add(picture([['Prefix',pending],['Unread',word.slice(i+1)||'empty'],['Output',out||'empty']]),
+          letter?`Output ${letter} when its complete code matches.`:'Read another bit while the prefix is incomplete.');
+        if(letter)pending='';
+      }
+      return t.finish(style==='sentence'?'It decodes to '+out:out);
+    }
+    if(kind==='length'){
+      const parts=[...word].map(letter=>[letter,table[letter].length]);
+      const t=trace(picture([['Word',word],['Total','pending']]),'Start before encoding the first symbol.');
+      let total=0;
+      for(const [letter,n] of parts){
+        total+=n;
+        t.add(picture([['Symbol',letter],['Bits',n],['Total',total]]),'Add the length of this symbol’s code.');
+      }
+      return t.finish(total);
+    }
+    if(kind==='weighted'){
+      const t=trace(picture([['Frequency',...weights.map(([n])=>n)],['Code length',...weights.map(([,n])=>n)]]),
+        'Start with each frequency and code length.');
+      let total=0;
+      for(const [count,length] of weights){
+        total+=count*length;
+        t.add(picture([['Frequency',count],['Code length',length],['Running total',total]]),
+          'Multiply frequency by code length, then add the contribution.');
+      }
+      return t.finish(total);
+    }
+    const nodes=weights.slice().sort((a,b)=>a-b);
+    const t=trace(picture([['Weights',...nodes]]),'Start with the remaining node weights.');
+    let cost=0;
+    while(nodes.length>1){
+      const [a,b]=nodes.splice(0,2), total=a+b;
+      nodes.push(total);
+      nodes.sort((l,r)=>l-r);
+      t.add(picture([['Merge',a,b],['New node',total],['Remaining',...nodes]]),'Merge the two lightest nodes and return their parent to the pool.');
+      if(kind==='pair')return t.finish(`${a} and ${b}`);
+      if(kind==='weights')return t.finish(nodes.join(' and '));
+      if(kind==='first')return t.finish(total);
+      cost+=total;
+    }
+    return t.finish(cost);
+  }
+
+  function hashRule({kind,input,answer}) {
+    const t=trace(picture([['Given',...input]]),'Start with the conditions in the question.');
+    const rules={
+      linear:[['Next','h + 1'],['Wrap','% size']],
+      tombstone:[['Deleted','keep probing'],['Never used','stop']],
+      chaining:[['Before','10 → 17 → 24 → NULL'],['After','10 → 24 → NULL']],
+      empty:[['DEL','continue'],['Different live key','continue'],['Never used','stop']],
+      zero:[['Offset for i = 0',0],['Offset for i = 1',0],['Offset for i = 2',0]],
+      collision:[['Key 1 home',(1*3)%10],['Key 11 home',(11*3)%10]],
+      perfect:[['Keys',1,4,6],['key % 10',1,4,6]],
+      probes:[['Checks',1,2,3,4,5],['Last check','place the key']]
+    };
+    const notes={
+      linear:'Linear probing tries the next slot, then wraps at the end.',
+      tombstone:'A deletion marker preserves the search path.',
+      chaining:'Reconnect the previous key directly to the successor.',
+      empty:'A never-used slot ends this unsuccessful search.',
+      zero:'Every offset stays zero when the stride is zero.',
+      collision:'Equal remainders put both keys at the same home.',
+      perfect:'A perfect hash gives these keys separate slots.',
+      probes:'Count the successful final check as well as the four collisions.'
+    };
+    t.add(picture(rules[kind]),notes[kind]);
+    return t.finish(answer);
+  }
+
   const families = {hashHome, hashPositions, hashTable, hashChain, hashLoad, hashParameters,
     treeFacts, treeFormula, expressionOrder, postfixValue, tagMatch, stackPermutation, queueIndex,
-    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch, graphTrace, recursion, setTrace, pointerTrace, loopGrowth, simplifyGrowth, logarithm, growthCompare};
+    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch, graphTrace, recursion, setTrace, pointerTrace, loopGrowth, simplifyGrowth, logarithm, growthCompare, sortFixed, heapFixed, btreeFixed, huffmanFixed, hashRule};
   function compute(family, data) { return families[family](data); }
-  window.CS315Walk = {picture, trace, attach, compute, drawing};
+  const fixedQuestions=new Map();
+  const fixedKey=prompt=>stripH(prompt).replace(/\s+/g,' ').trim();
+  function registerFixed(prompt,spec) { fixedQuestions.set(fixedKey(prompt),spec); }
+  function attachFixed(question) {
+    const spec=fixedQuestions.get(fixedKey(question.prompt));
+    return spec ? attach(question,...spec) : question;
+  }
+  window.CS315Walk = {picture, trace, attach, compute, drawing, registerFixed, attachFixed};
 }
 installCs315Walkthroughs();
