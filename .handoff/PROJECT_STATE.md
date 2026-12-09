@@ -16,6 +16,6 @@
 
 ## Practice walkthrough prototype
 
-- Branch `feat/practice-walkthroughs`, based on main at `2dae31a`.
+- Branch `feat/practice-walkthroughs`, based on main at `2dae31a`. [Draft PR #93](https://github.com/test3457890/StudyGOAT/pull/93).
 - Local implementation checkpoint `d218f37`. Changes affect the shared stepper, practice feedback, CS 315 review, offline HTML export, tests and three walkthrough images.
 - Next action after posting the draft is an independent review of the generated traces and extension of visual coverage for remaining questions.
