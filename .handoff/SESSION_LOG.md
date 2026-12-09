@@ -108,3 +108,9 @@
 
 - Combined the school account and StudyGOAT review recommendations in [Lessons Learned](LESSONS_LEARNED.md). The checklist covers earlier save formats, malformed sessions, UI replay, timers, speech fallback, exact-question traces, and release verification. Changes in this checkpoint are limited to handoff documentation.
 - Both `Verify study programs` workflows passed on app commit `7d3f66d543401f38a0e2883eb3f67461bb89c643`. [PR #98](https://github.com/test3457890/StudyGOAT/pull/98) remains in draft for review of the final candidate.
+
+## 2026-12-09 — Added the Windows update launcher
+
+- Started from published `28fb7e7`. Reused the existing Git fast-forward updater for clones and added a ZIP update path that keeps the app file at the existing address. The ZIP installer stages a commit-specific GitHub archive and can recover interrupted replacements.
+- Tested updating a disposable older ZIP copy from the official GitHub repo, preserving a local backup and reporting the current revision on a second launch. Windows fixtures also exercised a locked-file rollback. Unit, catalog and Chromium checks passed locally.
+- Next action: verify the GitHub check results on the updater draft and publish only with release approval.

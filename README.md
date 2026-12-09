@@ -87,7 +87,7 @@ On Windows, open the [hosted StudyGOAT app](https://test3457890.github.io/StudyG
 
 For an offline copy, use **Code → Download ZIP** on [GitHub](https://github.com/test3457890/StudyGOAT), extract the whole ZIP to a permanent folder, and open `StudyGOAT.html`. Keep its `courses` folder beside it. On Windows, right-click the ZIP and choose **Extract All**; on macOS or Linux, use the system archive extractor. There is no Node, Python, account, or AI key requirement for built-in study. Downloading just `StudyGOAT.html` leaves out the course scripts.
 
-For reliable progress in a downloaded copy, use the same browser and app address each time. [Step-by-step download, local server, backup, and update instructions](docs/Download%20and%20Study%20Guide.md) cover ZIP and Git installs. Back up progress in **Settings** before moving to a different browser, folder, or address. `index.html` redirects to the app on static hosting.
+For reliable progress in a downloaded copy, use the same browser and app address each time. [Step-by-step download, local server, backup, and update instructions](docs/Download%20and%20Study%20Guide.md) cover ZIP and Git installs. On Windows, launch downloaded copies with `scripts/open-studygoat.cmd` to check GitHub before opening the app. Back up progress in **Settings** before moving to a different browser, folder, or address. `index.html` redirects to the app on static hosting.
 
 ## Study program status
 

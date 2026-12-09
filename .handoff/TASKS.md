@@ -19,6 +19,8 @@
 
 - Fixed the CS 315 mixed practice action spacing and expanded the shared browser layout regression. See [Lessons Learned](LESSONS_LEARNED.md) and [PR #97](https://github.com/test3457890/StudyGOAT/pull/97).
 
+- Added and locally tested the Windows ZIP updater and the hosted update controls. Git clones continue to use the maintained fast-forward updater.
+
 ## Pending
 
 - Check the signed-in AttackIQ module list and simulators, Qualys VMDR account access and current exam score threshold, and SANS application deadlines when announced.
