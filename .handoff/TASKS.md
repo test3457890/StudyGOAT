@@ -49,3 +49,8 @@
 - [x] Inventory the CS 315 topic generators, fixed topic banks, and exam lab entries in [the coverage inventory](../docs/CS315-Walkthrough-Inventory.md).
 - [x] Implement and independently test the previously text-only topic generators. Add exact visuals to 140 fixed exam lab entries and 48 fixed topic registrations.
 - [ ] Author diagrams for the fixed entries still marked Text in the inventory. Review the separately scored Study Suite activities.
+
+## Study navigation and answer feedback
+
+- [x] Document the saved-state, review, timer, speech, walkthrough, and release regressions in [Lessons Learned](LESSONS_LEARNED.md).
+- [ ] Verify the final release candidate after any changes from `main` and repeat the original bug steps on GitHub Pages after release.

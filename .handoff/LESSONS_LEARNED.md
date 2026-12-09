@@ -21,11 +21,25 @@ In CS 315 Exam practice, open **Mixed five questions** and choose **I don’t kn
 
 For control changes, run `node tests/spacing.cjs` and `npm run test:browser`. Add the actual state to the spacing audit when the bug depends on user interaction. Record browser and viewport coverage in the handoff. The Chromium audit covers its enumerated states. Menus or overlays outside those states and other browser engines require separate verification.
 
-## Release notes and practice controls
+## Saved-state compatibility and review navigation
 
-- Group updates under one heading per calendar date in the app and GitHub changelog. Keep the actual dates for older entries. Check both views before publishing.
-- For any question sequence, test Previous on an unanswered question, then return to it. Keep the same prompt, draft answer and saved feedback. A replay must never change scores, streaks or review history.
-- Test the first, middle and final items, then reload a saved session. Keep Next gated until the activity is answered, checked or explicitly skipped.
-- Check the correct, incorrect and I don't know paths separately. Try the sound with feedback sounds enabled and disabled. Verify that the revealed answer and explanation can be read aloud, and that speech stops when leaving the item.
-- Walk through the exact reported question on desktop and a phone-width viewport. A visual walkthrough needs the actual inputs. A text explanation should state the rule and connect it to the answer.
-- Check examination settings too. Review controls must respect when answers may be revealed and keep the intended timer behavior.
+- Upgrade using an unfinished session from the previous release. Test snapshots created before review history, draft answers, walkthrough traces, or pending-question state existed. Verify the session resumes on the same item with the saved answers, score, and progress.
+- Test malformed and partially saved `localStorage` records. Isolate the damaged session and preserve the learner’s other progress and backup data.
+- Click the visible Previous button through the normal learner interface in a shared quiz and in course-specific flows. In the Technician pool, the handler worked but the button could not call it. Verify Previous is disabled on the first item, enabled once an earlier item exists, and preserves sensible focus and keyboard navigation.
+- Go back from an unanswered typed question, an unanswered multiple-choice question, and an “I don’t know” result. On return, keep the same draft, prompt, choices, feedback, and explanation. Keep later unanswered items and answers hidden. Gate Next until the activity is answered, checked, or explicitly skipped.
+- Verify that replay leaves XP, streaks, accuracy, answer attempts, missed-question history, recall scheduling, pool answers, and exam scores unchanged.
+- Exercise the first, middle, and final items after leaving the activity, refreshing, reopening the app, and restoring a backup. When a backup excludes an in-progress session by design, verify that the app handles its absence safely and restores the data the backup includes.
+- Apply the same replay checks across ordinary Practice, Mixed Quiz, Flashcards, Learn, Recall Sprint, Audio Recall, games, CS 315 labs, the Technician pool, and Build Exam.
+
+## Timers, speech, and visual walkthroughs
+
+- Review earlier items in Blitz, Lightning, and other timed activities that pause for review. Verify the clock holds its remaining value throughout review and resumes from that value on return. Check that exams reveal answers only at the point their rules allow.
+- Test correct, incorrect, and “I don’t know” feedback with feedback sounds enabled and disabled. Verify read-aloud for revealed answers and explanations. Stop playback when leaving the item, closing a walkthrough, opening another question, or navigating away. Repeated clicks must avoid overlapping speech and duplicate review chimes.
+- Test with no speech voices available and with speech synthesis unavailable. Text feedback and explanations must still work.
+- Restore the visual walkthrough for the exact saved question. Verify it uses that question’s inputs and has no stale references to another question. When the trace is unavailable, show a text explanation that states the rule and connects it to the answer. Reproduce the reported question on desktop and at phone width.
+
+## Release verification
+
+- Group updates under one heading per calendar date in the app and GitHub changelog. Keep earlier entries under their original dates and check both views before publishing.
+- Record the exact browser and version, viewport, study surface, saved-state condition, and expected result for each regression. Include the states exercised alongside aggregate test results so a future reviewer can reproduce them.
+- Verify checks against the exact release candidate. If `main` advances, update the branch and rerun checks on the resulting commit. After merging, confirm GitHub Pages serves the merged version and repeat the original bug steps on the live site.

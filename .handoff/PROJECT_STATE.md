@@ -27,3 +27,4 @@
 - The latest follow-up combines the shared Previous controls, distinct reveal chime, and read-aloud explanation controls with the December 8 release-note cleanup.
 - [Lessons Learned](LESSONS_LEARNED.md) documents the regression cases for navigation, timing, audio and release notes. The CS 315 inventory now includes the BST root-deletion trace as the 141st visual exam lab entry.
 - Browser speech uses the installed voices. Exams that withhold feedback still show explanations after submission.
+- [Draft PR #98](https://github.com/test3457890/StudyGOAT/pull/98) records the expanded regression checklist. The `Verify study programs` push and pull request workflows passed on app commit `7d3f66d543401f38a0e2883eb3f67461bb89c643`. Use `git rev-parse HEAD` for the documentation checkpoint and check that revision before release.
