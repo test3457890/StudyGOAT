@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPS 315 hash practice</title>
+<style>
+:root{--bg-neutral:#f1efe8;--border-strong:rgba(0,0,0,.35);--border-accent:#378ADD;--bg-accent:#E6F1FB;--text-accent:#0C447C;--bg-success:#EAF3DE;--text-success:#27500A;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--text-secondary:#555;--radius:8px;--mono:Consolas,"Courier New",monospace}
+body{font-family:system-ui,"Segoe UI",sans-serif;max-width:760px;margin:1.5rem auto;padding:0 14px;color:#222;font-size:17px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;padding:6px 12px}
+.on{border-color:var(--border-accent);background:var(--bg-accent);color:var(--text-accent)}
+.inp{width:64px;font-size:20px;padding:6px 8px;border:1px solid var(--border-strong);border-radius:var(--radius)}
+.err{font-size:14px;color:var(--text-danger);min-height:18px}
+.res{font-size:16px;line-height:1.55;padding:12px 16px;border-radius:12px;margin-top:12px}
+.good{background:var(--bg-success);color:var(--text-success)}
+.miss{background:var(--bg-danger);color:var(--text-danger)}
+.steps{font-family:var(--mono);font-size:15px;line-height:1.6;background:var(--bg-neutral);padding:10px 12px;border-radius:var(--radius);margin-top:10px;white-space:pre-wrap}
+.tbl{display:flex;gap:3px;margin:10px 0}
+.tbl div{flex:1;border:1px solid #000;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;font-weight:600}
+.tbl span{font-size:12px;font-weight:400;color:#555}
+code{font-family:var(--mono)}
+</style></head><body>
+<h1 style="font-size:22px;margin-bottom:8px">Hash table practice</h1>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="modes"></div>
+<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><button id="newp">New problem</button><span id="score" style="font-size:14px;color:var(--text-secondary);margin-left:auto"></span></div>
+<div id="desc" style="line-height:1.6"></div>
+<div id="ins" style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px"></div>
+<div style="margin-top:12px"><button id="check" style="font-size:18px;padding:8px 20px">Check</button></div>
+<div id="out"></div>
+<p style="font-size:14px;color:var(--text-secondary);margin-top:24px">Type your answers, then press Check (or Enter). Answers stay hidden until you check. Table size is 10 (boxes 0 to 9).</p>
+<script>
+var MODES=[['linear','Linear probing'],['quad','Quadratic probing'],['double','Double hashing'],['chain','Chaining'],['delsearch','Deletion and search'],['mix','Mixed']];
+var mode='double',prob=null,right=0,tries=0,firstLoad=true;
+var H1=[{t:'key % 10',f:function(k){return k%10;}},{t:'key*2 % 10',f:function(k){return (k*2)%10;}},{t:'key*3 % 10',f:function(k){return (k*3)%10;}}];
+function h2(k){return (k*3)%10;}
+function rnd(n){return Math.floor(Math.random()*n);}
+function insertAll(keys,h,m,lines){var t={},boxes=[];
+ for(var x=0;x<keys.length;x++){var k=keys[x],home=h.f(k),placed=false;
+  lines.push('Key '+k+': home = '+h.t.replace('key',k)+' = '+home);
+  for(var i=0;i<10;i++){var s;
+   if(m==='linear')s=(home+i)%10;else if(m==='quad')s=(home+i*i)%10;else s=(home+i*h2(k))%10;
+   if(i>0){if(m==='double'&&i===1)lines.push('  collision: jump = h2 = '+k+'*3 % 10 = '+h2(k));
+    lines.push('  try '+i+': '+(m==='linear'?home+' + '+i:m==='quad'?home+' + '+(i*i):home+' + '+i+'*'+h2(k))+' -> box '+s);}
+   if(t[s]===undefined){t[s]=k;boxes.push(s);lines.push('  box '+s+' is empty: key '+k+' goes there');placed=true;break;}
+   lines.push('  box '+s+' has '+t[s]+', taken');}
+  if(!placed)return null;}
+ return {t:t,boxes:boxes};}
+function tableHTML(t,del){var h='<div class="tbl">';for(var i=0;i<10;i++){var v=(del===i)?'DEL':(t&&t[i]!==undefined?t[i]:'');h+='<div>'+v+'<span>'+i+'</span></div>';}return h+'</div>';}
+function make(m){
+ if(m==='mix'){m=['linear','quad','double','chain','delsearch'][rnd(5)];}
+ for(var tryN=0;tryN<60;tryN++){
+  var h=(m==='double')?H1[0]:H1[rnd(3)];
+  if(firstLoad&&m==='double'){h=H1[0];}
+  var a=1+rnd(9);if(m==='double'&&a===5)continue;
+  var n=(m==='delsearch')?3:(Math.random()<0.5?2:3);
+  var keys=[];for(var i=0;i<n;i++)keys.push(a+10*i);
+  if(m!=='delsearch'&&Math.random()<0.35){var b=1+rnd(9);if(b!==a)keys.splice(1,0,b);}
+  if(firstLoad&&m==='double'){keys=[2,12];}
+  var lines=[];
+  if(m==='chain'){var qs=keys.map(function(k){var hb=h.f(k);lines.push('Key '+k+': '+h.t.replace('key',k)+' = '+hb+' -> add to the list in box '+hb);return {label:'Key '+k+' box',ans:hb};});
+   lines.push('Chaining never moves a key. A collision just adds to that box\'s linked list.');
+   return {m:m,desc:'<b>Chaining.</b> Hash: <code>h(key) = '+h.t+'</code>. Each box holds a linked list.<br>Insert: <b>'+keys.join(', ')+'</b>. Which box does each key go in?',qs:qs,lines:lines};}
+  if(m==='delsearch'){var r=insertAll(keys,h,'linear',lines);if(!r)continue;
+   var del=keys[1],tgt=keys[2],dbox=r.boxes[1];
+   lines.push('Delete '+del+': mark box '+dbox+' DELETED (never empty it).');
+   var home=h.f(tgt),cnt=0,found=-1;
+   for(var j=0;j<10;j++){var s=(home+j)%10;cnt++;
+    if(s===dbox){lines.push('Search '+tgt+': box '+s+' is DELETED, keep going');continue;}
+    if(r.t[s]===tgt){lines.push('Search '+tgt+': box '+s+' has '+tgt+', FOUND');found=s;break;}
+    lines.push('Search '+tgt+': box '+s+' has '+r.t[s]+', keep going');}
+   lines.push('Boxes checked: '+cnt+'. If box '+dbox+' had been EMPTIED instead of marked, search would stop there and wrongly say NOT FOUND.');
+   var tt={};for(var q in r.t)tt[q]=r.t[q];
+   return {m:m,desc:'<b>Deletion and search</b> (linear probing). Hash: <code>h(key) = '+h.t+'</code>.<br>Insert <b>'+keys.join(', ')+'</b>, then delete <b>'+del+'</b>, then search for <b>'+tgt+'</b>.',qs:[{label:'Box where '+tgt+' is found',ans:found},{label:'Boxes checked',ans:cnt,max:10}],lines:lines};}
+  var r2=insertAll(keys,h,m,lines);if(!r2)continue;
+  var name={linear:'Linear probing: next box, then the next',quad:'Quadratic probing: home +1, +4, +9',double:'Double hashing: jump by h2 = key*3 % 10'}[m];
+  var d='<b>'+name+'.</b><br>Hash: <code>h(key) = '+h.t+'</code>'+(m==='double'?' and <code>h2(key) = key*3 % 10</code>':'')+'.<br>Insert in order: <b>'+keys.join(', then ')+'</b>. Where does each key land?';
+  return {m:m,desc:d,qs:keys.map(function(k,ix){return {label:'Key '+k+' box',ans:r2.boxes[ix]};}),lines:lines};}
+}
+function setup(){prob=make(mode);firstLoad=false;
+ document.getElementById('desc').innerHTML=prob.desc+tableHTML(null);
+ var ins=document.getElementById('ins');ins.innerHTML='';
+ prob.qs.forEach(function(q,ix){var w=document.createElement('div');var l=document.createElement('label');l.htmlFor='a'+ix;l.textContent=q.label+': ';
+  var i=document.createElement('input');i.id='a'+ix;i.className='inp';i.type='text';i.inputMode='numeric';
+  var e=document.createElement('div');e.className='err';e.id='e'+ix;i.oninput=function(){e.textContent='';};i.onkeydown=function(ev){if(ev.key==='Enter')check();};
+  w.appendChild(l);w.appendChild(i);w.appendChild(e);ins.appendChild(w);});
+ document.getElementById('out').innerHTML='';var f=document.getElementById('a0');if(f)f.focus();}
+function check(){var ok=true,vals=[];
+ prob.qs.forEach(function(q,ix){var v=document.getElementById('a'+ix).value.trim(),e=document.getElementById('e'+ix);
+  if(v===''){e.textContent='Enter an answer first';ok=false;}else if(!/^\d{1,2}$/.test(v)||parseInt(v,10)>(q.max||9)){e.textContent='Use a number 0 to '+(q.max||9);ok=false;}vals.push(v);});
+ if(!ok)return;var all=true,msg=[];
+ prob.qs.forEach(function(q,ix){var g=parseInt(vals[ix],10);if(g===q.ans)msg.push(q.label+': '+g+' ✔');else{all=false;msg.push(q.label+': you said '+g+', answer '+q.ans+' ✘');}});
+ tries++;if(all)right++;document.getElementById('score').textContent=right+' of '+tries+' all right';
+ var out=document.getElementById('out');out.innerHTML='';var d=document.createElement('div');d.className='res '+(all?'good':'miss');d.textContent=(all?'All right! ':'Not quite. ')+msg.join('   ');out.appendChild(d);
+ var st=document.createElement('div');st.className='steps';st.textContent=prob.lines.join('\n');out.appendChild(st);}
+var md=document.getElementById('modes');
+MODES.forEach(function(x){var b=document.createElement('button');b.id='m-'+x[0];b.textContent=x[1];if(x[0]===mode)b.className='on';
+ b.onclick=function(){mode=x[0];MODES.forEach(function(y){document.getElementById('m-'+y[0]).className=(y[0]===mode?'on':'');});setup();};md.appendChild(b);});
+document.getElementById('newp').onclick=setup;document.getElementById('check').onclick=check;setup();
+</script></body></html>

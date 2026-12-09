@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPS 315 hash table stepper</title>
+<style>
+:root{--surface-2:#fff;--bg-neutral:#f1efe8;--border:rgba(0,0,0,.12);--border-strong:rgba(0,0,0,.3);--border-accent:#378ADD;--bg-accent:#E6F1FB;--text-accent:#0C447C;--border-success:#639922;--bg-success:#EAF3DE;--border-danger:#E24B4A;--bg-danger:#FCEBEB;--bg-warning:#FAEEDA;--text-warning:#633806;--text-primary:#222;--text-secondary:#666;--radius:8px}
+body{font-family:system-ui,sans-serif;max-width:680px;margin:1rem auto;padding:0 12px;color:var(--text-primary)}
+button{font:inherit;padding:6px 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);background:transparent;cursor:pointer}
+.sr-only{position:absolute;left:-9999px}
+.sl{flex:1;min-width:0;height:56px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;border:0.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2);color:var(--text-primary)}
+.sl.f{background:var(--bg-neutral)}
+.sl.d{background:var(--bg-warning);color:var(--text-warning);font-size:12px}
+.sl.hi{border:2px solid var(--border-accent);background:var(--bg-accent)}
+.sl.ok{border:2px solid var(--border-success);background:var(--bg-success)}
+.sl.bad{border:2px solid var(--border-danger);background:var(--bg-danger)}
+.ix{flex:1;min-width:0;text-align:center;font-size:12px;color:var(--text-secondary)}
+.on{border-color:var(--border-accent)!important;background:var(--bg-accent)!important;color:var(--text-accent)!important}
+</style></head><body>
+<h2 class="sr-only">Step-by-step hash table with linear probing, quadratic probing, double hashing, and deletion on a table of size 10.</h2>
+<div style="padding:0.5rem 0 1rem">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+    <button id="m-linear" class="on">Linear probing</button>
+    <button id="m-quad">Quadratic probing</button>
+    <button id="m-double">Double hashing</button>
+    <span style="flex:1"></span>
+    <button id="d-marker" class="on">Delete with DELETED marker</button>
+    <button id="d-wrong">Delete by emptying (wrong)</button>
+  </div>
+  <p id="phase" style="font-size:13px;color:var(--text-secondary);margin:0 0 6px">Start</p>
+  <div id="row" style="display:flex;gap:4px"></div>
+  <div id="idx" style="display:flex;gap:4px;margin-top:4px"></div>
+  <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 16px;margin:14px 0;min-height:76px">
+    <p id="msg" style="margin:0;font-size:15px;line-height:1.5"></p>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button id="back">&larr; Back</button>
+    <button id="next">Next &rarr;</button>
+    <button id="reset">Reset</button>
+    <span id="count" style="font-size:13px;color:var(--text-secondary);margin-left:auto"></span>
+  </div>
+</div>
+<script>
+var KEYS=[23,43,13,33],method='linear',mode='marker',frames=[],idx=0;
+function h1(k){return k%10}
+function h2(k){return 7-(k%7)}
+function slotOf(k,i){
+  if(method==='linear')return (h1(k)+i)%10;
+  if(method==='quad')return (h1(k)+i*i)%10;
+  return (h1(k)+i*h2(k))%10;
+}
+function formula(k,i,s){
+  if(method==='linear')return '('+h1(k)+' + '+i+') % 10 = '+s;
+  if(method==='quad')return '('+h1(k)+' + '+i+'²) % 10 = '+s;
+  return '('+h1(k)+' + '+i+' × '+h2(k)+') % 10 = '+s;
+}
+function build(){
+  var t=[];for(var a=0;a<10;a++)t.push(null);
+  frames=[];
+  function push(hi,msg,phase,tone){frames.push({t:t.slice(),hi:hi,msg:msg,phase:phase,tone:tone});}
+  push(-1,'Empty table, size 10. The home slot is key % 10. Press Next to insert 23, 43, 13, 33.','Start','');
+  KEYS.forEach(function(k){
+    for(var i=0;i<10;i++){
+      var s=slotOf(k,i),txt;
+      if(i===0)txt='Home slot for '+k+': '+k+' % 10 = '+s+'. ';
+      else{
+        txt='Probe '+i+': '+formula(k,i,s)+'. ';
+        if(method==='double'&&i===1)txt='Step size h2('+k+') = 7 - ('+k+' % 7) = '+h2(k)+'. '+txt;
+      }
+      if(t[s]===null){t[s]=k;push(s,txt+'Empty, so place '+k+' here.','Insert '+k,'ok');break;}
+      else push(s,txt+'It holds '+t[s]+'. Collision, so probe again.','Insert '+k,'bad');
+    }
+  });
+  var ds=t.indexOf(23);
+  t[ds]=(mode==='marker')?'D':null;
+  push(ds,mode==='marker'?'Delete 23 from slot '+ds+'. Do not empty it. Mark it DELETED.':'Delete 23 the wrong way: slot '+ds+' is just emptied.','Delete 23',mode==='marker'?'ok':'bad');
+  for(var j=0;j<10;j++){
+    var s2=slotOf(33,j),v=t[s2],m;
+    if(v===null){
+      m='Slot '+s2+' is empty, so the search stops: NOT FOUND. Wrong! 33 is still in the table. Emptying slot '+ds+' broke the path.';
+      push(s2,m,'Search 33','bad');break;
+    }else if(v==='D'){
+      push(s2,'Slot '+s2+' is DELETED. That is not a stop sign. Keep probing.','Search 33','');
+    }else if(v===33){
+      push(s2,'Slot '+s2+' holds 33. FOUND. The DELETED marker kept the path open.','Search 33','ok');break;
+    }else{
+      push(s2,'Slot '+s2+' holds '+v+', not 33. Keep probing.','Search 33','');
+    }
+  }
+}
+function render(){
+  var f=frames[idx],row=document.getElementById('row'),ix=document.getElementById('idx');
+  row.innerHTML='';ix.innerHTML='';
+  for(var i=0;i<10;i++){
+    var d=document.createElement('div'),v=f.t[i],c='sl';
+    if(v==='D'){c+=' d';d.textContent='DEL';}
+    else if(v!==null){c+=' f';d.textContent=v;}
+    if(i===f.hi)c+=' '+(f.tone||'hi');
+    d.className=c;row.appendChild(d);
+    var n=document.createElement('div');n.className='ix';n.textContent=i;ix.appendChild(n);
+  }
+  document.getElementById('msg').textContent=f.msg;
+  document.getElementById('phase').textContent=f.phase;
+  document.getElementById('count').textContent='Step '+(idx+1)+' of '+frames.length;
+}
+function setOn(ids,on){ids.forEach(function(i){document.getElementById(i).classList.toggle('on',i===on);});}
+function restart(){build();idx=0;render();}
+document.getElementById('m-linear').onclick=function(){method='linear';setOn(['m-linear','m-quad','m-double'],'m-linear');restart();};
+document.getElementById('m-quad').onclick=function(){method='quad';setOn(['m-linear','m-quad','m-double'],'m-quad');restart();};
+document.getElementById('m-double').onclick=function(){method='double';setOn(['m-linear','m-quad','m-double'],'m-double');restart();};
+document.getElementById('d-marker').onclick=function(){mode='marker';setOn(['d-marker','d-wrong'],'d-marker');restart();};
+document.getElementById('d-wrong').onclick=function(){mode='wrong';setOn(['d-marker','d-wrong'],'d-wrong');restart();};
+document.getElementById('next').onclick=function(){if(idx<frames.length-1){idx++;render();}};
+document.getElementById('back').onclick=function(){if(idx>0){idx--;render();}};
+document.getElementById('reset').onclick=restart;
+restart();
+</script></body></html>

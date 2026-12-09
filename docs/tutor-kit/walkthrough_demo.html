@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough demo</title>
+<style>
+  :root { --wt-bg:#0b1220; --wt-fg:#e6f1ff; --wt-muted:#9db2cc; --wt-border:#3b5878; --wt-small:#14532d; --wt-big:#713f12; --wt-scan:#1e3a8a; --wt-pivot:#4c1d95; --wt-home:#713f12; --wt-bad:#7f1d1d; --wt-try:#1e3a8a; --wt-done:#14532d; --wt-card:#111c30; }
+  body { margin:0; padding:24px; background:var(--wt-bg); color:var(--wt-fg); font-family:system-ui,sans-serif; }
+  h1 { font-size:20px; font-weight:500; margin:0 0 16px; }
+  .wt { max-width:680px; background:var(--wt-card); border:1px solid var(--wt-border); border-radius:12px; padding:16px; margin:0 0 24px; }
+  .wt-title { font-size:16px; font-weight:500; margin:0 0 12px; }
+  .wt-label { font-size:13px; color:var(--wt-muted); margin:0 0 6px; }
+  .wt-grid, .wt-idx, .wt-tag { display:grid; gap:8px; }
+  .wt-idx, .wt-tag { font-size:12px; color:var(--wt-muted); text-align:center; margin:4px 0 0; min-height:16px; }
+  .wt-tag { color:#7dd3fc; font-weight:600; margin-bottom:12px; }
+  .wt-cell { height:54px; display:flex; align-items:center; justify-content:center; border-radius:8px; border:1px solid var(--wt-border); font-size:18px; font-weight:600; background:transparent; }
+  .wt-small { background:var(--wt-small); } .wt-big { background:var(--wt-big); } .wt-scan { border:2px solid #38bdf8; }
+  .wt-pivot { background:var(--wt-pivot); border:2px solid #a78bfa; } .wt-home { background:var(--wt-home); border:2px solid #f59e0b; }
+  .wt-bad { background:var(--wt-bad); border:2px solid #f87171; } .wt-try { background:var(--wt-try); border:2px solid #38bdf8; } .wt-done { background:var(--wt-done); border:2px solid #4ade80; }
+  .wt-say { background:#0f2036; border-radius:8px; padding:12px 14px; font-size:16px; line-height:1.5; min-height:56px; margin:0 0 12px; }
+  .wt-bar { display:flex; gap:8px; align-items:center; }
+  .wt-bar button { background:#1d4ed8; color:#fff; border:0; border-radius:8px; padding:10px 18px; font-size:16px; cursor:pointer; }
+  .wt-count { font-size:13px; color:var(--wt-muted); margin-left:6px; }
+  @media (prefers-reduced-motion: no-preference) { .wt-cell { transition: background .15s; } }
+</style>
+</head>
+<body>
+<h1>Walkthrough demo (reference for StudyGOAT "I don't know")</h1>
+<div id="a"></div>
+<div id="b"></div>
+<script src="walkthrough_engine.js"></script>
+<script>
+  Walkthrough.mount(document.getElementById("a"), Walkthrough.generators.hashProbe({ size: 7, key: 38, table: [null, 71, 86, 10, null, 40, null], probe: "quadratic" }));
+  Walkthrough.mount(document.getElementById("b"), Walkthrough.generators.quickPartition([7, 30, 6, 4, 18, 29]));
+</script>
+</body>
+</html>
