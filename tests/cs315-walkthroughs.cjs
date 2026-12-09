@@ -9,6 +9,12 @@ const names = [
   'genPtr','genFact','genS','genRecTrace','genLoopBigO','genSimplify','genLog','genGrowth'
 ];
 
+const priorNames = [
+  'genLLInsert','genLLDelete','genHashDeletion','genHash','genHeapBuild','genHeapPop','genHeapValid',
+  'genDel','genIns','genBub','genPart','genLines','genPrintLoop','genStackOps','genCircQ',
+  'genChain','genCompares','genTrav','genStackCode','genHashFunctions'
+];
+
 // The references here run outside the page. They use the generated inputs, not the answer key.
 function reference(family,d) {
   const range=(n,start=0)=>Array.from({length:n},(_,i)=>i+start);
@@ -282,6 +288,29 @@ function graphAnswer(d) {
       assert.equal(q.key,expected,q.name+' answer key');
     }
 
+    const priorCount=await page.evaluate(names=>{
+      let seed=315;
+      const random=Math.random,original=StudyWalk.attach;
+      let make;
+      Math.random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2**32;};
+      StudyWalk.attach=(q,build,retry)=>{make=build;return original(q,build,retry);};
+      let count=0;
+      try{
+        for(const name of names)for(let i=0;i<240;i++){
+          make=null;
+          const q=window[name]();
+          if(!make)throw Error(name+' used a text fallback');
+          const steps=make(q);
+          const last=stripH(steps.at(-1).text);
+          if(steps.length<2||steps.some(s=>!s.viz)||/^Answer:/.test(steps[0].text)||
+            !(last==='Answer: '+q.answer||last.startsWith('Answer: '+q.answer+' · ')))throw Error(name+' invalid baseline trace');
+          count++;
+        }
+        return count;
+      }finally{StudyWalk.attach=original;Math.random=random;}
+    },priorNames);
+    assert.equal(priorCount,priorNames.length*240);
+
     // Read the lab's real banks in a fresh closure without exposing them in production.
     const source=fs.readFileSync('courses/cs315-exam-lab.js','utf8');
     const anchor='  window.cs315Lab={home:homeLab,cheatSheet:cheatSheetPage};';
@@ -303,7 +332,7 @@ function graphAnswer(d) {
       });
       return items;
     });
-    assert.ok(fixed.length>=66);
+    assert.equal(fixed.length,140);
     for(const [id,answer,expected] of fixed)assert.equal(answer,expected,id);
 
     await page.evaluate(()=>{enterCourse('cs315');practice('graph',()=>genGraph('dij'));});
@@ -321,6 +350,6 @@ function graphAnswer(d) {
     while(await next.isEnabled())await next.click();
     assert.equal(await walker.locator('.stepbox').textContent(),'Answer: '+await page.evaluate(()=>cur.answer));
     assert.deepEqual(errors,[]);
-    console.log(`PASS: ${fixtures.length} generated traces (${names.length} generators, 240 per mode), ${fixed.length} fixed lab entries, and phone-width controls`);
+    console.log(`PASS: ${fixtures.length} generated traces (${names.length} generators, 240 per mode), ${priorCount} existing traces, ${fixed.length} fixed lab entries, and phone-width controls`);
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
