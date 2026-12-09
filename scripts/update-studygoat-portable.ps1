@@ -18,6 +18,17 @@ function Get-StudyGoatPath($Root, $Relative) {
     return $path
 }
 
+function Get-StudyGoatFileHash($File) {
+    $stream = [IO.File]::OpenRead($File)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '')
+    } finally {
+        $sha.Dispose()
+        $stream.Dispose()
+    }
+}
+
 function Expand-StudyGoatRuntime($Zip, $Revision, $Work) {
     if ($Revision -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid GitHub revision.' }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -36,7 +47,7 @@ function Expand-StudyGoatRuntime($Zip, $Revision, $Work) {
             $file = Get-StudyGoatPath $Work $relative
             [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($file)) | Out-Null
             [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $file)
-            $files[$relative] = (Get-FileHash -LiteralPath $file).Hash
+            $files[$relative] = (Get-StudyGoatFileHash $file)
         }
     } finally {
         $archive.Dispose()
@@ -83,10 +94,10 @@ function Restore-StudyGoatUpdate($App, $State, $Pending) {
         if ($entry.Existed) {
             $previous = Get-StudyGoatPath $backup $entry.Path
             if (-not [IO.File]::Exists($destination) -or
-                (Get-FileHash -LiteralPath $destination).Hash -ne (Get-FileHash -LiteralPath $previous).Hash) {
+                (Get-StudyGoatFileHash $destination) -ne (Get-StudyGoatFileHash $previous)) {
                 Set-StudyGoatFile $previous $destination
             }
-        } elseif ([IO.File]::Exists($destination) -and (Get-FileHash -LiteralPath $destination).Hash -eq $entry.Hash) {
+        } elseif ([IO.File]::Exists($destination) -and (Get-StudyGoatFileHash $destination) -eq $entry.Hash) {
             [IO.File]::Delete($destination)
         }
     }
@@ -101,7 +112,7 @@ function Install-StudyGoatRuntime($App, $State, $Pending, $Work, $Files) {
             $destination = Get-StudyGoatPath $App $relative
             if ([IO.Directory]::Exists($destination)) { throw "A local folder blocks $relative." }
             $exists = [IO.File]::Exists($destination)
-            if ($exists -and (Get-FileHash -LiteralPath $destination).Hash -eq $Files[$relative]) { continue }
+            if ($exists -and (Get-StudyGoatFileHash $destination) -eq $Files[$relative]) { continue }
             if ($exists) {
                 $previous = Get-StudyGoatPath $backup $relative
                 [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($previous)) | Out-Null
