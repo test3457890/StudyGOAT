@@ -1,7 +1,8 @@
 /* Question-specific CS 315 walkthroughs. All diagrams are derived from the exercise inputs. */
 function installCs315Walkthroughs() {
   const picture = rows => '<table class="ht" aria-label="Trace state"><tbody>' +
-    rows.map(([label, ...values]) => '<tr><th scope="row">' + esc(label) + '</th>' +
+    rows.map(([label, ...values]) => '<tr><th scope="row" style="white-space:nowrap;text-align:left;font-size:.85em">' +
+      esc(label) + '</th>' +
       values.map(value => '<td>' + esc(value ?? 'blank') + '</td>').join('') + '</tr>').join('') +
     '</tbody></table>';
   const display = values => values.length ? values : ['empty'];
