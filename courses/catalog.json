@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checked": "2026-11-09",
+  "checked": "2026-12-08",
   "sources": {
     "sec701": {
       "publisher": "CompTIA",
@@ -3112,6 +3112,92 @@
       "checked": "2026-11-13",
       "reviewBy": "2026-12-13",
       "rights": "U.S. federal regulation; original educational summaries and fictional scenarios."
+    },
+    "net009": {
+      "publisher": "CompTIA",
+      "title": "Network+ N10-009 objectives",
+      "url": "https://assets.ctfassets.net/82ripq7fjls2/113XqW3JHT7AlIU33M63I0/af42da2af7383a38f318bad10aa9afbd/Network_Plus_N10-009_Exam_Objectives.pdf",
+      "version": "4.0 baseline",
+      "sections": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5"
+      ],
+      "status": "verified",
+      "effective": "Published material checked 2026-12-08",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-01-08",
+      "rights": "Original educational summaries and scenarios; no copied assessment items."
+    },
+    "dodcui": {
+      "publisher": "DCSA CDSE",
+      "title": "DoD Mandatory CUI Training IF141.16",
+      "url": "https://www.cdse.edu/Training/eLearning/IF141/",
+      "version": "IF141.16",
+      "sections": [
+        "Purpose",
+        "Handling",
+        "Reporting"
+      ],
+      "status": "verified",
+      "effective": "Published material checked 2026-12-08",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-01-08",
+      "rights": "Original educational summaries and scenarios; no copied assessment items."
+    },
+    "dodcyber": {
+      "publisher": "DISA",
+      "title": "Cyber Awareness Challenge 2026",
+      "url": "https://dl.dod.cyber.mil/wp-content/uploads/trn/online/disa-cac-2026/cac-2026-web%20Public/launch.html",
+      "version": "2026",
+      "sections": [
+        "Phishing",
+        "Reporting",
+        "Devices"
+      ],
+      "status": "verified",
+      "effective": "Published material checked 2026-12-08",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-01-08",
+      "rights": "Original educational summaries and scenarios; no copied assessment items."
+    },
+    "cisasupply": {
+      "publisher": "CISA",
+      "title": "Cyber Supply Chain Risk Management for the Public",
+      "url": "https://www.cisa.gov/publication/cisa-scrm-essentials",
+      "version": "CISA Learning course referenced by CISA",
+      "sections": [
+        "Supplier risk",
+        "Procurement",
+        "Coordination"
+      ],
+      "status": "verified",
+      "effective": "Published material checked 2026-12-08",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-01-08",
+      "rights": "Original educational summaries and scenarios; no copied assessment items."
     }
   },
   "tracks": [
@@ -12824,6 +12910,4542 @@
           "security701_assessment_06": "5"
         }
       }
+    },
+    {
+      "id": "network009",
+      "code": "Network+ N10-009",
+      "name": "Network+ exam prep",
+      "version": "N10-009 objectives version 4.0 baseline",
+      "status": "partial",
+      "notice": "Original introductory prep mapped to all 25 published headings. Complete the official exam separately. Check the latest objectives revision before scheduling.",
+      "gaps": [
+        "Subobjective depth, hands-on configuration and performance-based simulations remain pending for every objective",
+        "A full-length timed exam and independent technical review remain pending",
+        "A newer revision of the N10-009 objectives may exist; this map uses verified version 4.0"
+      ],
+      "objectives": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5"
+      ],
+      "topics": [
+        {
+          "id": "network009_1_1",
+          "name": "1.1 OSI layers",
+          "objectives": [
+            "1.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.1"
+            }
+          ],
+          "notes": [
+            "MAC switching is Layer 2.",
+            "A switch learns the source MAC, then forwards a frame to its known destination port."
+          ],
+          "gloss": [
+            [
+              "OSI layers",
+              "MAC switching is Layer 2."
+            ],
+            [
+              "Scenario",
+              "A switch learns the source MAC, then forwards a frame to its known destination port."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "1.1 OSI layers",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "idea": [
+                "MAC switching is Layer 2.",
+                "A switch learns the source MAC, then forwards a frame to its known destination port."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand osi layers."
+                },
+                {
+                  "text": "A switch learns the source MAC, then forwards a frame to its known destination port."
+                },
+                {
+                  "text": "MAC switching is Layer 2."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_1_01",
+              "q": "A switch learns source MAC addresses. Which OSI layer handles that?",
+              "c": [
+                "Data link",
+                "Network",
+                "Transport",
+                "Application"
+              ],
+              "why": "MAC switching is Layer 2.",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_1_02",
+              "q": "For osi layers, which worked action fits this new case?",
+              "c": [
+                "A switch learns the source MAC, then forwards a frame to its known destination port.",
+                "Assume Network without checking.",
+                "Choose Transport without evidence.",
+                "Choose Application regardless of the facts."
+              ],
+              "why": "A switch learns the source MAC, then forwards a frame to its known destination port. MAC switching is Layer 2.",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_2",
+          "name": "1.2 Appliances",
+          "objectives": [
+            "1.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.2"
+            }
+          ],
+          "notes": [
+            "A load balancer distributes client requests.",
+            "Remove an unhealthy backend from a pool while the service stays reachable."
+          ],
+          "gloss": [
+            [
+              "Appliances",
+              "A load balancer distributes client requests."
+            ],
+            [
+              "Scenario",
+              "Remove an unhealthy backend from a pool while the service stays reachable."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "1.2 Appliances",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "idea": [
+                "A load balancer distributes client requests.",
+                "Remove an unhealthy backend from a pool while the service stays reachable."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand appliances."
+                },
+                {
+                  "text": "Remove an unhealthy backend from a pool while the service stays reachable."
+                },
+                {
+                  "text": "A load balancer distributes client requests."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_2_01",
+              "q": "A service needs to spread requests across healthy servers. Which appliance?",
+              "c": [
+                "Load balancer",
+                "NAS",
+                "Access point",
+                "Patch panel"
+              ],
+              "why": "A load balancer distributes client requests.",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_2_02",
+              "q": "For appliances, which worked action fits this new case?",
+              "c": [
+                "Remove an unhealthy backend from a pool while the service stays reachable.",
+                "Assume NAS without checking.",
+                "Choose Access point without evidence.",
+                "Choose Patch panel regardless of the facts."
+              ],
+              "why": "Remove an unhealthy backend from a pool while the service stays reachable. A load balancer distributes client requests.",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_3",
+          "name": "1.3 Cloud networking",
+          "objectives": [
+            "1.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.3"
+            }
+          ],
+          "notes": [
+            "A VPN connects sites through an encrypted tunnel.",
+            "A branch gateway and cloud gateway exchange traffic for approved private subnets."
+          ],
+          "gloss": [
+            [
+              "Cloud networking",
+              "A VPN connects sites through an encrypted tunnel."
+            ],
+            [
+              "Scenario",
+              "A branch gateway and cloud gateway exchange traffic for approved private subnets."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "1.3 Cloud networking",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "idea": [
+                "A VPN connects sites through an encrypted tunnel.",
+                "A branch gateway and cloud gateway exchange traffic for approved private subnets."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand cloud networking."
+                },
+                {
+                  "text": "A branch gateway and cloud gateway exchange traffic for approved private subnets."
+                },
+                {
+                  "text": "A VPN connects sites through an encrypted tunnel."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_3_01",
+              "q": "A branch needs encrypted connectivity to its private cloud network. Which option?",
+              "c": [
+                "Site-to-site VPN",
+                "Guest SSID",
+                "Patch panel",
+                "Loopback"
+              ],
+              "why": "A VPN connects sites through an encrypted tunnel.",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_3_02",
+              "q": "For cloud networking, which worked action fits this new case?",
+              "c": [
+                "A branch gateway and cloud gateway exchange traffic for approved private subnets.",
+                "Assume Guest SSID without checking.",
+                "Choose Patch panel without evidence.",
+                "Choose Loopback regardless of the facts."
+              ],
+              "why": "A branch gateway and cloud gateway exchange traffic for approved private subnets. A VPN connects sites through an encrypted tunnel.",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_4",
+          "name": "1.4 Ports and traffic",
+          "objectives": [
+            "1.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.4"
+            }
+          ],
+          "notes": [
+            "DNS maps names to addresses, commonly using port 53.",
+            "IP access works but name access fails, so query the configured resolver."
+          ],
+          "gloss": [
+            [
+              "Ports and traffic",
+              "DNS maps names to addresses, commonly using port 53."
+            ],
+            [
+              "Scenario",
+              "IP access works but name access fails, so query the configured resolver."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "1.4 Ports and traffic",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "idea": [
+                "DNS maps names to addresses, commonly using port 53.",
+                "IP access works but name access fails, so query the configured resolver."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand ports and traffic."
+                },
+                {
+                  "text": "IP access works but name access fails, so query the configured resolver."
+                },
+                {
+                  "text": "DNS maps names to addresses, commonly using port 53."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_4_01",
+              "q": "A client cannot resolve a hostname. Which service should it check?",
+              "c": [
+                "DNS",
+                "NTP",
+                "SSH",
+                "SMTP"
+              ],
+              "why": "DNS maps names to addresses, commonly using port 53.",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_4_02",
+              "q": "For ports and traffic, which worked action fits this new case?",
+              "c": [
+                "IP access works but name access fails, so query the configured resolver.",
+                "Assume NTP without checking.",
+                "Choose SSH without evidence.",
+                "Choose SMTP regardless of the facts."
+              ],
+              "why": "IP access works but name access fails, so query the configured resolver. DNS maps names to addresses, commonly using port 53.",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_5",
+          "name": "1.5 Media",
+          "objectives": [
+            "1.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.5"
+            }
+          ],
+          "notes": [
+            "Single-mode fiber can support long runs with compatible optics.",
+            "Match wavelength, transceiver, connector and supported distance at both ends."
+          ],
+          "gloss": [
+            [
+              "Media",
+              "Single-mode fiber can support long runs with compatible optics."
+            ],
+            [
+              "Scenario",
+              "Match wavelength, transceiver, connector and supported distance at both ends."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "1.5 Media",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "idea": [
+                "Single-mode fiber can support long runs with compatible optics.",
+                "Match wavelength, transceiver, connector and supported distance at both ends."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand media."
+                },
+                {
+                  "text": "Match wavelength, transceiver, connector and supported distance at both ends."
+                },
+                {
+                  "text": "Single-mode fiber can support long runs with compatible optics."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_5_01",
+              "q": "Which medium is suitable for a long optical building link?",
+              "c": [
+                "Single-mode fiber",
+                "RJ11",
+                "Short UTP patch cable",
+                "Coax splitter"
+              ],
+              "why": "Single-mode fiber can support long runs with compatible optics.",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_5_02",
+              "q": "For media, which worked action fits this new case?",
+              "c": [
+                "Match wavelength, transceiver, connector and supported distance at both ends.",
+                "Assume RJ11 without checking.",
+                "Choose Short UTP patch cable without evidence.",
+                "Choose Coax splitter regardless of the facts."
+              ],
+              "why": "Match wavelength, transceiver, connector and supported distance at both ends. Single-mode fiber can support long runs with compatible optics.",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_6",
+          "name": "1.6 Topologies",
+          "objectives": [
+            "1.6"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.6"
+            }
+          ],
+          "notes": [
+            "East-west flows between peers within an environment.",
+            "An application tier calls a database tier inside the same data center."
+          ],
+          "gloss": [
+            [
+              "Topologies",
+              "East-west flows between peers within an environment."
+            ],
+            [
+              "Scenario",
+              "An application tier calls a database tier inside the same data center."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "1.6 Topologies",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "idea": [
+                "East-west flows between peers within an environment.",
+                "An application tier calls a database tier inside the same data center."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand topologies."
+                },
+                {
+                  "text": "An application tier calls a database tier inside the same data center."
+                },
+                {
+                  "text": "East-west flows between peers within an environment."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_6_01",
+              "q": "Traffic between two data-center servers is what flow?",
+              "c": [
+                "East-west",
+                "North-south",
+                "Internet-only",
+                "Broadcast-only"
+              ],
+              "why": "East-west flows between peers within an environment.",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_6_02",
+              "q": "For topologies, which worked action fits this new case?",
+              "c": [
+                "An application tier calls a database tier inside the same data center.",
+                "Assume North-south without checking.",
+                "Choose Internet-only without evidence.",
+                "Choose Broadcast-only regardless of the facts."
+              ],
+              "why": "An application tier calls a database tier inside the same data center. East-west flows between peers within an environment.",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_7",
+          "name": "1.7 IPv4 subnetting",
+          "objectives": [
+            "1.7"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.7"
+            }
+          ],
+          "notes": [
+            "Five host bits yield 32 addresses, minus network and broadcast.",
+            "192.0.2.64/27 spans .64 to .95; .65 to .94 are 30 usable addresses."
+          ],
+          "gloss": [
+            [
+              "IPv4 subnetting",
+              "Five host bits yield 32 addresses, minus network and broadcast."
+            ],
+            [
+              "Scenario",
+              "192.0.2.64/27 spans .64 to .95; .65 to .94 are 30 usable addresses."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "1.7 IPv4 subnetting",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "idea": [
+                "Five host bits yield 32 addresses, minus network and broadcast.",
+                "192.0.2.64/27 spans .64 to .95; .65 to .94 are 30 usable addresses."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand ipv4 subnetting."
+                },
+                {
+                  "text": "192.0.2.64/27 spans .64 to .95; .65 to .94 are 30 usable addresses."
+                },
+                {
+                  "text": "Five host bits yield 32 addresses, minus network and broadcast."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_7_01",
+              "q": "How many conventional usable hosts fit in an IPv4 /27?",
+              "c": [
+                "30",
+                "32",
+                "62",
+                "16"
+              ],
+              "why": "Five host bits yield 32 addresses, minus network and broadcast.",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_7_02",
+              "q": "For ipv4 subnetting, which worked action fits this new case?",
+              "c": [
+                "192.0.2.64/27 spans .64 to .95; .65 to .94 are 30 usable addresses.",
+                "Assume 32 without checking.",
+                "Choose 62 without evidence.",
+                "Choose 16 regardless of the facts."
+              ],
+              "why": "192.0.2.64/27 spans .64 to .95; .65 to .94 are 30 usable addresses. Five host bits yield 32 addresses, minus network and broadcast.",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_1_8",
+          "name": "1.8 Modern designs",
+          "objectives": [
+            "1.8"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.8"
+            }
+          ],
+          "notes": [
+            "SD-WAN can apply central policy to varied transport links.",
+            "Prefer a low-latency link for voice and another link for bulk transfers."
+          ],
+          "gloss": [
+            [
+              "Modern designs",
+              "SD-WAN can apply central policy to varied transport links."
+            ],
+            [
+              "Scenario",
+              "Prefer a low-latency link for voice and another link for bulk transfers."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "1.8 Modern designs",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "idea": [
+                "SD-WAN can apply central policy to varied transport links.",
+                "Prefer a low-latency link for voice and another link for bulk transfers."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand modern designs."
+                },
+                {
+                  "text": "Prefer a low-latency link for voice and another link for bulk transfers."
+                },
+                {
+                  "text": "SD-WAN can apply central policy to varied transport links."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_8_01",
+              "q": "Which design centrally steers traffic over multiple WAN links?",
+              "c": [
+                "SD-WAN",
+                "Passive hub",
+                "Coax splitter",
+                "Static ARP"
+              ],
+              "why": "SD-WAN can apply central policy to varied transport links.",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_8_02",
+              "q": "For modern designs, which worked action fits this new case?",
+              "c": [
+                "Prefer a low-latency link for voice and another link for bulk transfers.",
+                "Assume Passive hub without checking.",
+                "Choose Coax splitter without evidence.",
+                "Choose Static ARP regardless of the facts."
+              ],
+              "why": "Prefer a low-latency link for voice and another link for bulk transfers. SD-WAN can apply central policy to varied transport links.",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_2_1",
+          "name": "2.1 Routing",
+          "objectives": [
+            "2.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.1"
+            }
+          ],
+          "notes": [
+            "Longest prefix match selects the more specific /24.",
+            "10.4.7.0/24 wins over 10.4.0.0/16 for that destination."
+          ],
+          "gloss": [
+            [
+              "Routing",
+              "Longest prefix match selects the more specific /24."
+            ],
+            [
+              "Scenario",
+              "10.4.7.0/24 wins over 10.4.0.0/16 for that destination."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "2.1 Routing",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "idea": [
+                "Longest prefix match selects the more specific /24.",
+                "10.4.7.0/24 wins over 10.4.0.0/16 for that destination."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand routing."
+                },
+                {
+                  "text": "10.4.7.0/24 wins over 10.4.0.0/16 for that destination."
+                },
+                {
+                  "text": "Longest prefix match selects the more specific /24."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_1_01",
+              "q": "Which matching route wins for 10.4.7.8, /24 or /16?",
+              "c": [
+                "/24",
+                "/16",
+                "Default route",
+                "Random choice"
+              ],
+              "why": "Longest prefix match selects the more specific /24.",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_1_02",
+              "q": "For routing, which worked action fits this new case?",
+              "c": [
+                "10.4.7.0/24 wins over 10.4.0.0/16 for that destination.",
+                "Assume /16 without checking.",
+                "Choose Default route without evidence.",
+                "Choose Random choice regardless of the facts."
+              ],
+              "why": "10.4.7.0/24 wins over 10.4.0.0/16 for that destination. Longest prefix match selects the more specific /24.",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_2_2",
+          "name": "2.2 Switching",
+          "objectives": [
+            "2.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.2"
+            }
+          ],
+          "notes": [
+            "Tagged trunks can carry multiple VLANs.",
+            "Keep PC access ports in one VLAN while the uplink carries both VLANs."
+          ],
+          "gloss": [
+            [
+              "Switching",
+              "Tagged trunks can carry multiple VLANs."
+            ],
+            [
+              "Scenario",
+              "Keep PC access ports in one VLAN while the uplink carries both VLANs."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "2.2 Switching",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "idea": [
+                "Tagged trunks can carry multiple VLANs.",
+                "Keep PC access ports in one VLAN while the uplink carries both VLANs."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand switching."
+                },
+                {
+                  "text": "Keep PC access ports in one VLAN while the uplink carries both VLANs."
+                },
+                {
+                  "text": "Tagged trunks can carry multiple VLANs."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_2_01",
+              "q": "An uplink must carry VLAN 10 and 20. Which link fits?",
+              "c": [
+                "802.1Q trunk",
+                "Access VLAN 10",
+                "Disabled port",
+                "Unmanaged hub"
+              ],
+              "why": "Tagged trunks can carry multiple VLANs.",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_2_02",
+              "q": "For switching, which worked action fits this new case?",
+              "c": [
+                "Keep PC access ports in one VLAN while the uplink carries both VLANs.",
+                "Assume Access VLAN 10 without checking.",
+                "Choose Disabled port without evidence.",
+                "Choose Unmanaged hub regardless of the facts."
+              ],
+              "why": "Keep PC access ports in one VLAN while the uplink carries both VLANs. Tagged trunks can carry multiple VLANs.",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_2_3",
+          "name": "2.3 Wireless",
+          "objectives": [
+            "2.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.3"
+            }
+          ],
+          "notes": [
+            "A survey and channel plan reduce overlap and contention.",
+            "Measure neighboring APs, select channels and width, then verify coverage."
+          ],
+          "gloss": [
+            [
+              "Wireless",
+              "A survey and channel plan reduce overlap and contention."
+            ],
+            [
+              "Scenario",
+              "Measure neighboring APs, select channels and width, then verify coverage."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "2.3 Wireless",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "idea": [
+                "A survey and channel plan reduce overlap and contention.",
+                "Measure neighboring APs, select channels and width, then verify coverage."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand wireless."
+                },
+                {
+                  "text": "Measure neighboring APs, select channels and width, then verify coverage."
+                },
+                {
+                  "text": "A survey and channel plan reduce overlap and contention."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_3_01",
+              "q": "Nearby 2.4 GHz APs interfere. What is a useful first step?",
+              "c": [
+                "Survey and plan nonoverlapping channels",
+                "Increase both channel widths",
+                "Disable encryption",
+                "Set identical BSSID"
+              ],
+              "why": "A survey and channel plan reduce overlap and contention.",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_3_02",
+              "q": "For wireless, which worked action fits this new case?",
+              "c": [
+                "Measure neighboring APs, select channels and width, then verify coverage.",
+                "Assume Increase both channel widths without checking.",
+                "Choose Disable encryption without evidence.",
+                "Choose Set identical BSSID regardless of the facts."
+              ],
+              "why": "Measure neighboring APs, select channels and width, then verify coverage. A survey and channel plan reduce overlap and contention.",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_2_4",
+          "name": "2.4 Facilities",
+          "objectives": [
+            "2.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.4"
+            }
+          ],
+          "notes": [
+            "A UPS provides temporary power when sized for the load.",
+            "Inventory power draw, size runtime and test failover."
+          ],
+          "gloss": [
+            [
+              "Facilities",
+              "A UPS provides temporary power when sized for the load."
+            ],
+            [
+              "Scenario",
+              "Inventory power draw, size runtime and test failover."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "2.4 Facilities",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "idea": [
+                "A UPS provides temporary power when sized for the load.",
+                "Inventory power draw, size runtime and test failover."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand facilities."
+                },
+                {
+                  "text": "Inventory power draw, size runtime and test failover."
+                },
+                {
+                  "text": "A UPS provides temporary power when sized for the load."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_4_01",
+              "q": "Which component keeps a switch running through a brief outage?",
+              "c": [
+                "UPS",
+                "Patch panel",
+                "Toner",
+                "Coupler"
+              ],
+              "why": "A UPS provides temporary power when sized for the load.",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_4_02",
+              "q": "For facilities, which worked action fits this new case?",
+              "c": [
+                "Inventory power draw, size runtime and test failover.",
+                "Assume Patch panel without checking.",
+                "Choose Toner without evidence.",
+                "Choose Coupler regardless of the facts."
+              ],
+              "why": "Inventory power draw, size runtime and test failover. A UPS provides temporary power when sized for the load.",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_1",
+          "name": "3.1 Operations",
+          "objectives": [
+            "3.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.1"
+            }
+          ],
+          "notes": [
+            "Document changes and save a known configuration.",
+            "Capture baseline, approve, change, verify, and record the outcome."
+          ],
+          "gloss": [
+            [
+              "Operations",
+              "Document changes and save a known configuration."
+            ],
+            [
+              "Scenario",
+              "Capture baseline, approve, change, verify, and record the outcome."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "3.1 Operations",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "idea": [
+                "Document changes and save a known configuration.",
+                "Capture baseline, approve, change, verify, and record the outcome."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand operations."
+                },
+                {
+                  "text": "Capture baseline, approve, change, verify, and record the outcome."
+                },
+                {
+                  "text": "Document changes and save a known configuration."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_1_01",
+              "q": "What supports rollback of a planned core-switch change?",
+              "c": [
+                "Approved change and configuration backup",
+                "Verbal request only",
+                "Guest password",
+                "Marketing diagram"
+              ],
+              "why": "Document changes and save a known configuration.",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_1_02",
+              "q": "For operations, which worked action fits this new case?",
+              "c": [
+                "Capture baseline, approve, change, verify, and record the outcome.",
+                "Assume Verbal request only without checking.",
+                "Choose Guest password without evidence.",
+                "Choose Marketing diagram regardless of the facts."
+              ],
+              "why": "Capture baseline, approve, change, verify, and record the outcome. Document changes and save a known configuration.",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_2",
+          "name": "3.2 Monitoring",
+          "objectives": [
+            "3.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.2"
+            }
+          ],
+          "notes": [
+            "Time-series data can show anomalies and drops.",
+            "Compare interface counters and flow data against normal nightly usage."
+          ],
+          "gloss": [
+            [
+              "Monitoring",
+              "Time-series data can show anomalies and drops."
+            ],
+            [
+              "Scenario",
+              "Compare interface counters and flow data against normal nightly usage."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "3.2 Monitoring",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "idea": [
+                "Time-series data can show anomalies and drops.",
+                "Compare interface counters and flow data against normal nightly usage."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand monitoring."
+                },
+                {
+                  "text": "Compare interface counters and flow data against normal nightly usage."
+                },
+                {
+                  "text": "Time-series data can show anomalies and drops."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_2_01",
+              "q": "What shows recurring nighttime packet drops?",
+              "c": [
+                "Baseline metrics and interface counters",
+                "Rack label",
+                "Password list",
+                "Screen resolution"
+              ],
+              "why": "Time-series data can show anomalies and drops.",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_2_02",
+              "q": "For monitoring, which worked action fits this new case?",
+              "c": [
+                "Compare interface counters and flow data against normal nightly usage.",
+                "Assume Rack label without checking.",
+                "Choose Password list without evidence.",
+                "Choose Screen resolution regardless of the facts."
+              ],
+              "why": "Compare interface counters and flow data against normal nightly usage. Time-series data can show anomalies and drops.",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_3",
+          "name": "3.3 Recovery",
+          "objectives": [
+            "3.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.3"
+            }
+          ],
+          "notes": [
+            "RPO is a data-loss window; RTO is restoration time.",
+            "Replication every 15 minutes could lose recent changes in a failure."
+          ],
+          "gloss": [
+            [
+              "Recovery",
+              "RPO is a data-loss window; RTO is restoration time."
+            ],
+            [
+              "Scenario",
+              "Replication every 15 minutes could lose recent changes in a failure."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "3.3 Recovery",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "idea": [
+                "RPO is a data-loss window; RTO is restoration time.",
+                "Replication every 15 minutes could lose recent changes in a failure."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand recovery."
+                },
+                {
+                  "text": "Replication every 15 minutes could lose recent changes in a failure."
+                },
+                {
+                  "text": "RPO is a data-loss window; RTO is restoration time."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_3_01",
+              "q": "What does a 15-minute RPO limit?",
+              "c": [
+                "Tolerable data loss",
+                "Maximum hardware repair time",
+                "Guaranteed uptime",
+                "Time between failures"
+              ],
+              "why": "RPO is a data-loss window; RTO is restoration time.",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_3_02",
+              "q": "For recovery, which worked action fits this new case?",
+              "c": [
+                "Replication every 15 minutes could lose recent changes in a failure.",
+                "Assume Maximum hardware repair time without checking.",
+                "Choose Guaranteed uptime without evidence.",
+                "Choose Time between failures regardless of the facts."
+              ],
+              "why": "Replication every 15 minutes could lose recent changes in a failure. RPO is a data-loss window; RTO is restoration time.",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_4",
+          "name": "3.4 Network services",
+          "objectives": [
+            "3.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.4"
+            }
+          ],
+          "notes": [
+            "DHCP relays carry requests over routed boundaries.",
+            "Check helper address, reachability, exclusions and available leases."
+          ],
+          "gloss": [
+            [
+              "Network services",
+              "DHCP relays carry requests over routed boundaries."
+            ],
+            [
+              "Scenario",
+              "Check helper address, reachability, exclusions and available leases."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "3.4 Network services",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "idea": [
+                "DHCP relays carry requests over routed boundaries.",
+                "Check helper address, reachability, exclusions and available leases."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand network services."
+                },
+                {
+                  "text": "Check helper address, reachability, exclusions and available leases."
+                },
+                {
+                  "text": "DHCP relays carry requests over routed boundaries."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_4_01",
+              "q": "New subnet clients cannot get DHCP leases. What should be checked?",
+              "c": [
+                "Relay and scope",
+                "MX only",
+                "SSID color",
+                "Timezone"
+              ],
+              "why": "DHCP relays carry requests over routed boundaries.",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_4_02",
+              "q": "For network services, which worked action fits this new case?",
+              "c": [
+                "Check helper address, reachability, exclusions and available leases.",
+                "Assume MX only without checking.",
+                "Choose SSID color without evidence.",
+                "Choose Timezone regardless of the facts."
+              ],
+              "why": "Check helper address, reachability, exclusions and available leases. DHCP relays carry requests over routed boundaries.",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_3_5",
+          "name": "3.5 Management",
+          "objectives": [
+            "3.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.5"
+            }
+          ],
+          "notes": [
+            "A separate console management path can survive production failure.",
+            "Use console to inspect the interface and restore it under change control."
+          ],
+          "gloss": [
+            [
+              "Management",
+              "A separate console management path can survive production failure."
+            ],
+            [
+              "Scenario",
+              "Use console to inspect the interface and restore it under change control."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "3.5 Management",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "idea": [
+                "A separate console management path can survive production failure.",
+                "Use console to inspect the interface and restore it under change control."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand management."
+                },
+                {
+                  "text": "Use console to inspect the interface and restore it under change control."
+                },
+                {
+                  "text": "A separate console management path can survive production failure."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_5_01",
+              "q": "Production interface is down but console works. What path is this?",
+              "c": [
+                "Out-of-band",
+                "Guest Wi-Fi",
+                "East-west",
+                "DNS recursion"
+              ],
+              "why": "A separate console management path can survive production failure.",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_5_02",
+              "q": "For management, which worked action fits this new case?",
+              "c": [
+                "Use console to inspect the interface and restore it under change control.",
+                "Assume Guest Wi-Fi without checking.",
+                "Choose East-west without evidence.",
+                "Choose DNS recursion regardless of the facts."
+              ],
+              "why": "Use console to inspect the interface and restore it under change control. A separate console management path can survive production failure.",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_4_1",
+          "name": "4.1 Security",
+          "objectives": [
+            "4.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.1"
+            }
+          ],
+          "notes": [
+            "Least privilege grants only necessary permissions.",
+            "Assign a scoped role with individual authentication and audit."
+          ],
+          "gloss": [
+            [
+              "Security",
+              "Least privilege grants only necessary permissions."
+            ],
+            [
+              "Scenario",
+              "Assign a scoped role with individual authentication and audit."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "4.1 Security",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "idea": [
+                "Least privilege grants only necessary permissions.",
+                "Assign a scoped role with individual authentication and audit."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand security."
+                },
+                {
+                  "text": "Assign a scoped role with individual authentication and audit."
+                },
+                {
+                  "text": "Least privilege grants only necessary permissions."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_1_01",
+              "q": "An admin only needs one switch. Which principle limits access?",
+              "c": [
+                "Least privilege",
+                "Shared accounts",
+                "Open guest access",
+                "No logs"
+              ],
+              "why": "Least privilege grants only necessary permissions.",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_1_02",
+              "q": "For security, which worked action fits this new case?",
+              "c": [
+                "Assign a scoped role with individual authentication and audit.",
+                "Assume Shared accounts without checking.",
+                "Choose Open guest access without evidence.",
+                "Choose No logs regardless of the facts."
+              ],
+              "why": "Assign a scoped role with individual authentication and audit. Least privilege grants only necessary permissions.",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_4_2",
+          "name": "4.2 Attacks",
+          "objectives": [
+            "4.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.2"
+            }
+          ],
+          "notes": [
+            "An evil twin imitates trusted wireless service.",
+            "Verify AP identity through the authorized controller before joining."
+          ],
+          "gloss": [
+            [
+              "Attacks",
+              "An evil twin imitates trusted wireless service."
+            ],
+            [
+              "Scenario",
+              "Verify AP identity through the authorized controller before joining."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "4.2 Attacks",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "idea": [
+                "An evil twin imitates trusted wireless service.",
+                "Verify AP identity through the authorized controller before joining."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand attacks."
+                },
+                {
+                  "text": "Verify AP identity through the authorized controller before joining."
+                },
+                {
+                  "text": "An evil twin imitates trusted wireless service."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_2_01",
+              "q": "An unauthorized AP mimics the office SSID. What threat is likely?",
+              "c": [
+                "Evil twin",
+                "Cold site",
+                "Trunk",
+                "Attenuation"
+              ],
+              "why": "An evil twin imitates trusted wireless service.",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_2_02",
+              "q": "For attacks, which worked action fits this new case?",
+              "c": [
+                "Verify AP identity through the authorized controller before joining.",
+                "Assume Cold site without checking.",
+                "Choose Trunk without evidence.",
+                "Choose Attenuation regardless of the facts."
+              ],
+              "why": "Verify AP identity through the authorized controller before joining. An evil twin imitates trusted wireless service.",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_4_3",
+          "name": "4.3 Defenses",
+          "objectives": [
+            "4.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.3"
+            }
+          ],
+          "notes": [
+            "802.1X can require port-level authentication.",
+            "Pilot policy with a recovery path and test permitted and denied devices."
+          ],
+          "gloss": [
+            [
+              "Defenses",
+              "802.1X can require port-level authentication."
+            ],
+            [
+              "Scenario",
+              "Pilot policy with a recovery path and test permitted and denied devices."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "4.3 Defenses",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "idea": [
+                "802.1X can require port-level authentication.",
+                "Pilot policy with a recovery path and test permitted and denied devices."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand defenses."
+                },
+                {
+                  "text": "Pilot policy with a recovery path and test permitted and denied devices."
+                },
+                {
+                  "text": "802.1X can require port-level authentication."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_3_01",
+              "q": "Which feature authenticates a managed endpoint before port access?",
+              "c": [
+                "802.1X",
+                "Open trunk",
+                "Disabled logs",
+                "No endpoint checks"
+              ],
+              "why": "802.1X can require port-level authentication.",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_3_02",
+              "q": "For defenses, which worked action fits this new case?",
+              "c": [
+                "Pilot policy with a recovery path and test permitted and denied devices.",
+                "Assume Open trunk without checking.",
+                "Choose Disabled logs without evidence.",
+                "Choose No endpoint checks regardless of the facts."
+              ],
+              "why": "Pilot policy with a recovery path and test permitted and denied devices. 802.1X can require port-level authentication.",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_1",
+          "name": "5.1 Troubleshooting method",
+          "objectives": [
+            "5.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.1"
+            }
+          ],
+          "notes": [
+            "Identify and reproduce before testing a theory.",
+            "Record affected ports, time and change, then test and verify."
+          ],
+          "gloss": [
+            [
+              "Troubleshooting method",
+              "Identify and reproduce before testing a theory."
+            ],
+            [
+              "Scenario",
+              "Record affected ports, time and change, then test and verify."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "5.1 Troubleshooting method",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "idea": [
+                "Identify and reproduce before testing a theory.",
+                "Record affected ports, time and change, then test and verify."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand troubleshooting method."
+                },
+                {
+                  "text": "Record affected ports, time and change, then test and verify."
+                },
+                {
+                  "text": "Identify and reproduce before testing a theory."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_1_01",
+              "q": "A fault appears after a switch change. What comes first?",
+              "c": [
+                "Gather symptoms and changes",
+                "Replace every switch",
+                "Assume DNS",
+                "Erase configuration"
+              ],
+              "why": "Identify and reproduce before testing a theory.",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_1_02",
+              "q": "For troubleshooting method, which worked action fits this new case?",
+              "c": [
+                "Record affected ports, time and change, then test and verify.",
+                "Assume Replace every switch without checking.",
+                "Choose Assume DNS without evidence.",
+                "Choose Erase configuration regardless of the facts."
+              ],
+              "why": "Record affected ports, time and change, then test and verify. Identify and reproduce before testing a theory.",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_2",
+          "name": "5.2 Physical faults",
+          "objectives": [
+            "5.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.2"
+            }
+          ],
+          "notes": [
+            "CRC errors can indicate physical transmission faults.",
+            "Inspect termination and optics; test with a known-good cable."
+          ],
+          "gloss": [
+            [
+              "Physical faults",
+              "CRC errors can indicate physical transmission faults."
+            ],
+            [
+              "Scenario",
+              "Inspect termination and optics; test with a known-good cable."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "5.2 Physical faults",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "idea": [
+                "CRC errors can indicate physical transmission faults.",
+                "Inspect termination and optics; test with a known-good cable."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand physical faults."
+                },
+                {
+                  "text": "Inspect termination and optics; test with a known-good cable."
+                },
+                {
+                  "text": "CRC errors can indicate physical transmission faults."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_2_01",
+              "q": "CRC errors rise after a cable replacement. What should be investigated?",
+              "c": [
+                "Cable and link",
+                "DNS only",
+                "Browser history",
+                "Time zone"
+              ],
+              "why": "CRC errors can indicate physical transmission faults.",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_2_02",
+              "q": "For physical faults, which worked action fits this new case?",
+              "c": [
+                "Inspect termination and optics; test with a known-good cable.",
+                "Assume DNS only without checking.",
+                "Choose Browser history without evidence.",
+                "Choose Time zone regardless of the facts."
+              ],
+              "why": "Inspect termination and optics; test with a known-good cable. CRC errors can indicate physical transmission faults.",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_3",
+          "name": "5.3 Service faults",
+          "objectives": [
+            "5.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.3"
+            }
+          ],
+          "notes": [
+            "Wrong gateway or route can block off-subnet traffic.",
+            "Compare IP, mask, gateway and routing table to a working VLAN."
+          ],
+          "gloss": [
+            [
+              "Service faults",
+              "Wrong gateway or route can block off-subnet traffic."
+            ],
+            [
+              "Scenario",
+              "Compare IP, mask, gateway and routing table to a working VLAN."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "5.3 Service faults",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "idea": [
+                "Wrong gateway or route can block off-subnet traffic.",
+                "Compare IP, mask, gateway and routing table to a working VLAN."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand service faults."
+                },
+                {
+                  "text": "Compare IP, mask, gateway and routing table to a working VLAN."
+                },
+                {
+                  "text": "Wrong gateway or route can block off-subnet traffic."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_3_01",
+              "q": "A VLAN reaches local hosts but not other subnets. What should be checked?",
+              "c": [
+                "Gateway and routes",
+                "Monitor brightness",
+                "Connector color",
+                "Password expiry"
+              ],
+              "why": "Wrong gateway or route can block off-subnet traffic.",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_3_02",
+              "q": "For service faults, which worked action fits this new case?",
+              "c": [
+                "Compare IP, mask, gateway and routing table to a working VLAN.",
+                "Assume Monitor brightness without checking.",
+                "Choose Connector color without evidence.",
+                "Choose Password expiry regardless of the facts."
+              ],
+              "why": "Compare IP, mask, gateway and routing table to a working VLAN. Wrong gateway or route can block off-subnet traffic.",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_4",
+          "name": "5.4 Performance",
+          "objectives": [
+            "5.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.4"
+            }
+          ],
+          "notes": [
+            "Jitter measures variation in packet delay.",
+            "Measure jitter, loss and congestion during calls."
+          ],
+          "gloss": [
+            [
+              "Performance",
+              "Jitter measures variation in packet delay."
+            ],
+            [
+              "Scenario",
+              "Measure jitter, loss and congestion during calls."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "5.4 Performance",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "idea": [
+                "Jitter measures variation in packet delay.",
+                "Measure jitter, loss and congestion during calls."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand performance."
+                },
+                {
+                  "text": "Measure jitter, loss and congestion during calls."
+                },
+                {
+                  "text": "Jitter measures variation in packet delay."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_4_01",
+              "q": "Voice calls break up despite adequate bandwidth. Which timing metric?",
+              "c": [
+                "Jitter",
+                "Rack units",
+                "MAC vendor",
+                "Subnet name"
+              ],
+              "why": "Jitter measures variation in packet delay.",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_4_02",
+              "q": "For performance, which worked action fits this new case?",
+              "c": [
+                "Measure jitter, loss and congestion during calls.",
+                "Assume Rack units without checking.",
+                "Choose MAC vendor without evidence.",
+                "Choose Subnet name regardless of the facts."
+              ],
+              "why": "Measure jitter, loss and congestion during calls. Jitter measures variation in packet delay.",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "network009_5_5",
+          "name": "5.5 Tools",
+          "objectives": [
+            "5.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.5"
+            }
+          ],
+          "notes": [
+            "DNS query tools inspect resolver responses.",
+            "Query expected resolver and compare returned records."
+          ],
+          "gloss": [
+            [
+              "Tools",
+              "DNS query tools inspect resolver responses."
+            ],
+            [
+              "Scenario",
+              "Query expected resolver and compare returned records."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "5.5 Tools",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "idea": [
+                "DNS query tools inspect resolver responses.",
+                "Query expected resolver and compare returned records."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand tools."
+                },
+                {
+                  "text": "Query expected resolver and compare returned records."
+                },
+                {
+                  "text": "DNS query tools inspect resolver responses."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_5_01",
+              "q": "IP works but hostname fails. Which tool queries DNS directly?",
+              "c": [
+                "dig or nslookup",
+                "Cable crimper",
+                "Toner",
+                "UPS display"
+              ],
+              "why": "DNS query tools inspect resolver responses.",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_5_02",
+              "q": "For tools, which worked action fits this new case?",
+              "c": [
+                "Query expected resolver and compare returned records.",
+                "Assume Cable crimper without checking.",
+                "Choose Toner without evidence.",
+                "Choose UPS display regardless of the facts."
+              ],
+              "why": "Query expected resolver and compare returned records. DNS query tools inspect resolver responses.",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "checked": "2026-12-08",
+      "coverageSummary": "All 25 headings have introductory lessons and original practice; subobjective depth and labs remain partial",
+      "domainWeights": {
+        "1": 23,
+        "2": 20,
+        "3": 19,
+        "4": 14,
+        "5": 24
+      },
+      "objectiveMap": [
+        {
+          "id": "1.1",
+          "domain": 1,
+          "status": "partial",
+          "topics": [
+            "network009_1_1"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "1.2",
+          "domain": 1,
+          "status": "partial",
+          "topics": [
+            "network009_1_2"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "1.3",
+          "domain": 1,
+          "status": "partial",
+          "topics": [
+            "network009_1_3"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "1.4",
+          "domain": 1,
+          "status": "partial",
+          "topics": [
+            "network009_1_4"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "1.5",
+          "domain": 1,
+          "status": "partial",
+          "topics": [
+            "network009_1_5"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "1.6",
+          "domain": 1,
+          "status": "partial",
+          "topics": [
+            "network009_1_6"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "1.7",
+          "domain": 1,
+          "status": "partial",
+          "topics": [
+            "network009_1_7"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "1.8",
+          "domain": 1,
+          "status": "partial",
+          "topics": [
+            "network009_1_8"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "2.1",
+          "domain": 2,
+          "status": "partial",
+          "topics": [
+            "network009_2_1"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "2.2",
+          "domain": 2,
+          "status": "partial",
+          "topics": [
+            "network009_2_2"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "2.3",
+          "domain": 2,
+          "status": "partial",
+          "topics": [
+            "network009_2_3"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "2.4",
+          "domain": 2,
+          "status": "partial",
+          "topics": [
+            "network009_2_4"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "3.1",
+          "domain": 3,
+          "status": "partial",
+          "topics": [
+            "network009_3_1"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "3.2",
+          "domain": 3,
+          "status": "partial",
+          "topics": [
+            "network009_3_2"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "3.3",
+          "domain": 3,
+          "status": "partial",
+          "topics": [
+            "network009_3_3"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "3.4",
+          "domain": 3,
+          "status": "partial",
+          "topics": [
+            "network009_3_4"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "3.5",
+          "domain": 3,
+          "status": "partial",
+          "topics": [
+            "network009_3_5"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "4.1",
+          "domain": 4,
+          "status": "partial",
+          "topics": [
+            "network009_4_1"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "4.2",
+          "domain": 4,
+          "status": "partial",
+          "topics": [
+            "network009_4_2"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "4.3",
+          "domain": 4,
+          "status": "partial",
+          "topics": [
+            "network009_4_3"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "5.1",
+          "domain": 5,
+          "status": "partial",
+          "topics": [
+            "network009_5_1"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "5.2",
+          "domain": 5,
+          "status": "partial",
+          "topics": [
+            "network009_5_2"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "5.3",
+          "domain": 5,
+          "status": "partial",
+          "topics": [
+            "network009_5_3"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "5.4",
+          "domain": 5,
+          "status": "partial",
+          "topics": [
+            "network009_5_4"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        },
+        {
+          "id": "5.5",
+          "domain": 5,
+          "status": "partial",
+          "topics": [
+            "network009_5_5"
+          ],
+          "gaps": [
+            "Expand all published subobjectives and hands-on practice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dodcuiprep",
+      "code": "DoD Mandatory CUI Training prep",
+      "name": "DoD Mandatory CUI Training prep",
+      "version": "IF141.16",
+      "status": "partial",
+      "notice": "Prep only. Complete official CDSE IF141.16 for required training.",
+      "gaps": [
+        "Official course content and completion remain separate; follow local procedures and official training"
+      ],
+      "objectives": [
+        "Purpose",
+        "Handling",
+        "Reporting"
+      ],
+      "topics": [
+        {
+          "id": "dodcuiprep_Purpose",
+          "name": "Purpose CUI responsibilities",
+          "objectives": [
+            "Purpose"
+          ],
+          "refs": [
+            {
+              "source": "dodcui",
+              "section": "Purpose"
+            }
+          ],
+          "notes": [
+            "Share only with authorized recipients using approved channels.",
+            "Confirm a colleague's need and use an approved channel."
+          ],
+          "gloss": [
+            [
+              "CUI responsibilities",
+              "Share only with authorized recipients using approved channels."
+            ],
+            [
+              "Scenario",
+              "Confirm a colleague's need and use an approved channel."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Purpose CUI responsibilities",
+              "objectives": [
+                "Purpose"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Purpose"
+                }
+              ],
+              "idea": [
+                "Share only with authorized recipients using approved channels.",
+                "Confirm a colleague's need and use an approved channel."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand cui responsibilities."
+                },
+                {
+                  "text": "Confirm a colleague's need and use an approved channel."
+                },
+                {
+                  "text": "Share only with authorized recipients using approved channels."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcuiprep_Purpose_01",
+              "q": "Before sharing marked CUI, what must be checked?",
+              "c": [
+                "Authorized purpose and access",
+                "Sender's rank only",
+                "Interesting content",
+                "Personal email"
+              ],
+              "why": "Share only with authorized recipients using approved channels.",
+              "objectives": [
+                "Purpose"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Purpose"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcuiprep_Purpose_02",
+              "q": "For cui responsibilities, which worked action fits this new case?",
+              "c": [
+                "Confirm a colleague's need and use an approved channel.",
+                "Assume Sender's rank only without checking.",
+                "Choose Interesting content without evidence.",
+                "Choose Personal email regardless of the facts."
+              ],
+              "why": "Confirm a colleague's need and use an approved channel. Share only with authorized recipients using approved channels.",
+              "objectives": [
+                "Purpose"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Purpose"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcuiprep_Handling",
+          "name": "Handling Protecting CUI",
+          "objectives": [
+            "Handling"
+          ],
+          "refs": [
+            {
+              "source": "dodcui",
+              "section": "Handling"
+            }
+          ],
+          "notes": [
+            "Follow approved safeguards and custody procedures.",
+            "Place the paper in approved secure custody and notify the proper office."
+          ],
+          "gloss": [
+            [
+              "Protecting CUI",
+              "Follow approved safeguards and custody procedures."
+            ],
+            [
+              "Scenario",
+              "Place the paper in approved secure custody and notify the proper office."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Handling Protecting CUI",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Handling"
+                }
+              ],
+              "idea": [
+                "Follow approved safeguards and custody procedures.",
+                "Place the paper in approved secure custody and notify the proper office."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand protecting cui."
+                },
+                {
+                  "text": "Place the paper in approved secure custody and notify the proper office."
+                },
+                {
+                  "text": "Follow approved safeguards and custody procedures."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcuiprep_Handling_01",
+              "q": "A CUI printout is left in a meeting room. What should you do?",
+              "c": [
+                "Secure and follow local procedure",
+                "Post a photo",
+                "Use ordinary recycling",
+                "Send to all staff"
+              ],
+              "why": "Follow approved safeguards and custody procedures.",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Handling"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcuiprep_Handling_02",
+              "q": "For protecting cui, which worked action fits this new case?",
+              "c": [
+                "Place the paper in approved secure custody and notify the proper office.",
+                "Assume Post a photo without checking.",
+                "Choose Use ordinary recycling without evidence.",
+                "Choose Send to all staff regardless of the facts."
+              ],
+              "why": "Place the paper in approved secure custody and notify the proper office. Follow approved safeguards and custody procedures.",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Handling"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcuiprep_Reporting",
+          "name": "Reporting Reporting an incident",
+          "objectives": [
+            "Reporting"
+          ],
+          "refs": [
+            {
+              "source": "dodcui",
+              "section": "Reporting"
+            }
+          ],
+          "notes": [
+            "Prompt reporting supports containment and assessment.",
+            "Preserve facts and contact the designated security office."
+          ],
+          "gloss": [
+            [
+              "Reporting an incident",
+              "Prompt reporting supports containment and assessment."
+            ],
+            [
+              "Scenario",
+              "Preserve facts and contact the designated security office."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Reporting Reporting an incident",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Reporting"
+                }
+              ],
+              "idea": [
+                "Prompt reporting supports containment and assessment.",
+                "Preserve facts and contact the designated security office."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand reporting an incident."
+                },
+                {
+                  "text": "Preserve facts and contact the designated security office."
+                },
+                {
+                  "text": "Prompt reporting supports containment and assessment."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcuiprep_Reporting_01",
+              "q": "You sent CUI to an unintended address. What next?",
+              "c": [
+                "Report promptly",
+                "Wait silently",
+                "Delete your copy only",
+                "Forward again"
+              ],
+              "why": "Prompt reporting supports containment and assessment.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcuiprep_Reporting_02",
+              "q": "For reporting an incident, which worked action fits this new case?",
+              "c": [
+                "Preserve facts and contact the designated security office.",
+                "Assume Wait silently without checking.",
+                "Choose Delete your copy only without evidence.",
+                "Choose Forward again regardless of the facts."
+              ],
+              "why": "Preserve facts and contact the designated security office. Prompt reporting supports containment and assessment.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "dodcui",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "checked": "2026-12-08",
+      "coverageSummary": "Short original scenario prep; official completion is separate"
+    },
+    {
+      "id": "dodcyberprep",
+      "code": "DoD Cyber Awareness Challenge prep",
+      "name": "DoD Cyber Awareness Challenge prep",
+      "version": "2026",
+      "status": "partial",
+      "notice": "Prep only. Complete the official DISA challenge for required training.",
+      "gaps": [
+        "Official course content and completion remain separate; follow local procedures and official training"
+      ],
+      "objectives": [
+        "Phishing",
+        "Reporting",
+        "Devices"
+      ],
+      "topics": [
+        {
+          "id": "dodcyberprep_Phishing",
+          "name": "Phishing Phishing",
+          "objectives": [
+            "Phishing"
+          ],
+          "refs": [
+            {
+              "source": "dodcyber",
+              "section": "Phishing"
+            }
+          ],
+          "notes": [
+            "Urgent unexpected links can be phishing.",
+            "Use a known site or report through the approved route."
+          ],
+          "gloss": [
+            [
+              "Phishing",
+              "Urgent unexpected links can be phishing."
+            ],
+            [
+              "Scenario",
+              "Use a known site or report through the approved route."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Phishing Phishing",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Phishing"
+                }
+              ],
+              "idea": [
+                "Urgent unexpected links can be phishing.",
+                "Use a known site or report through the approved route."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand phishing."
+                },
+                {
+                  "text": "Use a known site or report through the approved route."
+                },
+                {
+                  "text": "Urgent unexpected links can be phishing."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyberprep_Phishing_01",
+              "q": "An unexpected urgent message requests login through a link. What next?",
+              "c": [
+                "Verify independently",
+                "Open the link",
+                "Reply with password",
+                "Forward externally"
+              ],
+              "why": "Urgent unexpected links can be phishing.",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Phishing"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyberprep_Phishing_02",
+              "q": "For phishing, which worked action fits this new case?",
+              "c": [
+                "Use a known site or report through the approved route.",
+                "Assume Open the link without checking.",
+                "Choose Reply with password without evidence.",
+                "Choose Forward externally regardless of the facts."
+              ],
+              "why": "Use a known site or report through the approved route. Urgent unexpected links can be phishing.",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Phishing"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyberprep_Reporting",
+          "name": "Reporting Reporting",
+          "objectives": [
+            "Reporting"
+          ],
+          "refs": [
+            {
+              "source": "dodcyber",
+              "section": "Reporting"
+            }
+          ],
+          "notes": [
+            "Early reporting enables containment.",
+            "Record the facts and contact the designated help desk or security team."
+          ],
+          "gloss": [
+            [
+              "Reporting",
+              "Early reporting enables containment."
+            ],
+            [
+              "Scenario",
+              "Record the facts and contact the designated help desk or security team."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Reporting Reporting",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Reporting"
+                }
+              ],
+              "idea": [
+                "Early reporting enables containment.",
+                "Record the facts and contact the designated help desk or security team."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand reporting."
+                },
+                {
+                  "text": "Record the facts and contact the designated help desk or security team."
+                },
+                {
+                  "text": "Early reporting enables containment."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyberprep_Reporting_01",
+              "q": "You clicked a suspicious link on a work device. What next?",
+              "c": [
+                "Report promptly",
+                "Hide it",
+                "Share the link",
+                "Wait for malware"
+              ],
+              "why": "Early reporting enables containment.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyberprep_Reporting_02",
+              "q": "For reporting, which worked action fits this new case?",
+              "c": [
+                "Record the facts and contact the designated help desk or security team.",
+                "Assume Hide it without checking.",
+                "Choose Share the link without evidence.",
+                "Choose Wait for malware regardless of the facts."
+              ],
+              "why": "Record the facts and contact the designated help desk or security team. Early reporting enables containment.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyberprep_Devices",
+          "name": "Devices Device and information safety",
+          "objectives": [
+            "Devices"
+          ],
+          "refs": [
+            {
+              "source": "dodcyber",
+              "section": "Devices"
+            }
+          ],
+          "notes": [
+            "Unknown removable media can be unsafe.",
+            "Keep it disconnected and follow local handling."
+          ],
+          "gloss": [
+            [
+              "Device and information safety",
+              "Unknown removable media can be unsafe."
+            ],
+            [
+              "Scenario",
+              "Keep it disconnected and follow local handling."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Devices Device and information safety",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Devices"
+                }
+              ],
+              "idea": [
+                "Unknown removable media can be unsafe.",
+                "Keep it disconnected and follow local handling."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand device and information safety."
+                },
+                {
+                  "text": "Keep it disconnected and follow local handling."
+                },
+                {
+                  "text": "Unknown removable media can be unsafe."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyberprep_Devices_01",
+              "q": "You find an unknown USB drive. What next?",
+              "c": [
+                "Do not connect; report",
+                "Open on spare PC",
+                "Connect offline",
+                "Give to visitor"
+              ],
+              "why": "Unknown removable media can be unsafe.",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Devices"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyberprep_Devices_02",
+              "q": "For device and information safety, which worked action fits this new case?",
+              "c": [
+                "Keep it disconnected and follow local handling.",
+                "Assume Open on spare PC without checking.",
+                "Choose Connect offline without evidence.",
+                "Choose Give to visitor regardless of the facts."
+              ],
+              "why": "Keep it disconnected and follow local handling. Unknown removable media can be unsafe.",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "dodcyber",
+                  "section": "Devices"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "checked": "2026-12-08",
+      "coverageSummary": "Short original scenario prep; official completion is separate"
+    },
+    {
+      "id": "cisasupplyprep",
+      "code": "CISA cyber supply chain risk prep",
+      "name": "CISA cyber supply chain risk prep",
+      "version": "CISA Learning course referenced by CISA",
+      "status": "partial",
+      "notice": "CISA lists the course as Cyber Supply Chain Risk Management for the Public, through CISA Learning. The user's earlier DHS title is not exact; this is topic prep, not official completion.",
+      "gaps": [
+        "Official course content and completion remain separate; follow local procedures and official training"
+      ],
+      "objectives": [
+        "Supplier risk",
+        "Procurement",
+        "Coordination"
+      ],
+      "topics": [
+        {
+          "id": "cisasupplyprep_Supplier risk",
+          "name": "Supplier risk Supplier dependencies",
+          "objectives": [
+            "Supplier risk"
+          ],
+          "refs": [
+            {
+              "source": "cisasupply",
+              "section": "Supplier risk"
+            }
+          ],
+          "notes": [
+            "Extended dependencies affect integrity and resilience.",
+            "Identify who builds and distributes updates, then monitor changes."
+          ],
+          "gloss": [
+            [
+              "Supplier dependencies",
+              "Extended dependencies affect integrity and resilience."
+            ],
+            [
+              "Scenario",
+              "Identify who builds and distributes updates, then monitor changes."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Supplier risk Supplier dependencies",
+              "objectives": [
+                "Supplier risk"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Supplier risk"
+                }
+              ],
+              "idea": [
+                "Extended dependencies affect integrity and resilience.",
+                "Identify who builds and distributes updates, then monitor changes."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand supplier dependencies."
+                },
+                {
+                  "text": "Identify who builds and distributes updates, then monitor changes."
+                },
+                {
+                  "text": "Extended dependencies affect integrity and resilience."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "cisasupplyprep_Supplier risk_01",
+              "q": "A software vendor uses an unknown update provider. What should be mapped?",
+              "c": [
+                "Dependencies and update integrity",
+                "Vendor logo",
+                "Purchase price only",
+                "Staff birthdays"
+              ],
+              "why": "Extended dependencies affect integrity and resilience.",
+              "objectives": [
+                "Supplier risk"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Supplier risk"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "cisasupplyprep_Supplier risk_02",
+              "q": "For supplier dependencies, which worked action fits this new case?",
+              "c": [
+                "Identify who builds and distributes updates, then monitor changes.",
+                "Assume Vendor logo without checking.",
+                "Choose Purchase price only without evidence.",
+                "Choose Staff birthdays regardless of the facts."
+              ],
+              "why": "Identify who builds and distributes updates, then monitor changes. Extended dependencies affect integrity and resilience.",
+              "objectives": [
+                "Supplier risk"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Supplier risk"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "cisasupplyprep_Procurement",
+          "name": "Procurement Procurement risk",
+          "objectives": [
+            "Procurement"
+          ],
+          "refs": [
+            {
+              "source": "cisasupply",
+              "section": "Procurement"
+            }
+          ],
+          "notes": [
+            "Security requirements belong in procurement decisions.",
+            "Document risk, assess vendor answers and plan validation."
+          ],
+          "gloss": [
+            [
+              "Procurement risk",
+              "Security requirements belong in procurement decisions."
+            ],
+            [
+              "Scenario",
+              "Document risk, assess vendor answers and plan validation."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Procurement Procurement risk",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Procurement"
+                }
+              ],
+              "idea": [
+                "Security requirements belong in procurement decisions.",
+                "Document risk, assess vendor answers and plan validation."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand procurement risk."
+                },
+                {
+                  "text": "Document risk, assess vendor answers and plan validation."
+                },
+                {
+                  "text": "Security requirements belong in procurement decisions."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "cisasupplyprep_Procurement_01",
+              "q": "Which evidence belongs in a secure equipment purchase?",
+              "c": [
+                "Supplier risk and support lifecycle",
+                "Discount only",
+                "Brochure only",
+                "Shipping estimate only"
+              ],
+              "why": "Security requirements belong in procurement decisions.",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Procurement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "cisasupplyprep_Procurement_02",
+              "q": "For procurement risk, which worked action fits this new case?",
+              "c": [
+                "Document risk, assess vendor answers and plan validation.",
+                "Assume Discount only without checking.",
+                "Choose Brochure only without evidence.",
+                "Choose Shipping estimate only regardless of the facts."
+              ],
+              "why": "Document risk, assess vendor answers and plan validation. Security requirements belong in procurement decisions.",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Procurement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "cisasupplyprep_Coordination",
+          "name": "Coordination Supplier incident response",
+          "objectives": [
+            "Coordination"
+          ],
+          "refs": [
+            {
+              "source": "cisasupply",
+              "section": "Coordination"
+            }
+          ],
+          "notes": [
+            "Joint response requires scope, assets and trusted communication.",
+            "Inventory affected versions, preserve evidence and agree on recovery."
+          ],
+          "gloss": [
+            [
+              "Supplier incident response",
+              "Joint response requires scope, assets and trusted communication."
+            ],
+            [
+              "Scenario",
+              "Inventory affected versions, preserve evidence and agree on recovery."
+            ],
+            [
+              "Evidence",
+              "Facts confirming a diagnosis"
+            ],
+            [
+              "Verification",
+              "Check a solution against the goal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Coordination Supplier incident response",
+              "objectives": [
+                "Coordination"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Coordination"
+                }
+              ],
+              "idea": [
+                "Joint response requires scope, assets and trusted communication.",
+                "Inventory affected versions, preserve evidence and agree on recovery."
+              ],
+              "recipe": [
+                "Identify the relevant facts.",
+                "Apply the concept and explain the choice.",
+                "Check and document the result."
+              ],
+              "oops": [
+                "Choosing a term without checking the scenario."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Goal: understand supplier incident response."
+                },
+                {
+                  "text": "Inventory affected versions, preserve evidence and agree on recovery."
+                },
+                {
+                  "text": "Joint response requires scope, assets and trusted communication."
+                },
+                {
+                  "text": "Verify the decision against the requirements."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "cisasupplyprep_Coordination_01",
+              "q": "A vendor reports its update channel compromised. What next?",
+              "c": [
+                "Coordinate containment",
+                "Install all updates",
+                "Ignore it",
+                "Delete records"
+              ],
+              "why": "Joint response requires scope, assets and trusted communication.",
+              "objectives": [
+                "Coordination"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Coordination"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "cisasupplyprep_Coordination_02",
+              "q": "For supplier incident response, which worked action fits this new case?",
+              "c": [
+                "Inventory affected versions, preserve evidence and agree on recovery.",
+                "Assume Install all updates without checking.",
+                "Choose Ignore it without evidence.",
+                "Choose Delete records regardless of the facts."
+              ],
+              "why": "Inventory affected versions, preserve evidence and agree on recovery. Joint response requires scope, assets and trusted communication.",
+              "objectives": [
+                "Coordination"
+              ],
+              "refs": [
+                {
+                  "source": "cisasupply",
+                  "section": "Coordination"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "checked": "2026-12-08",
+      "coverageSummary": "Short original scenario prep; official completion is separate"
     },
     {
       "id": "faa107",
@@ -93571,7 +98193,7 @@
       ]
     }
   ],
-  "updated": "2026-11-23",
+  "updated": "2026-12-08",
   "technicianPool": {
     "version": "2026-2030-feb19-text-v1",
     "title": "NCVEC Technician question pool study and practice exams",
