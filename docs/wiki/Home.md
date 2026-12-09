@@ -36,7 +36,7 @@ Explore how StudyGOAT organizes courses and study activities. Help improve accur
 ## Current project status
 
 <!-- STUDYGOAT SUMMARY START -->
-Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 619 guided lessons and 1,656 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
+Catalog updated 2026-12-08. 65 built-in courses: 3 academic selectors plus 62 catalog tracks. The catalog tracks have 631 guided lessons and 1,692 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
 <!-- STUDYGOAT SUMMARY END -->
 
 The [roadmap](https://github.com/test3457890/StudyGOAT/wiki/Roadmap) separates existing capabilities from proposals. A public GitHub repository does not automatically mean the GitHub Pages website is live.

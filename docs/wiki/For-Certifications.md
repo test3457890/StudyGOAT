@@ -1,7 +1,7 @@
 # Certifications and professional learning
 
 <!-- STUDYGOAT TABLE START -->
-Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 619 guided lessons and 1,656 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
+Catalog updated 2026-12-08. 65 built-in courses: 3 academic selectors plus 62 catalog tracks. The catalog tracks have 631 guided lessons and 1,692 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
 
 ### Academic courses
 
@@ -21,6 +21,7 @@ Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 ca
 | CAP Cadet Study | 52 | 212 | Selected lessons in 16 Learn to Lead chapters and seven aerospace foundation banks |
 | Wilderness First Aid | 12 | 36 | Provider-neutral scene safety, heat/cold, lightning and altitude recognition |
 | Amateur Radio Technician | 78 | 106 | All 35 groups have guided lessons; all 409 pool items have explanations, with diagrams and 35-group practice exams |
+| Cisco Junior Cybersecurity Analyst prep | 12 | 36 | All six Cisco path areas mapped to selected defensive skills; three interactive cases with synthetic evidence |
 
 ### Government training prep (supplemental)
 

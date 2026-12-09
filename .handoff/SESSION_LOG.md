@@ -30,3 +30,9 @@
 - Started at draft head `bf5753d6e5eae826b802a0c71807cb34f7ee0d3c` with explicit authorization to publish. Expanded Network+ to five interactive cases, 30 guided lessons and 80 bank questions. Added four lessons and eight questions to each supplemental track.
 - The catalog build, documentation validation, unit checks and 409-item PDF comparison passed locally. Verified preservation of all 57 prior course tracks, the NCVEC pool, and the 73 earlier questions in the draft.
 - Files changed include the app and catalog, generated study status and course pages, source and release notes, and the browser and content tests. Next action: complete Chromium and Actions verification, merge the authorized PR, and verify the deployed Pages bundle before moving to Cisco intake.
+
+## 2026-12-08 — Started build 2026.12.08.4 with Cisco analyst prep
+
+- Created branch `feature/cisco-cybersecurity-path` from published merge `2b6b03547667c5bf26e5ee7b30b0356aa5a8bcc4`. Verified Cisco’s public six-course outline and checked transfer of Network+ concepts before developing the new material.
+- Added 12 lessons, three interactive cases and 36 original questions. Build, source-derived docs, unit scripts and the 409-item independent PDF comparison passed. No production release was requested for this build.
+- Next action: verify Chromium and draft Actions. For the next segment, verify the AttackIQ syllabus and assess overlap with Cisco and Security+.

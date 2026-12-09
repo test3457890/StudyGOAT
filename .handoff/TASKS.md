@@ -11,9 +11,13 @@
 - Passed the local build, catalog and unit checks, all nine Chromium scripts and the official pool comparison. Verified every existing catalog track and pool item against main.
 - Expanded all 25 Network+ objective lessons, authored 25 more questions, added five interactive cases and a weighted practice option, and added four lessons and eight questions to each of the three supplemental tracks.
 
+- Published and verified build `2026.12.08.3` through PR #90, including the live catalog, Pages deployment and public Wiki.
+- Built the first next-segment draft with Cisco's six public path areas, original defensive scenarios and a Network+ overlap check.
+
 ## Pending
 
-- Verify and merge the authorized PR, then check the live application catalog and update the public Wiki course pages.
+- Confirm the Cisco draft browser suite and GitHub Actions. Use the [Cisco course guide](../docs/wiki/Cisco-Junior-Cybersecurity-Analyst.md) to check scope and overlap.
+- Independently verify the AttackIQ offering title, official syllabus, source links and overlap before creating the next course. Qualys follows in the ranked backlog.
 - Independent Network+ technical review, additional live device configuration and broader physical/wireless lab work remain future work.
 - Manual screen-reader and cross-browser reviews remain future work.
 

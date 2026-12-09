@@ -3250,6 +3250,54 @@
       "checked": "2026-12-08",
       "reviewBy": "2027-03-08",
       "rights": "Original examples and questions based on public guidance."
+    },
+    "ciscopath": {
+      "publisher": "Cisco",
+      "title": "Cisco CCST Cybersecurity and NetAcad career-path outline",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccst-cybersecurity.html",
+      "version": "Public course outline checked December 2026",
+      "sections": [
+        "Introduction to Cybersecurity",
+        "Networking Basics",
+        "Networking Devices and Initial Configuration",
+        "Endpoint Security",
+        "Network Defense",
+        "Cyber Threat Management"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original StudyGOAT text and synthetic examples based on public guidance."
+    },
+    "ciscokev": {
+      "publisher": "CISA",
+      "title": "Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "version": "Public catalog",
+      "sections": [
+        "Known exploitation as a prioritization input"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original StudyGOAT text and synthetic examples based on public guidance."
+    },
+    "cisconistir": {
+      "publisher": "NIST",
+      "title": "SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "version": "April 2025",
+      "sections": [
+        "Incident communication, analysis and evidence",
+        "Response, recovery and improvement"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original StudyGOAT text and synthetic examples based on public guidance."
     }
   },
   "tracks": [
@@ -98923,6 +98971,1877 @@
         }
       ],
       "readingPlanNotice": "Use the complete official manual for your age and license class. The checklist organizes your reading; the built-in questions remain selected practice. A checked assignment is your own study record."
+    },
+    {
+      "id": "ciscoccst",
+      "code": "Cisco Junior Cybersecurity Analyst prep",
+      "name": "Defensive practice for the Cisco NetAcad Junior Cybersecurity Analyst Career Path",
+      "version": "Cisco public career-path outline, December 2026",
+      "status": "partial",
+      "checked": "2026-12-08",
+      "notice": "Independent defensive practice mapped to the six public Cisco NetAcad course areas. Use Cisco Networking Academy for the official training and Cisco for CCST Cybersecurity (100-160) exam requirements.",
+      "coverageSummary": "All six Cisco path areas mapped to selected defensive skills; three interactive cases with synthetic evidence",
+      "gaps": [
+        "Selected practice across the public path outline. Cisco’s full course instruction, labs, badges and exam require the provider.",
+        "Endpoint and network exercises use synthetic evidence. Real device configuration, supervised tool use and independent technical review remain open."
+      ],
+      "objectives": [
+        "Introduction to Cybersecurity",
+        "Networking Basics",
+        "Networking Devices and Initial Configuration",
+        "Endpoint Security",
+        "Network Defense",
+        "Cyber Threat Management"
+      ],
+      "topics": [
+        {
+          "id": "ciscoccst_security-decisions",
+          "name": "Security objectives and access",
+          "objectives": [
+            "Introduction to Cybersecurity"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Introduction to Cybersecurity"
+            }
+          ],
+          "notes": [
+            "Start with the impact. Confidentiality limits disclosure, integrity protects correctness, and availability keeps a service usable. A control can support more than one objective.",
+            "Authentication establishes identity. Authorization defines what an authenticated identity can do. Give each role only the permissions needed for its tasks. Encrypt stored sensitive data and use an approved protected channel in transit.",
+            "A help-desk analyst can reset ordinary accounts but cannot approve their own admin access. The role restriction supports least privilege. MFA still helps verify the analyst’s identity."
+          ],
+          "gloss": [
+            [
+              "Integrity",
+              "Protection against unauthorized changes"
+            ],
+            [
+              "Least privilege",
+              "Granting the minimum access necessary for the job"
+            ],
+            [
+              "MFA",
+              "Use of more than one distinct authentication factor"
+            ],
+            [
+              "Encryption in transit",
+              "Protection applied while information crosses a connection"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Security objectives and access",
+              "objectives": [
+                "Introduction to Cybersecurity"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Introduction to Cybersecurity"
+                }
+              ],
+              "idea": [
+                "Start with the impact. Confidentiality limits disclosure, integrity protects correctness, and availability keeps a service usable. A control can support more than one objective.",
+                "Authentication establishes identity. Authorization defines what an authenticated identity can do. Give each role only the permissions needed for its tasks. Encrypt stored sensitive data and use an approved protected channel in transit."
+              ],
+              "recipe": [
+                "A help-desk analyst can reset ordinary accounts but cannot approve their own admin access. The role restriction supports least privilege. MFA still helps verify the analyst’s identity."
+              ],
+              "oops": [
+                "An approved sign-in tells you who connected. Check grants and resource policy to determine what that person could do."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Start with the impact. Confidentiality limits disclosure, integrity protects correctness, and availability keeps a service usable. A control can support more than one objective."
+                },
+                {
+                  "text": "Authentication establishes identity. Authorization defines what an authenticated identity can do. Give each role only the permissions needed for its tasks. Encrypt stored sensitive data and use an approved protected channel in transit."
+                },
+                {
+                  "text": "A help-desk analyst can reset ordinary accounts but cannot approve their own admin access. The role restriction supports least privilege. MFA still helps verify the analyst’s identity."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_security-decisions_01",
+              "q": "A staff member signs in successfully and can view records, but policy denies changing them. What enforces the difference?",
+              "c": [
+                "Authorization",
+                "Authentication alone",
+                "Backup encryption",
+                "Hostname resolution"
+              ],
+              "why": "Authorization controls allowed actions after sign-in. A successful authentication alone grants no permission to edit records.",
+              "objectives": [
+                "Introduction to Cybersecurity"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Introduction to Cybersecurity"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_security-decisions_02",
+              "q": "A report was silently changed before approval. Which security objective was affected most directly?",
+              "c": [
+                "Integrity",
+                "Availability",
+                "Confidentiality",
+                "Network reachability"
+              ],
+              "why": "The record’s correctness was compromised by an unauthorized change. Nothing in the scenario establishes disclosure or downtime.",
+              "objectives": [
+                "Introduction to Cybersecurity"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Introduction to Cybersecurity"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_security-decisions_03",
+              "q": "An analyst needs temporary access to a restricted queue for a shift. Which approach fits least privilege?",
+              "c": [
+                "Grant only the queue role for the shift and review expiration",
+                "Grant permanent organization-wide administrator access",
+                "Let the analyst use a colleague’s credentials",
+                "Allow access without recording who received it"
+              ],
+              "why": "A limited role, scope and duration provide the needed access and make the decision reviewable.",
+              "objectives": [
+                "Introduction to Cybersecurity"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Introduction to Cybersecurity"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_protocol-evidence",
+          "name": "Reading protocol evidence",
+          "objectives": [
+            "Networking Basics"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Networking Basics"
+            }
+          ],
+          "notes": [
+            "Start with the question the evidence can answer. Ethernet identifies participants on the local segment. IP identifies network-layer endpoints. TCP and UDP ports identify transport endpoints, and DNS resolves names.",
+            "A completed connection does not prove the application request succeeded. An encrypted flow may reveal times, endpoint addresses and ports while keeping its contents unavailable.",
+            "A synthetic record shows a TCP connection to port 443. A browser still reports certificate validation failure. Connectivity reached the listener, while the browser did not establish a trusted application session."
+          ],
+          "gloss": [
+            [
+              "Flow record",
+              "Summary of an observed conversation such as endpoints, time and bytes"
+            ],
+            [
+              "TLS",
+              "Protocol used to protect data exchanged between endpoints"
+            ],
+            [
+              "Resolver",
+              "Service that looks up DNS answers for clients"
+            ],
+            [
+              "TCP handshake",
+              "Exchange that establishes a TCP connection"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Reading protocol evidence",
+              "objectives": [
+                "Networking Basics"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Basics"
+                }
+              ],
+              "idea": [
+                "Start with the question the evidence can answer. Ethernet identifies participants on the local segment. IP identifies network-layer endpoints. TCP and UDP ports identify transport endpoints, and DNS resolves names.",
+                "A completed connection does not prove the application request succeeded. An encrypted flow may reveal times, endpoint addresses and ports while keeping its contents unavailable."
+              ],
+              "recipe": [
+                "A synthetic record shows a TCP connection to port 443. A browser still reports certificate validation failure. Connectivity reached the listener, while the browser did not establish a trusted application session."
+              ],
+              "oops": [
+                "Correlate different sources before reading a port number as proof of an application or account."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Start with the question the evidence can answer. Ethernet identifies participants on the local segment. IP identifies network-layer endpoints. TCP and UDP ports identify transport endpoints, and DNS resolves names."
+                },
+                {
+                  "text": "A completed connection does not prove the application request succeeded. An encrypted flow may reveal times, endpoint addresses and ports while keeping its contents unavailable."
+                },
+                {
+                  "text": "A synthetic record shows a TCP connection to port 443. A browser still reports certificate validation failure. Connectivity reached the listener, while the browser did not establish a trusted application session."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_protocol-evidence_01",
+              "q": "A host completes a TCP handshake to an HTTPS listener. What can an analyst infer from that alone?",
+              "c": [
+                "The transport connection was established",
+                "The server certificate was trusted",
+                "The user authenticated successfully",
+                "The file transfer completed"
+              ],
+              "why": "The handshake establishes transport connectivity. Certificate validation and authentication occur later.",
+              "objectives": [
+                "Networking Basics"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Basics"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_protocol-evidence_02",
+              "q": "A client’s configured resolver responds that a name does not exist. What is the best next check?",
+              "c": [
+                "Compare the queried name and response with the approved DNS configuration",
+                "Replace the switch because DNS returned a response",
+                "Treat a missing record as proof of malware",
+                "Reset the user’s password"
+              ],
+              "why": "The client received a DNS response. Verify the name, resolver and expected record before changing other dependencies.",
+              "objectives": [
+                "Networking Basics"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Basics"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_protocol-evidence_03",
+              "q": "What can encrypted flow metadata show without decrypting payloads?",
+              "c": [
+                "Connection endpoints, time and byte counts",
+                "The exact body of a protected request",
+                "The user’s plaintext password",
+                "Every command typed in the session"
+              ],
+              "why": "Flow metadata summarizes communication. It does not reveal protected content.",
+              "objectives": [
+                "Networking Basics"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Basics"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_network-path",
+          "name": "IP scope and evidence across trust boundaries",
+          "objectives": [
+            "Networking Basics"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Networking Basics"
+            }
+          ],
+          "notes": [
+            "A routed connection may cross several networks. A host sends off-subnet traffic through a gateway, and a security device can permit or deny a flow at a boundary.",
+            "Private addressing and NAT affect what addresses are visible. Use timestamps and any authorized translation records to relate an external flow to an internal endpoint.",
+            "A perimeter log shows a shared external address. Two endpoints used the same translation pool at different times. Compare the authorized NAT log, time and ports before attributing the event to a specific endpoint."
+          ],
+          "gloss": [
+            [
+              "Subnet",
+              "A range of IP addresses treated as a network"
+            ],
+            [
+              "Default gateway",
+              "Router used when the host has no more specific route"
+            ],
+            [
+              "NAT",
+              "Translation of a network address between sides of a boundary"
+            ],
+            [
+              "Trust boundary",
+              "A point where policy or trust assumptions change"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "IP scope and evidence across trust boundaries",
+              "objectives": [
+                "Networking Basics"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Basics"
+                }
+              ],
+              "idea": [
+                "A routed connection may cross several networks. A host sends off-subnet traffic through a gateway, and a security device can permit or deny a flow at a boundary.",
+                "Private addressing and NAT affect what addresses are visible. Use timestamps and any authorized translation records to relate an external flow to an internal endpoint."
+              ],
+              "recipe": [
+                "A perimeter log shows a shared external address. Two endpoints used the same translation pool at different times. Compare the authorized NAT log, time and ports before attributing the event to a specific endpoint."
+              ],
+              "oops": [
+                "Private addresses and NAT can affect visibility. Authorization still depends on explicit policy."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A routed connection may cross several networks. A host sends off-subnet traffic through a gateway, and a security device can permit or deny a flow at a boundary."
+                },
+                {
+                  "text": "Private addressing and NAT affect what addresses are visible. Use timestamps and any authorized translation records to relate an external flow to an internal endpoint."
+                },
+                {
+                  "text": "A perimeter log shows a shared external address. Two endpoints used the same translation pool at different times. Compare the authorized NAT log, time and ports before attributing the event to a specific endpoint."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_network-path_01",
+              "q": "A perimeter event shows only a shared translated IP. Which evidence can narrow it to the original endpoint?",
+              "c": [
+                "Translation records with matching time, protocol and ports",
+                "The name of the ISP alone",
+                "The physical address of the reporter",
+                "The number of routers in the office"
+              ],
+              "why": "Translation records link observed outside values with inside values for a specific time and transport.",
+              "objectives": [
+                "Networking Basics"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Basics"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_network-path_02",
+              "q": "A host can reach local peers but cannot connect off subnet. Which setting should be checked alongside the route and policy?",
+              "c": [
+                "Its intended default gateway",
+                "The machine’s display resolution",
+                "A USB drive label",
+                "The browser home page"
+              ],
+              "why": "The gateway provides a path for traffic without a more specific local route.",
+              "objectives": [
+                "Networking Basics"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Basics"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_network-path_03",
+              "q": "A private address appears in a valid internal log. What should the analyst conclude?",
+              "c": [
+                "Interpret it using the local inventory and the log’s observation point",
+                "Private IPs always identify one globally unique device",
+                "The event must be fake",
+                "A public IP can never be related to it"
+              ],
+              "why": "Private addresses are reused across organizations. Local inventory and the observation point supply the needed context.",
+              "objectives": [
+                "Networking Basics"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Basics"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_branch-hardening",
+          "name": "Small-office network hardening",
+          "objectives": [
+            "Networking Devices and Initial Configuration"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Networking Devices and Initial Configuration"
+            }
+          ],
+          "notes": [
+            "Preserve an approved configuration and inventory before making a change. Put management access on an authorized path, replace defaults and disable services the design does not need.",
+            "Choose supported secure wireless authentication and encryption. Give visitors separate access and verify their expected access works while internal management stays restricted.",
+            "A branch wants guest web access and operator-only device configuration. Verify the device can be administered from the approved workstation, and verify a guest can browse approved sites while management connections are denied."
+          ],
+          "gloss": [
+            [
+              "Management plane",
+              "The interfaces and services used to administer devices"
+            ],
+            [
+              "Guest segment",
+              "A network for visitors with a defined access policy"
+            ],
+            [
+              "Configuration baseline",
+              "Approved configuration used to check for drift"
+            ],
+            [
+              "Defense in depth",
+              "Independent controls that reduce overlapping exposure"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Small-office network hardening",
+              "objectives": [
+                "Networking Devices and Initial Configuration"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Devices and Initial Configuration"
+                }
+              ],
+              "idea": [
+                "Preserve an approved configuration and inventory before making a change. Put management access on an authorized path, replace defaults and disable services the design does not need.",
+                "Choose supported secure wireless authentication and encryption. Give visitors separate access and verify their expected access works while internal management stays restricted."
+              ],
+              "recipe": [
+                "A branch wants guest web access and operator-only device configuration. Verify the device can be administered from the approved workstation, and verify a guest can browse approved sites while management connections are denied."
+              ],
+              "oops": [
+                "A guest network name or sign-in page alone does not establish isolation."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Preserve an approved configuration and inventory before making a change. Put management access on an authorized path, replace defaults and disable services the design does not need."
+                },
+                {
+                  "text": "Choose supported secure wireless authentication and encryption. Give visitors separate access and verify their expected access works while internal management stays restricted."
+                },
+                {
+                  "text": "A branch wants guest web access and operator-only device configuration. Verify the device can be administered from the approved workstation, and verify a guest can browse approved sites while management connections are denied."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_branch-hardening_01",
+              "q": "Which evidence best shows that the guest network is meeting its stated design?",
+              "c": [
+                "Guest web access works and guest access to management is denied",
+                "The guest SSID is visible",
+                "The router rebooted",
+                "An administrator can reach everything from the management network"
+              ],
+              "why": "Validate an intended permit and an intended denial from the actual guest segment.",
+              "objectives": [
+                "Networking Devices and Initial Configuration"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Devices and Initial Configuration"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_branch-hardening_02",
+              "q": "Which change reduces exposure after commissioning a managed device?",
+              "c": [
+                "Remove unused administration services and restrict the approved ones to the management network",
+                "Add more guest addresses",
+                "Rename the device without changing its settings",
+                "Remove existing logs to save space"
+              ],
+              "why": "Restricting access and removing unused listeners reduce unnecessary exposure.",
+              "objectives": [
+                "Networking Devices and Initial Configuration"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Devices and Initial Configuration"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_branch-hardening_03",
+              "q": "What should an analyst save before an approved firmware or configuration change?",
+              "c": [
+                "The baseline, relevant device settings and rollback plan",
+                "An unrelated user’s password",
+                "A copy of the public web page",
+                "Only the vendor’s logo"
+              ],
+              "why": "A baseline, recoverable settings and an approved rollback make safe verification and recovery possible.",
+              "objectives": [
+                "Networking Devices and Initial Configuration"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Networking Devices and Initial Configuration"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_endpoint-baseline",
+          "name": "Endpoint baselines, updates and verification",
+          "objectives": [
+            "Endpoint Security"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Endpoint Security"
+            }
+          ],
+          "notes": [
+            "A baseline can require supported software, disk encryption, restricted administrator access, a working host firewall, and reporting endpoint protection. Compare actual inventory or telemetry with the approved policy.",
+            "Test updates on a small representative group, define recovery steps, roll out by priority, and verify agent health and installed versions. A failed update needs a ticket or a documented exception.",
+            "A maintenance ticket says deployed, but the endpoint inventory still reports the old version and the agent checks in. Confirm the scan or inventory timing before marking the device remediated."
+          ],
+          "gloss": [
+            [
+              "Endpoint",
+              "A user device, workstation, server or similar system at the edge of the network"
+            ],
+            [
+              "EDR",
+              "Endpoint detection and response telemetry and containment capability"
+            ],
+            [
+              "Patch verification",
+              "Evidence that a required update installed and the system still works"
+            ],
+            [
+              "Compensating control",
+              "A measure that reduces exposure when the preferred control is unavailable"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Endpoint baselines, updates and verification",
+              "objectives": [
+                "Endpoint Security"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Endpoint Security"
+                }
+              ],
+              "idea": [
+                "A baseline can require supported software, disk encryption, restricted administrator access, a working host firewall, and reporting endpoint protection. Compare actual inventory or telemetry with the approved policy.",
+                "Test updates on a small representative group, define recovery steps, roll out by priority, and verify agent health and installed versions. A failed update needs a ticket or a documented exception."
+              ],
+              "recipe": [
+                "A maintenance ticket says deployed, but the endpoint inventory still reports the old version and the agent checks in. Confirm the scan or inventory timing before marking the device remediated."
+              ],
+              "oops": [
+                "An update request or management-console push is a planned action. Confirm the resulting endpoint state."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A baseline can require supported software, disk encryption, restricted administrator access, a working host firewall, and reporting endpoint protection. Compare actual inventory or telemetry with the approved policy."
+                },
+                {
+                  "text": "Test updates on a small representative group, define recovery steps, roll out by priority, and verify agent health and installed versions. A failed update needs a ticket or a documented exception."
+                },
+                {
+                  "text": "A maintenance ticket says deployed, but the endpoint inventory still reports the old version and the agent checks in. Confirm the scan or inventory timing before marking the device remediated."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_endpoint-baseline_01",
+              "q": "What closes a patch remediation ticket most reliably?",
+              "c": [
+                "Evidence of the required version and expected service health after the update",
+                "The calendar entry for the maintenance window",
+                "Proof an email was sent to the user",
+                "Only the vendor download size"
+              ],
+              "why": "Installed state and health verification demonstrate the change rather than just its scheduling.",
+              "objectives": [
+                "Endpoint Security"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Endpoint Security"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_endpoint-baseline_02",
+              "q": "A required patch cannot be applied yet to an essential system. What should be documented?",
+              "c": [
+                "A time-limited exception, approved mitigation, owner and review date",
+                "Only an informal note to ignore the finding",
+                "A permanent waiver with no owner",
+                "The operator’s personal opinion of the vendor"
+              ],
+              "why": "An accountable exception records how risk is being managed until the preferred control is feasible.",
+              "objectives": [
+                "Endpoint Security"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Endpoint Security"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_endpoint-baseline_03",
+              "q": "Which baseline evidence is most relevant to encryption at rest on a laptop?",
+              "c": [
+                "A verified full-disk encryption status from authorized inventory",
+                "An HTTPS connection to an external site",
+                "A wireless signal strength reading",
+                "A switch port error counter"
+              ],
+              "why": "Full-disk encryption protects stored data. HTTPS relates to transport protection.",
+              "objectives": [
+                "Endpoint Security"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Endpoint Security"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_endpoint-triage",
+          "name": "Interactive case: endpoint alert triage",
+          "objectives": [
+            "Endpoint Security"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Endpoint Security"
+            }
+          ],
+          "notes": [
+            "Start with the device name, time, action and outcome. Compare related endpoint and identity events, recent approved changes and expected host role. Keep observations distinct from conclusions.",
+            "If the event reaches your incident threshold, follow the approved escalation or isolation playbook. Preserve the records that explain the decision and avoid cleanup that destroys useful evidence.",
+            "Endpoint alert, 14:03 UTC: unknown executable quarantined on DESK-24. 14:05 UTC: same device reports a later denied attempt by another process. No approved update is recorded. Review the two observations together and follow the endpoint playbook."
+          ],
+          "gloss": [
+            [
+              "Quarantine",
+              "A control action that restricts access to a detected file or device"
+            ],
+            [
+              "Parent process",
+              "Application that started another process"
+            ],
+            [
+              "Event outcome",
+              "What the reporting system records as allowed, blocked or observed"
+            ],
+            [
+              "Triage",
+              "Initial evidence review to decide scope, urgency and next action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Interactive case: endpoint alert triage",
+              "objectives": [
+                "Endpoint Security"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Endpoint Security"
+                }
+              ],
+              "idea": [
+                "Start with the device name, time, action and outcome. Compare related endpoint and identity events, recent approved changes and expected host role. Keep observations distinct from conclusions.",
+                "If the event reaches your incident threshold, follow the approved escalation or isolation playbook. Preserve the records that explain the decision and avoid cleanup that destroys useful evidence."
+              ],
+              "recipe": [
+                "Endpoint alert, 14:03 UTC: unknown executable quarantined on DESK-24. 14:05 UTC: same device reports a later denied attempt by another process. No approved update is recorded. Review the two observations together and follow the endpoint playbook."
+              ],
+              "oops": [
+                "Do not infer that quarantine resolved the follow-up observation. Report the evidence and what remains uncertain."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Review the synthetic evidence. Turn on Predict mode to make each decision before seeing its explanation.",
+                  "code": "Host: DESK-24\n14:03Z Endpoint agent: unknown executable quarantined\n14:05Z Endpoint agent: a different process attempt denied\nApproved change calendar: no matching deployment"
+                },
+                {
+                  "text": "The later activity changes the triage picture. Preserve both events and follow the approved response and escalation criteria.",
+                  "code": "Host: DESK-24\n14:03Z Endpoint agent: unknown executable quarantined\n14:05Z Endpoint agent: a different process attempt denied\nApproved change calendar: no matching deployment",
+                  "ask": {
+                    "q": "A file was quarantined and the same host later produced another blocked attempt. Which next step fits an analyst’s role?",
+                    "a": "Preserve both events, compare related activity, and escalate through the endpoint playbook",
+                    "wrong": [
+                      "Close the event because the first file was quarantined",
+                      "Delete the event records before reviewing them",
+                      "Reinstall unrelated machines immediately"
+                    ]
+                  }
+                },
+                {
+                  "text": "A good handoff distinguishes observed times and outcomes from claims that would need separate evidence.",
+                  "code": "Host: DESK-24\n14:03Z Endpoint agent: unknown executable quarantined\n14:05Z Endpoint agent: a different process attempt denied\nApproved change calendar: no matching deployment",
+                  "ask": {
+                    "q": "Which statement belongs in a handoff based on the displayed events?",
+                    "a": "The agent reported quarantine at 14:03 and a later blocked attempt at 14:05",
+                    "wrong": [
+                      "All endpoint persistence has been removed",
+                      "The user intentionally caused the alert",
+                      "All workstations are affected"
+                    ]
+                  }
+                },
+                {
+                  "text": "Compare the program, device, time and outcome with the approved change or known-good baseline.",
+                  "code": "Host: DESK-24\n14:03Z Endpoint agent: unknown executable quarantined\n14:05Z Endpoint agent: a different process attempt denied\nApproved change calendar: no matching deployment",
+                  "ask": {
+                    "q": "What evidence helps distinguish a planned software update from unexpected activity?",
+                    "a": "A matching approved deployment record with time, device and expected program",
+                    "wrong": [
+                      "The machine’s wallpaper",
+                      "The bulk number of unread tickets",
+                      "The help desk’s phone schedule"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_endpoint-triage_01",
+              "q": "A file was quarantined and the same host later produced another blocked attempt. Which next step fits an analyst’s role?",
+              "c": [
+                "Preserve both events, compare related activity, and escalate through the endpoint playbook",
+                "Close the event because the first file was quarantined",
+                "Delete the event records before reviewing them",
+                "Reinstall unrelated machines immediately"
+              ],
+              "why": "The later activity changes the triage picture. Preserve both events and follow the approved response and escalation criteria.",
+              "objectives": [
+                "Endpoint Security"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Endpoint Security"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_endpoint-triage_02",
+              "q": "Which statement belongs in a handoff based on the displayed events?",
+              "c": [
+                "The agent reported quarantine at 14:03 and a later blocked attempt at 14:05",
+                "All endpoint persistence has been removed",
+                "The user intentionally caused the alert",
+                "All workstations are affected"
+              ],
+              "why": "A good handoff distinguishes observed times and outcomes from claims that would need separate evidence.",
+              "objectives": [
+                "Endpoint Security"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Endpoint Security"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_endpoint-triage_03",
+              "q": "What evidence helps distinguish a planned software update from unexpected activity?",
+              "c": [
+                "A matching approved deployment record with time, device and expected program",
+                "The machine’s wallpaper",
+                "The bulk number of unread tickets",
+                "The help desk’s phone schedule"
+              ],
+              "why": "Compare the program, device, time and outcome with the approved change or known-good baseline.",
+              "objectives": [
+                "Endpoint Security"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Endpoint Security"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_defensive-controls",
+          "name": "Network controls and verification",
+          "objectives": [
+            "Network Defense"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Network Defense"
+            }
+          ],
+          "notes": [
+            "A firewall or ACL permits approved flows and denies others at a defined boundary. A passive IDS observes and alerts; an inline IPS can enforce a policy. Endpoint signals and network telemetry answer different questions.",
+            "After adjusting a control, test both expected permits and expected denials using an authorized test system. Record timestamps and which side saw the traffic.",
+            "Finance uses a managed service reached from a dedicated workstation subnet. Check that only the approved service flow is permitted, and that a guest connection to it is declined and logged as intended."
+          ],
+          "gloss": [
+            [
+              "Firewall",
+              "Control that enforces a policy on network traffic"
+            ],
+            [
+              "IDS",
+              "Sensor that detects and reports matching activity"
+            ],
+            [
+              "IPS",
+              "Inline control that can prevent policy-matching traffic"
+            ],
+            [
+              "ACL",
+              "A list of rules that permits or denies defined traffic"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Network controls and verification",
+              "objectives": [
+                "Network Defense"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Network Defense"
+                }
+              ],
+              "idea": [
+                "A firewall or ACL permits approved flows and denies others at a defined boundary. A passive IDS observes and alerts; an inline IPS can enforce a policy. Endpoint signals and network telemetry answer different questions.",
+                "After adjusting a control, test both expected permits and expected denials using an authorized test system. Record timestamps and which side saw the traffic."
+              ],
+              "recipe": [
+                "Finance uses a managed service reached from a dedicated workstation subnet. Check that only the approved service flow is permitted, and that a guest connection to it is declined and logged as intended."
+              ],
+              "oops": [
+                "An alert is evidence of a detector match; a separate outcome field or enforcement log is needed to show a block."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A firewall or ACL permits approved flows and denies others at a defined boundary. A passive IDS observes and alerts; an inline IPS can enforce a policy. Endpoint signals and network telemetry answer different questions."
+                },
+                {
+                  "text": "After adjusting a control, test both expected permits and expected denials using an authorized test system. Record timestamps and which side saw the traffic."
+                },
+                {
+                  "text": "Finance uses a managed service reached from a dedicated workstation subnet. Check that only the approved service flow is permitted, and that a guest connection to it is declined and logged as intended."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_defensive-controls_01",
+              "q": "A passive sensor reports a suspicious event. Which statement is supported by the alert alone?",
+              "c": [
+                "The detector matched observed traffic",
+                "The traffic was blocked by the passive sensor",
+                "The endpoint was cleaned automatically",
+                "Every related attempt was prevented"
+              ],
+              "why": "A passive IDS can report a match. Prevention needs separate enforcement evidence.",
+              "objectives": [
+                "Network Defense"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Network Defense"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_defensive-controls_02",
+              "q": "Which test best demonstrates a boundary policy works?",
+              "c": [
+                "An approved internal flow succeeds and an unauthorized guest flow is denied",
+                "Only the allowed app opens from the internal network",
+                "The switch responds from the management workstation",
+                "The browser loads a cached page"
+              ],
+              "why": "Check both an expected permit and an expected denial from the relevant zones.",
+              "objectives": [
+                "Network Defense"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Network Defense"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_defensive-controls_03",
+              "q": "A firewall permits a connection, but the host denies login. What should an analyst report?",
+              "c": [
+                "The network policy allowed the flow and the host’s authentication rejected the attempt",
+                "Both controls blocked the same connection",
+                "No traffic reached any listener",
+                "The login succeeded because the flow was allowed"
+              ],
+              "why": "Network connectivity and application authentication are different control layers and produce different outcomes.",
+              "objectives": [
+                "Network Defense"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Network Defense"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_event-correlation",
+          "name": "Interactive case: correlate authentication and network logs",
+          "objectives": [
+            "Network Defense"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Network Defense"
+            }
+          ],
+          "notes": [
+            "A SIEM helps search and correlate events. Choose reliable join points such as UTC time, principal, host and connection identifiers. Understand what each facility records and check for clock drift.",
+            "Estimate urgency from the affected account, asset importance, evidence of a successful change, and applicable thresholds. Summarize the observed sequence and next requested action.",
+            "A help-desk account shows several failed sign-ins, an unexpected success, then an export shortly afterward. The logs share a session identifier. Check whether a change or known user activity explains the events and escalate according to the account-abuse playbook."
+          ],
+          "gloss": [
+            [
+              "Correlation",
+              "Finding a plausible relationship between observations from different sources"
+            ],
+            [
+              "SIEM",
+              "A system that collects events and supports investigation and alerts"
+            ],
+            [
+              "False positive",
+              "An alert whose suspected condition is not supported by the investigation"
+            ],
+            [
+              "Time normalization",
+              "Representing source times in a common time zone for comparison"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Interactive case: correlate authentication and network logs",
+              "objectives": [
+                "Network Defense"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Network Defense"
+                }
+              ],
+              "idea": [
+                "A SIEM helps search and correlate events. Choose reliable join points such as UTC time, principal, host and connection identifiers. Understand what each facility records and check for clock drift.",
+                "Estimate urgency from the affected account, asset importance, evidence of a successful change, and applicable thresholds. Summarize the observed sequence and next requested action."
+              ],
+              "recipe": [
+                "A help-desk account shows several failed sign-ins, an unexpected success, then an export shortly afterward. The logs share a session identifier. Check whether a change or known user activity explains the events and escalate according to the account-abuse playbook."
+              ],
+              "oops": [
+                "Several effects close together in time are a reason to investigate. A shared session ID makes the relationship stronger, while motive remains unknown."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Review the synthetic evidence. Turn on Predict mode to make each decision before seeing its explanation.",
+                  "code": "Synthetic timeline, UTC\n10:11Z Identity: help-desk account, repeated denied sign-ins\n10:13Z Identity: successful sign-in, session R24\n10:15Z App audit: customer record export, session R24\nChange calendar: no matching activity"
+                },
+                {
+                  "text": "A shared session identifier and consistent time provide a stronger link than coincidental proximity.",
+                  "code": "Synthetic timeline, UTC\n10:11Z Identity: help-desk account, repeated denied sign-ins\n10:13Z Identity: successful sign-in, session R24\n10:15Z App audit: customer record export, session R24\nChange calendar: no matching activity",
+                  "ask": {
+                    "q": "Which fields most directly connect the successful sign-in and the recorded export?",
+                    "a": "The shared session identifier and consistent timestamps",
+                    "wrong": [
+                      "The domain name shown in the app menu",
+                      "The color of the alert icon",
+                      "The event IDs without any matching identifiers"
+                    ]
+                  }
+                },
+                {
+                  "text": "The sequence includes a success and a possible sensitive action. That increases urgency compared with isolated failures.",
+                  "code": "Synthetic timeline, UTC\n10:11Z Identity: help-desk account, repeated denied sign-ins\n10:13Z Identity: successful sign-in, session R24\n10:15Z App audit: customer record export, session R24\nChange calendar: no matching activity",
+                  "ask": {
+                    "q": "Which reported sequence supports prompt escalation under a suspected account-abuse playbook?",
+                    "a": "Multiple failures, an unrecognized success and a sensitive export in the same session",
+                    "wrong": [
+                      "An expired browser tab with no login event",
+                      "A daily completed backup",
+                      "A scheduled administrator login with no state change"
+                    ]
+                  }
+                },
+                {
+                  "text": "Normalize the time basis and consider clock skew before drawing timeline conclusions.",
+                  "code": "Synthetic timeline, UTC\n10:11Z Identity: help-desk account, repeated denied sign-ins\n10:13Z Identity: successful sign-in, session R24\n10:15Z App audit: customer record export, session R24\nChange calendar: no matching activity",
+                  "ask": {
+                    "q": "A source logs local time while other sources log UTC. What should you do before comparing their ordering?",
+                    "a": "Convert using the source time zone and verify clock accuracy",
+                    "wrong": [
+                      "Keep local timestamps and sort by displayed text",
+                      "Assume the source is always one hour late",
+                      "Ignore all records that use UTC"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_event-correlation_01",
+              "q": "Which fields most directly connect the successful sign-in and the recorded export?",
+              "c": [
+                "The shared session identifier and consistent timestamps",
+                "The domain name shown in the app menu",
+                "The color of the alert icon",
+                "The event IDs without any matching identifiers"
+              ],
+              "why": "A shared session identifier and consistent time provide a stronger link than coincidental proximity.",
+              "objectives": [
+                "Network Defense"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Network Defense"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_event-correlation_02",
+              "q": "Which reported sequence supports prompt escalation under a suspected account-abuse playbook?",
+              "c": [
+                "Multiple failures, an unrecognized success and a sensitive export in the same session",
+                "An expired browser tab with no login event",
+                "A daily completed backup",
+                "A scheduled administrator login with no state change"
+              ],
+              "why": "The sequence includes a success and a possible sensitive action. That increases urgency compared with isolated failures.",
+              "objectives": [
+                "Network Defense"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Network Defense"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_event-correlation_03",
+              "q": "A source logs local time while other sources log UTC. What should you do before comparing their ordering?",
+              "c": [
+                "Convert using the source time zone and verify clock accuracy",
+                "Keep local timestamps and sort by displayed text",
+                "Assume the source is always one hour late",
+                "Ignore all records that use UTC"
+              ],
+              "why": "Normalize the time basis and consider clock skew before drawing timeline conclusions.",
+              "objectives": [
+                "Network Defense"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Network Defense"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_vulnerability-priorities",
+          "name": "Triage a vulnerability backlog",
+          "objectives": [
+            "Cyber Threat Management"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Cyber Threat Management"
+            },
+            {
+              "source": "ciscokev",
+              "section": "Known exploitation as a prioritization input"
+            }
+          ],
+          "notes": [
+            "Validate asset, product and version before assigning a finding. Prioritize by service importance, exposure, severity, evidence of exploitation and existing controls. A severity score is one input to a business risk decision.",
+            "Assign a remediation owner and target date. Record interim mitigations or approved exceptions and use trusted follow-up evidence to verify closure.",
+            "Two devices have findings. An external service runs an affected product with known exploitation. An isolated training device has an unconfirmed version match. Validate both findings and prioritize protecting the exposed service under the approved response policy."
+          ],
+          "gloss": [
+            [
+              "CVSS",
+              "A standardized way to express technical vulnerability severity"
+            ],
+            [
+              "KEV",
+              "CISA’s catalog of vulnerabilities known to be exploited"
+            ],
+            [
+              "Exposure",
+              "The extent to which a weakness can be reached or affect the organization"
+            ],
+            [
+              "Risk owner",
+              "Person accountable for the treatment decision and follow-up"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Triage a vulnerability backlog",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "ciscokev",
+                  "section": "Known exploitation as a prioritization input"
+                }
+              ],
+              "idea": [
+                "Validate asset, product and version before assigning a finding. Prioritize by service importance, exposure, severity, evidence of exploitation and existing controls. A severity score is one input to a business risk decision.",
+                "Assign a remediation owner and target date. Record interim mitigations or approved exceptions and use trusted follow-up evidence to verify closure."
+              ],
+              "recipe": [
+                "Two devices have findings. An external service runs an affected product with known exploitation. An isolated training device has an unconfirmed version match. Validate both findings and prioritize protecting the exposed service under the approved response policy."
+              ],
+              "oops": [
+                "Severity, exploitation and reachability answer different questions. Do not treat a public advisory as proof of compromise in your environment."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Validate asset, product and version before assigning a finding. Prioritize by service importance, exposure, severity, evidence of exploitation and existing controls. A severity score is one input to a business risk decision."
+                },
+                {
+                  "text": "Assign a remediation owner and target date. Record interim mitigations or approved exceptions and use trusted follow-up evidence to verify closure."
+                },
+                {
+                  "text": "Two devices have findings. An external service runs an affected product with known exploitation. An isolated training device has an unconfirmed version match. Validate both findings and prioritize protecting the exposed service under the approved response policy."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_vulnerability-priorities_01",
+              "q": "Two findings share the same technical severity score. Which context supports addressing one first?",
+              "c": [
+                "Verified applicability, internet exposure, business impact and known exploitation",
+                "The alphabetical order of the products",
+                "The length of the advisory title",
+                "Which finding has a familiar icon"
+              ],
+              "why": "The same severity can lead to different risk when exposure, impact and exploitation evidence differ.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "ciscokev",
+                  "section": "Known exploitation as a prioritization input"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_vulnerability-priorities_02",
+              "q": "Which evidence best establishes that a published advisory applies to a managed system?",
+              "c": [
+                "Inventory confirms the affected product, version and relevant conditions",
+                "The vendor name appears somewhere in the building",
+                "The server responds to a health check",
+                "The advisory has many views"
+              ],
+              "why": "Match specific version and conditions with authoritative inventory before assigning the finding.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "ciscokev",
+                  "section": "Known exploitation as a prioritization input"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_vulnerability-priorities_03",
+              "q": "How should an authorized analyst confirm closure of a remediated vulnerability?",
+              "c": [
+                "Check the fixed version and validate the result with approved verification",
+                "Move the ticket to done without evidence",
+                "Delete the original record",
+                "Change the device hostname"
+              ],
+              "why": "Record the remedial change and independently confirm the endpoint now satisfies the fix or approved control.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "ciscokev",
+                  "section": "Known exploitation as a prioritization input"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_threat-context",
+          "name": "Threat intelligence and confidence",
+          "objectives": [
+            "Cyber Threat Management"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Cyber Threat Management"
+            }
+          ],
+          "notes": [
+            "An indicator is an observable detail that may help describe activity. Context includes source credibility, date, scope, related behavior and whether the indicator applies to local events.",
+            "Treat an external indicator as a lead. Compare authorized logs and neighboring signals, and record confidence, expiration or next review.",
+            "A feed marks an address previously used by a hosted service. Local traffic went there after the feed entry aged and a business service also used the address. Record the match and examine behavior and timing before asserting an incident."
+          ],
+          "gloss": [
+            [
+              "Indicator",
+              "An observation such as a file hash, host, or address reported in context"
+            ],
+            [
+              "Confidence",
+              "How strongly the available evidence supports an assessment"
+            ],
+            [
+              "Corroboration",
+              "Independent evidence that supports the same conclusion"
+            ],
+            [
+              "False match",
+              "A match that lacks the context needed to identify the reported activity"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Threat intelligence and confidence",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                }
+              ],
+              "idea": [
+                "An indicator is an observable detail that may help describe activity. Context includes source credibility, date, scope, related behavior and whether the indicator applies to local events.",
+                "Treat an external indicator as a lead. Compare authorized logs and neighboring signals, and record confidence, expiration or next review."
+              ],
+              "recipe": [
+                "A feed marks an address previously used by a hosted service. Local traffic went there after the feed entry aged and a business service also used the address. Record the match and examine behavior and timing before asserting an incident."
+              ],
+              "oops": [
+                "Shared infrastructure can produce unrelated matches. Report the confidence level and evidence supporting it."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "An indicator is an observable detail that may help describe activity. Context includes source credibility, date, scope, related behavior and whether the indicator applies to local events."
+                },
+                {
+                  "text": "Treat an external indicator as a lead. Compare authorized logs and neighboring signals, and record confidence, expiration or next review."
+                },
+                {
+                  "text": "A feed marks an address previously used by a hosted service. Local traffic went there after the feed entry aged and a business service also used the address. Record the match and examine behavior and timing before asserting an incident."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_threat-context_01",
+              "q": "A dated external indicator matches a shared hosting IP in local logs. What is the best next step?",
+              "c": [
+                "Check timing, destination context and corroborating local behavior",
+                "Declare compromise solely from the IP match",
+                "Ignore all future feed data",
+                "Attribute the activity to a specific group immediately"
+              ],
+              "why": "A match on shared infrastructure is ambiguous. Validate context and look for supporting evidence.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_threat-context_02",
+              "q": "Which report best communicates uncertainty?",
+              "c": [
+                "One indicator matched, and no independent corroboration has been identified yet",
+                "The indicator proves every endpoint is infected",
+                "The feed is always right",
+                "The match proves the actor’s motive"
+              ],
+              "why": "The evidence statement gives readers the observation and the remaining uncertainty.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_threat-context_03",
+              "q": "Which two records strengthen a hypothesis about a particular host?",
+              "c": [
+                "Independent host and network events with consistent time and shared identifiers",
+                "Two screenshots of the same raw log",
+                "A week-old rumor and an alert color",
+                "Two copies of one unverified claim"
+              ],
+              "why": "Independent records can corroborate identity and timing better than duplicates.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_incident-handoff",
+          "name": "Interactive case: document and escalate an incident",
+          "objectives": [
+            "Cyber Threat Management"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Cyber Threat Management"
+            },
+            {
+              "source": "cisconistir",
+              "section": "Incident communication, analysis and evidence"
+            }
+          ],
+          "notes": [
+            "Write an incident handoff with the affected asset, observed times and actions, business impact, confidence, steps already taken and the decision or help needed. Follow the organization’s evidence and communication procedures.",
+            "Preserve source records in approved storage with access controls and record their provenance and any transfers. Escalate on the applicable criteria and keep customers and internal teams informed through assigned roles.",
+            "An audit log shows an unrecognized administrative change on a service with a business owner. The incident channel requires the UTC time, service name, observed action and operator notification. Record evidence and follow the escalation instructions."
+          ],
+          "gloss": [
+            [
+              "Incident record",
+              "An approved location for evidence, decisions and updates"
+            ],
+            [
+              "Chain of custody",
+              "Documented handling and transfers of evidence"
+            ],
+            [
+              "Containment",
+              "Action intended to limit spread or reduce ongoing harm"
+            ],
+            [
+              "Escalation",
+              "Routing an issue to the role authorized to investigate or decide"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Interactive case: document and escalate an incident",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "cisconistir",
+                  "section": "Incident communication, analysis and evidence"
+                }
+              ],
+              "idea": [
+                "Write an incident handoff with the affected asset, observed times and actions, business impact, confidence, steps already taken and the decision or help needed. Follow the organization’s evidence and communication procedures.",
+                "Preserve source records in approved storage with access controls and record their provenance and any transfers. Escalate on the applicable criteria and keep customers and internal teams informed through assigned roles."
+              ],
+              "recipe": [
+                "An audit log shows an unrecognized administrative change on a service with a business owner. The incident channel requires the UTC time, service name, observed action and operator notification. Record evidence and follow the escalation instructions."
+              ],
+              "oops": [
+                "Identify uncertainty explicitly. An unrecognized action is evidence worth reporting, while its source or intent may remain unclear."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Review the synthetic evidence. Turn on Predict mode to make each decision before seeing its explanation.",
+                  "code": "Synthetic audit event\n15:18Z Service: billing portal\nObserved change: new admin export permission enabled\nChange register: no matching approved request\nOwner: business applications team"
+                },
+                {
+                  "text": "A factual handoff preserves what the log shows and directs the authorized team to determine source, scope and action.",
+                  "code": "Synthetic audit event\n15:18Z Service: billing portal\nObserved change: new admin export permission enabled\nChange register: no matching approved request\nOwner: business applications team",
+                  "ask": {
+                    "q": "Which first handoff captures the evidence without overclaiming?",
+                    "a": "Identify the service, timestamp and observed change, state the uncertainty, and request review through the approved incident channel",
+                    "wrong": [
+                      "Declare the identity and intent of an attacker from one log line",
+                      "Copy the raw log into a public chat",
+                      "Restore the service and clear logs before notifying anyone"
+                    ]
+                  }
+                },
+                {
+                  "text": "Document evidence provenance and custody so subsequent handlers can understand and verify it.",
+                  "code": "Synthetic audit event\n15:18Z Service: billing portal\nObserved change: new admin export permission enabled\nChange register: no matching approved request\nOwner: business applications team",
+                  "ask": {
+                    "q": "A responder transfers an evidence export into approved storage. What should be documented?",
+                    "a": "Source, acquisition time, handler and the transfer or integrity details required by policy",
+                    "wrong": [
+                      "Only the size of the storage volume",
+                      "Only the day of the week",
+                      "The responder’s unrelated private notes"
+                    ]
+                  }
+                },
+                {
+                  "text": "Escalate promptly to the designated roles. They apply the organization’s notification procedure.",
+                  "code": "Synthetic audit event\n15:18Z Service: billing portal\nObserved change: new admin export permission enabled\nChange register: no matching approved request\nOwner: business applications team",
+                  "ask": {
+                    "q": "An incident may involve regulated data. Who determines external notification under the plan?",
+                    "a": "The assigned incident, privacy or legal roles under the applicable procedure",
+                    "wrong": [
+                      "Any person who saw the alert",
+                      "The first public post describing the event",
+                      "The software vendor alone"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_incident-handoff_01",
+              "q": "Which first handoff captures the evidence without overclaiming?",
+              "c": [
+                "Identify the service, timestamp and observed change, state the uncertainty, and request review through the approved incident channel",
+                "Declare the identity and intent of an attacker from one log line",
+                "Copy the raw log into a public chat",
+                "Restore the service and clear logs before notifying anyone"
+              ],
+              "why": "A factual handoff preserves what the log shows and directs the authorized team to determine source, scope and action.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "cisconistir",
+                  "section": "Incident communication, analysis and evidence"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_incident-handoff_02",
+              "q": "A responder transfers an evidence export into approved storage. What should be documented?",
+              "c": [
+                "Source, acquisition time, handler and the transfer or integrity details required by policy",
+                "Only the size of the storage volume",
+                "Only the day of the week",
+                "The responder’s unrelated private notes"
+              ],
+              "why": "Document evidence provenance and custody so subsequent handlers can understand and verify it.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "cisconistir",
+                  "section": "Incident communication, analysis and evidence"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_incident-handoff_03",
+              "q": "An incident may involve regulated data. Who determines external notification under the plan?",
+              "c": [
+                "The assigned incident, privacy or legal roles under the applicable procedure",
+                "Any person who saw the alert",
+                "The first public post describing the event",
+                "The software vendor alone"
+              ],
+              "why": "Escalate promptly to the designated roles. They apply the organization’s notification procedure.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "cisconistir",
+                  "section": "Incident communication, analysis and evidence"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "ciscoccst_containment-recovery",
+          "name": "Containment, recovery and continuity",
+          "objectives": [
+            "Cyber Threat Management"
+          ],
+          "refs": [
+            {
+              "source": "ciscopath",
+              "section": "Cyber Threat Management"
+            },
+            {
+              "source": "cisconistir",
+              "section": "Response, recovery and improvement"
+            }
+          ],
+          "notes": [
+            "Containment limits harm. Remediation addresses the confirmed cause and persistence. Recovery returns services to expected operation and verifies policy and health. A continuity plan describes how priority work proceeds during disruption.",
+            "A recovery time objective is how soon to restore service. A recovery point objective limits tolerable data loss in time. Use tested backups and recovery evidence, and capture follow-up improvements.",
+            "After isolating an affected file service, test an authorized clean restore, verify application behavior and relevant policy, then return the service to production under the recovery plan."
+          ],
+          "gloss": [
+            [
+              "RTO",
+              "Target time to restore a service after disruption"
+            ],
+            [
+              "RPO",
+              "Tolerable loss of data measured as a span of time"
+            ],
+            [
+              "Continuity",
+              "Arrangements to keep priority operations functioning"
+            ],
+            [
+              "Post-incident review",
+              "A review of evidence, actions and improvements after stabilizing an incident"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Containment, recovery and continuity",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "cisconistir",
+                  "section": "Response, recovery and improvement"
+                }
+              ],
+              "idea": [
+                "Containment limits harm. Remediation addresses the confirmed cause and persistence. Recovery returns services to expected operation and verifies policy and health. A continuity plan describes how priority work proceeds during disruption.",
+                "A recovery time objective is how soon to restore service. A recovery point objective limits tolerable data loss in time. Use tested backups and recovery evidence, and capture follow-up improvements."
+              ],
+              "recipe": [
+                "After isolating an affected file service, test an authorized clean restore, verify application behavior and relevant policy, then return the service to production under the recovery plan."
+              ],
+              "oops": [
+                "Do not return a system to service solely because it starts. Confirm business functions and verify the controls needed for safe operation."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Containment limits harm. Remediation addresses the confirmed cause and persistence. Recovery returns services to expected operation and verifies policy and health. A continuity plan describes how priority work proceeds during disruption."
+                },
+                {
+                  "text": "A recovery time objective is how soon to restore service. A recovery point objective limits tolerable data loss in time. Use tested backups and recovery evidence, and capture follow-up improvements."
+                },
+                {
+                  "text": "After isolating an affected file service, test an authorized clean restore, verify application behavior and relevant policy, then return the service to production under the recovery plan."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "ciscoccst_containment-recovery_01",
+              "q": "What should support the decision to restore service following an endpoint incident?",
+              "c": [
+                "Verified remedial changes, test results, and approval under the recovery plan",
+                "A single successful boot with no validation",
+                "The newest alert color",
+                "Elapsed time since a user requested help"
+              ],
+              "why": "A controlled recovery uses evidence that the cause and affected service have been checked.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "cisconistir",
+                  "section": "Response, recovery and improvement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_containment-recovery_02",
+              "q": "The team must restore service within four hours and tolerate at most 15 minutes of lost data. Which target describes the four hours?",
+              "c": [
+                "Recovery time objective",
+                "Recovery point objective",
+                "Mean time between failures",
+                "Log retention threshold"
+              ],
+              "why": "RTO is the time goal for service restoration. RPO sets the acceptable data loss in time.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "cisconistir",
+                  "section": "Response, recovery and improvement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "ciscoccst_containment-recovery_03",
+              "q": "Which output makes a post-incident review actionable?",
+              "c": [
+                "Corrective actions with accountable owners and due dates",
+                "A message that the incident is closed without notes",
+                "A generic promise to be more careful",
+                "A new logo for the alert console"
+              ],
+              "why": "Assigning actions, owners and dates lets the organization track improvements through completion.",
+              "objectives": [
+                "Cyber Threat Management"
+              ],
+              "refs": [
+                {
+                  "source": "ciscopath",
+                  "section": "Cyber Threat Management"
+                },
+                {
+                  "source": "cisconistir",
+                  "section": "Response, recovery and improvement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "mode": "practice",
+        "count": 18,
+        "minutes": 30
+      }
     }
   ],
   "drivingJurisdictions": [

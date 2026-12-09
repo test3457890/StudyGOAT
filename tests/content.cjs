@@ -64,6 +64,21 @@ for(const j of data.drivingJurisdictions)assert(directory.includes(`| ${j.name} 
 assert.equal(status.counts(data).builtIn,data.tracks.length+3);
 assert.equal(status.counts(data).questions,count);
 const network=data.tracks.find(track=>track.id==='network009');
+const cisco=data.tracks.find(track=>track.id==='ciscoccst');
+assert.equal(cisco.status,'partial');
+assert.equal(cisco.topics.length,12);
+assert.equal(cisco.objectives.length,6);
+assert.deepEqual(new Set(cisco.topics.flatMap(topic=>topic.objectives)),new Set(cisco.objectives));
+assert.equal(cisco.topics.flatMap(topic=>topic.bank).length,36);
+assert.equal(cisco.exam.count,18);
+const ciscoCases=cisco.topics.flatMap(topic=>topic.lessons).filter(lesson=>lesson.steps.some(step=>step.ask));
+assert.equal(ciscoCases.length,3);
+for(const lesson of ciscoCases){
+ const topic=cisco.topics.find(topic=>topic.lessons.includes(lesson));
+ assert(lesson.steps[0].code);
+ assert.deepEqual(lesson.steps.filter(step=>step.ask).map(step=>[step.ask.q,step.ask.a]),
+  topic.bank.map(question=>[question.q,question.c[0]]));
+}
 const expectedNetworkObjectives=[8,4,5,3,5].flatMap((size,index)=>Array.from({length:size},(_,sub)=>`${index+1}.${sub+1}`));
 assert.equal(network.status,'partial');
 assert.deepEqual(network.objectives,expectedNetworkObjectives);

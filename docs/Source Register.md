@@ -176,3 +176,9 @@ November 13 lighting review: 50 selected state sources and locators are recorded
 The [historical CISA workforce guide](https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20Workforce%20Training%20Guide_508c.pdf) names a related offering. CISA [documented the FedVTE transition to CISA Learning](https://niccs.cisa.gov/sites/default/files/documents/CISA%20Learning%20FAQs.pdf). StudyGOAT uses a topic label pending current listing evidence.
 
 All four StudyGOAT additions contain original lessons and questions. DoD course credit comes from each official provider.
+
+## Cisco Junior Cybersecurity Analyst prep
+
+Cisco's [official training outline](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccst-cybersecurity.html) identifies the six NetAcad areas and relates them to the separate [CCST Cybersecurity 100-160 exam](https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html). The [StudyGOAT coverage table](wiki/Cisco-Junior-Cybersecurity-Analyst.md#coverage-and-overlap) records the material reused as background from Network+ and the analyst skills practiced in this track. Links checked December 8, 2026.
+
+Vulnerability decisions reference the [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog). Response and recovery reference [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final). Lessons, practice questions and case logs are original, with synthetic entities and observations.

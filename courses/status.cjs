@@ -42,6 +42,7 @@ const managed={
  'docs/wiki/Study-Tools.md':['SUMMARY'],
  'docs/Publication Status.md':['SUMMARY'],
  'docs/wiki/Network-Plus.md':['NETWORK009'],
+ 'docs/wiki/Cisco-Junior-Cybersecurity-Analyst.md':['CISCOCCST'],
  'docs/wiki/DoD-CUI-Training-Prep.md':['DODCUI'],
  'docs/wiki/DoD-Cyber-Awareness-Prep.md':['DODCYBER'],
  'docs/wiki/Cyber-Supply-Chain-Risk-Prep.md':['SUPPLYCHAIN']

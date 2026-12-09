@@ -68,4 +68,4 @@ Track this as an external application opportunity. The lead describes a competit
 
 ## Where to start
 
-Verify the Cisco Junior Cybersecurity Analyst Career Path and check for overlap with Network+ and the other Cisco courses. Use the ranked list for later course decisions.
+The Cisco prep draft is linked from [project state](PROJECT_STATE.md). Take up AttackIQ’s Foundations of Operationalizing MITRE ATT&CK next. Verify its current title and syllabus, and compare it against the new Cisco threat-intelligence material and the current Security+ track. Qualys follows in the ranked list.
