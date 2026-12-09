@@ -48,3 +48,9 @@
 - Verified the merge of `2ff8a3c` and main at `4967439`. `npm test`, `npm run catalog:check`, and all nine scripts in `npm run test:browser` passed locally.
 - At 390 CSS pixels, keyboard navigation returned to step 1 and previewed the next frame for all three exercises. The double-hash example placed key 12 in slot 8, the quicksort pivot reached its independently calculated index, and the stack printed all three expected values in order.
 - The combined standalone export test verifies the updated course directory and Cisco entry alongside the offline stepper.
+
+## CS 315 walkthrough expansion
+
+- `npm test` and `npm run catalog:check` passed. The nine existing Chromium scripts and the new CS 315 walkthrough script passed.
+- The new test validates 6,480 generated cases against independent answers across 23 newly covered generators and five graph variants. It checks start and final frames for 4,800 cases from the 20 prior generators, and checks visual frames and keyed answers for 140 fixed exam lab exercises.
+- The keyboard and diagram controls passed at 390 CSS pixels. Screenshots in `docs/screenshots/cs315-coverage/` show AVL, B-tree, and Dijkstra walkthroughs.
