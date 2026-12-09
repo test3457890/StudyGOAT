@@ -359,6 +359,14 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .lesson-formats svg{display:block;width:min(100%,270px);height:auto}
 .lesson-formats figcaption{margin-top:8px;color:var(--muted)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Shared walkthrough navigation stays usable on narrow screens and with touch. */
+.step-header{margin-top:0;justify-content:space-between}
+.practice-walkthrough{margin-top:12px;min-width:0}
+.practice-walkthrough .step-visual{overflow-x:auto}
+.practice-walkthrough .step-controls button,.walk-trigger{min-height:44px}
+.practice-walkthrough .stepbox{overflow-wrap:anywhere}
+.walk-trigger{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.practice-walkthrough *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -518,6 +526,7 @@ Aim for 1 to 3 lessons, 4 to 8 steps each, and 12 to 20 bank questions when the 
 - After editing: run the generator tests, check for dashes (must be 0), then republish.
 </script>
 <script src="assets/opendyslexic.js"></script>
+<script src="courses/practice-walkthroughs.js"></script>
 <script>const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 /*GEN-START*/
 const rnd=n=>Math.floor(Math.random()*n);
@@ -613,11 +622,21 @@ function llViz(vals){return '<div class="ll"><span class="muted">head</span> →
 function genLLInsert(){const vals=uniq(4+rnd(2),1,60).sort((a,b)=>a-b);let x;do{x=1+rnd(70)}while(vals.includes(x));
  const before=vals.filter(v=>v<x);const head=`At the head (before ${vals[0]})`;const ans=before.length?`After ${before[before.length-1]}`:head;
  const res=[...vals,x].sort((a,b)=>a-b);
- return Q(`This list is kept <b>sorted</b>. Where does a new node with <b>${x}</b> get linked in?`,llViz(vals),ans,shuffle([head,...vals.map(v=>'After '+v)]),
- `Walk while the next value is less than ${x}. ${before.length?`You stop at ${before[before.length-1]}, so link the new node after it.`:`Every value is bigger, so it becomes the new head.`} Result: ${res.join(' → ')}.`)}
+ return StudyWalk.attach(Q(`This list is kept <b>sorted</b>. Where does a new node with <b>${x}</b> get linked in?`,llViz(vals),ans,shuffle([head,...vals.map(v=>'After '+v)]),
+ `Walk while the next value is less than ${x}. ${before.length?`You stop at ${before[before.length-1]}, so link the new node after it.`:`Every value is bigger, so it becomes the new head.`} Result: ${res.join(' → ')}.`),q=>[
+  step(llViz(vals),'Start at the head of the sorted list.'),
+  ...before.map(value=>step(llViz(vals),`${value} is smaller than ${x}, so follow its next pointer.`)),
+  step(llViz(vals),`Point the new node at ${vals[before.length]??'NULL'} first.`),
+  step(llViz(res),'Answer: '+esc(q.answer))
+ ],genLLInsert)}
 function genLLDelete(){const vals=uniq(5,1,60);const i=1+rnd(3);const d=vals[i];const res=vals.filter(v=>v!==d);
- return Q(`You delete <b>${d}</b>. What does the node <b>${vals[i-1]}</b> point to afterward?`,llViz(vals),String(vals[i+1]),[String(d),'NULL',String(vals[0]),String(vals[i-1])],
- `prev (${vals[i-1]}) skips over ${d}: prev->next = cur->next, which is ${vals[i+1]}. Then free(cur). Result: ${res.join(' → ')}.`)}
+ return StudyWalk.attach(Q(`You delete <b>${d}</b>. What does the node <b>${vals[i-1]}</b> point to afterward?`,llViz(vals),String(vals[i+1]),[String(d),'NULL',String(vals[0]),String(vals[i-1])],
+ `prev (${vals[i-1]}) skips over ${d}: prev->next = cur->next, which is ${vals[i+1]}. Then free(cur). Result: ${res.join(' → ')}.`),q=>[
+  step(llViz(vals),'Start with the given links.'),
+  step(llViz(vals),`Save the node after ${d} before changing the link.`),
+  step(llViz(res),`Point ${vals[i-1]} past ${d} so the tail stays connected.`),
+  step(llViz(res),'Answer: '+esc(q.answer))
+ ],genLLDelete)}
 
 /* ---------- hash tables ---------- */
 function probeSeq(k,m,method,{homeFactor=1,stepFactor}={}){
@@ -658,13 +677,13 @@ function genHashDeletion(){
  const rule=`Size 7, H(key) = key % 7. ${hashProbeRule(method,7)}. DEL means deleted. `;
  const viz=htViz(deleted,{[home]:'tomb'});
  if(Math.random()<0.5){
-  return Q(rule+`Which slots do you check, in order, to find <b>${keys[2]}</b>?`,viz,search.join(', '),
+  return StudyWalk.attach(Q(rule+`Which slots do you check, in order, to find <b>${keys[2]}</b>?`,viz,search.join(', '),
     [String(home),String(search.at(-1)),[...search].reverse().join(', ')],
-    `Follow the original probe sequence. DEL at ${home} does not stop the search. The key is in slot ${search.at(-1)}.`);
+    `Follow the original probe sequence. DEL at ${home} does not stop the search. The key is in slot ${search.at(-1)}.`), q=>hashWalk(q,StudyWalk.hashProbeFrom(deleted,keys[2],method,'search'),'found'), genHashDeletion);
  }
- return Q(rule+`Insert the new key <b>${keys[3]}</b>. Which slot takes it?`,viz,`Slot ${home}`,
+ return StudyWalk.attach(Q(rule+`Insert the new key <b>${keys[3]}</b>. Which slot takes it?`,viz,`Slot ${home}`,
    reuse.slice(1).concat([home+1,home+2]).map(slot=>`Slot ${slot%7}`),
-   `Remember the first DEL. Finish checking ${reuse.join(' → ')} for a duplicate. The new key goes in the remembered slot ${home}.`);
+   `Remember the first DEL. Finish checking ${reuse.join(' → ')} for a duplicate. The new key goes in the remembered slot ${home}.`), q=>hashWalk(q,StudyWalk.hashProbeFrom(deleted,keys[3],method,'insert'),'reserved'), genHashDeletion);
 }
 function genHash(){for(let t=0;t<300;t++){const method=pick(['linear','quadratic','double']),m=pick(method==='linear'?[7,10,11]:[7,11]);const home=rnd(m);const n=3+rnd(2);const keys=[];
  while(keys.length<n){const k=Math.random()<0.55?home+m*(1+rnd(8)):1+rnd(98);if(!keys.includes(k))keys.push(k)}
@@ -674,9 +693,9 @@ function genHash(){for(let t=0;t<300;t++){const method=pick(['linear','quadratic
  const steps=P.s.slice(0,idx+1).map((s,i)=>T[s]===null?`i=${i}: slot ${s} is empty, place it`:`i=${i}: slot ${s} has ${T[s]}`).join('<br>');
  const viz=`<table class="ht"><tr>${T.map((_,i)=>`<td>${i}</td>`).join('')}</tr><tr>${T.map(v=>`<td>${v===null?'':v}</td>`).join('')}</tr></table>`;
  const empties=T.map((v,i)=>v===null?i:-1).filter(i=>i>=0&&i!==slot);
- return Q(`Table size ${m}, H(key) = key % ${m}, <b>${method==='double'?'double hashing':method+' probing'}</b>: ${hashProbeRule(method,m)}.<br>Where does <b>${last}</b> go?`,viz,
+ return StudyWalk.attach(Q(`Table size ${m}, H(key) = key % ${m}, <b>${method==='double'?'double hashing':method+' probing'}</b>: ${hashProbeRule(method,m)}.<br>Where does <b>${last}</b> go?`,viz,
   `Slot ${slot}`,[`Slot ${P.h}`,...shuffle(empties).map(i=>'Slot '+i)],
-  `H(${last}) = ${P.h}${method==='double'?`, H2(${last}) = ${P.h2}`:''}.<br>${steps}`,()=>'Slot '+rnd(m))}
+  `H(${last}) = ${P.h}${method==='double'?`, H2(${last}) = ${P.h2}`:''}.<br>${steps}`,()=>'Slot '+rnd(m)), q=>hashWalk(q,StudyWalk.hashProbeFrom(T,last,method,'insert'),'insert'), genHash)}
  return bankQ('hash')}
 
 /* ---------- heaps ---------- */
@@ -685,17 +704,17 @@ function heapPop(a){const last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){co
 const arrStr=a=>'['+a.join(', ')+']';
 function perturb(a){const b=a.slice();const i=1+rnd(b.length-1);let j;do{j=1+rnd(b.length-1)}while(j===i);[b[i],b[j]]=[b[j],b[i]];return arrStr(b)}
 function genHeapBuild(){const v=uniq(5+rnd(2),1,60);const a=[];for(const x of v)heapPush(a,x);
- return Q(`Insert these into an empty <b>min-heap</b>, bubbling up each time: <span class="mono">${v.join(', ')}</span>.<br>What is the final array?`,'',arrStr(a),[arrStr(v),arrStr(v.slice().sort((x,y)=>x-y))],
- `Add each value at the end, then swap with its parent while the parent is bigger. Final heap:<div class="viz">${treeSVG(arrTree(a))}</div>`,()=>perturb(a))}
+ return StudyWalk.attach(Q(`Insert these into an empty <b>min-heap</b>, bubbling up each time: <span class="mono">${v.join(', ')}</span>.<br>What is the final array?`,'',arrStr(a),[arrStr(v),arrStr(v.slice().sort((x,y)=>x-y))],
+ `Add each value at the end, then swap with its parent while the parent is bigger. Final heap:<div class="viz">${treeSVG(arrTree(a))}</div>`,()=>perturb(a)), q=>heapWalk(q,v,false), genHeapBuild)}
 function genHeapPop(){const v=uniq(6+rnd(2),1,60);const a=[];for(const x of v)heapPush(a,x);const b=a.slice();heapPop(b);
- return Q(`Remove the min from this min-heap (move the last element to the root, then bubble down). What is the new array?`,`<div class="mono" style="text-align:center;margin-bottom:8px">${arrStr(a)}</div>`+treeSVG(arrTree(a)),
+ return StudyWalk.attach(Q(`Remove the min from this min-heap (move the last element to the root, then bubble down). What is the new array?`,`<div class="mono" style="text-align:center;margin-bottom:8px">${arrStr(a)}</div>`+treeSVG(arrTree(a)),
  arrStr(b),[arrStr(a.slice(1)),arrStr([a[a.length-1],...a.slice(1,-1)])],
- `Remove ${a[0]}. Move ${a[a.length-1]} to the root, then swap with the <b>smaller</b> child until it is ≤ both children.<div class="viz">${treeSVG(arrTree(b))}</div>`,()=>perturb(b))}
+ `Remove ${a[0]}. Move ${a[a.length-1]} to the root, then swap with the <b>smaller</b> child until it is ≤ both children.<div class="viz">${treeSVG(arrTree(b))}</div>`,()=>perturb(b)), q=>heapWalk(q,a,true), genHeapPop)}
 function genHeapValid(){const v=uniq(6+rnd(2),1,60);const a=[];for(const x of v)heapPush(a,x);const broken=Math.random()<0.5;let bad=null;
  if(broken){const i=1+rnd(a.length-1),p=(i-1)>>1;[a[i],a[p]]=[a[p],a[i]];bad=[a[p],a[i]]}
  let valid=true,why='Every parent is ≤ both of its children, and the shape is complete.';for(let i=1;i<a.length;i++){const p=(i-1)>>1;if(a[p]>a[i]){valid=false;why=`${a[p]} is the parent of ${a[i]}, but ${a[p]} > ${a[i]}, so the order rule breaks.`;break}}
- return Q(`Is this a valid <b>min-heap</b>?`,`<div class="mono" style="text-align:center;margin-bottom:8px">${arrStr(a)}</div>`+treeSVG(arrTree(a),bad||[]),
- valid?'Yes, it is valid':'No, it breaks the order rule',['Yes, it is valid','No, it breaks the order rule','No, it breaks the shape rule','No, siblings are out of order'],why)}
+ return StudyWalk.attach(Q(`Is this a valid <b>min-heap</b>?`,`<div class="mono" style="text-align:center;margin-bottom:8px">${arrStr(a)}</div>`+treeSVG(arrTree(a),bad||[]),
+ valid?'Yes, it is valid':'No, it breaks the order rule',['Yes, it is valid','No, it breaks the order rule','No, it breaks the shape rule','No, siblings are out of order'],why), q=>heapCheckWalk(q,a), genHeapValid)}
 
 /* ---------- sets ---------- */
 const POOL=['Apple','Banana','Orange','Red','Blue','Green','Grape','Lime','Cherry','Plum','Gold','Mint'];
@@ -749,8 +768,12 @@ function genHB(){const want=Math.random()<0.5;for(let t=0;t<500;t++){const v=uni
  want?'Every node has a balance factor of -1, 0 or +1.':`${deepest.k} has left height ${ht(deepest.l)} and right height ${ht(deepest.r)}, a balance factor of ${bf(deepest)}. That breaks HB(1).`)}return bankQ('avl')}
 function genDel(){for(;;){const v=uniq(8,1,60);const r=build(v);const two=allNodes(r).filter(n=>n.l&&n.r);if(!two.length)continue;const n=pick(two);
  let s=n.r;while(s.l)s=s.l;let p=n.l;while(p.r)p=p.r;
- return Q(`Delete <b>${n.k}</b> (it has 2 children). Using the <b>smallest value in the right subtree</b>, which value replaces it?`,treeSVG(r,[n.k]),s.k,[p.k,n.l.k,n.r.k],
- `Go right once (${n.r.k}), then left as far as possible: ${s.k}. Your slides also allow the largest value in the left subtree (${p.k}), but this question asked for the right side. In an AVL tree, check HB(1) on the way back up afterward.`,()=>pick(v.filter(x=>x!==n.k)))}}
+ return StudyWalk.attach(Q(`Delete <b>${n.k}</b> (it has 2 children). Using the <b>smallest value in the right subtree</b>, which value replaces it?`,treeSVG(r,[n.k]),s.k,[p.k,n.l.k,n.r.k],
+ `Go right once (${n.r.k}), then left as far as possible: ${s.k}. Your slides also allow the largest value in the left subtree (${p.k}), but this question asked for the right side. In an AVL tree, check HB(1) on the way back up afterward.`,()=>pick(v.filter(x=>x!==n.k))), q=>[
+  step(treeSVG(r,[n.k],{[n.k]:'remove'}),'Start at the key you want to delete.'),
+  ...StudyWalk.bstSuccessorFrom(n).map(({k},i)=>step(treeSVG(r,[k],{[k]:'check'}),i===0?'Go right once.':'Go left to find a smaller key.')),
+  step(treeSVG(bstDel(build(v),n.k),[s.k],{[s.k]:'replacement'}),'Answer: '+esc(q.answer))
+ ], genDel)}}
 
 /* ---------- skip lists ---------- */
 function genSkip(){for(;;){const S0=uniq(8,1,99).sort((a,b)=>a-b);const S1=S0.filter(()=>Math.random()<0.5);const S2=S1.filter(()=>Math.random()<0.5);if(S1.length<3||S2.length<1||S1.length===S2.length)continue;
@@ -993,15 +1016,15 @@ function insPasses(a,k){a=a.slice();for(let u=1;u<=k&&u<a.length;u++){const e=a[
 function bubPasses(a,k){a=a.slice();const n=a.length;for(let i=0;i<k;i++)for(let j=1;j<n-i;j++)if(a[j-1]>a[j])[a[j-1],a[j]]=[a[j],a[j-1]];return a}
 function partition(a,low,high){a=a.slice();const p=a[high];let i=low-1;const log=[];for(let j=low;j<high;j++){if(a[j]<=p){i++;[a[i],a[j]]=[a[j],a[i]];log.push([j,i,true])}else log.push([j,i,false])}[a[i+1],a[high]]=[a[high],a[i+1]];return{a,pi:i+1,log,p}}
 function genIns(){const a=uniq(6,1,30);const k=1+rnd(4);const r=insPasses(a,k);
- return Q(`In-place insertion sort on <span class="mono">${arrStr(a)}</span>. What does the array look like after the pass for <b>u = ${k}</b>?`,arrViz(a),arrStr(r),[arrStr(bubPasses(a,k)),arrStr(a.slice().sort((x,y)=>x-y)),arrStr(insPasses(a,k+1)),arrStr(insPasses(a,k-1))],
- `After pass u = ${k}, the first ${k+1} items are sorted among themselves and the rest is untouched: ${arrStr(r)}. Each pass takes list[u] and shifts bigger items right until it fits.`,()=>perturb(r))}
+ return StudyWalk.attach(Q(`In-place insertion sort on <span class="mono">${arrStr(a)}</span>. What does the array look like after the pass for <b>u = ${k}</b>?`,arrViz(a),arrStr(r),[arrStr(bubPasses(a,k)),arrStr(a.slice().sort((x,y)=>x-y)),arrStr(insPasses(a,k+1)),arrStr(insPasses(a,k-1))],
+ `After pass u = ${k}, the first ${k+1} items are sorted among themselves and the rest is untouched: ${arrStr(r)}. Each pass takes list[u] and shifts bigger items right until it fits.`,()=>perturb(r)), q=>finishWalk(q,mkInsertionFrom(a,k),'Worst case O(n²).'), genIns)}
 function genBub(){const a=uniq(6,1,30);const k=1+rnd(3);const r=bubPasses(a,k);
- return Q(`Bubble sort on <span class="mono">${arrStr(a)}</span>. What does the array look like after <b>pass ${k}</b>?`,arrViz(a),arrStr(r),[arrStr(insPasses(a,k)),arrStr(a.slice().sort((x,y)=>x-y)),arrStr(bubPasses(a,k+1)),arrStr(bubPasses(a,k-1))],
- `Each pass compares neighbors left to right and swaps if the left one is bigger. After pass ${k}, the ${k} largest values are locked in at the end: ${arrStr(r)}.`,()=>perturb(r))}
+ return StudyWalk.attach(Q(`Bubble sort on <span class="mono">${arrStr(a)}</span>. What does the array look like after <b>pass ${k}</b>?`,arrViz(a),arrStr(r),[arrStr(insPasses(a,k)),arrStr(a.slice().sort((x,y)=>x-y)),arrStr(bubPasses(a,k+1)),arrStr(bubPasses(a,k-1))],
+ `Each pass compares neighbors left to right and swaps if the left one is bigger. After pass ${k}, the ${k} largest values are locked in at the end: ${arrStr(r)}.`,()=>perturb(r)), q=>finishWalk(q,mkBubbleFrom(a,k,false),'Worst case O(n²).'), genBub)}
 function genPart(){const a=uniq(6,1,30);const R=partition(a,0,5);const askIdx=Math.random()<0.4;
  const why=`Pivot = last element (${a[5]}). Walk j from 0 to 4: each value ≤ ${a[5]} gets swapped to position i + 1. Finally swap the pivot into position i + 1 = ${R.pi}. Result ${arrStr(R.a)}: everything left of index ${R.pi} is ≤ ${a[5]}, everything right is bigger.`;
- if(askIdx)return Q(`Quick sort partition (pivot = <b>arr[high]</b>, like the slides) on <span class="mono">${arrStr(a)}</span>. What index does partition <b>return</b>?`,arrViz(a,{hl:{5:'piv'}}),R.pi,rng(0,6).filter(x=>x!==R.pi),why);
- return Q(`Quick sort partition (pivot = <b>arr[high]</b>, like the slides) on <span class="mono">${arrStr(a)}</span>. What does the array look like after <b>one partition</b>?`,arrViz(a,{hl:{5:'piv'}}),arrStr(R.a),[arrStr(a.slice().sort((x,y)=>x-y)),arrStr(bubPasses(a,1))],why,()=>perturb(R.a))}
+ if(askIdx)return StudyWalk.attach(Q(`Quick sort partition (pivot = <b>arr[high]</b>, like the slides) on <span class="mono">${arrStr(a)}</span>. What index does partition <b>return</b>?`,arrViz(a,{hl:{5:'piv'}}),R.pi,rng(0,6).filter(x=>x!==R.pi),why), q=>finishWalk(q,mkQuickFrom(a,true),'A partition takes O(n).'), genPart);
+ return StudyWalk.attach(Q(`Quick sort partition (pivot = <b>arr[high]</b>, like the slides) on <span class="mono">${arrStr(a)}</span>. What does the array look like after <b>one partition</b>?`,arrViz(a,{hl:{5:'piv'}}),arrStr(R.a),[arrStr(a.slice().sort((x,y)=>x-y)),arrStr(bubPasses(a,1))],why,()=>perturb(R.a)), q=>finishWalk(q,mkQuickFrom(a,true),'A partition takes O(n).'), genPart)}
 BANK.sort=[
  {q:'Which input makes bubble sort (with the <b>swapped</b> flag) finish fastest?',c:['Already sorted, like 2, 5, 12, 34','Random order','Reverse order, like 99, 97, 67','They all take the same time'],why:'On sorted input the first pass makes no swaps, so the swapped flag stops it after one pass: O(n).'},
  {q:'After one full pass of bubble sort, what is guaranteed?',c:['The largest value is at the end','The smallest value is at the front','The array is sorted','Nothing'],why:'The biggest value keeps winning every comparison, so it bubbles all the way to the last spot.'},
@@ -1036,10 +1059,10 @@ function genLog(){const k=3+rnd(10),v=2**k;return Math.random()<0.5?Q(`What is <
 function genGrowth(){const all=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)','O(2ⁿ)','O(n!)'];const s=sample(rng(0,8),4).sort((a,b)=>a-b).map(i=>all[i]);const fast=Math.random()<0.5;
  return Q(`Which of these is the <b>${fast?'fastest':'slowest'}</b> algorithm for large n?`,'',fast?s[0]:s[3],s.filter(x=>x!==(fast?s[0]:s[3])),`From fastest to slowest: ${all.join(' < ')}.`)}
 function genLines(){const n=1+rnd(9),step=pick([1,2]);const it=Math.ceil(n/step);const L=3*it+2;
- return Q(`Using the slides' counting rule (every line that runs counts as 1, including each <b>while</b> check), how many lines run when <b>n = ${n}</b>?`,codeViz(['int x = 1;',`while (x <= n) {`,'    printf("%d ", x);',`    x += ${step};`,'}']),L,[L-1,L+1,3*n,2*it+2],
- `The loop body runs ${it} time${it>1?'s':''}. Lines: 1 (int x) + ${it+1} while checks (the last one fails) + 2 × ${it} body lines = ${L}. ${step===1?'In general 3n + 2, which is O(n).':'About 3(n/2) + 2, still O(n).'}`)}
-function genPrintLoop(){if(Math.random()<0.5){const n=5+rnd(40);const o=[];for(let x=1;x<=n;x*=2)o.push(x);return Q(`If <b>n = ${n}</b>, what prints?`,codeViz(['int x = 1;','while (x <= n) {','    printf("%d ", x);','    x *= 2;','}']),o.join(' '),[o.slice(0,-1).join(' '),[...o,o[o.length-1]*2].join(' '),rng(1,o.length+1).join(' ')],`x doubles: ${o.join(', ')}. The next value ${o[o.length-1]*2} is bigger than ${n}, so it stops. That is ${o.length} prints, about log₂ ${n}: O(log n).`)}
- const n=pick([8,16,32,64,12,20,50]);const o=[];for(let x=n;x>1;x=Math.floor(x/2))o.push(x);return Q(`What will print?`,codeViz([`n = ${n};`,'while (n > 1) {','    printf("%d\\n", n);','    n = n / 2;','}']),o.join(' '),[[...o,1].join(' '),o.slice(1).join(' '),o.slice(0,-1).join(' ')],`n is halved each time (integer division): ${o.join(', ')}. When n becomes 1 the loop stops, so 1 never prints.`)}
+ return StudyWalk.attach(Q(`Using the slides' counting rule (every line that runs counts as 1, including each <b>while</b> check), how many lines run when <b>n = ${n}</b>?`,codeViz(['int x = 1;',`while (x <= n) {`,'    printf("%d ", x);',`    x += ${step};`,'}']),L,[L-1,L+1,3*n,2*it+2],
+ `The loop body runs ${it} time${it>1?'s':''}. Lines: 1 (int x) + ${it+1} while checks (the last one fails) + 2 × ${it} body lines = ${L}. ${step===1?'In general 3n + 2, which is O(n).':'About 3(n/2) + 2, still O(n).'}`), q=>loopWalk(q,1,x=>x<=n,x=>x+step,`Add ${step}`), genLines)}
+function genPrintLoop(){if(Math.random()<0.5){const n=5+rnd(40);const o=[];for(let x=1;x<=n;x*=2)o.push(x);return StudyWalk.attach(Q(`If <b>n = ${n}</b>, what prints?`,codeViz(['int x = 1;','while (x <= n) {','    printf("%d ", x);','    x *= 2;','}']),o.join(' '),[o.slice(0,-1).join(' '),[...o,o[o.length-1]*2].join(' '),rng(1,o.length+1).join(' ')],`x doubles: ${o.join(', ')}. The next value ${o[o.length-1]*2} is bigger than ${n}, so it stops. That is ${o.length} prints, about log₂ ${n}: O(log n).`), q=>loopWalk(q,1,x=>x<=n,x=>x*2,'Double'), genPrintLoop)}
+ const n=pick([8,16,32,64,12,20,50]);const o=[];for(let x=n;x>1;x=Math.floor(x/2))o.push(x);return StudyWalk.attach(Q(`What will print?`,codeViz([`n = ${n};`,'while (n > 1) {','    printf("%d\\n", n);','    n = n / 2;','}']),o.join(' '),[[...o,1].join(' '),o.slice(1).join(' '),o.slice(0,-1).join(' ')],`n is halved each time (integer division): ${o.join(', ')}. When n becomes 1 the loop stops, so 1 never prints.`), q=>loopWalk(q,n,x=>x>1,x=>Math.floor(x/2),'Halve'), genPrintLoop)}
 BANK.bigo.push(
  {q:'What does <b>Big O</b> describe?',c:['An upper bound: the worst case growth','A lower bound: the best case','The exact runtime in seconds','The amount of memory'],why:'f(n) is O(g(n)) if c · g(n) ≥ f(n) for all n past some n₀. People usually care most about the worst case.'},
  {q:'What does <b>Big Omega (Ω)</b> give?',c:['A lower bound on growth','An upper bound on growth','The average case','The exact number of lines'],why:'f(n) is Ω(g(n)) if f(n) ≥ c · g(n) for all n past some n₀.'},
@@ -1052,9 +1075,9 @@ BANK.bigo.push(
 const stackCol=(items,hl=null)=>`<div class="stk">${items.map((v,i)=>`<div class="${i===items.length-1?'tp':''} ${v===hl?'nw2':''}">${v}${i===items.length-1?' <small>← top</small>':''}</div>`).join('')}${items.length?'':'<div class="muted" style="border:0">(empty)</div>'}</div>`;
 function stackOps(){const ops=[];const st=[];const pops=[];const n=6+rnd(3);while(ops.length<n){if(st.length&&Math.random()<0.4){pops.push(st.pop());ops.push('pop')}else{const v=1+rnd(50);st.push(v);ops.push('push '+v)}}if(!pops.length){pops.push(st.pop());ops.push('pop')}return{ops,st,pops}}
 function genStackOps(){const{ops,st,pops}=stackOps();const k=pick(pops.length>1?['top','pops','stack']:['top','stack']);const L=ops.map(o=>o.startsWith('push')?`push(&s, ${o.slice(5)});`:'pop(&s);');
- if(k==='top')return Q(`An array stack starts empty with <b>top = -1</b>. After these operations, what is <b>top</b> (the index)?`,codeViz(L),st.length-1,[st.length,st.length-2,ops.length-1,pops.length],`Each push does top++, each pop does top--. ${ops.filter(o=>o!=='pop').length} pushes - ${pops.length} pops = ${st.length} items, so top = ${st.length-1}.`);
- if(k==='pops')return Q('What values come off the stack, in order?',codeViz(L),pops.join(', '),[pops.slice().reverse().join(', '),[...pops.slice(1),st[st.length-1]||0].join(', ')],`Stacks are LIFO: each pop takes the most recent push still on the stack. Popped: ${pops.join(', ')}.`,()=>shuffle(pops).join(', '));
- return Q('What is left on the stack, from <b>bottom to top</b>?',codeViz(L),st.length?st.join(', '):'empty',[st.slice().reverse().join(', '),[...st,pops[0]].join(', ')],`Left (bottom to top): ${st.join(', ')||'nothing'}.${stackCol(st)}`,()=>shuffle(st).join(', ')||'empty')}
+ if(k==='top')return StudyWalk.attach(Q(`An array stack starts empty with <b>top = -1</b>. After these operations, what is <b>top</b> (the index)?`,codeViz(L),st.length-1,[st.length,st.length-2,ops.length-1,pops.length],`Each push does top++, each pop does top--. ${ops.filter(o=>o!=='pop').length} pushes - ${pops.length} pops = ${st.length} items, so top = ${st.length-1}.`), q=>stackWalk(q,ops), genStackOps);
+ if(k==='pops')return StudyWalk.attach(Q('What values come off the stack, in order?',codeViz(L),pops.join(', '),[pops.slice().reverse().join(', '),[...pops.slice(1),st[st.length-1]||0].join(', ')],`Stacks are LIFO: each pop takes the most recent push still on the stack. Popped: ${pops.join(', ')}.`,()=>shuffle(pops).join(', ')), q=>stackWalk(q,ops), genStackOps);
+ return StudyWalk.attach(Q('What is left on the stack, from <b>bottom to top</b>?',codeViz(L),st.length?st.join(', '):'empty',[st.slice().reverse().join(', '),[...st,pops[0]].join(', ')],`Left (bottom to top): ${st.join(', ')||'nothing'}.${stackCol(st)}`,()=>shuffle(st).join(', ')||'empty'), q=>stackWalk(q,ops), genStackOps)}
 function mkExpr(){for(;;){let ops=0;const g=d=>{if(d===0||(d<3&&Math.random()<0.35))return{post:[],val:0,leaf:true};const op=pick(['+','-','*','*','/']);const L=g(d-1),R=g(d-1);ops++;return{op,l:L,r:R}};
  const t=g(3);if(ops<2||ops>4)continue;let ok=true;const fill=n=>{if(n.leaf){n.val=1+rnd(9);n.post=[n.val];n.inf=String(n.val);return}fill(n.l);fill(n.r);
   if(n.op==='/'){if(n.r.leaf){const v=Math.abs(n.l.val);const ds=rng(1,10).filter(d=>v%d===0&&d>1);if(!ds.length||v===0){n.op='+'}else{n.r.val=pick(ds);n.r.post=[n.r.val];n.r.inf=String(n.r.val)}}else n.op='+'}
@@ -1087,8 +1110,13 @@ const qLive=(f,c)=>{const s=new Set();for(let i=0;i<c;i++)s.add((f+i)%QS);return
 function qViz(A,f,b,c,hl={}){const live=qLive(f,c);const lab={};if(c){lab[f]='front';lab[b]=lab[b]?'front back':'back'}return arrViz(A,{lab,hl,old:rng(0,QS).filter(i=>!live.has(i)&&A[i]!==null)})+box('',`front: ${f} &nbsp; back: ${b} &nbsp; count: ${c}`)}
 const opTxt=o=>o==='dq'?'Remove':'Insert '+o;
 function genCircQ(){const pre=qOps(7+rnd(4));const s=qSim(pre);const more=[];let c=s.c;while(more.length<3+rnd(2)){if(c>0&&(c===QS||Math.random()<0.45)){more.push('dq');c--}else{more.push(10+rnd(89));c++}}const r=qSim([...pre,...more]);const k=pick(['front','back','count']);const ans={front:r.f,back:r.b,count:r.c}[k];
- return Q(`Circular array queue, size ${QS}. From this state, do: <b>${more.map(opTxt).join(', ')}</b>. What is <b>${k}</b>?`,qViz(s.A,s.f,s.b,s.c),ans,[...new Set([r.f,r.b,r.c,(ans+1)%QS,ans-1>=0?ans-1:QS-1])].filter(x=>x!==ans),
- `Insert: back = (back + 1) % ${QS}, then count++. Remove: front = (front + 1) % ${QS}, then count--. Final: front ${r.f}, back ${r.b}, count ${r.c}.${qViz(r.A,r.f,r.b,r.c)}`,()=>rnd(QS))}
+ return StudyWalk.attach(Q(`Circular array queue, size ${QS}. From this state, do: <b>${more.map(opTxt).join(', ')}</b>. What is <b>${k}</b>?`,qViz(s.A,s.f,s.b,s.c),ans,[...new Set([r.f,r.b,r.c,(ans+1)%QS,ans-1>=0?ans-1:QS-1])].filter(x=>x!==ans),
+ `Insert: back = (back + 1) % ${QS}, then count++. Remove: front = (front + 1) % ${QS}, then count--. Final: front ${r.f}, back ${r.b}, count ${r.c}.${qViz(r.A,r.f,r.b,r.c)}`,()=>rnd(QS)),question=>[
+  step(qViz(s.A,s.f,s.b,s.c),'Start with the given circular queue.'),
+  ...r.S.slice(pre.length).map(({A,f,b,c,o,x})=>step(qViz(A,f,b,c),
+   o==='dq'?`Remove ${x} at the front, then advance front.`:`Advance back with wraparound, then insert ${o}.`)),
+  step(qViz(r.A,r.f,r.b,r.c),'Answer: '+esc(question.answer))
+ ],genCircQ)}
 function stackCan(target){const inp=target.slice().sort();const st=[];const log=[];let i=0;for(const t of target){while((!st.length||st[st.length-1]!==t)&&i<inp.length){st.push(inp[i]);log.push('push '+inp[i]);i++}if(st[st.length-1]===t){st.pop();log.push('pop '+t)}else return{ok:false,log,why:`To output ${t} next, it must be on top, but ${st[st.length-1]} is above it.`}}return{ok:true,log}}
 function genPerm(){const n=pick([3,3,4]);const inp=['A','B','C','D'].slice(0,n);const t=shuffle(inp);const r=stackCan(t);
  return Q(`You must push <b>${inp.join(', ')}</b> in that order, but you can pop any time. Can a <b>stack</b> output <b>${t.join(', ')}</b>?`,'',r.ok?'Yes':'No',['Yes','No'],r.ok?`Yes: ${r.log.join(', ')}.`:`No. ${r.log.length?'Try: '+r.log.join(', ')+'. ':''}${r.why} (A queue can only ever output ${inp.join(', ')}.)`)}
@@ -1135,11 +1163,11 @@ BANK.recur=[
 
 /* --- hash: chaining + comparisons --- */
 function genChain(){const m=10;const home=sample(rng(0,10),3);const keys=[];while(keys.length<7){const k=Math.random()<0.7?pick(home)+10*rnd(12):rnd(120);if(!keys.includes(k))keys.push(k)}const B=Array.from({length:m},()=>[]);for(const k of keys)B[k%m].push(k);const s=pick(home);
- return Q(`Hash table size 10, h(key) = key % 10, using <b>chaining</b>. Insert ${keys.join(', ')}. How many keys are in the chain at <b>index ${s}</b>?`,'',B[s].length,[B[s].length+1,B[s].length-1,0,7].filter(x=>x>=0),`Keys that land on ${s}: ${B[s].join(', ')||'none'}. With chaining, colliding keys simply join the list at that index.${chainViz(B)}`)}
+ return StudyWalk.attach(Q(`Hash table size 10, h(key) = key % 10, using <b>chaining</b>. Insert ${keys.join(', ')}. How many keys are in the chain at <b>index ${s}</b>?`,'',B[s].length,[B[s].length+1,B[s].length-1,0,7].filter(x=>x>=0),`Keys that land on ${s}: ${B[s].join(', ')||'none'}. With chaining, colliding keys simply join the list at that index.${chainViz(B)}`), q=>[...StudyWalk.hashSequenceFrom(keys,m,'chaining',{homeFactor:1}).steps,step(chainViz(B),'Answer: '+q.answer)], genChain)}
 function chainViz(B){return `<div class="mono" style="font-size:15px;line-height:1.9">${B.map((c,i)=>`<div><span class="muted">[${i}]</span> ${c.length?c.map(k=>`<span class="ch">${k}</span>`).join(' → ')+' → NULL':'<span class="muted">NULL</span>'}</div>`).join('')}</div>`}
 function genCompares(){for(;;){const m=10;const T=Array(m).fill(null);const home=rnd(10);const keys=[];while(keys.length<5){const k=Math.random()<0.7?home+10*rnd(9):rnd(99);if(!keys.includes(k))keys.push(k)}for(const k of keys){let i=0;while(T[(k+i)%m]!==null)i++;T[(k+i)%m]=k}
  const present=Math.random()<0.5;let t;if(present)t=pick(keys);else{do{t=home+10*rnd(9)}while(keys.includes(t))}let c=0,i=0;while(true){const s=(t+i)%m;c++;if(T[s]===t||T[s]===null)break;i++;if(i>=m)break}if(c<2)continue;
- return Q(`Linear probing, h(key) = key % 10. How many slots do you check to ${present?'find':'prove it is not there:'} <b>${t}</b>?`,htViz(T),c,[c-1,c+1,1,keys.length],`Start at ${t%10} and step right until you find ${t}${present?'':' or hit an empty slot'}. You checked ${c} slot${c>1?'s':''}.${present?'':' The empty slot proves it is missing.'}`)}}
+ return StudyWalk.attach(Q(`Linear probing, h(key) = key % 10. How many slots do you check to ${present?'find':'prove it is not there:'} <b>${t}</b>?`,htViz(T),c,[c-1,c+1,1,keys.length],`Start at ${t%10} and step right until you find ${t}${present?'':' or hit an empty slot'}. You checked ${c} slot${c>1?'s':''}.${present?'':' The empty slot proves it is missing.'}`), q=>hashWalk(q,StudyWalk.hashProbeFrom(T,t,'linear','search'),'found'), genCompares)}}
 BANK.hash.push(
  {q:'With <b>chaining</b>, what happens on a collision?',c:['The key is added to a linked list at that index','The key goes to the next open slot','The table doubles in size','The old key is deleted'],why:'Simple logic, but it can waste space when the array has empty slots.'},
  {q:'What is <b>primary clustering</b>?',c:['Linear probing makes runs of filled slots that keep growing','Keys that hash to 0','A chain longer than 10','Using two hash functions'],why:'Any key landing in a cluster gets placed at its end, making it bigger. Quadratic probing helps.'},
@@ -1152,8 +1180,8 @@ function randTree(n){const L='ABCDEFGHIJ'.split('');const root={k:'A',l:null,r:n
 function trav(n,kind,a=[]){if(!n)return a;if(kind==='pre')a.push(n.k);trav(n.l,kind,a);if(kind==='in')a.push(n.k);trav(n.r,kind,a);if(kind==='post')a.push(n.k);return a}
 const TN={pre:'preorder',in:'inorder',post:'postorder'};
 function genTrav(){const r=randTree(5+rnd(4));const kind=pick(['pre','in','post']);const o=trav(r,kind);
- return Q(`What is the <b>${TN[kind]}</b> traversal?`,treeSVG(r),o.join(', '),['pre','in','post'].filter(k=>k!==kind).map(k=>trav(r,k).join(', ')).concat([o.slice().reverse().join(', ')]),
- `${kind==='pre'?'Preorder: visit the node, then its left subtree, then its right subtree.':kind==='in'?'Inorder: left subtree, then the node, then the right subtree.':'Postorder: left subtree, then right subtree, then the node.'} Answer: ${o.join(', ')}.`,()=>['A',...shuffle(o.filter(x=>x!=='A'))].join(', '))}
+ return StudyWalk.attach(Q(`What is the <b>${TN[kind]}</b> traversal?`,treeSVG(r),o.join(', '),['pre','in','post'].filter(k=>k!==kind).map(k=>trav(r,k).join(', ')).concat([o.slice().reverse().join(', ')]),
+ `${kind==='pre'?'Preorder: visit the node, then its left subtree, then its right subtree.':kind==='in'?'Inorder: left subtree, then the node, then the right subtree.':'Postorder: left subtree, then right subtree, then the node.'} Answer: ${o.join(', ')}.`,()=>['A',...shuffle(o.filter(x=>x!=='A'))].join(', ')), q=>traversalWalk(q,r,kind), genTrav)}
 function depthOf(r,k,d=0){if(!r)return -1;if(r.k===k)return d;const a=depthOf(r.l,k,d+1);return a>=0?a:depthOf(r.r,k,d+1)}
 function genTerms(){const r=randTree(6+rnd(4));const ns=allNodes(r);const leaves=ns.filter(n=>!n.l&&!n.r);const v=pick(['leaf','int','h','d','full']);const H=ht(r)-1;
  if(v==='leaf')return Q('How many <b>leaves</b> (external nodes) does this tree have?',treeSVG(r),leaves.length,[leaves.length+1,leaves.length-1,ns.length-leaves.length],`Leaves have no children: ${leaves.map(n=>n.k).join(', ')}.`);
@@ -1177,26 +1205,86 @@ BANK.tree=[
 
 /* --- code tracing (mix) --- */
 function genStackCode(){const a=uniq(4,1,30);const lines=[`push(&s, ${a[0]});`,`push(&s, ${a[1]});`,'printf("%d ", pop(&s));',`push(&s, ${a[2]});`,`push(&s, ${a[3]});`,'printf("%d ", pop(&s));','printf("%d ", pop(&s));'];const o=[a[1],a[3],a[2]];
- return Q('What prints?',codeViz(lines),o.join(' '),[[a[0],a[2],a[3]].join(' '),[a[1],a[2],a[3]].join(' '),[a[0],a[1],a[2]].join(' ')],`LIFO: each pop takes the most recent push still on the stack. Output: ${o.join(' ')}.`)}
+ return StudyWalk.attach(Q('What prints?',codeViz(lines),o.join(' '),[[a[0],a[2],a[3]].join(' '),[a[1],a[2],a[3]].join(' '),[a[0],a[1],a[2]].join(' ')],`LIFO: each pop takes the most recent push still on the stack. Output: ${o.join(' ')}.`), q=>stackWalk(q,[`push ${a[0]}`,`push ${a[1]}`,'pop',`push ${a[2]}`,`push ${a[3]}`,'pop','pop']), genStackCode)}
 function genQueueMod(){const S=pick([5,8,10]);const b=rnd(S);const n=(b+1)%S;return Q(`<span class="mono">QUEUE_SIZE = ${S}</span> and <b>back = ${b}</b>. Where does the next insert go?`,codeViz(['back = (back + 1) % QUEUE_SIZE;','num[back] = x;']),n,[b+1,b,0].filter(x=>x!==n),`(${b} + 1) % ${S} = ${n}.${b===S-1?' It wraps around to 0.':''}`,()=>rnd(S+1))}
 
+function loopWalk(question, start, continues, advance, update){
+ const {visited,stop}=StudyWalk.loopFrom(start,continues,advance);
+ return [
+  step(question.viz,`Start with the loop variable at ${start}.`),
+  ...visited.map((value,i)=>step(arrViz(visited.slice(0,i+1),{lab:{[i]:'current'}}),
+    `Trip ${i+1}: the value is ${value}. ${update} to get ${advance(value)}.`)),
+  step(arrViz(visited),`The next check fails at ${stop}.`),
+  step(arrViz(visited),'Answer: '+esc(question.answer))
+ ];
+}
+function finishWalk(question, steps, note=''){
+ const last=steps.at(-1);
+ return [...steps.slice(0,-1),step(last.viz,'Answer: '+esc(stripH(question.answer))+(note?' · '+note:''))];
+}
+function hashWalk(question, trace, label){
+ const steps=StudyWalk.hashSteps(trace);
+ const marker=trace.inspected.find(slot=>trace.result[slot]==='DEL');
+ if(label==='found'&&marker!==undefined){
+  const hypothetical=trace.result.slice();
+  hypothetical[marker]=null;
+  steps.push(step(StudyWalk.hashPicture(hypothetical,marker,'empty instead of DEL'),
+   'An empty slot would stop the search here. A deletion marker keeps it going.'));
+ }
+ return [...steps,step(StudyWalk.hashPicture(trace.result,trace.found<0?undefined:trace.found,label),
+  'Answer: '+esc(stripH(question.answer)))];
+}
+function stackWalk(question, ops){
+ const {frames}=StudyWalk.stackFrom(ops);
+ const pictures=frames.map(({stack,output,note})=>step(
+  stackCol(stack)+(output.length?`<p class="mono">Output: ${output.join(', ')}</p>`:''),note));
+ return [...pictures,step(pictures.at(-1).viz,'Answer: '+esc(question.answer))];
+}
+function heapWalk(question, values, remove){
+ const {frames,heap}=StudyWalk.heapFrom(values,remove);
+ return [...frames.map(({heap,note,index})=>step(arrViz(heap,{lab:index===undefined?{}:{[index]:'changed'}}),note)),
+  step(treeSVG(arrTree(heap)),'Answer: '+esc(question.answer))];
+}
+function heapCheckWalk(question, values){
+ const root=arrTree(values);
+ const steps=[step(treeSVG(root),'Start with the heap shown.')];
+ for(let child=1;child<values.length;child++){
+  const parent=Math.floor((child-1)/2);
+  const valid=values[parent]<=values[child];
+  steps.push(step(treeSVG(root,[values[parent],values[child]],{[values[parent]]:'parent',[values[child]]:'child'}),
+   `Compare parent ${values[parent]} to child ${values[child]}: ${valid?'in order':'too large'}.`));
+  if(!valid)break;
+ }
+ return [...steps,step(treeSVG(root),'Answer: '+esc(question.answer))];
+}
+function traversalWalk(question, root, order){
+ const nodes=StudyWalk.traversalFrom(root,order);
+ return [step(treeSVG(root),'Start at the root with an empty output list.'),...nodes.map(({k},i)=>
+  step(treeSVG(root,[k],{[k]:'visit'})+`<p class="mono">Output: ${nodes.slice(0,i+1).map(n=>esc(String(n.k))).join(', ')}</p>`,
+   i===nodes.length-1?'Answer: '+esc(question.answer):`Visit ${esc(String(k))} and append it to the output.`))];
+}
+
 /* --- lessons for new topics --- */
-function mkInsertion(first){const a=first?[6,2,10,7,1,5]:uniq(6,1,30);const S=[step(arrViz(a,{sorted:[0]}),`<b>In-place insertion sort.</b> Treat index 0 as a sorted part of size 1 (purple). For u = 1 to n - 1, take list[u] and slide it left until the item before it is not bigger.`)];
- for(let u=1;u<a.length;u++){const e=a[u];let j=u;S.push(step(arrViz(a,{sorted:rng(0,u),hl:{[u]:'cmp'},lab:{[u]:'u'}}),`<b>u = ${u}:</b> element = ${e}.`));
+function mkInsertion(first){return mkInsertionFrom(first?[6,2,10,7,1,5]:uniq(6,1,30))}
+function mkInsertionFrom(input, passes=input.length-1){const a=input.slice();const S=[step(arrViz(a,{sorted:[0]}),`<b>In-place insertion sort.</b> Treat index 0 as a sorted part of size 1 (purple). For u = 1 to n - 1, take list[u] and slide it left until the item before it is not bigger.`)];
+ for(let u=1;u<=passes;u++){const e=a[u];let j=u;S.push(step(arrViz(a,{sorted:rng(0,u),hl:{[u]:'cmp'},lab:{[u]:'u'}}),`<b>u = ${u}:</b> element = ${e}.`));
   while(j>0&&a[j-1]>e){S.push(step(arrViz(a,{sorted:rng(0,u+1),hl:{[j-1]:'swp',[j]:'cmp'},lab:{[j]:'j'}}),`list[${j-1}] = ${a[j-1]} is bigger than ${e}, so swap them.`,askQ(`Is ${a[j-1]} > ${e}? Swap or stop?`,'Swap',['Stop'])));[a[j-1],a[j]]=[a[j],a[j-1]];j--}
   S.push(step(arrViz(a,{sorted:rng(0,u+1),hl:{[j]:'cmp'}}),j>0?`list[${j-1}] = ${a[j-1]} is not bigger than ${e}. Stop. Sorted part: ${a.slice(0,u+1).join(', ')}.`:`${e} reached index 0. Sorted part: ${a.slice(0,u+1).join(', ')}.`,j>0?askQ(`Is ${a[j-1]} > ${e}? Swap or stop?`,'Stop',['Swap']):null))}
- S.push(step(arrViz(a,{sorted:rng(0,a.length)}),'Done. Worst case (reverse order) is O(n²). Best case (already sorted) is O(n), because every element stops right away.'));return S}
-function mkBubble(first){const a=first?[6,2,10,7,1,5]:uniq(6,1,30);const n=a.length;const S=[step(arrViz(a),'<b>Bubble sort.</b> Compare neighbors left to right and swap if the left one is bigger. After each pass, the biggest remaining value is locked at the end (purple).')];
- for(let i=0;i<n-1;i++){let sw=false;const done=rng(n-i,n);for(let j=1;j<n-i;j++){const big=a[j-1]>a[j];S.push(step(arrViz(a,{sorted:done,hl:{[j-1]:'cmp',[j]:'cmp'}}),`Pass ${i+1}: compare ${a[j-1]} and ${a[j]}. ${big?'Left is bigger: swap.':'Already in order.'}`,askQ(`Compare ${a[j-1]} and ${a[j]}. Swap?`,big?'Swap':'No swap',[big?'No swap':'Swap'])));if(big){[a[j-1],a[j]]=[a[j],a[j-1]];sw=true}}
-  S.push(step(arrViz(a,{sorted:rng(n-i-1,n)}),`End of pass ${i+1}: ${a[n-i-1]} is locked in.${sw?'':' <b>No swaps this pass</b>, so the swapped flag stops the sort early.'}`));if(!sw)break}
- S.push(step(arrViz(a,{sorted:rng(0,n)}),'Sorted. Worst case O(n²). With the swapped flag, already-sorted input finishes in one pass: O(n).'));return S}
-function mkQuick(first){const a=first?[10,7,8,9,1,5]:uniq(6,1,30);const p=a[5];let i=-1;const S=[step(arrViz(a,{hl:{5:'piv'},lab:{5:'pivot'}}),`<b>Partition</b> (slides version): pivot = arr[high] = ${p}. i = -1 marks the end of the "≤ pivot" zone. j walks from 0 to high - 1.`)];
- for(let j=0;j<5;j++){const le=a[j]<=p;const lab={5:'pivot',[j]:'j'};if(i>=0)lab[i]=(lab[i]?lab[i]+' ':'')+'i';
-  if(le){i++;S.push(step(arrViz(a,{hl:{5:'piv',[j]:'cmp',[i]:'swp'},lab}),`arr[${j}] = ${a[j]} ≤ ${p}. Increase i to ${i} and swap arr[${i}] with arr[${j}].`,askQ(`arr[j] = ${a[j]}, pivot = ${p}. What happens?`,'i++, then swap arr[i] and arr[j]',['Skip it, move j on'])));[a[i],a[j]]=[a[j],a[i]]}
-  else S.push(step(arrViz(a,{hl:{5:'piv',[j]:'cmp'},lab}),`arr[${j}] = ${a[j]} > ${p}. Leave it, move j on.`,askQ(`arr[j] = ${a[j]}, pivot = ${p}. What happens?`,'Skip it, move j on',['i++, then swap arr[i] and arr[j]'])))}
- [a[i+1],a[5]]=[a[5],a[i+1]];S.push(step(arrViz(a,{hl:{[i+1]:'piv'},sorted:[i+1],lab:{[i+1]:'pi'}}),`Finally swap the pivot into i + 1 = ${i+1}. ${p} is now in its <b>final</b> spot. Left side ≤ ${p}, right side > ${p}. Return pi = ${i+1}.`,askQ('Where does the pivot end up?',`Index ${i+1} (i + 1)`,[`Index ${i}`,'Index 5','Index 0'])));
- S.push(step(arrViz(a,{sorted:[i+1]}),`Now recurse: quickSort(low = 0, high = ${i}) and quickSort(low = ${i+2}, high = 5). Each side gets partitioned the same way until the pieces have 0 or 1 items.`));
- const b=a.slice();(function qs(l,h){if(l<h){const R=partition(b,l,h);for(let x=l;x<=h;x++)b[x]=R.a[x];qs(l,R.pi-1);qs(R.pi+1,h)}})(0,5);S.push(step(arrViz(b,{sorted:rng(0,6)}),'Sorted. Average O(n log n). Worst case O(n²), when the pivot is always the smallest or largest (like sorted input).'));return S}
+ S.push(step(arrViz(a,{sorted:rng(0,passes+1)}),'Insertion sort is O(n²) in the worst case and O(n) on sorted input.'));return S}
+function mkBubble(first){return mkBubbleFrom(first?[6,2,10,7,1,5]:uniq(6,1,30))}
+function mkBubbleFrom(input, passes=input.length-1, earlyStop=true){const a=input.slice();const n=a.length;const S=[step(arrViz(a),'<b>Bubble sort.</b> Compare neighbors left to right and swap if the left one is bigger. After each pass, the biggest remaining value is locked at the end (purple).')];
+ for(let i=0;i<passes;i++){let sw=false;const done=rng(n-i,n);for(let j=1;j<n-i;j++){const big=a[j-1]>a[j];S.push(step(arrViz(a,{sorted:done,hl:{[j-1]:'cmp',[j]:'cmp'}}),`Pass ${i+1}: compare ${a[j-1]} and ${a[j]}. ${big?'Left is bigger: swap.':'Already in order.'}`,askQ(`Compare ${a[j-1]} and ${a[j]}. Swap?`,big?'Swap':'No swap',[big?'No swap':'Swap'])));if(big){[a[j-1],a[j]]=[a[j],a[j-1]];sw=true}}
+  S.push(step(arrViz(a,{sorted:rng(n-i-1,n)}),`End of pass ${i+1}: ${a[n-i-1]} is locked in.${sw||!earlyStop?'':' <b>No swaps this pass</b>, so the swapped flag stops the sort early.'}`));if(!sw&&earlyStop)break}
+ S.push(step(arrViz(a,{sorted:rng(earlyStop?0:n-passes,n)}),'Worst case O(n²). With the swapped flag, sorted input takes O(n).'));return S}
+function mkQuick(first){return mkQuickFrom(first?[10,7,8,9,1,5]:uniq(6,1,30))}
+function mkQuickFrom(input, partitionOnly=false){const a=input.slice(),high=a.length-1;const p=a[high];let i=-1;const S=[step(arrViz(a,{hl:{[high]:'piv'},lab:{[high]:'pivot'}}),`<b>Partition</b> (slides version): pivot = arr[high] = ${p}. i = -1 marks the end of the "≤ pivot" zone. j walks from 0 to high - 1.`)];
+ for(let j=0;j<high;j++){const le=a[j]<=p;const lab={[high]:'pivot',[j]:'j'};if(i>=0)lab[i]=(lab[i]?lab[i]+' ':'')+'i';
+  if(le){i++;S.push(step(arrViz(a,{hl:{[high]:'piv',[j]:'cmp',[i]:'swp'},lab}),`arr[${j}] = ${a[j]} ≤ ${p}. Increase i to ${i} and swap arr[${i}] with arr[${j}].`,askQ(`arr[j] = ${a[j]}, pivot = ${p}. What happens?`,'i++, then swap arr[i] and arr[j]',['Skip it, move j on'])));[a[i],a[j]]=[a[j],a[i]]}
+  else S.push(step(arrViz(a,{hl:{[high]:'piv',[j]:'cmp'},lab}),`arr[${j}] = ${a[j]} > ${p}. Leave it, move j on.`,askQ(`arr[j] = ${a[j]}, pivot = ${p}. What happens?`,'Skip it, move j on',['i++, then swap arr[i] and arr[j]'])))}
+ [a[i+1],a[high]]=[a[high],a[i+1]];S.push(step(arrViz(a,{hl:{[i+1]:'piv'},sorted:[i+1],lab:{[i+1]:'pi'}}),`Finally swap the pivot into i + 1 = ${i+1}. ${p} is now in its <b>final</b> spot. Left side ≤ ${p}, right side > ${p}. Return pi = ${i+1}.`,askQ('Where does the pivot end up?',`Index ${i+1} (i + 1)`,[`Index ${i}`,'Index 5','Index 0'])));
+ if(partitionOnly)return S;
+ S.push(step(arrViz(a,{sorted:[i+1]}),`Now recurse: quickSort(low = 0, high = ${i}) and quickSort(low = ${i+2}, high = ${high}). Each side gets partitioned the same way until the pieces have 0 or 1 items.`));
+ const b=a.slice();(function qs(l,h){if(l<h){const R=partition(b,l,h);for(let x=l;x<=h;x++)b[x]=R.a[x];qs(l,R.pi-1);qs(R.pi+1,h)}})(0,high);S.push(step(arrViz(b,{sorted:rng(0,a.length)}),'Sorted. Average O(n log n). Worst case O(n²), when the pivot is always the smallest or largest (like sorted input).'));return S}
 function mkBigOCode(){return[
  step(codeViz(['int x = 1;','while (x <= n) {','    printf("%d ", x);','    x += 1;','}']),'<b>Count the lines.</b> int x = 1 runs once. The while check runs n + 1 times. The 2 body lines run n times each. Total: 1 + (n + 1) + 2n = <b>3n + 2</b>.',askQ('3n + 2 simplifies to:','O(n)',['O(3n)','O(n²)','O(1)'])),
  step(codeViz(['int x = 1;','while (x <= n) {','    printf("%d ", x);','    x += 1;','}']),'Drop constants and smaller terms: 3n + 2 → <b>O(n)</b>. Like buying an iPhone and an orange: the iPhone decides the bill.'),
@@ -1312,9 +1400,9 @@ function genHashFunctions(){
  const table=Array(size).fill(null);table[h]=first;
  const target=s[1];
  const nearby=Array.from({length:size-1},(_,i)=>(target+i+1)%size).filter(slot=>slot!==h);
- return Q(`Size 10, H(key) = (key * ${homeFactor}) % 10. ${hashProbeRule(method,size,options)}. Insert ${key}. Which slot takes it?`,
+ return StudyWalk.attach(Q(`Size 10, H(key) = (key * ${homeFactor}) % 10. ${hashProbeRule(method,size,options)}. Insert ${key}. Which slot takes it?`,
   htViz(table),`Slot ${target}`,[h,...nearby.slice(0,2)].map(slot=>'Slot '+slot),
-  `Home ${h} is occupied by ${first}. Probe i = 1 reaches empty slot ${target}.`);
+  `Home ${h} is occupied by ${first}. Probe i = 1 reaches empty slot ${target}.`), q=>hashWalk(q,StudyWalk.hashProbeFrom(table,key,method,'insert',options),'insert'), genHashFunctions);
 }
 function mkHashFunctions(){
  const table=Array(10).fill(null);
@@ -2377,6 +2465,7 @@ function finish(ok,pick,unknown,restoredBonus){
    const prior=document.createElement('p');prior.className='hint';
    prior.textContent='Your previous missed answer: '+cur.lastPick;fb.append(prior);
   }
+  if(!ok)StudyWalk.offerQuestion(fb,cur,quiz||rev?null:nextFn);
   const announcement=document.getElementById('quizAnnouncement');
   if(announcement)announcement.textContent=fb.querySelector('.verdict').textContent;
   document.getElementById('unknownBtn').disabled=true;
@@ -2552,10 +2641,12 @@ function drawStep(){const st=LS.steps[LS.i],n=LS.steps.length,lc=document.getEle
  const prevViz=LS.i>0?LS.steps[LS.i-1].viz:st.viz;
   let askHTML='';if(gate){askHTML=`<div class="askbox"><b>🤔 Predict:</b> ${st.ask.q}<div class="choices">${st.ask.c.map((c,i)=>`<button onclick="predictAns(${i})"><span class="k">${i+1}.</span> ${c}</button>`).join('')}</div><div class="row"><button onclick="predictUnknown()">🤷 I don't know</button></div></div>`}
   else if(a){askHTML=`<div class="askbox${a.ok?' answer-correct':''}" role="status"><span class="${a.ok?'good':'bad'}" style="font-weight:800">${a.ok?'✓ You predicted it.':a.unknown?'I don\'t know — saved for review.':'✗ You picked "'+a.pick+'".'}</span> ${a.ok?'':'Answer: '+st.ask.a+'.'}</div>`}
- lc.innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><span class="hint">Step ${LS.i+1} of ${n}</span><label class="toggle"><input type="checkbox" ${LS.predict?'checked':''} onchange="LS.predict=this.checked;drawStep()"> Predict mode</label></div><div class="prog"><span style="width:${100*(LS.i+1)/n}%"></span></div>
- ${(gate?prevViz:st.viz)?`<div class="viz">${gate?prevViz:st.viz}</div>`:''}${askHTML}${gate?'':`<div class="stepbox">${st.text}</div>`}
- <div class="row"><button onclick="stepGo(-1)" ${LS.i===0?'disabled':''}>← Back</button><button class="primary" onclick="stepGo(1)" ${gate||complete?'disabled':''}>Next →</button><button onclick="newExample()">🎲 New example</button><button onclick="practice('${LS.id}',LESSONS['${LS.id}'][${LS.li}].gen)">🎯 Practice this</button></div>
- ${complete?`<div class="fb show"><b class="good">Walkthrough complete!</b> Try <b>New example</b> with Predict mode on, then hit <b>Practice this</b> to test yourself.${LS.li+1<LESSONS[LS.id].length?` <button style="margin-left:8px" onclick="learn('${LS.id}',${LS.li+1})">Next lesson: ${LESSONS[LS.id][LS.li+1].t} →</button>`:''}</div>`:''}`;
+ lc.innerHTML=StudyWalk.frame({
+  index:LS.i,total:n,viz:gate?prevViz:st.viz,text:gate?null:st.text,extra:askHTML,
+  header:`<label class="toggle"><input type="checkbox" ${LS.predict?'checked':''} onchange="LS.predict=this.checked;drawStep()"> Predict mode</label>`,
+  controls:`<button onclick="stepGo(-1)" ${LS.i===0?'disabled':''}>← Back</button><button class="primary" onclick="stepGo(1)" ${gate||complete?'disabled':''}>Next →</button><button onclick="newExample()">🎲 New example</button><button onclick="practice('${LS.id}',LESSONS['${LS.id}'][${LS.li}].gen)">🎯 Practice this</button>`,
+  end:complete?`<div class="fb show"><b class="good">Walkthrough complete!</b> Try <b>New example</b> with Predict mode on, then hit <b>Practice this</b> to test yourself.${LS.li+1<LESSONS[LS.id].length?` <button style="margin-left:8px" onclick="learn('${LS.id}',${LS.li+1})">Next lesson: ${LESSONS[LS.id][LS.li+1].t} →</button>`:''}</div>`:''
+ });
  if(complete&&!S.done[doneKey(LS.id,LS.li)]){S.done[doneKey(LS.id,LS.li)]=1;S.xp+=5;save();hud()}}
 function predictAns(i){const st=LS.steps[LS.i];const pick=st.ask.c[i];const ok=pick===st.ask.a;LS.ans[LS.i]={ok,pick};if(ok){S.xp+=2;save();hud();playCorrectChime()}drawStep()}
 function predictUnknown(){const st=LS?.steps[LS.i];if(!st?.ask||LS.ans[LS.i])return;LS.ans[LS.i]={ok:false,pick:"I don't know",unknown:true};recordMiss({topic:LS.id,prompt:st.ask.q,viz:st.viz||'',choices:st.ask.c,answer:st.ask.a,why:st.text||''});save();drawStep()}
@@ -2610,7 +2701,9 @@ function fcDraw(){const c=FC.deck[FC.i];const box=S.cards[c.id]||0;const sw=!!(S
   <div class="fc ${FC.unknown?'flipped':''}" onclick="fcFlip()" role="button" tabindex="0" aria-label="Flashcard, press Space to flip"><div class="fc-in"><div class="fc-face fc-front"><span class="tag">${esc(TOPICS[c.topic].icon)} ${esc(TOPICS[c.topic].name)}</span><div class="fc-text">${esc(front)}</div><div class="hint">Click or press Space to flip</div></div><div class="fc-face fc-back"><div class="fc-text">${esc(back)}</div>${c.why?`<div class="fc-why">${safeH(c.why)}</div>`:''}<div class="mastery" title="Mastery">${'●'.repeat(box)}${'○'.repeat(5-box)}</div></div></div></div>
   <div class="row" id="fcRates" style="justify-content:center;${FC.unknown?'display:none':''}"><button class="big learnb" onclick="fcRate(false)">😕 Still learning <span class="k">←</span></button><button onclick="fcUnknown()">🤷 I don't know</button><button class="big knowb" onclick="fcRate(true)">✅ Know it <span class="k">→</span></button></div><div class="row" id="fcUnknownNext" style="justify-content:center;${FC.unknown?'':'display:none'}"><span class="hint">Added to Flashcards review.</span><button class="primary" onclick="fcContinueUnknown()">Next card →</button></div></div>`;FC.flip=!!FC.unknown}
 function fcFlip(){if(FC.unknown)return;const e=document.querySelector('.fc');if(!e)return;FC.flip=!FC.flip;e.classList.toggle('flipped',FC.flip)}
-function fcUnknown(){if(!FC||FC.unknown)return;markCardForReview(FC.deck[FC.i]);FC.unknown=true;fcDraw();document.querySelector('#fcUnknownNext button')?.focus()}
+function fcUnknown(){if(!FC||FC.unknown)return;markCardForReview(FC.deck[FC.i]);FC.unknown=true;fcDraw();const card=FC.deck[FC.i];
+ StudyWalk.offerQuestion(document.getElementById('fcUnknownNext'),{prompt:card.front,answer:card.back,why:card.why},fcContinueUnknown);
+ document.querySelector('#fcUnknownNext button')?.focus()}
 function fcContinueUnknown(){if(!FC||!FC.unknown)return;FC.unknown=false;fcRate(false)}
 function fcRate(k){if(!FC||FC.unknown)return;const c=FC.deck[FC.i];const b=S.cards[c.id]||0;S.cards[c.id]=k?Math.min(5,b+1):0;if(k){FC.know++;S.xp+=2;if(S.reviewCards)delete S.reviewCards[c.id];if(c.missed)S.missed=(S.missed||[]).filter(m=>'m|'+m.id!==c.id)}else{FC.learn.push(c);markCardForReview(c)}bumpDay();save();hud();FC.i++;if(FC.i<FC.deck.length)return fcDraw();
  const all=FC.know===FC.deck.length;if(all)confetti();view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>${all?goatIconHTML()+' Perfect round!':'🃏 Round done'}</h2><p>✅ Knew ${FC.know} · 😕 Still learning ${FC.learn.length}</p><p class="hint">Cards you know move up a mastery level (●). Three or more dots counts as mastered. Cards you miss drop back to zero and show up first next time.</p>
@@ -2627,7 +2720,9 @@ function mtClick(i){if(!MT||MT.unknownAt||MT.gone.has(i))return;const el=k=>docu
  const a=MT.tiles[MT.sel],b=MT.tiles[i],s=MT.sel;MT.sel=null;el(s).classList.remove('sel');
  if(a.k===b.k){playCorrectChime();document.getElementById('mtFeedback').innerHTML='<p class="answer-correct">Correct match.</p>';MT.gone.add(s);MT.gone.add(i);el(s).classList.add('gone');el(i).classList.add('gone');MT.done++;if(MT.done===MT.n)mtEnd()}
   else{document.getElementById('mtFeedback').textContent='';MT.pen+=1000;[s,i].forEach(k=>{el(k).classList.add('wrong');setTimeout(()=>{const e=el(k);if(e)e.classList.remove('wrong')},450)})}}
-function mtUnknown(){if(!MT||MT.unknownAt)return;const first=MT.sel!==null?MT.sel:MT.tiles.findIndex((_,i)=>!MT.gone.has(i));if(first<0)return;const key=MT.tiles[first].k,indices=MT.tiles.map((t,i)=>t.k===key?i:-1).filter(i=>i>=0);MT.unknownAt=Date.now();MT.unknownPair=indices;MT.sel=null;MT.pen+=5000;MT.unknownCount++;markCardForReview(MT.cards[key]);indices.forEach(i=>document.querySelector(`.mtile[data-i="${i}"]`)?.classList.add('sel'));document.getElementById('mtUnknown').disabled=true;document.getElementById('mtFeedback').innerHTML=`<div class="fb show"><b>I don't know — this pair is saved to Flashcards review.</b><p><b>${esc(MT.cards[key].front)}</b> means ${esc(MT.cards[key].back)}</p><button class="primary" onclick="mtContinueUnknown()">Continue →</button></div>`}
+function mtUnknown(){if(!MT||MT.unknownAt)return;const first=MT.sel!==null?MT.sel:MT.tiles.findIndex((_,i)=>!MT.gone.has(i));if(first<0)return;const key=MT.tiles[first].k,indices=MT.tiles.map((t,i)=>t.k===key?i:-1).filter(i=>i>=0);MT.unknownAt=Date.now();MT.unknownPair=indices;MT.sel=null;MT.pen+=5000;MT.unknownCount++;markCardForReview(MT.cards[key]);indices.forEach(i=>document.querySelector(`.mtile[data-i="${i}"]`)?.classList.add('sel'));document.getElementById('mtUnknown').disabled=true;document.getElementById('mtFeedback').innerHTML=`<div class="fb show"><b>I don't know — this pair is saved to Flashcards review.</b><p><b>${esc(MT.cards[key].front)}</b> means ${esc(MT.cards[key].back)}</p><button class="primary" onclick="mtContinueUnknown()">Continue →</button></div>`;
+ const card=MT.cards[key];
+ StudyWalk.offerQuestion(document.getElementById('mtFeedback'),{prompt:card.front,answer:card.back,why:card.why},mtContinueUnknown)}
 function mtContinueUnknown(){if(!MT||!MT.unknownAt)return;MT.t0+=Date.now()-MT.unknownAt;MT.unknownAt=null;for(const i of MT.unknownPair){MT.gone.add(i);document.querySelector(`.mtile[data-i="${i}"]`)?.classList.add('gone')}MT.done++;if(MT.done===MT.n)return mtEnd();document.getElementById('mtUnknown').disabled=false;document.getElementById('mtFeedback').innerHTML=''}
 function mtEnd(){clearInterval(MT.timer);const t=(Date.now()-MT.t0+MT.pen)/1000;const B=bests();const nb=MT.unknownCount===0&&(!B.match||t<B.match);if(nb)B.match=t;const earned=Math.round(20*(MT.n-MT.unknownCount)/MT.n);S.xp+=earned;for(let k=0;k<MT.n;k++)bumpDay();save();hud();if(!MT.unknownCount)confetti();
   view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>🧩 Matched in ${t.toFixed(1)} s ${nb?'🏆 New best!':''}</h2><p>Penalties: +${MT.pen/1000} s · I don't know: ${MT.unknownCount} pair${MT.unknownCount===1?'':'s'} saved for Flashcards review · Best: ${B.match?B.match.toFixed(1):'-'} s · +${earned} XP</p><div class="row"><button class="primary" onclick="startMatch(PLAYIDS)">Play again</button><button onclick="startBlitz(PLAYIDS)">⚡ Try Blitz</button></div></div>`;MODE=null;MT=null}
@@ -2650,7 +2745,8 @@ function bzAnswer(i){if(!BZ||BZ.locked||BZ.paused)return;if(i>=0&&BZ.hidden.has(
  const pts=ok?Math.round((500+500*Math.max(0,BZ.left)/BZ.max)*(1+0.1*Math.min(BZ.streak,5))*(BZ.dbl?2:1)):0;BZ.dbl=false;if(ok){BZ.streak++;BZ.score+=pts;playCorrectChime()}else BZ.streak=0;
  recordAnswerAttempt(q.topic,ok);if(!ok)recordMiss(q,stripH(pickC));bumpDay();save();hud();BZ.res.push({q,pick:pickC,ok,pts});
  document.querySelectorAll('.bzc').forEach(b=>{const v=q.choices[+b.dataset.i];b.disabled=true;if(v===q.answer)b.classList.add('right');else if(+b.dataset.i===i)b.classList.add('wrong');else b.classList.add('dim')});
- document.getElementById('bzFb').innerHTML=i===-2?`<div class="fb show"><b>I don't know — saved to Mistakes and Flashcards review.</b><p><b>Answer:</b> ${esc(q.answer)}</p><div>${safeH(q.why||'')}</div><button class="primary" onclick="bzNext()">${BZ.i+1>=BZ.n?'See results':'Next question'} →</button></div>`:`<div class="bzfb ${ok?'answer-correct':'bad'}" role="status">${ok?`Correct! +${pts}${BZ.streak>1?` 🔥 streak ×${BZ.streak}`:''}`:i<0?'⏰ Time\'s up!':'✗ Not quite'}</div>`;BZ.i++;if(i!==-2)BZ.nx=setTimeout(bzNext,ok?1100:2000)}
+ const review=!ok&&i!==-1;
+ document.getElementById('bzFb').innerHTML=review?`<div class="fb show"><b>${i===-2?"I don't know":'Not quite'}. Saved to Mistakes and Flashcards review.</b><p><b>Answer:</b> ${esc(q.answer)}</p><div>${safeH(q.why||'')}</div><button class="primary" onclick="bzNext()">${BZ.i+1>=BZ.n?'See results':'Next question'} →</button></div>`:`<div class="bzfb ${ok?'answer-correct':'bad'}" role="status">${ok?`Correct! +${pts}${BZ.streak>1?` 🔥 streak ×${BZ.streak}`:''}`:i<0?'⏰ Time\'s up!':'✗ Not quite'}</div>`;BZ.i++;if(review)StudyWalk.offerQuestion(document.getElementById('bzFb'),q,bzNext);else BZ.nx=setTimeout(bzNext,ok?1100:2000)}
 function bzEnd(){clearInterval(BZ.t);const r=BZ.res.filter(x=>x.ok).length;const B=bests();const nb=BZ.score>(B.blitz||0);if(nb)B.blitz=BZ.score;S.xp+=Math.round(BZ.score/100);save();hud();if(nb||r===BZ.n)confetti();
  view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>⚡ Blitz: ${BZ.score} points ${nb?'🏆 New best!':''}</h2><p>${r} / ${BZ.n} correct · Best: ${B.blitz||0} · +${Math.round(BZ.score/100)} XP</p>
  <h3>Review</h3>${BZ.res.map((x,k)=>`<details class="exq"><summary${x.ok?' class="answer-correct"':''}>${x.ok?'✓ Correct ·':'<span class="bad">✗</span>'} Q${k+1} · ${esc(TOPICS[x.q.topic].icon)} ${esc(TOPICS[x.q.topic].name)} · ${x.ok?'+'+x.pts:'your answer: '+x.pick}</summary><div class="prompt">${x.q.prompt}</div>${x.q.viz?`<div class="viz">${x.q.viz}</div>`:''}<p><b>Answer:</b> ${x.q.answer}</p><div>${x.q.why}</div></details>`).join('')}
@@ -3612,6 +3708,6 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261208networkgov"></script>
-<script src="courses/integration.js?v=20261208networkgov"></script>
+<script src="courses/integration.js?v=20261208walkthrough"></script>
 </body>
 </html>

@@ -622,6 +622,11 @@ recordMiss=function(q,lastPick){legacyRecordMiss(q,lastPick);const m=(S.missed||
 const basePristine=getPristine;
 getPristine=function(){
   const d=new DOMParser().parseFromString(basePristine(),'text/html');
+  if(typeof installPracticeWalkthroughs==='function'){
+    const walkthrough=d.createElement('script');
+    walkthrough.textContent=installPracticeWalkthroughs.toString()+';installPracticeWalkthroughs();';
+    d.head.append(walkthrough);
+  }
   const catalog=d.createElement('script');
   catalog.textContent='window.STUDYGOAT_CATALOG = '+JSON.stringify(CERT).replace(/</g,'\\u003c')+';';
   d.body.append(catalog);
@@ -784,7 +789,7 @@ document.body.appendChild(cs315ReviewScript);
 
 const cs315PracticeScript=document.createElement('script');
 cs315PracticeScript.async=false;
-cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261208hashlayout';
+cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261208walkthrough';
 document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');

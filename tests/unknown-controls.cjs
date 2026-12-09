@@ -11,11 +11,39 @@ const path=require('node:path');
     await page.waitForFunction(()=>window.examBuilder&&window.studyUpgrades&&window.studySuite&&window.cs315Lab);
     await page.evaluate(()=>enterCourse('cs315'));
 
-    await page.evaluate(()=>practice('sort'));
+    await page.setViewportSize({width:390,height:844});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.evaluate(()=>practice('sort',genPart));
+    assert.equal(await page.getByRole('button',{name:'Walk me through it'}).count(),0);
     await page.locator('#unknownBtn').click();
     assert.match(await page.locator('#fb').innerText(),/I don't know.*answer is/i);
     assert.ok(await page.evaluate(()=>S.missed.length>0));
     assert.ok(await page.evaluate(()=>flashReviewDeck(['sort']).some(c=>c.missed)));
+    const trigger=page.getByRole('button',{name:'Walk me through it'});
+    await trigger.click();
+    const walkthrough=page.getByRole('region',{name:'Question walkthrough'});
+    const next=walkthrough.getByRole('button',{name:'Next',exact:true});
+    const back=walkthrough.getByRole('button',{name:'Back',exact:true});
+    assert.match(await walkthrough.innerText(),/Step 1 of/);
+    assert.doesNotMatch(await walkthrough.locator('.stepbox').innerText(),/Answer:/);
+    assert.ok(await back.isDisabled());
+    assert.ok((await next.boundingBox()).height>=44);
+    assert.match(await walkthrough.evaluate(el=>getComputedStyle(el).animationName),/^none$/);
+    await page.keyboard.press('ArrowRight');
+    assert.match(await walkthrough.innerText(),/Step 2 of/);
+    await page.keyboard.press('ArrowLeft');
+    assert.match(await walkthrough.innerText(),/Step 1 of/);
+    while(await next.isEnabled())await next.click();
+    assert.equal(await walkthrough.locator('.stepbox').innerText(),
+      'Answer: '+await page.evaluate(()=>cur.answer)+' · A partition takes O(n).');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await walkthrough.getByRole('button',{name:'Try it yourself'}).click();
+    assert.equal(await page.getByRole('button',{name:'Walk me through it'}).count(),0);
+    const selected=await page.evaluate(()=>{cur._typed=false;return cur.choices.findIndex(c=>c!==cur.answer);});
+    await page.evaluate(i=>answer(i),selected);
+    assert.ok(await page.getByRole('button',{name:'Walk me through it'}).isVisible());
+    await page.setViewportSize({width:1280,height:800});
+
 
     await page.evaluate(()=>startFlash(['sort']));
     const flashId=await page.evaluate(()=>FC.deck[FC.i].id);
