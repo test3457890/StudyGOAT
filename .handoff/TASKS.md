@@ -3,15 +3,18 @@
 ## Completed
 
 - Recovered draft PR #90 and compared the prior Work snapshot with the draft branch.
-- Verified baseline counts, new track IDs, baseline unit checks, and baseline Actions results.
-- Established shared handoff files and three agent entry points.
+- Rechecked official sources for the four additions. Reviewed the existing questions and replaced one generic item per topic with an original question tied to its topic. Added five more Network+ scenario questions and worked examples throughout.
+- Mapped all 25 N10-009 objective headings to lessons, question IDs and remaining gaps.
+- Reused the catalog generator for README, publication status, the catalog and new course pages. Added source-derived counts, a direct CI check and objective regressions.
+- Published and verified the draft previews on the GitHub Wiki. Canonical links distinguish the published app and the draft.
+- Added shared handoff files and fixed the Government training prep directory route.
 
 ## Pending
 
-- Review the four new course banks and official source links. Expand and map selected Network+ coverage gaps.
-- Strengthen reusable catalog statistics and documentation checks. Inspect the GitHub Wiki.
-- Build and run the final unit, pool, and browser checks. Update draft PR #90 with the verified result.
+- Confirm final Chromium suite and latest GitHub Actions results. Update draft PR #90 and the test record.
+- Additional device configuration, packet capture interpretation, physical/wireless exercises, interactive performance-based assessments and independent technical review remain future Network+ work.
+- Manual screen-reader and cross-browser reviews remain future work.
 
 ## Blocked
 
-- Current exact DHS course and public enrollment have not been independently confirmed.
+- Current exact DHS/CISA course listing and enrollment remain unconfirmed. Keep the module identified by topic until a current official listing is available.

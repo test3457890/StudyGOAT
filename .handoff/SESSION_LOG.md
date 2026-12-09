@@ -3,5 +3,12 @@
 ## 2026-12-08 — Recovered draft and started shared handoff
 
 - Branch `feature/network-government-courses-status` at `d66d57042560e826d5cb9a524f3d8f6562db5b14`, draft PR #90. The previous Work snapshot and this draft match on all 24 changed files.
-- Verified the initial figures and baseline unit and Actions results. Added project state, tasks, tests, known issues, and the shared agent instructions.
-- Next action: review course content and source links against the official objectives and training pages.
+- Verified baseline figures, unit checks and Actions results. Created agent entry points and the six shared files in `707c2322b7853276963b0104ab3acc45c252aaf3`.
+
+## 2026-12-08 — Reviewed the new courses and checked their source-derived docs
+
+- `4bd35110697ca59d592b335371673c7d4e0e7af4` covers the four banks, source verification, Network+ matrix, catalog generator, documentation validation and unit tests. Counts rose by five original Network+ items. Course, lesson and separate pool counts are unchanged.
+- Officially verified N10-009 V9, the CDSE CUI course launch and DoD Cyber Awareness Challenge 2026. Documented the move from FedVTE to CISA Learning and the unconfirmed current supply-chain course listing.
+- During keyboard navigation testing, the Government training prep button opened Classes. `1f3be0a45bb5b27d3528c6aa3dc46d7bd9541970` corrects the route and adds coverage starting at the visible directory, through a worked lesson, source link and saved practice.
+- Updated the separately hosted Wiki at `e140da051a7f2267a14220b7dca1daeda78930e1`. Verified the remote Wiki ref and rendered preview pages. Catalog counts on the Wiki link to the source to prevent drift.
+- Next action: finish the Chromium and GitHub Actions checks and update PR #90 with the new verified scope.
