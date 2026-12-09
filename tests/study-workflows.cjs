@@ -626,13 +626,25 @@ async function checkDrawIt(browser){
     const checkHash=hashPractice.getByRole('button',{name:'Check',exact:true});
     await checkHash.click();
     assert.match(await hashPractice.innerText(),/Key 2 slot: enter a number from 0 to 9/);
-    assert.equal(await hashPractice.getByRole('heading',{name:'Worked steps'}).count(),0);
+    assert.equal(await hashPractice.getByRole('button',{name:'Walk me through it'}).count(),0);
     await hashPractice.getByRole('textbox',{name:'Key 2 slot',exact:true}).fill('2');
     const key12=hashPractice.getByRole('textbox',{name:'Key 12 slot',exact:true});
     await key12.fill('8');
     await key12.press('Enter');
     assert.match(await hashPractice.innerText(),/1 of 1 all correct this visit/);
-    assert.match(await hashPractice.innerText(),/Home 2, step 6/);
+    await hashPractice.getByRole('button',{name:'Walk me through it'}).click();
+    const walk=hashPractice.getByRole('region',{name:'Question walkthrough'});
+    const nextStep=walk.getByRole('button',{name:'Next',exact:true});
+    const notes=[];
+    while(true){
+      notes.push(await walk.locator('.stepbox').innerText());
+      if(await nextStep.isDisabled())break;
+      await nextStep.click();
+    }
+    assert.match(notes[0],/Start with the table/);
+    assert.equal(notes.filter(note=>note.includes('triggers H2')).length,1);
+    assert.ok(notes.some(note=>note.includes('Move 6 slots per retry')));
+    assert.match(notes.at(-1),/Key 2 slot: 2.*Key 12 slot: 8/);
     assert(await checkHash.isDisabled());
     await hashPractice.getByRole('button',{name:'New problem'}).click();
     assert(await checkHash.isEnabled());
@@ -641,7 +653,7 @@ async function checkDrawIt(browser){
       await control.click();
       assert.equal(await control.getAttribute('aria-pressed'),'true');
       assert(await hashPractice.getByRole('textbox').count()>=2);
-      assert.equal(await hashPractice.getByRole('heading',{name:'Worked steps'}).count(),0);
+      assert.equal(await hashPractice.getByRole('button',{name:'Walk me through it'}).count(),0);
     }
     await hashPractice.getByRole('button',{name:'Back to practice'}).click();
     await page.getByRole('button',{name:'Mixed five questions',exact:true}).click();
@@ -1725,7 +1737,15 @@ async function checkStudyAudio(browser){
   await page.getByRole('button',{name:'Submit practice exam now'}).click();
   await page.locator('#poolQuestion > .card > details > summary').first().click();
   await page.getByRole('button',{name:'Read review'}).first().click();
-  assert.match(await page.evaluate(()=>speechSynthesis.current.text),/Published answer:/);
+  const spokenReview=await page.evaluate(()=>{
+    const chunks=[];
+    while(speechSynthesis.current){
+      chunks.push(speechSynthesis.current.text);
+      speechSynthesis.finish();
+    }
+    return chunks.join(' ');
+  });
+  assert.match(spokenReview,/Published answer:/);
 
   await page.evaluate(()=>{enterCourse('cs315');window.studyUpgrades.startRecall(['sort']);});
   assert.equal(await page.getByRole('button',{name:'Read answer'}).count(),0);

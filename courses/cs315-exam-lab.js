@@ -546,7 +546,19 @@ function installCs315ExamLab() {
     if(feedback&&s.mode!=='exam'){
       window.studyUpgrades?.addReadAloud?.(card,()=>feedback,'Read explanation',{groupLabel:'Explanation playback'});
     }
+    if(feedback&&!correct&&s.mode!=='exam')offerLabWalk(card,r);
     const next=button(card,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
+  }
+  function relatedRows(id) {
+    const group=topicRows.get(rows[id][0])||[];
+    const related=group.filter(candidate=>candidate!==id);
+    return shuffled(related.length?related:rows.map((_,i)=>i).filter(i=>i!==id)).slice(0,5);
+  }
+  function offerLabWalk(parent,r,retry){
+    window.StudyWalk?.offer(parent,()=>StudyWalk.explanation({
+      prompt:r[1],viz:r[9]?treeSVG(treeFromSlots(r[9])):r[7]?codeViz(r[7].split('\n')):'',
+      answer:r[2],instructions:[r[4]]
+    }),retry);
   }
   function choose(i) {
     const p=state(),s=p[currentSlot],id=s.ids[s.index];if(s.selected[id]!==undefined)return;
@@ -636,6 +648,7 @@ function installCs315ExamLab() {
       const answers='Your answer: '+yours+'. Correct: '+r[2]+'.';
       element('p',d,answers);
       element('p',d,r[4]);
+      if(!correct)offerLabWalk(d,r,()=>begin(attempt.mode==='cram'?'cram':'quiz',relatedRows(id)));
       window.studyUpgrades?.addReadAloud?.(d,()=>[r[1],answers,r[4]].join(' '),'Read review',{groupLabel:'Question review playback'});
     });
   }
@@ -910,18 +923,18 @@ function installCs315ExamLab() {
       const formula='H(key) = '+(homeFactor===1?'key':`(key * ${homeFactor})`)+` % ${size}`;
       const prompt=`Insert ${keys.join(' → ')} in order.`;
       if(method==='chaining'){
-        const table=Array(size).fill(null),steps=[],fields=[];
+        const table=Array(size).fill(null),fields=[];
         for(const key of keys){
           const slot=(key*homeFactor)%size;
           table[slot]=table[slot]===null?String(key):table[slot]+' → '+key;
           fields.push({label:`Key ${key} bucket`,answer:slot});
-          steps.push(`Key ${key} hashes to bucket ${slot}. Append it to that bucket’s list.`);
         }
-        return {title,prompt:prompt+' Which bucket takes each key?',rules:[formula],fields,steps,table};
+        return {title,prompt:prompt+' Which bucket takes each key?',rules:[formula],fields,table,
+          walk:()=>StudyWalk.hashSequenceFrom(keys,size,method,{homeFactor}).steps};
       }
       const options={method:probeMethod,size,keys,homeFactor,stepFactor:method==='double'?3:undefined};
       const rules=[formula,hashProbeRule(probeMethod,size,options)];
-      const {answers:table,steps}=drawingSetup(options);
+      const {answers:table}=drawingSetup(options);
       const slots=keys.map(key=>table.indexOf(key));
       if(slots.includes(-1))return null;
       if(method==='deletion'){
@@ -929,14 +942,14 @@ function installCs315ExamLab() {
         table[deletedSlot]='DEL';
         const probes=probeSeq(target,size,'linear',options).s;
         const path=probes.slice(0,probes.indexOf(targetSlot)+1);
-        steps.push(`Mark slot ${deletedSlot} DEL after removing ${removed}.`,
-          `Search for ${target} through slots ${path.join(' → ')}. DEL keeps the probe path open.`);
-        return {title,prompt:`${prompt} Delete ${removed}, then search for ${target}.`,rules,steps,table,
+        return {title,prompt:`${prompt} Delete ${removed}, then search for ${target}.`,rules,table,
+          walk:()=>StudyWalk.hashSequenceFrom(keys,size,probeMethod,options,removed,target).steps,
           fields:[{label:`Slot where ${target} is found`,answer:targetSlot},
             {label:'Slots checked',answer:path.length,min:1,max:size}]};
       }
       return {title,prompt:prompt+' Where does each key land?',rules,
-        fields:keys.map((key,index)=>({label:`Key ${key} slot`,answer:slots[index]})),steps,table};
+        fields:keys.map((key,index)=>({label:`Key ${key} slot`,answer:slots[index]})),table,
+        walk:()=>StudyWalk.hashSequenceFrom(keys,size,probeMethod,options).steps};
     };
     if(starter)return make([2,12],1);
     for(let attempt=0;attempt<60;attempt++){
@@ -1024,9 +1037,10 @@ function installCs315ExamLab() {
         diagram.innerHTML=htViz(problem.table);
         diagram.querySelector('table').setAttribute('aria-label','Solved hash table slots 0 to 9');
         const worked=element('section',area);worked.className='hash-worked';
-        element('h3',worked,'Worked steps');
-        const steps=element('ol',worked);
-        problem.steps.forEach(step=>element('li',steps,step));
+        StudyWalk.offer(worked,()=>[
+          ...problem.walk(),
+          step(StudyWalk.hashPicture(problem.table),problem.fields.map(({label,answer})=>esc(label)+': '+answer).join(' · '))
+        ],()=>render(false,true));
       };
       if(focus)inputs[0].focus();
     }
@@ -1396,6 +1410,11 @@ function installCs315ExamLab() {
     if(q.steps){
       const steps=element('ol',detail);q.steps.forEach(text=>element('li',steps,text));
     }else element('p',detail,q.why);
+    if(!entry.correct)window.StudyWalk?.offer(detail,()=>StudyWalk.explanation({
+      prompt:q.prompt,
+      viz:q.tree?treeSVG(treeFromSlots(q.tree)):q.graph?graphSVG(q.graph):q.code?codeViz(q.code.split('\n')):'',
+      answer:format(q.kind==='draw'?q.answers:q.correct),why:esc(q.why||''),instructions:q.steps
+    }));
     window.studyUpgrades?.addReadAloud?.(detail,()=>[q.prompt,'Your answer: '+(format(yours||[])||'Skipped'),
       'Correct answer: '+format(q.kind==='draw'?q.answers:q.correct),'Hint: '+q.hint,...(q.steps||[q.why])].join('. '),
     'Read review',{groupLabel:'Assessment review playback'});

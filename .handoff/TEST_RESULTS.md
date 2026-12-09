@@ -35,3 +35,16 @@
 
 - Local `npm test` passed.
 - GitHub Actions passed [push](https://github.com/test3457890/StudyGOAT/actions/runs/48189835657) and [PR](https://github.com/test3457890/StudyGOAT/actions/runs/48189828538) verification, covering the pool, unit suite and Chromium browser suite.
+
+## Practice walkthrough prototype
+
+- `npm test` and `npm run catalog:check` passed. The generator tests compare example outputs for sorting, hash probing, heaps, traversal, BST successor selection, stacks and loop counters.
+- Chromium checked the first and final step in 240 generated practice questions. The unknown-control suite checked feedback, arrow keys, mobile width, touch target height, independent retry and grading.
+- The primary browser suite passed, including standalone HTML export. The hash workflow test now checks the progression and final slots. Its main-branch baseline passed before the updated assertion was verified.
+- Three app screenshots show hash probing, partition and a stack trace. A separate technical review and cross-browser testing remain open.
+
+## PR #93 after the main sync
+
+- Verified the merge of `2ff8a3c` and main at `4967439`. `npm test`, `npm run catalog:check`, and all nine scripts in `npm run test:browser` passed locally.
+- At 390 CSS pixels, keyboard navigation returned to step 1 and previewed the next frame for all three exercises. The double-hash example placed key 12 in slot 8, the quicksort pivot reached its independently calculated index, and the stack printed all three expected values in order.
+- The combined standalone export test verifies the updated course directory and Cisco entry alongside the offline stepper.

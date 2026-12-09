@@ -51,3 +51,15 @@
 - Next action: finish Chromium and GitHub Actions and confirm the draft is ready for a release decision.
 
 - Combined expansion commit `facc35a63b1a4b4a8380e9cfd9e2a0939b2889fb` was pushed to PR #92. Incorporated main's mixed-quiz back navigation at `2dae31ac04fc354cb4883efe0b33ac658f60cc3e` and reran release checks against that base.
+
+## Practice walkthrough prototype
+
+- Started from main at `2dae31a`, on `feat/practice-walkthroughs`. Local code checkpoints are `de13acf` (shared stepper and traces) and `d218f37` (app wiring and tests).
+- Added a keyboard and touch accessible walkthrough after a missed or skipped practice question. Existing feedback still shows the answer. Step 1 starts from the exercise setup, and the final step reports its result. Timed exams keep explanations for review.
+- Added three synthetic app screenshots under `docs/screenshots/walkthroughs/`. The draft PR description records test status. See the prototype section of the task list for remaining coverage.
+
+## PR #93 main sync
+
+- Integrated main at `4967439` into the walkthrough branch at `2ff8a3c`. Resolved conflicts in the project state, session history and standalone export browser test.
+- Preserved main's catalog-derived course counts and Cisco entry check alongside the offline walkthrough check. The merged course catalog matches main.
+- On a phone-width Chromium viewport, checked the hash lab's collision and final placement, independently calculated the quicksort pivot index, and verified the stack's three printed values against its C operations.
