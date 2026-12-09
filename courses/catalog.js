@@ -19611,13 +19611,13 @@ window.STUDYGOAT_CATALOG = {
     {
       "id": "supplychain",
       "code": "Cyber Supply Chain Risk Management prep",
-      "name": "Supplemental preparation",
+      "name": "Cyber Supply Chain Risk Management",
       "version": "Topic-based study using public CISA guidance",
       "status": "partial",
-      "notice": "Topic-based practice on supplier risk, procurement, assurance, continuity and incident coordination.",
+      "notice": "Topic-based practice on supplier risk, procurement, assurance, continuity and incident coordination. StudyGOAT awards no credentials or official training credit.",
       "coverageSummary": "Seven topic lessons and original scenarios; supplemental study",
       "gaps": [
-        "A current exact DHS or CISA course listing, enrollment route and equivalence remain unconfirmed.",
+        "CISA documented the former FedVTE course as Cyber Supply Chain Risk Management. The exact current title, listing and enrollment route for that course remain unverified.",
         "Organization-specific assessments, contract review and incident exercises require additional practice."
       ],
       "objectives": [
@@ -103226,14 +103226,14 @@ window.STUDYGOAT_CATALOG = {
     },
     {
       "id": "dcsa_personnel",
-      "code": "Personnel Security Foundations prep",
+      "code": "Introduction to National Security for Security Practitioners PS113.16 prep",
       "name": "Introduction to National Security for Security Practitioners PS113.16",
-      "version": "Current PS113 course title, formerly listed under Personnel Security",
+      "version": "CDSE PS113.16, provider listing",
       "status": "partial",
       "checked": "2026-12-08",
       "collection": "Federal and DoD security",
       "providerTitle": "Introduction to National Security for Security Practitioners PS113.16",
-      "notice": "Independent study support for selected topics. Follow the issuing provider’s current requirements for official courses, assessments and credit.",
+      "notice": "Independent prep for CDSE PS113.16. StudyGOAT awards no credentials or official training credit.",
       "coverageSummary": "Independent supplemental practice for the listed provider course.",
       "gaps": [
         "The selected topics and four original review questions provide foundational practice. Provider labs, full syllabi, and official assessments remain with the issuing organization."
@@ -105954,7 +105954,8 @@ window.STUDYGOAT_CATALOG = {
       "notice": "Independent study support for selected topics. Follow the issuing provider’s current requirements for official courses, assessments and credit.",
       "coverageSummary": "Independent supplemental practice for the listed provider course.",
       "gaps": [
-        "The selected topics and four original review questions provide foundational practice. Provider labs, full syllabi, and official assessments remain with the issuing organization."
+        "The selected topics and four original review questions provide foundational practice. Provider labs, full syllabi, and official assessments remain with the issuing organization.",
+        "The issuer lists a v19 badge. The current Academy enrollment route, full syllabus and lab availability remain unverified."
       ],
       "objectives": [
         "Map observed behavior",
@@ -106912,7 +106913,8 @@ window.STUDYGOAT_CATALOG = {
       "notice": "Independent study support for selected topics. Follow the issuing provider’s current requirements for official courses, assessments and credit.",
       "coverageSummary": "Independent supplemental practice for the listed provider course.",
       "gaps": [
-        "The selected topics and four original review questions provide foundational practice. Provider labs, full syllabi, and official assessments remain with the issuing organization."
+        "The selected topics and four original review questions provide foundational practice. Provider labs, full syllabi, and official assessments remain with the issuing organization.",
+        "The public Foundation and VMDR listings were verified. Signed-in lab access, assessment availability and eligibility for a product credential remain unverified."
       ],
       "objectives": [
         "Inventory and confirm findings",

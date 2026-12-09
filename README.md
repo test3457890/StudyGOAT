@@ -137,7 +137,7 @@ Catalog updated 2026-12-08. 95 built-in courses: 3 academic selectors plus 92 ca
 | Introduction to Industrial Security prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
 | Introduction to Information Security prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
 | Introduction to Physical Security prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
-| Personnel Security Foundations prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Introduction to National Security for Security Practitioners PS113.16 prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
 | Unauthorized Disclosure and CUI prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
 | DoD PII Safeguarding prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
 | Introduction to Risk Management Framework prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
