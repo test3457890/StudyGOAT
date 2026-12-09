@@ -9,6 +9,7 @@ const screens=[
   ['Main menu with search results',"document.getElementById('allCourseSearch').value='CS 315';document.getElementById('allCourseSearch').dispatchEvent(new Event('input',{bubbles:true}))"],
   ['Class directory',"openCourseCategory('classes')"],
   ['Certification directory',"openCourseCategory('certifications')"],
+  ['Government training directory',"openCourseCategory('government')"],
   ['Driving directory','drivingDirectory()'],
   ['CS 315 topics',"enterCourse('cs315')"],
   ['Videos and code','resources()'],
@@ -16,6 +17,10 @@ const screens=[
   ['Lesson',"learn('sort',0)"],
   ['Practice question',"practice('sort')"],
   ['Practice feedback',"answerUnknown()"],
+  ['Mixed Quiz prompt',"startQuiz(['sort','tree'])"],
+  ['Mixed Quiz unknown feedback',"answerUnknown()"],
+  ['Mixed Quiz open walkthrough',"view.querySelector('.walk-trigger').click()"],
+  ['Mixed Quiz restored feedback',"document.getElementById('nx').click();quizBack()"],
   ['Practice Test setup','examSetup()'],
   ['Practice Test question','startExam()'],
   ['Quiz Prep','prepHome()'],
@@ -30,6 +35,16 @@ const screens=[
   ['CS 315 exam practice',"enterCourse('cs315');cs315Lab.home()"],
   ['CS 315 topic search results',"document.querySelector('.choice-search-inline input').value='tree';document.querySelector('.choice-search-inline input').dispatchEvent(new Event('input'))"],
   ['Final Cram',"view.querySelector('.cs315-practice-actions button').click()"],
+  ['CS 315 mixed practice prompt',"cs315Lab.home();[...view.querySelectorAll('button')].find(b=>b.textContent==='Mixed five questions').click()"],
+  ['CS 315 mixed practice unknown feedback',"[...view.querySelectorAll('button')].find(b=>b.textContent.includes(\"I don't know\")).click()"],
+  ['CS 315 mixed practice open walkthrough',"view.querySelector('.walk-trigger').click()"],
+  ['CS 315 mixed practice closed walkthrough',"view.querySelector('[data-step=close]').click()"],
+  ['CS 315 mixed practice next question',"[...view.querySelectorAll('button')].find(b=>b.textContent==='Next question').click()"],
+  ['CS 315 mixed practice largest text feedback',"setS('readSize',34);[...view.querySelectorAll('button')].find(b=>b.textContent.includes(\"I don't know\")).click()"],
+  ['CS 315 mixed practice largest text open walkthrough',"view.querySelector('.walk-trigger').click()"],
+  ['Flashcards unknown feedback',"setS('readSize',null);startFlash(['sort']);fcUnknown()"],
+  ['Match unknown feedback',"startMatch(['sort','avl','sets']);mtUnknown()"],
+  ['Blitz unknown feedback',"startBlitz(['sort']);document.getElementById('bzUnknown').click()"],
   ['Exam builder setup','examBuilder.setup()'],
   ['Exam builder question',"[...view.querySelectorAll('button')].find(b=>b.textContent==='Start practice exam').click()"],
   ['Breaks and reminders','studyWellness.open()'],
@@ -48,11 +63,14 @@ const screens=[
 async function scan(page){
   return page.evaluate(()=>{
     const modal=[...document.querySelectorAll('dialog[open]')].at(-1);
-    const roots=modal?[modal]:[document.querySelector('#nav'),document.querySelector('#view')];
+    const roots=modal?[modal]:[document.querySelector('.app > header'),document.querySelector('#nav'),document.querySelector('#view')];
     const issues=[];
     let count=0;
     const rendered=el=>{
-      if(!el)return false;
+      if(!el || el.closest('[aria-hidden="true"]'))return false;
+      for(let details=el.parentElement?.closest('details:not([open])');details;details=details.parentElement?.closest('details:not([open])')){
+        if(!details.querySelector(':scope > summary')?.contains(el))return false;
+      }
       const bounds=el.getBoundingClientRect();
       return bounds.width>1&&bounds.height>1&&getComputedStyle(el).visibility!=='hidden';
     };
@@ -85,8 +103,22 @@ async function scan(page){
       }
       for(const group of root.querySelectorAll('.card,section,details,fieldset,.fb')){
         for(const button of group.querySelectorAll(':scope > button')){
-          const previous=button.previousElementSibling;
+          let previous=button.previousElementSibling;
+          while(previous&&!rendered(previous))previous=previous.previousElementSibling;
           if(previous?.matches('button,select,.choice-search-field,label:has(> select)'))check(previous,button,8);
+        }
+      }
+      // Detect button collisions even when neither control uses a shared row.
+      const buttons=[...root.querySelectorAll('button')].filter(rendered)
+        .map(button=>({button,bounds:button.getBoundingClientRect()}))
+        .sort((a,b)=>a.bounds.top-b.bounds.top);
+      for(const [i,{button,bounds}] of buttons.entries()){
+        for(let j=i+1;j<buttons.length&&buttons[j].bounds.top<bounds.bottom-1;j++){
+          const next=buttons[j];
+          if(button.contains(next.button)||next.button.contains(button))continue;
+          if(Math.min(bounds.right,next.bounds.right)-Math.max(bounds.left,next.bounds.left)>1){
+            check(button,next.button,0);
+          }
         }
       }
       for(const search of root.querySelectorAll('input[type="search"]')){
@@ -126,7 +158,8 @@ async function scan(page){
     const url=pathToFileURL(path.resolve('StudyGOAT.html')).href;
     let checked=0;
     const failures=[];
-    for(const width of [390,1100]){
+    const widths=[320,390,768,1366];
+    for(const width of widths){
       await page.setViewportSize({width,height:844});
       await page.goto(url);
       await page.waitForFunction(()=>window.choiceSearch&&window.courseTransfer&&window.libraryTools&&window.studyWellness&&window.cs315Lab&&window.progressTools);
@@ -142,7 +175,8 @@ async function scan(page){
       }
     }
     assert(checked>=150,'Expected to measure the shared controls across the study flows');
-    assert.deepEqual(failures,[],'Cramped controls on wide and narrow screens');
-    console.log('Spacing: '+screens.length+' screens at two widths, '+checked+' spacing measurements passed');
+    assert.equal(failures.length,0,'Cramped controls on wide and narrow screens:\n'+
+      failures.map(({width,screen,issues})=>width+'px '+screen+' ('+issues.length+'): '+JSON.stringify(issues.slice(0,4))).join('\n'));
+    console.log('Spacing: '+screens.length+' screen states at '+widths.length+' widths, '+checked+' spacing measurements passed');
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

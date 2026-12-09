@@ -1,6 +1,6 @@
 # StudyGOAT development handoff
 
-Codex, ChatGPT Work, Claude Code, and Gemini Antigravity use these same files. Start with [project state](PROJECT_STATE.md), then read the [task list](TASKS.md), [latest tests](TEST_RESULTS.md), [known issues](KNOWN_ISSUES.md), and the latest entry in the [session log](SESSION_LOG.md). The [product and architecture guide](../docs/Product%20Position%20and%20AI%20Handoff.md) records existing behavior, design decisions, and regression expectations.
+Codex, ChatGPT Work, Claude Code, and Gemini Antigravity use these same files. Start with [project state](PROJECT_STATE.md), then read the [task list](TASKS.md), [latest tests](TEST_RESULTS.md), [known issues](KNOWN_ISSUES.md), the [lessons learned](LESSONS_LEARNED.md), and the latest entry in the [session log](SESSION_LOG.md). The [product and architecture guide](../docs/Product%20Position%20and%20AI%20Handoff.md) records existing behavior, design decisions, and regression expectations.
 
 1. Read applicable repository instructions and inspect the working tree, branch, latest SHA, PR, and recent checks. Preserve existing local and remote work. Prefer the active draft branch and avoid duplicate work.
 2. Make small, verifiable changes. Preserve course IDs, question IDs, answer ordering in source banks, and saved progress. Edit catalog source before rebuilding the generated app catalog and documentation. Keep original StudyGOAT questions in lesson banks and externally sourced pools separate.
