@@ -13,3 +13,9 @@
 - Deferred additions and priorities are in the [next build notes](NEXT_BUILD_NOTES.md).
 - Release to `main` and GitHub Pages was explicitly authorized. Verify the release candidate and final published build before starting the next course segment.
 - Next action after publication: verify the Cisco Junior Cybersecurity Analyst Career Path and map overlap with Network+ using the next-build notes.
+
+## Practice walkthrough prototype
+
+- Branch `feat/practice-walkthroughs`, based on main at `2dae31a`.
+- Local implementation checkpoint `d218f37`. Changes affect the shared stepper, practice feedback, CS 315 review, offline HTML export, tests and three walkthrough images.
+- Next action after posting the draft is an independent review of the generated traces and extension of visual coverage for remaining questions.

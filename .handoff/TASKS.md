@@ -24,3 +24,12 @@
 ## Blocked
 
 - Current exact DHS/CISA course listing and enrollment remain unconfirmed. Keep the module identified by topic until a current official listing is available.
+
+## Practice walkthrough prototype
+
+- [x] Share the lesson step display with an on-demand practice walkthrough.
+- [x] Trace the exact inputs for probing, chaining, deletion markers, sorting passes and partition, BST successor selection, heap operations, traversals, stacks, circular queues, linked-list edits and selected loop questions.
+- [x] Wire question feedback in topic practice, mixed quiz, CS 315 lab review, Flashcards, Blitz and Match. Preserve delayed review during scored exams.
+- [x] Capture hash, partition and stack walkthrough screenshots.
+- [ ] Review the prototype and cross-check its traces before merging.
+- [ ] Expand question-specific visuals to remaining variants. Static questions and unsupported variants use explanation steps. Older saved attempts cannot recover all exact visual traces.

@@ -30,3 +30,9 @@
 - Started at draft head `bf5753d6e5eae826b802a0c71807cb34f7ee0d3c` with explicit authorization to publish. Expanded Network+ to five interactive cases, 30 guided lessons and 80 bank questions. Added four lessons and eight questions to each supplemental track.
 - The catalog build, documentation validation, unit checks and 409-item PDF comparison passed locally. Verified preservation of all 57 prior course tracks, the NCVEC pool, and the 73 earlier questions in the draft.
 - Files changed include the app and catalog, generated study status and course pages, source and release notes, and the browser and content tests. Next action: complete Chromium and Actions verification, merge the authorized PR, and verify the deployed Pages bundle before moving to Cisco intake.
+
+## Practice walkthrough prototype
+
+- Started from main at `2dae31a`, on `feat/practice-walkthroughs`. Local code checkpoints are `de13acf` (shared stepper and traces) and `d218f37` (app wiring and tests).
+- Added a keyboard and touch accessible walkthrough after a missed or skipped practice question. Existing feedback still shows the answer. Step 1 starts from the exercise setup, and the final step reports its result. Timed exams keep explanations for review.
+- Added three synthetic app screenshots under `docs/screenshots/walkthroughs/`. The draft PR description records test status. See the prototype section of the task list for remaining coverage.
