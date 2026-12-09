@@ -1,0 +1,10 @@
+# StudyGOAT development handoff
+
+Codex, ChatGPT Work, Claude Code, and Gemini Antigravity use these same files. Start with [project state](PROJECT_STATE.md), then read the [task list](TASKS.md), [latest tests](TEST_RESULTS.md), [known issues](KNOWN_ISSUES.md), and the latest entry in the [session log](SESSION_LOG.md). The [product and architecture guide](../docs/Product%20Position%20and%20AI%20Handoff.md) records existing behavior, design decisions, and regression expectations.
+
+1. Read applicable repository instructions and inspect the working tree, branch, latest SHA, PR, and recent checks. Preserve existing local and remote work. Prefer the active draft branch and avoid duplicate work.
+2. Make small, verifiable changes. Preserve course IDs, question IDs, answer ordering in source banks, and saved progress. Edit catalog source before rebuilding the generated app catalog and documentation. Keep original StudyGOAT questions in lesson banks and externally sourced pools separate.
+3. Record coverage against the applicable source and note which skills are partial. Check the official version, published objectives, links, and rights before updating course status.
+4. After each meaningful milestone, update project state, the task list, and the session log. Update test results and known issues when evidence changes. Before switching agents or reaching a limit, record all uncommitted work and the exact next action.
+5. Record the active branch and PR, latest code commit SHA, completed and remaining work, modified files, commands and results, blockers, and exact next action. When committing the checkpoint itself, record the latest verified commit before the checkpoint, then use `git rev-parse HEAD` at pickup to resolve the checkpoint commit. Keep branch, PR, and test evidence scoped to an explicit commit or working tree.
+6. Keep credentials, API keys, secrets, personal information, learner progress, and private transcripts out of the repository and handoff. Keep the current PR in draft. Never force-push, merge into main, or publish a production release as part of this handoff. Report permission failures.
