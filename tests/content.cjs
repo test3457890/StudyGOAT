@@ -53,10 +53,7 @@ const shared=data.tracks.find(t=>t.id==="drivingfoundations");assert.equal(share
 
 // Current coverage claims are generated, including the once-only national bank and pending states.
 const status=require('../courses/status.cjs');
-for(const [file,kinds] of Object.entries(status.managed)){
- const text=fs.readFileSync(file,'utf8');
- for(const kind of kinds)assert(text.includes(status.block(data,kind)),`Stale generated status: ${file} ${kind}`);
-}
+status.check(data);
 for(const file of Object.keys(status.managed).filter(f=>status.managed[f].includes('TABLE'))){
  const text=fs.readFileSync(file,'utf8');
  for(const t of data.tracks.filter(t=>!t.jurisdiction)){const row=text.split('\n').filter(l=>l.startsWith(`| ${t.code} |`));assert.equal(row.length,1,`${file} ${t.id} duplicated or absent`);const cells=row[0].split('|').map(s=>s.trim());assert.equal(Number(cells[2]),t.topics.reduce((n,p)=>n+p.lessons.length,0));assert.equal(Number(cells[3]),t.topics.reduce((n,p)=>n+p.bank.length,0));}
@@ -64,11 +61,29 @@ for(const file of Object.keys(status.managed).filter(f=>status.managed[f].includ
 }
 const directory=fs.readFileSync('docs/wiki/Coverage-Checklist.md','utf8');
 for(const j of data.drivingJurisdictions)assert(directory.includes(`| ${j.name} |`),j.name);
-assert.equal(status.counts(data).builtIn,64);
+assert.equal(status.counts(data).builtIn,data.tracks.length+3);
+assert.equal(status.counts(data).questions,count);
+const network=data.tracks.find(track=>track.id==='network009');
+const expectedNetworkObjectives=[8,4,5,3,5].flatMap((size,index)=>Array.from({length:size},(_,sub)=>`${index+1}.${sub+1}`));
+assert.equal(network.status,'partial');
+assert.deepEqual(network.objectives,expectedNetworkObjectives);
+assert.deepEqual(network.topics.map(topic=>topic.objectives[0]),expectedNetworkObjectives);
+assert.deepEqual(network.domainWeights.map(domain=>domain.percent),[23,20,19,14,24]);
+for(const topic of network.topics){
+ const objective=topic.objectives[0];
+ assert(topic.remainingCoverage?.trim(),objective+' requires a documented coverage gap');
+ assert(topic.lessons.every(lesson=>lesson.objectives.includes(objective)&&lesson.refs.some(ref=>ref.source==='net009'&&ref.section===objective)));
+ assert(topic.bank.length>=2&&topic.bank.every(item=>item.objectives.includes(objective)&&item.refs.some(ref=>ref.source==='net009'&&ref.section===objective)));
+}
+for(const id of ['network009','dodcui','dodcyber','supplychain']){
+ const track=data.tracks.find(track=>track.id===id);
+ assert.equal(track.status,'partial');
+ assert(track.topics.every(topic=>topic.bank.every(item=>!item.q.startsWith('In a practice review of '))));
+}
 console.log('PASS: generated documentation matches catalog; per-track counts occur once');
 
 // Public-domain pool subset is independently counted, with an explicit exclusion inventory.
-const pool=data.technicianPool;assert.equal(pool.status,'complete');assert.equal(pool.expectedCount,409);assert.equal(pool.questions.length,409);assert.equal(pool.availableCount,409);
+const pool=data.technicianPool;assert.equal(status.counts(data).technicianPool,pool.questions.length);assert.equal(pool.status,'complete');assert.equal(pool.expectedCount,409);assert.equal(pool.questions.length,409);assert.equal(pool.availableCount,409);
 assert.equal(pool.excluded.length,0);assert.equal(new Set([...pool.questions,...pool.excluded].map(q=>q.id)).size,409);
 assert.equal(pool.groups.length,35);assert.deepEqual([...new Set(pool.questions.map(q=>q.group))].sort(),pool.groups);
 for(const q of pool.questions){assert.match(q.id,/^T\d[A-Z]\d\d$/);assert.equal(q.group,q.id.slice(0,3));assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3);if(/figure T-/i.test(q.q))assert(pool.figures[q.figure]);assert.equal(q.source,pool.source);assert(data.sources[pool.source].sections.includes(q.group));}

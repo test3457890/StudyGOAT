@@ -1,9 +1,14 @@
 # Cyber Supply Chain Risk Management prep
 
-Open StudyGOAT, choose Government training prep, and select Cyber Supply Chain Risk Management prep. Use Learn for worked scenarios, Practice for original questions and Sources & coverage for the current gaps. Progress is saved in your browser profile; back it up in Settings.
+In StudyGOAT, open **Government training prep** and choose **Cyber Supply Chain Risk Management prep**. Use **Learn** for worked examples and **Practice** for original questions.
 
-Supplemental topic prep with three lessons and six original questions on supplier risk, procurement and incident coordination. CISA names Cyber Supply Chain Risk Management in its training guide and a public FedVTE offering in an earlier publication; the current enrollment listing and exact title were not independently confirmed.
+<!-- STUDYGOAT SUPPLYCHAIN START -->
+Coverage: partial. 3 guided lessons and 6 original questions. Supplemental topic study. CISA documented a prior FedVTE course, and CISA Learning replaced FedVTE. A current exact course listing and enrollment route remain unconfirmed.
 
-Official source: [CISA training guide](https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20Workforce%20Training%20Guide_508c.pdf). StudyGOAT is independent and awards no certification, training completion, or credit. Official completion credit comes from the issuing provider.
+- A current exact DHS or CISA course, enrollment route and course equivalence remain unconfirmed.
+- Formal assessments, supplier evidence review and incident tabletop practice remain outside this introductory module.
+<!-- STUDYGOAT SUPPLYCHAIN END -->
 
-[Full catalog and driving directory](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Coverage-Checklist.md)
+The lessons use public guidance for supplier risk, procurement and incident coordination. [CISA ICT Supply Chain Risk Management Essentials](https://www.cisa.gov/sites/default/files/2023-01/ict_scrm_essentials_508.pdf) · [NIST SP 800-161 Rev. 1](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final)
+
+[Full catalog and driving directory](Coverage-Checklist.md)

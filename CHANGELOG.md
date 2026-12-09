@@ -4,7 +4,7 @@
 
 Build `2026.12.08.3`.
 
-- Added Network+ N10-009 exam preparation with five domains, 25 introductory lessons, 50 original questions, and explicit remaining gaps.
+- Added Network+ N10-009 exam preparation with five domains, 25 worked lessons, 55 original questions, and explicit remaining gaps.
 - Added supplemental DoD CUI, DoD Cyber Awareness Challenge and cyber supply chain risk preparation with nine lessons and 18 original questions.
 - Generated a full 64-course inventory with separate academic and NCVEC scopes, category navigation, and a detailed state and DC directory.
 

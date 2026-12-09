@@ -92,7 +92,7 @@ For reliable progress in a downloaded copy, use the same browser and app address
 ## Study program status
 
 <!-- STUDYGOAT TABLE START -->
-Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 602 guided lessons and 1602 original questions; these two totals exclude academic modules and the separate NCVEC pool. The November 23 snapshot was 57 sourced tracks, 568 lessons and 1,534 original questions. All 50 states and DC have selected partial courses, and the shared national foundations count once. Full-manual reading checklists and official links are available for all 51 jurisdictions; reading assignments do not increase built-in practice coverage. Technician also has 409 of 409 public-domain NCVEC pool questions, separate from original StudyGOAT questions. All certification, government and driving tracks remain partial; official completion or licensing requires the issuing provider.
+Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 602 guided lessons and 1,607 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
 
 ### Academic courses
 
@@ -107,7 +107,7 @@ Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 ca
 | Track | Lessons | Original questions | Coverage |
 | --- | ---: | ---: | --- |
 | Security+ SY0-701 | 53 | 172 | Selected foundations mapped to all 28 SY0-701 objectives; every objective remains partial |
-| CompTIA Network+ N10-009 | 25 | 50 | 25/25 objective headings introduced; detailed bullet coverage and performance-based assessment remain partial |
+| CompTIA Network+ N10-009 | 25 | 55 | 25/25 objective headings mapped with worked examples and original questions; detailed and performance-based coverage remains partial |
 | FAA Part 107 | 61 | 210 | 17-task/176-code ACS inventory with detailed search and historical Figure 59 practice; selected rules, weather and operations |
 | CAP Cadet Study | 52 | 212 | Selected lessons in 16 Learn to Lead chapters and seven aerospace foundation banks |
 | Wilderness First Aid | 12 | 36 | Provider-neutral scene safety, heat/cold, lightning and altitude recognition |
@@ -127,8 +127,10 @@ Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 ca
 | --- | ---: | ---: | --- |
 | Driving Safety Foundations | 4 | 16 | Shared national safety principles; not state-specific permit prep |
 
-51 state and DC tracks with 308 selected lessons and 782 original questions. National foundations are counted once. See the [complete state and DC driving directory](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Coverage-Checklist.md#state-by-state-availability) for every jurisdiction and its partial coverage.
+51 state and DC tracks with 308 selected lessons and 782 original questions. National foundations are counted once. See the [complete state and DC driving directory](docs/wiki/Coverage-Checklist.md#state-by-state-availability) for every jurisdiction and its partial coverage.
 <!-- STUDYGOAT TABLE END -->
+
+See the [Network+ objective coverage matrix](docs/wiki/Network-Plus.md#objective-coverage-matrix) for worked lessons, practice mappings and remaining gaps. Maintainers can run `npm run catalog:stats` for the source-derived totals and `npm run catalog:check` to verify the generated documentation.
 
 New tracks include source links, objective or theme mappings, coverage gaps, glossary cards, worked scenarios and original practice. Practice-test size depends on the available bank; shorter supplemental modules have six questions each. Timers are optional practice pacing. Raw scores do not reproduce official scoring or establish readiness.
 

@@ -114,4 +114,4 @@ For maintainers: see [Product Position and AI Handoff](Product%20Position%20and%
 - [DoD Cyber Awareness Challenge prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/DoD-Cyber-Awareness-Prep.md)
 - [Cyber Supply Chain Risk Management prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Cyber-Supply-Chain-Risk-Prep.md)
 
-The government modules are supplemental prep. Complete the official training with the issuing provider to receive credit. The supply chain module uses a topic name while current FedVTE listing details are checked.
+The government modules are supplemental prep. Complete the official training with the issuing provider to receive credit. Cyber Supply Chain Risk Management uses a topic name. CISA Learning replaced FedVTE, and a current listing for the exact course remains unconfirmed.

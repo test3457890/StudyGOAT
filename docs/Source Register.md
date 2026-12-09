@@ -166,11 +166,13 @@ November 13 lighting review: 50 selected state sources and locators are recorded
 
 ## December 8, 2026 additions
 
-| StudyGOAT track | Official source | Scope and check |
+| StudyGOAT track | Official sources | Scope checked |
 | --- | --- | --- |
-| CompTIA Network+ N10-009 V9 | [CompTIA certification and objectives](https://www.comptia.org/en-us/certifications/network/) | Five published domains, 25 headings, version 6.0 objectives baseline; detailed subobjective coverage partial |
-| DoD Mandatory CUI prep | [CDSE IF141.16](https://www.cdse.edu/Training/eLearning/IF141/) | Official issuing provider; supplemental handling and reporting scenarios only |
-| DoD Cyber Awareness Challenge prep | [DoD Cyber Exchange 2026](https://www.cyber.mil/cyber-awareness-challenge) | Official issuing provider; supplemental scenarios only |
-| Cyber Supply Chain Risk Management prep | [CISA workforce training guide](https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20Workforce%20Training%20Guide_508c.pdf) and [CISA publication mentioning FedVTE public training](https://www.cisa.gov/sites/default/files/publications/Security%2520Convergence%2520-%2520Achieving%2520Integrated%2520Security%25202022%2520Edition.final_.pdf) | Current course listing and exact enrollment route unconfirmed; labeled by topic |
+| CompTIA Network+ N10-009 V9 | [Current certification listing](https://www.comptia.org/en-us/certifications/network/) and [V9 objectives, document 6.0](https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652) | CompTIA lists N10-009. Five domains and all 25 headings map to selected instruction in the [coverage matrix](wiki/Network-Plus.md#objective-coverage-matrix). Detailed coverage and interactive performance-based practice remain partial. |
+| DoD Mandatory CUI prep | [CDSE course listing](https://www.cdse.edu/Training/eLearning/IF141/), [Security Awareness Hub launch](https://securityawareness.dcsa.mil/cui/index.html) and [CDSE CUI toolkit](https://www.cdse.edu/Training/Toolkits/Controlled-Unclassified-Information-Toolkit/) | The public launch and official course title were confirmed. The direct catalog returned HTTP 403 from this environment but was available in the search index. CDSE pages use different IF141 suffixes, so the module uses the course family. |
+| DoD Cyber Awareness Challenge prep | [DoD Cyber Exchange 2026](https://www.cyber.mil/cyber-awareness-challenge) and [public course launch](https://dl.dod.cyber.mil/wp-content/uploads/trn/online/disa-cac-2026/cac-2026-web%20Public/launch.html) | The issuing provider lists the 2026 edition. The StudyGOAT lessons cover three selected themes. Use the assigned completion route. |
+| Cyber Supply Chain Risk Management prep | [CISA ICT SCRM Essentials](https://www.cisa.gov/sites/default/files/2023-01/ict_scrm_essentials_508.pdf) and [NIST SP 800-161 Rev. 1](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final) | Topics are tied to public guidance. The exact current DHS course and its enrollment route remain unconfirmed. |
 
-All new lessons and questions are original. Official credit remains with the issuing provider.
+The [historical CISA workforce guide](https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20Workforce%20Training%20Guide_508c.pdf) names a related offering. CISA [documented the FedVTE transition to CISA Learning](https://niccs.cisa.gov/sites/default/files/documents/CISA%20Learning%20FAQs.pdf). StudyGOAT uses a topic label pending current listing evidence.
+
+All four StudyGOAT additions contain original lessons and questions. DoD course credit comes from each official provider.

@@ -36,7 +36,7 @@ Explore how StudyGOAT organizes courses and study activities. Help improve accur
 ## Current project status
 
 <!-- STUDYGOAT SUMMARY START -->
-Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 602 guided lessons and 1602 original questions; these two totals exclude academic modules and the separate NCVEC pool. The November 23 snapshot was 57 sourced tracks, 568 lessons and 1,534 original questions. All 50 states and DC have selected partial courses, and the shared national foundations count once. Full-manual reading checklists and official links are available for all 51 jurisdictions; reading assignments do not increase built-in practice coverage. Technician also has 409 of 409 public-domain NCVEC pool questions, separate from original StudyGOAT questions. All certification, government and driving tracks remain partial; official completion or licensing requires the issuing provider.
+Catalog updated 2026-12-08. 64 built-in courses: 3 academic selectors plus 61 catalog tracks. The catalog tracks have 602 guided lessons and 1,607 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
 <!-- STUDYGOAT SUMMARY END -->
 
 The [roadmap](https://github.com/test3457890/StudyGOAT/wiki/Roadmap) separates existing capabilities from proposals. A public GitHub repository does not automatically mean the GitHub Pages website is live.
@@ -57,4 +57,4 @@ The Wiki and GitHub Pages application are published. See the [Coverage Checklist
 - [DoD Cyber Awareness Challenge prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/DoD-Cyber-Awareness-Prep.md)
 - [Cyber Supply Chain Risk Management prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Cyber-Supply-Chain-Risk-Prep.md)
 
-The government modules are supplemental prep. Complete the official training with the issuing provider to receive credit. The supply chain module uses a topic name while current FedVTE listing details are checked.
+The government modules are supplemental prep. Complete the official training with the issuing provider to receive credit. Cyber Supply Chain Risk Management uses a topic name. CISA Learning replaced FedVTE, and a current listing for the exact course remains unconfirmed.
