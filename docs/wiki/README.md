@@ -6,6 +6,8 @@ This folder holds Markdown content prepared for the StudyGOAT GitHub Wiki.
 
 Files under `docs/wiki/` are ordinary repository files. They do not automatically appear in the GitHub Wiki tab. The Wiki is a separate Git repository, so these files must be published there.
 
+For catalog counts on the public Wiki, link to the generated README and coverage pages on the matching Git revision. Put proposed courses in a clearly labeled preview with a draft PR link. Keep the main catalog links available to learners using the published app.
+
 ## Publish the first page
 
 1. Open https://github.com/test3457890/StudyGOAT/wiki

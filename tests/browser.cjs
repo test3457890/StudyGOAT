@@ -2,7 +2,58 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('file://'+path.resolve('StudyGOAT.html'));await page.waitForFunction(()=>typeof installStudyPrograms==='function');
 page.on('dialog',dialog=>dialog.message()==='Replace this course’s unfinished practice test?'?dialog.accept():dialog.dismiss());
 const tracks=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.map(t=>t.id));
-assert.equal(await page.locator('#courseCategories button').count(),3);
+for(const id of ['network009','dodcui','dodcyber','supplychain']){
+ const {kind,topic}=await page.evaluate(id=>{
+  const track=window.STUDYGOAT_CATALOG.tracks.find(track=>track.id===id);
+  return {kind:track.kind,topic:track.topics[0].id};
+ },id);
+ const category=kind==='government'?'Government training prep':'Certifications';
+ await page.locator('#courseCategories button').filter({hasText:category}).click();
+ await page.locator(`#categoryCourses [data-library-course="${id}"]`).press('Enter');
+ assert.equal(await page.evaluate(()=>CC),id,`${id} opens from the course directory`);
+ await page.locator('#nav').getByRole('button',{name:'📘 Learn',exact:true}).click();
+ await page.locator(`.pathrow[data-topic-id="${topic}"] button`).first().press('Enter');
+ const walkthrough=page.locator('#lc');
+ assert.match(await walkthrough.innerText(),/Step 1 of 3/);
+ await walkthrough.getByRole('button',{name:'Next →'}).press('Enter');
+ await page.keyboard.press('ArrowRight');
+ assert.match(await walkthrough.innerText(),/Walkthrough complete!/);
+ assert((await walkthrough.locator('.stepbox').innerText()).length>35);
+ const cases=await page.evaluate(id=>{
+  const {topics}=window.STUDYGOAT_CATALOG.tracks.find(track=>track.id===id);
+  const selected=id==='network009'?topics:topics.slice(3,4);
+  return selected.flatMap(topic=>topic.lessons
+   .filter(lesson=>lesson.steps.some(step=>step.ask))
+   .map(lesson=>({topic:topic.id,title:lesson.t,steps:lesson.steps})));
+ },id);
+ assert.equal(cases.length,id==='network009'?5:1);
+ for(const exercise of cases){
+  await page.locator('#nav').getByRole('button',{name:'📘 Learn',exact:true}).click();
+  await page.locator(`.pathrow[data-topic-id="${exercise.topic}"]`).getByRole('button',{name:exercise.title,exact:true}).press('Enter');
+  await walkthrough.getByLabel('Predict mode').check();
+  for(const [index,step] of exercise.steps.entries()){
+   if(index)await walkthrough.getByRole('button',{name:'Next →'}).press('Enter');
+   if(step.ask){
+    assert(await walkthrough.locator('.askbox').isVisible());
+    assert.equal(await walkthrough.locator('.stepbox').count(),0);
+    assert.equal(await walkthrough.getByText('Walkthrough complete!').count(),0);
+    await walkthrough.locator('.choices button').filter({hasText:step.ask.a}).press('Enter');
+    assert.match(await walkthrough.locator('.askbox[role="status"]').innerText(),/You predicted it/);
+    assert.equal(await walkthrough.locator('.stepbox').innerText(),step.text);
+   }
+  }
+  assert.match(await walkthrough.innerText(),/Walkthrough complete!/);
+ }
+ await page.getByRole('button',{name:'Sources & coverage'}).first().click();
+ assert.match(await page.locator('#view h2').innerText(),/partial coverage/);
+ assert.match(await page.locator('#coverageTopics a').first().getAttribute('href'),/^https:\/\//);
+ const before=await page.evaluate(topic=>S.stats[topic]?.t||0,topic);
+ await page.evaluate(topic=>{practice(topic);answer(cur.choices.indexOf(cur.answer));},topic);
+ assert.match(await page.locator('#fb').innerText(),/Correct/);
+ await page.reload();await page.waitForFunction(()=>typeof installStudyPrograms==='function');
+ assert.equal(await page.evaluate(topic=>S.stats[topic]?.t||0,topic),before+1,`${id} progress persists after reload`);
+}
+assert.equal(await page.locator('#courseCategories button').count(),4);
 assert.match(await page.locator('.footer').innerText(),/Progress saves in this browser between sessions/);
 assert(await page.evaluate(()=>{const a=document.querySelector('#view>.card').getBoundingClientRect(),b=document.querySelector('#courseCategories').getBoundingClientRect();return b.top-a.bottom>=16}),'Category cards have space below the intro');
 await page.locator('#courseCategories button').filter({hasText:'Classes'}).click();assert.equal(await page.locator('.course').count(),3);
@@ -12,10 +63,10 @@ await page.locator('#courseSearch').fill('CPSC 222');assert.equal(await page.loc
 await page.locator('#courseSearch').fill('missing course');assert.equal(await page.locator('.course').count(),0);assert.match(await page.locator('#courseSearchStatus').innerText(),/No courses/);
 await page.locator('#courseSearch').fill('');assert.equal(await page.locator('.course').count(),3);
 assert(!/Heather Marriott|Rizi Aznita/.test(await page.locator('body').innerText()));
-await page.evaluate(()=>openCourseCategory('certifications'));assert.equal(await page.locator('.course').count(),5);
+await page.evaluate(()=>openCourseCategory('certifications'));assert.equal(await page.locator('.course').count(),6);
 await page.locator('#courseSearch').fill('FAA');assert.equal(await page.locator('.course').count(),1);
 await page.locator('.course').click();assert.equal(await page.evaluate(()=>CC),'faa107');
-await page.getByRole('button',{name:'Go to main menu'}).click();assert.equal(await page.locator('#courseCategories button').count(),3);
+await page.getByRole('button',{name:'Go to main menu'}).click();assert.equal(await page.locator('#courseCategories button').count(),4);
 // The state directory must not inherit a university course's title or course-only tools.
 await page.evaluate(()=>{enterCourse('cpsc222');drivingDirectory();});
 assert.equal((await page.locator('#ttl').innerText()).replace(/\s+/g,' ').trim(),'🐐 StudyGOAT');
@@ -68,7 +119,7 @@ await page.evaluate(()=>certSources());assert.match(await page.locator('#view').
  await page.evaluate(()=>reviewMistakes());assert.match(await page.locator('#view').innerText(),/./);
 }
 // Weighted MC allocation, timer, results, and reset through the actual UI.
-for(const [id,n,minutes] of [['security701',90,90],['faa107',60,120]]){
+for(const [id,n,minutes] of [['security701',90,90],['faa107',60,120],['network009',50,55]]){
  await page.evaluate(id=>{enterCourse(id);examSetup()},id);
  await page.locator('#certMode').selectOption('weighted');await page.locator('#certMinutes').selectOption(String(minutes));
  await page.getByRole('button',{name:'Start practice',exact:true}).click();
@@ -294,7 +345,7 @@ const exportDir=fs.mkdtempSync(path.join(os.tmpdir(),'studygoat-export-'));
 const exportPath=path.join(exportDir,'StudyGOAT.html');
 fs.writeFileSync(exportPath,await page.evaluate(()=>getPristine()));
 const exported=await browser.newPage();await exported.goto('file://'+exportPath,{waitUntil:'domcontentloaded'});
-assert.equal(await exported.locator('#courseCategories button').count(),3);await exported.evaluate(()=>openCourseCategory('classes'));assert.equal(await exported.locator('.course[role=button]').count(),3);await exported.evaluate(()=>openCourseCategory('certifications'));assert.equal(await exported.locator('.course[role=button]').count(),5,'Export preserves categorized study tracks');
+assert.equal(await exported.locator('#courseCategories button').count(),4);await exported.evaluate(()=>openCourseCategory('classes'));assert.equal(await exported.locator('.course[role=button]').count(),3);await exported.evaluate(()=>openCourseCategory('certifications'));assert.equal(await exported.locator('.course[role=button]').count(),6,'Export preserves categorized study tracks');await exported.evaluate(()=>openCourseCategory('government'));assert.equal(await exported.locator('.course[role=button]').count(),3);
 await exported.evaluate(()=>{enterCourse('technician');technicianPoolOpen()});assert.match(await exported.locator('#view').innerText(),/All 409/);assert.match(await exported.locator('#poolProgress').innerText(),/^0 distinct/);
 await exported.locator('#poolQuery').fill('T6C02');await exported.locator('#poolStart').click();assert(await exported.locator('#poolQuestion img').evaluate(img=>img.complete&&img.naturalWidth>0),'Export embeds offline diagrams');
 await exported.evaluate(()=>technicianPoolAnswer(window.STUDYGOAT_CATALOG.technicianPool.questions.find(q=>q.id==='T6C02').answer));assert.match(await exported.locator('.poolExplanation').innerText(),/resistor symbol/,'Export embeds original explanations');

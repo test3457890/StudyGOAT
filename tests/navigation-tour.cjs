@@ -37,11 +37,11 @@ const path = require('node:path');
 
     await page.getByRole('button', { name: 'Go to main menu' }).click();
     await openTour();
-    await page.getByRole('button', { name: /^Certifications 5 study programs/ }).click();
+    await page.getByRole('button', { name: /^Certifications 6 study programs/ }).click();
     await tour.getByRole('heading', { name: 'Find your course' }).waitFor();
     await page.getByRole('button', { name: 'Back to categories' }).click();
     await tour.getByRole('heading', { name: 'Choose what to study' }).waitFor();
-    await page.getByRole('button', { name: /^Certifications 5 study programs/ }).click();
+    await page.getByRole('button', { name: /^Certifications 6 study programs/ }).click();
     await page.getByRole('button', { name: /^Open FAA Part 107/ }).click();
     await tour.getByRole('heading', { name: 'Find the lessons' }).waitFor();
     assert.equal(await page.evaluate(() => CC), 'faa107');
@@ -52,7 +52,7 @@ const path = require('node:path');
 
     await page.getByRole('button', { name: /Upload & build/ }).click();
     const groups = page.locator('.builder-group');
-    assert.deepEqual(await groups.locator('summary').allInnerTexts(), ['Classes (3)', 'Certifications (5)', 'Driving prep (52)']);
+    assert.deepEqual(await groups.locator('summary').allInnerTexts(), ['Classes (3)', 'Certifications (6)', 'Government training prep (3)', 'Driving prep (52)']);
     assert.equal(await groups.nth(0).getAttribute('open'), '');
     assert.equal(await groups.nth(1).getAttribute('open'), null);
     await page.screenshot({ path: '../studygoat-builder-grouped.png' });

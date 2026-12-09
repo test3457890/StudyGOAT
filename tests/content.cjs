@@ -8,7 +8,7 @@ assert.deepEqual(Array.from(inAppRelease.matchAll(/<li>([^<]+)<\/li>/g),match=>m
 const data=JSON.parse(fs.readFileSync('courses/catalog.json','utf8'));const ctx={window:{}};vm.runInNewContext(fs.readFileSync('courses/catalog.js','utf8'),ctx);assert.equal(JSON.stringify(ctx.window.STUDYGOAT_CATALOG),JSON.stringify(data));
 const ids=new Set(),prompts=new Set();let count=0;
 function refs(x){assert(x.refs?.length);assert(x.objectives?.length);for(const r of x.refs){const s=data.sources[r.source];assert(s,`Missing source ${r.source}`);assert.equal(s.status,'verified');assert(s.sections.includes(r.section));assert.match(s.url,/^https:\/\//);for(const k of ['publisher','title','version','effective','checked','reviewBy','rights'])assert(s[k]);assert(new Date(s.reviewBy)>=new Date(data.checked));}}
-for(const t of data.tracks){assert(!ids.has(t.id));ids.add(t.id);assert(t.notice&&t.gaps.length);for(const p of t.topics){assert(!ids.has(p.id));ids.add(p.id);refs(p);assert(p.lessons.length&&p.gloss.length>=4);for(const l of p.lessons){refs(l);assert(l.steps.length>=3);}for(const b of p.bank){refs(b);assert(!ids.has(b.id));ids.add(b.id);assert(!prompts.has(b.q));prompts.add(b.q);assert.equal(b.c.length,4);assert.equal(new Set(b.c.map(x=>x.trim().toLowerCase())).size,4);assert(b.c.every(x=>x.trim()));assert(b.why&&b.checked);assert.equal(b.status,'verified');assert(b.objectives.every(o=>t.objectives.includes(o)));count++;}}}
+for(const t of data.tracks){assert(!ids.has(t.id));ids.add(t.id);assert(t.notice&&t.gaps.length);assert(t.exam?.count>0&&t.exam.count<=t.topics.reduce((n,p)=>n+p.bank.length,0),`${t.id} needs a viable practice exam`);for(const p of t.topics){assert(!ids.has(p.id));ids.add(p.id);refs(p);assert(p.lessons.length&&p.gloss.length>=4);for(const l of p.lessons){refs(l);assert(l.steps.length>=3);}for(const b of p.bank){refs(b);assert(!ids.has(b.id));ids.add(b.id);assert(!prompts.has(b.q));prompts.add(b.q);assert.equal(b.c.length,4);assert.equal(new Set(b.c.map(x=>x.trim().toLowerCase())).size,4);assert(b.c.every(x=>x.trim()));assert(b.why&&b.checked);assert.equal(b.status,'verified');assert(b.objectives.every(o=>t.objectives.includes(o)));count++;}}}
 const cap=data.tracks.find(t=>t.id==='capcadet');assert.equal(cap.curriculum.length,16);
 const security=data.tracks.find(t=>t.id==='security701');
 assert.equal(security.objectiveMap.length,28);
@@ -53,18 +53,53 @@ const shared=data.tracks.find(t=>t.id==="drivingfoundations");assert.equal(share
 
 // Current coverage claims are generated, including the once-only national bank and pending states.
 const status=require('../courses/status.cjs');
-for(const [file,kinds] of Object.entries(status.managed)){
- const text=fs.readFileSync(file,'utf8');
- for(const kind of kinds)assert(text.includes(status.block(data,kind)),`Stale generated status: ${file} ${kind}`);
-}
+status.check(data);
 for(const file of Object.keys(status.managed).filter(f=>status.managed[f].includes('TABLE'))){
  const text=fs.readFileSync(file,'utf8');
- for(const t of data.tracks){const row=text.split('\n').filter(l=>l.startsWith(`| ${t.code} |`));assert.equal(row.length,1,`${file} ${t.id} duplicated or absent`);const cells=row[0].split('|').map(s=>s.trim());assert.equal(Number(cells[2]),t.topics.reduce((n,p)=>n+p.lessons.length,0));assert.equal(Number(cells[3]),t.topics.reduce((n,p)=>n+p.bank.length,0));}
+ for(const t of data.tracks.filter(t=>!t.jurisdiction)){const row=text.split('\n').filter(l=>l.startsWith(`| ${t.code} |`));assert.equal(row.length,1,`${file} ${t.id} duplicated or absent`);const cells=row[0].split('|').map(s=>s.trim());assert.equal(Number(cells[2]),t.topics.reduce((n,p)=>n+p.lessons.length,0));assert.equal(Number(cells[3]),t.topics.reduce((n,p)=>n+p.bank.length,0));}
+ for(const name of ['CS 315','CPSC 222','CISE 320'])assert(text.includes(`| ${name} |`));
+}
+const directory=fs.readFileSync('docs/wiki/Coverage-Checklist.md','utf8');
+for(const j of data.drivingJurisdictions)assert(directory.includes(`| ${j.name} |`),j.name);
+assert.equal(status.counts(data).builtIn,data.tracks.length+3);
+assert.equal(status.counts(data).questions,count);
+const network=data.tracks.find(track=>track.id==='network009');
+const expectedNetworkObjectives=[8,4,5,3,5].flatMap((size,index)=>Array.from({length:size},(_,sub)=>`${index+1}.${sub+1}`));
+assert.equal(network.status,'partial');
+assert.deepEqual(network.objectives,expectedNetworkObjectives);
+assert.deepEqual(network.topics.map(topic=>topic.objectives[0]),expectedNetworkObjectives);
+assert.deepEqual(network.domainWeights.map(domain=>domain.percent),[23,20,19,14,24]);
+for(const topic of network.topics){
+ const objective=topic.objectives[0];
+ assert(topic.remainingCoverage?.trim(),objective+' requires a documented coverage gap');
+ assert(topic.lessons.every(lesson=>lesson.objectives.includes(objective)&&lesson.refs.some(ref=>ref.source==='net009'&&ref.section===objective)));
+ assert(topic.bank.length>=3&&topic.bank.every(item=>item.objectives.includes(objective)&&item.refs.some(ref=>ref.source==='net009'&&ref.section===objective)));
+}
+const networkCases=network.topics.flatMap(topic=>topic.lessons).filter(lesson=>lesson.t.startsWith('Interactive case:'));
+assert.equal(networkCases.length,5);
+assert.equal(new Set(networkCases.map(lesson=>lesson.objectives[0][0])).size,5);
+for(const lesson of networkCases){
+ assert(lesson.steps[0].code);
+ const decisions=lesson.steps.filter(step=>step.ask);
+ assert.equal(decisions.length,3);
+ for(const step of decisions){
+  assert(step.text&&step.ask.q&&step.ask.a);
+  assert.equal(new Set([step.ask.a,...step.ask.wrong]).size,4);
+ }
+}
+for(const id of ['network009','dodcui','dodcyber','supplychain']){
+ const track=data.tracks.find(track=>track.id===id);
+ assert.equal(track.status,'partial');
+ assert(track.topics.every(topic=>topic.bank.every(item=>!item.q.startsWith('In a practice review of '))));
+ if(id!=='network009'){
+  assert.equal(track.topics.length,7);
+  assert.equal(track.topics.flatMap(topic=>topic.bank).length,14);
+ }
 }
 console.log('PASS: generated documentation matches catalog; per-track counts occur once');
 
 // Public-domain pool subset is independently counted, with an explicit exclusion inventory.
-const pool=data.technicianPool;assert.equal(pool.status,'complete');assert.equal(pool.expectedCount,409);assert.equal(pool.questions.length,409);assert.equal(pool.availableCount,409);
+const pool=data.technicianPool;assert.equal(status.counts(data).technicianPool,pool.questions.length);assert.equal(pool.status,'complete');assert.equal(pool.expectedCount,409);assert.equal(pool.questions.length,409);assert.equal(pool.availableCount,409);
 assert.equal(pool.excluded.length,0);assert.equal(new Set([...pool.questions,...pool.excluded].map(q=>q.id)).size,409);
 assert.equal(pool.groups.length,35);assert.deepEqual([...new Set(pool.questions.map(q=>q.group))].sort(),pool.groups);
 for(const q of pool.questions){assert.match(q.id,/^T\d[A-Z]\d\d$/);assert.equal(q.group,q.id.slice(0,3));assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3);if(/figure T-/i.test(q.q))assert(pool.figures[q.figure]);assert.equal(q.source,pool.source);assert(data.sources[pool.source].sections.includes(q.group));}
@@ -163,7 +198,18 @@ assert.equal(data.drivingLighting.states.filter(s=>s.frontFeet!==null&&s.rearFee
 for(const s of data.drivingLighting.states){const t=data.tracks.find(t=>t.jurisdiction===s.code),p=t.topics.find(p=>p.id===s.topic);assert.equal(p.lessons.length,2);assert.equal(p.bank.length,4);assert(data.sources[s.source]);assert(t.readingPlan.some(r=>r.topics?.includes(p.id)));}
 for(const [code,front,rear] of [['US-OK',1000,600],['US-OR',500,350],['US-NH',150,150]]){const s=data.drivingLighting.states.find(s=>s.code===code);assert.equal(s.frontFeet,front);assert.equal(s.rearFeet,rear);}
 assert.equal(data.drivingLighting.states.find(s=>s.code==='US-OH').frontFeet,null);
-for(const id of ['security701','faa107']){const t=data.tracks.find(t=>t.id===id),bp=t.practiceBlueprint,bank=t.topics.flatMap(p=>p.bank);assert.equal(bp.count,id==='security701'?90:60);assert.equal(bp.groups.reduce((n,g)=>n+g.count,0),bp.count);assert.deepEqual(Object.keys(bp.assignments).sort(),bank.map(b=>b.id).sort());for(const g of bp.groups){assert(bank.filter(b=>bp.assignments[b.id]===g.id).length>=g.count);if(g.publishedRange){const percent=100*g.count/bp.count;assert(percent>=g.publishedRange[0]&&percent<=g.publishedRange[1]);}}}
+for(const [id,count] of [['security701',90],['faa107',60],['network009',50]]){
+ const t=data.tracks.find(t=>t.id===id),bp=t.practiceBlueprint,bank=t.topics.flatMap(p=>p.bank);
+ assert.equal(bp.count,count);
+ assert.equal(bp.groups.reduce((n,g)=>n+g.count,0),count);
+ assert.deepEqual(Object.keys(bp.assignments).sort(),bank.map(b=>b.id).sort());
+ for(const g of bp.groups){
+  assert(bank.filter(b=>bp.assignments[b.id]===g.id).length>=g.count);
+  if(g.publishedRange){const percent=100*g.count/count;assert(percent>=g.publishedRange[0]&&percent<=g.publishedRange[1]);}
+ }
+}
+assert.deepEqual(network.practiceBlueprint.groups.map(group=>group.count),[12,10,9,7,12]);
+assert(network.topics.every(topic=>topic.bank.every(item=>network.practiceBlueprint.assignments[item.id]===topic.objectives[0][0])));
 assert.equal(cap.aerospaceModules.length,7);
 for(const [i,m] of cap.aerospaceModules.entries()){assert.equal(m.module,i+1);const topics=cap.topics.filter(t=>m.topics.includes(t.id));assert.equal(topics.flatMap(t=>t.lessons).length,2);assert.equal(topics.flatMap(t=>t.bank).length,8);assert(cap.readingPlan.some(r=>r.topics?.some(id=>m.topics.includes(id))));}
-console.log('PASS: 50 selected lighting units, state exceptions, weighted 90/60 allocations and seven aerospace banks');
+console.log('PASS: 50 selected lighting units, state exceptions, weighted 90/60/50 allocations and seven aerospace banks');

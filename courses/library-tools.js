@@ -3,7 +3,7 @@ function installLibraryTools(){
   const key='studygoat-library-v1';
   const progressKey='cs315trainer',customKey='sg_custom';
   const lessonKey='studygoat-last-lesson-v1',recoveryKey='studygoat-course-transfer-recovery-v1';
-  const categories={classes:'Classes',certifications:'Certifications',driving:'Driving Tests'};
+  const categories={classes:'Classes',certifications:'Certifications',government:'Government training prep',driving:'Driving Tests'};
   const fromStorage=(name,fallback)=>{
     try{return JSON.parse(localStorage.getItem(name)||'null')??fallback;}catch(e){return fallback;}
   };

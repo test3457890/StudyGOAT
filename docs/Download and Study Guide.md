@@ -106,3 +106,12 @@ The full backup includes main progress and custom course data. Separate browser 
 An ordinary page can show reminders and browser notifications while it remains open and permission is granted. It cannot promise a notification after every browser tab and the computer are closed. The downloadable calendar file offers a separate reminder after import into a compatible calendar. Audio uses browser voices; results and feedback remain local unless you choose to export or share them.
 
 For maintainers: see [Product Position and AI Handoff](Product%20Position%20and%20AI%20Handoff.md). For screenshots of the other modes, see [the gallery](screenshots/README.md).
+
+## New December 2026 study paths
+
+- [CompTIA Network+ N10-009](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Network-Plus.md)
+- [DoD Mandatory Controlled Unclassified Information (CUI) Training prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/DoD-CUI-Training-Prep.md)
+- [DoD Cyber Awareness Challenge prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/DoD-Cyber-Awareness-Prep.md)
+- [Cyber Supply Chain Risk Management prep](https://github.com/test3457890/StudyGOAT/blob/main/docs/wiki/Cyber-Supply-Chain-Risk-Prep.md)
+
+The government modules are supplemental prep. Complete the official training with the issuing provider to receive credit. Cyber Supply Chain Risk Management uses a topic name. CISA Learning replaced FedVTE, and a current listing for the exact course remains unconfirmed.

@@ -163,3 +163,16 @@ These links support official-reading assignments. Complete edition, licensing an
 
 
 November 13 lighting review: 50 selected state sources and locators are recorded under drivingLighting and sources in the catalog. Numeric dimming pairs are asserted for 40 states only. See Driving Lighting Review.md for the exact mapping. Security+ weights come from the SY0-701 objectives PDF page 3; FAA area ranges come from ACS Appendix 1, PDF page 27. CAP aerospace foundations use public NASA/FAA/CISA/NIST sources and original questions, not controlled CAP test items.
+
+## December 8, 2026 additions
+
+| StudyGOAT track | Official sources | Scope checked |
+| --- | --- | --- |
+| CompTIA Network+ N10-009 V9 | [Current certification listing](https://www.comptia.org/en-us/certifications/network/) and [V9 objectives, document 6.0](https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652) | CompTIA lists N10-009. The [coverage matrix](wiki/Network-Plus.md#objective-coverage-matrix) maps all 25 headings. Five interactive cases use original synthetic evidence, and the optional 50-question practice test uses rounded domain weights. Live device practice and independent bullet-level sign-off remain open. |
+| DoD Mandatory CUI prep | [CDSE course listing](https://www.cdse.edu/Training/eLearning/IF141/), [Security Awareness Hub launch](https://securityawareness.dcsa.mil/cui/index.html) and [CDSE CUI toolkit](https://www.cdse.edu/Training/Toolkits/Controlled-Unclassified-Information-Toolkit/) | The public launch and official course title were confirmed. The direct catalog returned HTTP 403 from this environment but was available in the search index. CDSE pages use different IF141 suffixes, so the module uses the course family. |
+| DoD Cyber Awareness Challenge prep | [DoD Cyber Exchange 2026](https://www.cyber.mil/cyber-awareness-challenge), [public course launch](https://dl.dod.cyber.mil/wp-content/uploads/trn/online/disa-cac-2026/cac-2026-web%20Public/launch.html) and [official resources](https://dl.dod.cyber.mil/wp-content/uploads/trn/online/disa-cac-2026/cac-2026-web%20Public/pdf/CAC2026_External.pdf) | The issuing provider lists the 2026 edition. The StudyGOAT lessons cover seven selected themes, including identity, privacy, telework, and social media. Use the assigned completion route. |
+| Cyber Supply Chain Risk Management prep | [CISA ICT SCRM Essentials](https://www.cisa.gov/sites/default/files/2023-01/ict_scrm_essentials_508.pdf) and [NIST SP 800-161 Rev. 1](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final) | Topics are tied to public guidance. The exact current DHS course and its enrollment route remain unconfirmed. |
+
+The [historical CISA workforce guide](https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20Workforce%20Training%20Guide_508c.pdf) names a related offering. CISA [documented the FedVTE transition to CISA Learning](https://niccs.cisa.gov/sites/default/files/documents/CISA%20Learning%20FAQs.pdf). StudyGOAT uses a topic label pending current listing evidence.
+
+All four StudyGOAT additions contain original lessons and questions. DoD course credit comes from each official provider.

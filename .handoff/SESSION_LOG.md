@@ -1,0 +1,32 @@
+# Development sessions
+
+## 2026-12-08 — Recovered draft and started shared handoff
+
+- Branch `feature/network-government-courses-status` at `d66d57042560e826d5cb9a524f3d8f6562db5b14`, draft PR #90. The previous Work snapshot and this draft match on all 24 changed files.
+- Verified baseline figures, unit checks and Actions results. Created agent entry points and the six shared files in `707c2322b7853276963b0104ab3acc45c252aaf3`.
+
+## 2026-12-08 — Reviewed the new courses and checked their source-derived docs
+
+- `4bd35110697ca59d592b335371673c7d4e0e7af4` covers the four banks, source verification, Network+ matrix, catalog generator, documentation validation and unit tests. Counts rose by five original Network+ items. Course, lesson and separate pool counts are unchanged.
+- Officially verified N10-009 V9, the CDSE CUI course launch and DoD Cyber Awareness Challenge 2026. Documented the move from FedVTE to CISA Learning and the unconfirmed current supply-chain course listing.
+- During keyboard navigation testing, the Government training prep button opened Classes. `1f3be0a45bb5b27d3528c6aa3dc46d7bd9541970` corrects the route and adds coverage starting at the visible directory, through a worked lesson, source link and saved practice.
+- Updated the separately hosted Wiki at `e140da051a7f2267a14220b7dca1daeda78930e1`. Verified the remote Wiki ref and rendered preview pages. Catalog counts on the Wiki link to the source to prevent drift.
+- Next action: finish the Chromium and GitHub Actions checks and update PR #90 with the new verified scope.
+
+## 2026-12-08 — Verified final application tree locally
+
+- Latest application commit `1f3be0a45bb5b27d3528c6aa3dc46d7bd9541970` passed all nine Chromium scripts, the catalog build and consistency check, all eight unit/content scripts and the PDF pool comparison. The four new directory and keyboard lesson scenarios passed.
+- Confirmed the 57 existing track objects and the separate NCVEC pool match main. Clarified branch-specific counts and the public Wiki preview workflow in documentation.
+- Next action: check the current draft PR head in GitHub Actions and review the mapped lessons and public source links.
+
+## 2026-12-08 — Saved future course intake
+
+- Added `NEXT_BUILD_NOTES.md` and linked it from project state and tasks. It records federal and DoD training, technical cybersecurity credentials, FEMA courses, SANS Cyber Academy, and the seven priorities. The catalog and application code are unchanged.
+- Verified that the live GitHub Pages app serves build `2026.12.08.2` with 57 catalog tracks. The four new tracks are in the draft.
+- Next action for this backlog: verify the Cisco Junior Cybersecurity Analyst Career Path and check for overlap with Network+.
+
+## 2026-12-08 — Expanded and prepared build 2026.12.08.3 for release
+
+- Started at draft head `bf5753d6e5eae826b802a0c71807cb34f7ee0d3c` with explicit authorization to publish. Expanded Network+ to five interactive cases, 30 guided lessons and 80 bank questions. Added four lessons and eight questions to each supplemental track.
+- The catalog build, documentation validation, unit checks and 409-item PDF comparison passed locally. Verified preservation of all 57 prior course tracks, the NCVEC pool, and the 73 earlier questions in the draft.
+- Files changed include the app and catalog, generated study status and course pages, source and release notes, and the browser and content tests. Next action: complete Chromium and Actions verification, merge the authorized PR, and verify the deployed Pages bundle before moving to Cisco intake.

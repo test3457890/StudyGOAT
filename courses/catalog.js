@@ -3113,6 +3113,144 @@ window.STUDYGOAT_CATALOG = {
       "checked": "2026-11-13",
       "reviewBy": "2026-12-13",
       "rights": "U.S. federal regulation; original educational summaries and fictional scenarios."
+    },
+    "net009": {
+      "publisher": "CompTIA",
+      "title": "Network+ N10-009 V9 certification exam objectives",
+      "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652",
+      "version": "N10-009 V9, objectives document 6.0",
+      "sections": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "Exam details and domain weights, PDF page 3"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original teaching summaries and scenarios; no official assessment items reproduced."
+    },
+    "cuitraining": {
+      "publisher": "CDSE",
+      "title": "DoD Mandatory Controlled Unclassified Information (CUI) Training",
+      "url": "https://securityawareness.dcsa.mil/cui/index.html",
+      "version": "CDSE IF141 course family, DCSA Security Awareness Hub",
+      "sections": [
+        "Handling",
+        "Marking",
+        "Reporting"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original teaching summaries and scenarios; no official assessment items reproduced."
+    },
+    "cyberchallenge": {
+      "publisher": "DoD Cyber Exchange",
+      "title": "Cyber Awareness Challenge 2026",
+      "url": "https://www.cyber.mil/cyber-awareness-challenge",
+      "version": "2026",
+      "sections": [
+        "Phishing",
+        "Reporting",
+        "Devices"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original teaching summaries and scenarios; no official assessment items reproduced."
+    },
+    "scrm": {
+      "publisher": "CISA",
+      "title": "ICT Supply Chain Risk Management Essentials",
+      "url": "https://www.cisa.gov/sites/default/files/2023-01/ict_scrm_essentials_508.pdf",
+      "version": "Public CISA guidance; topic-based study",
+      "sections": [
+        "Cyber Supply Chain Risk Management",
+        "Procurement",
+        "Incident coordination"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original teaching summaries and scenarios; no official assessment items reproduced."
+    },
+    "cuitoolkit": {
+      "publisher": "CDSE",
+      "title": "Controlled Unclassified Information Toolkit",
+      "url": "https://www.cdse.edu/Training/Toolkits/Controlled-Unclassified-Information-Toolkit/",
+      "version": "CDSE public guidance",
+      "sections": [
+        "CUI registries",
+        "Safeguarding",
+        "Decontrol",
+        "Destruction"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original examples and questions based on public guidance."
+    },
+    "cyberresources": {
+      "publisher": "DoD Cyber Exchange",
+      "title": "Cyber Awareness Challenge 2026 resources",
+      "url": "https://dl.dod.cyber.mil/wp-content/uploads/trn/online/disa-cac-2026/cac-2026-web%20Public/pdf/CAC2026_External.pdf",
+      "version": "2026 edition",
+      "sections": [
+        "Identity management",
+        "Information security and privacy",
+        "Telework",
+        "Social networking and insider risk"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original examples and questions based on public guidance."
+    },
+    "nist161": {
+      "publisher": "NIST",
+      "title": "Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "version": "SP 800-161 Rev. 1, November 2024 update",
+      "sections": [
+        "Inventory and criticality",
+        "Evidence and acceptance",
+        "Continuity and supplier exit",
+        "Supplier incident exercise"
+      ],
+      "status": "verified",
+      "effective": "Public guidance checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Original examples and questions based on public guidance."
     }
   },
   "tracks": [
@@ -12825,6 +12963,7042 @@ window.STUDYGOAT_CATALOG = {
           "security701_assessment_06": "5"
         }
       }
+    },
+    {
+      "id": "network009",
+      "code": "CompTIA Network+ N10-009",
+      "name": "Networking exam preparation",
+      "version": "N10-009 V9, objectives document 6.0",
+      "status": "partial",
+      "notice": "Independent N10-009 study with worked examples, interactive cases and original practice across all published objective headings.",
+      "coverageSummary": "25/25 objective headings mapped; five interactive cases and weighted practice; selected practical coverage",
+      "gaps": [
+        "Independent technical review and a formally audited bullet-by-bullet sign-off remain open.",
+        "The cases use synthetic evidence. Live device configuration, full captures, equipment labs and official exam simulation remain outside the verified scope."
+      ],
+      "objectives": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5"
+      ],
+      "domainWeights": [
+        {
+          "name": "Networking Concepts",
+          "percent": 23
+        },
+        {
+          "name": "Network Implementation",
+          "percent": 20
+        },
+        {
+          "name": "Network Operations",
+          "percent": 19
+        },
+        {
+          "name": "Network Security",
+          "percent": 14
+        },
+        {
+          "name": "Network Troubleshooting",
+          "percent": 24
+        }
+      ],
+      "topics": [
+        {
+          "id": "network009_1_1",
+          "name": "OSI model",
+          "objectives": [
+            "1.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.1"
+            }
+          ],
+          "notes": [
+            "A switch forwards frames at layer 2; a router makes IP forwarding decisions at layer 3. Follow an application request down the stack and back up at the receiver.",
+            "On a wired HTTPS request, HTTP is the application protocol, TCP tracks delivery, IP routes packets, Ethernet delivers frames across each local link, and the physical medium carries signals. The OSI session and presentation layers describe session management and data representation roles that modern stacks often handle within higher-level protocols.",
+            "Map layers by the task they perform: Physical sends signals, Data Link frames local traffic, Network routes packets, and Transport manages communication between application processes.",
+            "Session describes managing a dialog, Presentation describes encoding or transforming data, and Application supplies network services such as HTTP. Real protocols can combine several of these functions."
+          ],
+          "gloss": [
+            [
+              "OSI model",
+              "On a wired HTTPS request, HTTP is the application protocol, TCP tracks delivery, IP routes packets, Ethernet delivers frames across each local link, and the physical medium carries signals. The OSI session and presentation layers describe session management and data representation roles that modern stacks often handle within higher-level protocols."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "OSI model",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "idea": [
+                "A switch forwards frames at layer 2; a router makes IP forwarding decisions at layer 3. Follow an application request down the stack and back up at the receiver.",
+                "On a wired HTTPS request, HTTP is the application protocol, TCP tracks delivery, IP routes packets, Ethernet delivers frames across each local link, and the physical medium carries signals. The OSI session and presentation layers describe session management and data representation roles that modern stacks often handle within higher-level protocols.",
+                "Map layers by the task they perform: Physical sends signals, Data Link frames local traffic, Network routes packets, and Transport manages communication between application processes.",
+                "Session describes managing a dialog, Presentation describes encoding or transforming data, and Application supplies network services such as HTTP. Real protocols can combine several of these functions."
+              ],
+              "recipe": [
+                "A laptop sends a request to a server on another subnet. The packet retains the remote IP across ordinary routing, while the first Ethernet frame uses the local gateway’s MAC address."
+              ],
+              "oops": [
+                "Do not confuse an end-to-end destination IP address with the local next-hop MAC address."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A switch forwards frames at layer 2; a router makes IP forwarding decisions at layer 3. Follow an application request down the stack and back up at the receiver."
+                },
+                {
+                  "text": "On a wired HTTPS request, HTTP is the application protocol, TCP tracks delivery, IP routes packets, Ethernet delivers frames across each local link, and the physical medium carries signals. The OSI session and presentation layers describe session management and data representation roles that modern stacks often handle within higher-level protocols."
+                },
+                {
+                  "text": "A laptop sends a request to a server on another subnet. The packet retains the remote IP across ordinary routing, while the first Ethernet frame uses the local gateway’s MAC address."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_1_01",
+              "q": "A switch makes a forwarding decision using a destination MAC address. Which OSI layer is most directly involved?",
+              "c": [
+                "Data link",
+                "Network",
+                "Transport",
+                "Application"
+              ],
+              "why": "MAC-based frame forwarding is a layer 2 function.",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_1_02",
+              "q": "Which address does an Ethernet frame use on its first hop to a server on another subnet?",
+              "c": [
+                "The local default gateway’s MAC address",
+                "The remote server’s MAC address",
+                "The DNS resolver’s IPv4 address",
+                "The laptop’s own MAC address"
+              ],
+              "why": "The frame crosses the local link to the gateway. The remote server’s IP remains the destination in the IP packet.",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_1_03",
+              "q": "A router receives an Ethernet frame and sends the IP packet over another routed Ethernet link. What changes on the next link during ordinary forwarding?",
+              "c": [
+                "The Ethernet source and destination MAC addresses for the next link",
+                "The remote destination IP address in every case",
+                "The application message format",
+                "The TCP connection’s application port every time"
+              ],
+              "why": "The router builds a new local-link frame and decrements the IPv4 TTL. Ordinary forwarding retains the source and destination IP addresses unless a separate translation policy applies.",
+              "objectives": [
+                "1.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Trace a multi-hop request and encapsulation in a network simulator."
+        },
+        {
+          "id": "network009_1_2",
+          "name": "Network devices and functions",
+          "objectives": [
+            "1.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.2"
+            }
+          ],
+          "notes": [
+            "A router joins IP networks; a switch joins local segments; a firewall applies traffic policy; a load balancer distributes service requests. Choose by the function required.",
+            "An IDS alerts on observed traffic. An inline IPS can block traffic according to policy. A proxy intermediates client requests, a CDN can serve cached content closer to users, NAS exposes files, and a SAN typically provides block storage.",
+            "Forwarding devices include Layer 2 switches and Layer 3 routers. Firewalls enforce traffic policy, a VPN protects traffic over a shared network, and QoS classifies or prioritizes traffic when resources are contested.",
+            "An AP connects wireless clients, an AP controller can centrally manage multiple APs, and a proxy makes or accepts a connection on behalf of another system. A CDN caches or serves content near users. TTL limits a packet’s forwarding lifetime."
+          ],
+          "gloss": [
+            [
+              "Network devices and functions",
+              "An IDS alerts on observed traffic. An inline IPS can block traffic according to policy. A proxy intermediates client requests, a CDN can serve cached content closer to users, NAS exposes files, and a SAN typically provides block storage."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Network devices and functions",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "idea": [
+                "A router joins IP networks; a switch joins local segments; a firewall applies traffic policy; a load balancer distributes service requests. Choose by the function required.",
+                "An IDS alerts on observed traffic. An inline IPS can block traffic according to policy. A proxy intermediates client requests, a CDN can serve cached content closer to users, NAS exposes files, and a SAN typically provides block storage.",
+                "Forwarding devices include Layer 2 switches and Layer 3 routers. Firewalls enforce traffic policy, a VPN protects traffic over a shared network, and QoS classifies or prioritizes traffic when resources are contested.",
+                "An AP connects wireless clients, an AP controller can centrally manage multiple APs, and a proxy makes or accepts a connection on behalf of another system. A CDN caches or serves content near users. TTL limits a packet’s forwarding lifetime."
+              ],
+              "recipe": [
+                "A monitoring team only wants alerts. A passive IDS on a copy of traffic observes events without placing inspection in the forwarding path."
+              ],
+              "oops": [
+                "A passive IDS can report a match without being able to drop the traffic it observed."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A router joins IP networks; a switch joins local segments; a firewall applies traffic policy; a load balancer distributes service requests. Choose by the function required."
+                },
+                {
+                  "text": "An IDS alerts on observed traffic. An inline IPS can block traffic according to policy. A proxy intermediates client requests, a CDN can serve cached content closer to users, NAS exposes files, and a SAN typically provides block storage."
+                },
+                {
+                  "text": "A monitoring team only wants alerts. A passive IDS on a copy of traffic observes events without placing inspection in the forwarding path."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_2_01",
+              "q": "Several web servers need incoming requests distributed among them. Which device function fits?",
+              "c": [
+                "Load balancer",
+                "Router only",
+                "Repeater",
+                "Patch panel"
+              ],
+              "why": "A load balancer distributes requests across service instances.",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_2_02",
+              "q": "Which device fits a requirement to alert on copied traffic without sitting inline?",
+              "c": [
+                "Passive IDS",
+                "Inline IPS",
+                "WAN router",
+                "Load balancer"
+              ],
+              "why": "A passive IDS inspects a copy and raises alerts. An inline IPS is in the forwarding path and can enforce policy.",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_2_03",
+              "q": "Real-time calls and backups share a link that sometimes fills. Which function prioritizes marked call traffic during congestion?",
+              "c": [
+                "Quality of service",
+                "Content delivery network",
+                "Network-attached storage",
+                "Time to live"
+              ],
+              "why": "QoS can classify and preferentially queue traffic under congestion. A CDN distributes content, NAS provides file storage, and TTL limits packet lifetime.",
+              "objectives": [
+                "1.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Compare virtual appliance placement and validate queues under real traffic."
+        },
+        {
+          "id": "network009_1_3",
+          "name": "Cloud and virtual networks",
+          "objectives": [
+            "1.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.3"
+            }
+          ],
+          "notes": [
+            "A virtual private cloud provides an isolated logical network in cloud infrastructure. Network security groups filter traffic, while gateways connect networks.",
+            "A VPC is an isolated logical network. A public-facing service may use an internet gateway. An IPv4 NAT gateway can provide outbound internet access for private workloads without accepting unsolicited inbound sessions. A site-to-site VPN and a dedicated private connection are separate connectivity choices.",
+            "NFV replaces a dedicated appliance with a software implementation. VPCs define isolated cloud networking; platforms commonly provide workload-level security groups and subnet-level rules, with state behavior varying by product.",
+            "Public, private and hybrid describe deployments. IaaS provides infrastructure, PaaS a managed application runtime, and SaaS a hosted application. Scalability is the ability to handle growth, elasticity adjusts capacity with demand, and multitenancy shares provider infrastructure with isolation."
+          ],
+          "gloss": [
+            [
+              "Cloud and virtual networks",
+              "A VPC is an isolated logical network. A public-facing service may use an internet gateway. An IPv4 NAT gateway can provide outbound internet access for private workloads without accepting unsolicited inbound sessions. A site-to-site VPN and a dedicated private connection are separate connectivity choices."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Cloud and virtual networks",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "idea": [
+                "A virtual private cloud provides an isolated logical network in cloud infrastructure. Network security groups filter traffic, while gateways connect networks.",
+                "A VPC is an isolated logical network. A public-facing service may use an internet gateway. An IPv4 NAT gateway can provide outbound internet access for private workloads without accepting unsolicited inbound sessions. A site-to-site VPN and a dedicated private connection are separate connectivity choices.",
+                "NFV replaces a dedicated appliance with a software implementation. VPCs define isolated cloud networking; platforms commonly provide workload-level security groups and subnet-level rules, with state behavior varying by product.",
+                "Public, private and hybrid describe deployments. IaaS provides infrastructure, PaaS a managed application runtime, and SaaS a hosted application. Scalability is the ability to handle growth, elasticity adjusts capacity with demand, and multitenancy shares provider infrastructure with isolation."
+              ],
+              "recipe": [
+                "A private worker needs to fetch updates from public repositories. Keep public IPs off the workers and route outbound internet traffic through a public NAT gateway in this example architecture."
+              ],
+              "oops": [
+                "A security group filters traffic. A gateway supplies a path between networks."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A virtual private cloud provides an isolated logical network in cloud infrastructure. Network security groups filter traffic, while gateways connect networks."
+                },
+                {
+                  "text": "A VPC is an isolated logical network. A public-facing service may use an internet gateway. An IPv4 NAT gateway can provide outbound internet access for private workloads without accepting unsolicited inbound sessions. A site-to-site VPN and a dedicated private connection are separate connectivity choices."
+                },
+                {
+                  "text": "A private worker needs to fetch updates from public repositories. Keep public IPs off the workers and route outbound internet traffic through a public NAT gateway in this example architecture."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_3_01",
+              "q": "A cloud workload needs its inbound traffic limited to HTTPS. Which control is closest to that workload?",
+              "c": [
+                "Network security group",
+                "Unmanaged hub",
+                "Fiber transceiver",
+                "Patch panel"
+              ],
+              "why": "A security group is a cloud traffic filtering control.",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_3_02",
+              "q": "Which gateway gives a private IPv4 subnet outbound internet access through address translation?",
+              "c": [
+                "NAT gateway",
+                "DNS resolver",
+                "VPN client",
+                "Load balancer"
+              ],
+              "why": "The NAT gateway translates outbound connections and permits their replies. DNS resolves names, a VPN client establishes a tunnel, and a load balancer distributes requests.",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_3_03",
+              "q": "A provider runs the underlying servers and application runtime. Your team deploys its own application code to that runtime. Which model fits?",
+              "c": [
+                "Platform as a service",
+                "Infrastructure as a service",
+                "Software as a service",
+                "Dedicated private circuit"
+              ],
+              "why": "PaaS provides a managed runtime for your code. IaaS leaves more platform management to the tenant; SaaS provides the finished application.",
+              "objectives": [
+                "1.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Compare VPC routing and stateful/stateless rules on particular cloud platforms."
+        },
+        {
+          "id": "network009_1_4",
+          "name": "Ports, protocols and traffic",
+          "objectives": [
+            "1.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.4"
+            }
+          ],
+          "notes": [
+            "DNS resolves names, DHCP allocates configuration, HTTPS protects browser traffic, and SSH provides encrypted remote administration. Match service to purpose before memorizing ports.",
+            "Common default service ports include SSH and SFTP 22/TCP, DNS 53/UDP or TCP, DHCPv4 server 67/UDP and client 68/UDP, HTTPS 443/TCP for HTTP/1.1 and HTTP/2, NTP 123/UDP, and secure LDAP 636/TCP. HTTP/3 commonly uses 443/UDP. Unicast targets one endpoint, multicast a group, broadcast a local broadcast domain, and anycast one of several endpoints advertising the same address.",
+            "Recognize common defaults by purpose: FTP control 21 (active-mode data uses 20), Telnet 23, SMTP relay 25, TFTP 69, HTTP 80, SNMP queries 161 and notifications 162, LDAP 389, SMB 445, traditional syslog 514, mail submission 587, SQL Server 1433, RDP 3389, and SIP 5060 or TLS 5061.",
+            "TCP provides reliable ordered byte delivery; UDP provides datagrams. ICMP carries control and diagnostic messages, and GRE encapsulates traffic. In IPsec, IKE negotiates security associations, AH covers authenticity/integrity, and ESP can supply encryption and integrity."
+          ],
+          "gloss": [
+            [
+              "Ports, protocols and traffic",
+              "Common default service ports include SSH and SFTP 22/TCP, DNS 53/UDP or TCP, DHCPv4 server 67/UDP and client 68/UDP, HTTPS 443/TCP for HTTP/1.1 and HTTP/2, NTP 123/UDP, and secure LDAP 636/TCP. HTTP/3 commonly uses 443/UDP. Unicast targets one endpoint, multicast a group, broadcast a local broadcast domain, and anycast one of several endpoints advertising the same address."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Ports, protocols and traffic",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "idea": [
+                "DNS resolves names, DHCP allocates configuration, HTTPS protects browser traffic, and SSH provides encrypted remote administration. Match service to purpose before memorizing ports.",
+                "Common default service ports include SSH and SFTP 22/TCP, DNS 53/UDP or TCP, DHCPv4 server 67/UDP and client 68/UDP, HTTPS 443/TCP for HTTP/1.1 and HTTP/2, NTP 123/UDP, and secure LDAP 636/TCP. HTTP/3 commonly uses 443/UDP. Unicast targets one endpoint, multicast a group, broadcast a local broadcast domain, and anycast one of several endpoints advertising the same address.",
+                "Recognize common defaults by purpose: FTP control 21 (active-mode data uses 20), Telnet 23, SMTP relay 25, TFTP 69, HTTP 80, SNMP queries 161 and notifications 162, LDAP 389, SMB 445, traditional syslog 514, mail submission 587, SQL Server 1433, RDP 3389, and SIP 5060 or TLS 5061.",
+                "TCP provides reliable ordered byte delivery; UDP provides datagrams. ICMP carries control and diagnostic messages, and GRE encapsulates traffic. In IPsec, IKE negotiates security associations, AH covers authenticity/integrity, and ESP can supply encryption and integrity."
+              ],
+              "recipe": [
+                "A filtered DNS response requires a TCP retry after a truncated UDP reply. Permit the needed DNS traffic between authorized clients and their resolver over both transports."
+              ],
+              "oops": [
+                "Allowing only UDP port 53 can break DNS queries that need to retry over TCP."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "DNS resolves names, DHCP allocates configuration, HTTPS protects browser traffic, and SSH provides encrypted remote administration. Match service to purpose before memorizing ports."
+                },
+                {
+                  "text": "Common default service ports include SSH and SFTP 22/TCP, DNS 53/UDP or TCP, DHCPv4 server 67/UDP and client 68/UDP, HTTPS 443/TCP for HTTP/1.1 and HTTP/2, NTP 123/UDP, and secure LDAP 636/TCP. HTTP/3 commonly uses 443/UDP. Unicast targets one endpoint, multicast a group, broadcast a local broadcast domain, and anycast one of several endpoints advertising the same address."
+                },
+                {
+                  "text": "A filtered DNS response requires a TCP retry after a truncated UDP reply. Permit the needed DNS traffic between authorized clients and their resolver over both transports."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_4_01",
+              "q": "A client has an IP address but cannot resolve hostnames. Which service should be checked first?",
+              "c": [
+                "DNS",
+                "DHCP lease allocation",
+                "NTP",
+                "SSH"
+              ],
+              "why": "DNS supplies name resolution; an address alone does not prove DNS works.",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_4_02",
+              "q": "Which default port can a DNS resolver listen on for both UDP and TCP queries?",
+              "c": [
+                "53",
+                "67",
+                "123",
+                "443"
+              ],
+              "why": "DNS supports both transports on port 53. Port 67 is DHCPv4 server traffic, 123 commonly serves NTP, and 443 commonly serves HTTPS.",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_4_03",
+              "q": "A monitoring station receives unsolicited SNMP notifications from devices. Which default destination port normally handles those notifications?",
+              "c": [
+                "162",
+                "161",
+                "514",
+                "636"
+              ],
+              "why": "SNMP notifications usually use UDP port 162. Polling agents typically listen on 161. The other ports are associated with syslog and secure LDAP.",
+              "objectives": [
+                "1.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Read packet traces with non-default service ports and compare security modes."
+        },
+        {
+          "id": "network009_1_5",
+          "name": "Media and transceivers",
+          "objectives": [
+            "1.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.5"
+            }
+          ],
+          "notes": [
+            "Copper, fiber and wireless media have different reach and interference properties. Select a supported transceiver and connector for both endpoints and the distance.",
+            "Match media, optics and connectors to speed, reach, equipment support and installation requirements. Single-mode fiber generally supports longer runs than multimode. DAC is useful for short supported links within a rack.",
+            "IEEE 802.3 covers Ethernet and 802.11 covers Wi-Fi. Cellular and satellite have different coverage, delay, power and backhaul constraints. Copper twisted pair, coax, short twinax DAC, and single- or multimode fiber suit different reaches and environments. Match ratings to the exact standard and installation.",
+            "SFP and QSFP are module form-factor families. Check equipment support, speed, Ethernet versus Fibre Channel, and wavelength. LC, SC, ST and MPO are common fiber connectors. Recognize RJ11 and RJ45-style modular connectors and F-type and BNC coax connections. Follow the required fire rating for air-handling spaces."
+          ],
+          "gloss": [
+            [
+              "Media and transceivers",
+              "Match media, optics and connectors to speed, reach, equipment support and installation requirements. Single-mode fiber generally supports longer runs than multimode. DAC is useful for short supported links within a rack."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Media and transceivers",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "idea": [
+                "Copper, fiber and wireless media have different reach and interference properties. Select a supported transceiver and connector for both endpoints and the distance.",
+                "Match media, optics and connectors to speed, reach, equipment support and installation requirements. Single-mode fiber generally supports longer runs than multimode. DAC is useful for short supported links within a rack.",
+                "IEEE 802.3 covers Ethernet and 802.11 covers Wi-Fi. Cellular and satellite have different coverage, delay, power and backhaul constraints. Copper twisted pair, coax, short twinax DAC, and single- or multimode fiber suit different reaches and environments. Match ratings to the exact standard and installation.",
+                "SFP and QSFP are module form-factor families. Check equipment support, speed, Ethernet versus Fibre Channel, and wavelength. LC, SC, ST and MPO are common fiber connectors. Recognize RJ11 and RJ45-style modular connectors and F-type and BNC coax connections. Follow the required fire rating for air-handling spaces."
+              ],
+              "recipe": [
+                "For a 2 km link, an optic rated for 10 km on single-mode fiber fits the reach requirement if both ends, connectors, wavelengths and the link budget match."
+              ],
+              "oops": [
+                "Matching connector shapes do not establish optical or link-rate compatibility."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Copper, fiber and wireless media have different reach and interference properties. Select a supported transceiver and connector for both endpoints and the distance."
+                },
+                {
+                  "text": "Match media, optics and connectors to speed, reach, equipment support and installation requirements. Single-mode fiber generally supports longer runs than multimode. DAC is useful for short supported links within a rack."
+                },
+                {
+                  "text": "For a 2 km link, an optic rated for 10 km on single-mode fiber fits the reach requirement if both ends, connectors, wavelengths and the link budget match."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_5_01",
+              "q": "A long building-to-building link is exposed to electrical interference. Which medium is a sensible first choice?",
+              "c": [
+                "Fiber optic cable",
+                "Unshielded copper only",
+                "Telephone cord",
+                "Coaxial TV lead"
+              ],
+              "why": "Fiber carries light and avoids electrical interference on the link.",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_5_02",
+              "q": "Which specification set should be checked before ordering optics for a 2 km fiber run?",
+              "c": [
+                "Supported link rate, fiber type, optical reach and connector",
+                "Connector color alone",
+                "Same vendor branding only",
+                "Rack depth and management IP"
+              ],
+              "why": "The interfaces must agree on rate and optical characteristics, and the optics must fit the distance, fiber and connectors.",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_5_03",
+              "q": "Two switches in the same rack support the same short-reach direct-attach interface and data rate. Which option fits a short low-cost connection?",
+              "c": [
+                "A supported twinax DAC",
+                "A long-reach single-mode optic paired with multimode fiber",
+                "A satellite modem",
+                "An RJ11 telephone cable"
+              ],
+              "why": "A supported DAC is suited for short rack links. The other choices do not fit the specified Ethernet connection.",
+              "objectives": [
+                "1.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Practice matching actual optic labels, connectors and cable ratings using equipment."
+        },
+        {
+          "id": "network009_1_6",
+          "name": "Topologies and architectures",
+          "objectives": [
+            "1.6"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.6"
+            }
+          ],
+          "notes": [
+            "A star connects endpoints to a central device; mesh adds redundant paths; spine-leaf supports predictable data-center east-west paths. Identify failure domains.",
+            "A star concentrates endpoints on a central device. Full mesh increases path redundancy. In a spine-leaf fabric, each leaf connects to every spine, keeping cross-leaf paths predictable. A three-tier campus separates access, distribution and core. A collapsed core combines the upper two roles.",
+            "A point-to-point link joins two nodes; a star or hub-and-spoke concentrates paths at a center. A hybrid combines different layouts. Full mesh provides direct connections at the cost of more links, growing as n(n−1)/2.",
+            "Campus access connects endpoints, distribution aggregates access and often applies policy, and core carries fast transit. Smaller campuses may combine distribution and core. Leaf/spine patterns give predictable paths for internal workload traffic."
+          ],
+          "gloss": [
+            [
+              "Topologies and architectures",
+              "A star concentrates endpoints on a central device. Full mesh increases path redundancy. In a spine-leaf fabric, each leaf connects to every spine, keeping cross-leaf paths predictable. A three-tier campus separates access, distribution and core. A collapsed core combines the upper two roles."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Topologies and architectures",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "idea": [
+                "A star connects endpoints to a central device; mesh adds redundant paths; spine-leaf supports predictable data-center east-west paths. Identify failure domains.",
+                "A star concentrates endpoints on a central device. Full mesh increases path redundancy. In a spine-leaf fabric, each leaf connects to every spine, keeping cross-leaf paths predictable. A three-tier campus separates access, distribution and core. A collapsed core combines the upper two roles.",
+                "A point-to-point link joins two nodes; a star or hub-and-spoke concentrates paths at a center. A hybrid combines different layouts. Full mesh provides direct connections at the cost of more links, growing as n(n−1)/2.",
+                "Campus access connects endpoints, distribution aggregates access and often applies policy, and core carries fast transit. Smaller campuses may combine distribution and core. Leaf/spine patterns give predictable paths for internal workload traffic."
+              ],
+              "recipe": [
+                "Two servers on different leaves exchange data through a spine. This within-data-center flow is east-west traffic."
+              ],
+              "oops": [
+                "A redundant topology still needs a loop-free forwarding design."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A star connects endpoints to a central device; mesh adds redundant paths; spine-leaf supports predictable data-center east-west paths. Identify failure domains."
+                },
+                {
+                  "text": "A star concentrates endpoints on a central device. Full mesh increases path redundancy. In a spine-leaf fabric, each leaf connects to every spine, keeping cross-leaf paths predictable. A three-tier campus separates access, distribution and core. A collapsed core combines the upper two roles."
+                },
+                {
+                  "text": "Two servers on different leaves exchange data through a spine. This within-data-center flow is east-west traffic."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_6_01",
+              "q": "A branch office has one central switch connecting all desks. What topology best describes it?",
+              "c": [
+                "Star",
+                "Full mesh",
+                "Ring",
+                "Bus"
+              ],
+              "why": "The desks attach to a central switching point.",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_6_02",
+              "q": "Which traffic direction describes two application servers exchanging data inside the same data center?",
+              "c": [
+                "East-west",
+                "North-south",
+                "Broadcast only",
+                "Always internet-bound"
+              ],
+              "why": "East-west describes internal traffic between workloads. North-south describes traffic entering or leaving the modeled environment.",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_6_03",
+              "q": "A small campus puts the distribution and core roles on the same pair of devices. Which term fits?",
+              "c": [
+                "Collapsed core",
+                "Full mesh",
+                "Ad hoc wireless",
+                "Three isolated access tiers"
+              ],
+              "why": "A collapsed core combines distribution and core functions while retaining access switches for endpoints.",
+              "objectives": [
+                "1.6"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.6"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Compare resilience, convergence and failure scope in real topologies."
+        },
+        {
+          "id": "network009_1_7",
+          "name": "IPv4 and subnetting",
+          "objectives": [
+            "1.7"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.7"
+            }
+          ],
+          "notes": [
+            "For 192.0.2.130/26, the mask is 255.255.255.192 and blocks advance by 64. The address lies in 192.0.2.128–191: network .128, broadcast .191, usable .129–190 (62 hosts).",
+            "Allocate the largest subnet first in a variable-length plan. A conventional /26 provides 62 usable host addresses, a /27 provides 30, and a /28 provides 14. A subnet starts on a boundary matching its block size.",
+            "Private IPv4 ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. IPv4 link-local uses 169.254.0.0/16 and loopback uses 127.0.0.0/8. Other special ranges exist, so an address outside RFC 1918 is not automatically usable on the public internet.",
+            "Legacy Classes A, B and C used default /8, /16 and /24 sizes. Class D identifies multicast and Class E is reserved. CIDR uses explicit prefix lengths. Plan VLSM networks largest first and check aligned boundaries and overlap."
+          ],
+          "gloss": [
+            [
+              "IPv4 and subnetting",
+              "Allocate the largest subnet first in a variable-length plan. A conventional /26 provides 62 usable host addresses, a /27 provides 30, and a /28 provides 14. A subnet starts on a boundary matching its block size."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "IPv4 and subnetting",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "idea": [
+                "For 192.0.2.130/26, the mask is 255.255.255.192 and blocks advance by 64. The address lies in 192.0.2.128–191: network .128, broadcast .191, usable .129–190 (62 hosts).",
+                "Allocate the largest subnet first in a variable-length plan. A conventional /26 provides 62 usable host addresses, a /27 provides 30, and a /28 provides 14. A subnet starts on a boundary matching its block size.",
+                "Private IPv4 ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. IPv4 link-local uses 169.254.0.0/16 and loopback uses 127.0.0.0/8. Other special ranges exist, so an address outside RFC 1918 is not automatically usable on the public internet.",
+                "Legacy Classes A, B and C used default /8, /16 and /24 sizes. Class D identifies multicast and Class E is reserved. CIDR uses explicit prefix lengths. Plan VLSM networks largest first and check aligned boundaries and overlap."
+              ],
+              "recipe": [
+                "From 192.0.2.0/24, assign 192.0.2.0/26 to 50 hosts and 192.0.2.64/27 to 25 hosts. The second subnet spans .64–.95 and has usable addresses .65–.94."
+              ],
+              "oops": [
+                "Check block boundaries and subtract the network and broadcast addresses for these conventional LAN subnets."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "For 192.0.2.130/26, the mask is 255.255.255.192 and blocks advance by 64. The address lies in 192.0.2.128–191: network .128, broadcast .191, usable .129–190 (62 hosts)."
+                },
+                {
+                  "text": "Allocate the largest subnet first in a variable-length plan. A conventional /26 provides 62 usable host addresses, a /27 provides 30, and a /28 provides 14. A subnet starts on a boundary matching its block size."
+                },
+                {
+                  "text": "From 192.0.2.0/24, assign 192.0.2.0/26 to 50 hosts and 192.0.2.64/27 to 25 hosts. The second subnet spans .64–.95 and has usable addresses .65–.94."
+                }
+              ]
+            },
+            {
+              "t": "Interactive case: allocate three IPv4 networks",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "idea": [
+                "A /24 must fit LANs for 90, 44, and 12 devices. Allocate the largest first, using the smallest conventional subnet that fits each LAN."
+              ],
+              "recipe": [
+                "Turn on Predict mode to answer before seeing the explanation.",
+                "Use the fixture evidence, then verify the expected result."
+              ],
+              "oops": [
+                "Keep the case within the stated evidence and requirements."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "A /24 must fit LANs for 90, 44, and 12 devices. Allocate the largest first, using the smallest conventional subnet that fits each LAN.",
+                  "code": "LAN needs: 90, 44, 12 hosts\nAvailable block: 192.0.2.0/24\nConventional usable hosts = 2^(32 − prefix length) − 2"
+                },
+                {
+                  "text": "A /25 has 128 total and 126 usable addresses. Place it at 192.0.2.0/25, covering .0 through .127.",
+                  "ask": {
+                    "q": "Which prefix fits the 90-device LAN?",
+                    "a": "/25",
+                    "wrong": [
+                      "/26",
+                      "/27",
+                      "/28"
+                    ]
+                  },
+                  "code": "LAN needs: 90, 44, 12 hosts\nAvailable block: 192.0.2.0/24\nConventional usable hosts = 2^(32 − prefix length) − 2"
+                },
+                {
+                  "text": "A /26 has 62 usable addresses and starts on a 64-address boundary. This block covers .128 through .191.",
+                  "ask": {
+                    "q": "Which subnet should the 44-device LAN use next?",
+                    "a": "192.0.2.128/26",
+                    "wrong": [
+                      "192.0.2.64/26",
+                      "192.0.2.128/27",
+                      "192.0.2.144/26"
+                    ]
+                  },
+                  "code": "LAN needs: 90, 44, 12 hosts\nAvailable block: 192.0.2.0/24\nConventional usable hosts = 2^(32 − prefix length) − 2"
+                },
+                {
+                  "text": "A /28 gives 14 usable addresses. This block covers .192 through .207, with .193 through .206 usable.",
+                  "ask": {
+                    "q": "What is the first available aligned subnet for the 12-device LAN?",
+                    "a": "192.0.2.192/28",
+                    "wrong": [
+                      "192.0.2.192/29",
+                      "192.0.2.180/28",
+                      "192.0.2.208/29"
+                    ]
+                  },
+                  "code": "LAN needs: 90, 44, 12 hosts\nAvailable block: 192.0.2.0/24\nConventional usable hosts = 2^(32 − prefix length) − 2"
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_7_01",
+              "q": "A host is 192.0.2.130/26. Which address is its subnet network ID?",
+              "c": [
+                "192.0.2.128",
+                "192.0.2.0",
+                "192.0.2.130",
+                "192.0.2.192"
+              ],
+              "why": "A /26 creates 64-address blocks; .130 is in the .128–.191 block.",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_7_02",
+              "q": "The .0–.63 block is assigned. Which next aligned subnet can hold 25 hosts using the smallest conventional block?",
+              "c": [
+                "192.0.2.64/27",
+                "192.0.2.64/28",
+                "192.0.2.80/27",
+                "192.0.2.32/27"
+              ],
+              "why": "A /27 has 32 total and 30 usable addresses. Multiples of 32 are valid boundaries. .64 starts after the allocated /26, while .32 overlaps it.",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_7_03",
+              "q": "A /24 must support LANs with 100, 50 and 20 hosts. The first two are assigned 192.0.2.0/25 and 192.0.2.128/26. What is the next smallest usable subnet for the 20-host LAN?",
+              "c": [
+                "192.0.2.192/27",
+                "192.0.2.160/27",
+                "192.0.2.192/28",
+                "192.0.2.208/27"
+              ],
+              "why": "The /25 occupies .0–.127 and the /26 occupies .128–.191. A /27 provides 30 usable addresses and starts on a multiple of 32. A /28 provides only 14.",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_7_04",
+              "q": "Which address belongs to the RFC 1918 block 172.16.0.0/12?",
+              "c": [
+                "172.31.12.8",
+                "172.32.12.8",
+                "169.254.12.8",
+                "127.0.0.8"
+              ],
+              "why": "The /12 spans second octets 16 through 31. The last two choices are IPv4 link-local and loopback respectively.",
+              "objectives": [
+                "1.7"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.7"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Practice more mixed-size VLSM, summarization and address-permission cases."
+        },
+        {
+          "id": "network009_1_8",
+          "name": "Modern networking environments",
+          "objectives": [
+            "1.8"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "1.8"
+            }
+          ],
+          "notes": [
+            "IPv6, SDN, overlay networks, zero-trust access and infrastructure as code change how networks are managed. Separate the control plane from data forwarding.",
+            "SD-WAN centralizes WAN policy across transports. VXLAN carries Layer 2 frames over an IP underlay. Version-controlled network configuration helps detect drift. Dual stack runs IPv4 and IPv6 together; NAT64 translates for suitable IPv6-only clients reaching IPv4 services.",
+            "An SDN controller programs forwarding policy. SD-WAN can select paths by application over different transports and provision branches centrally. A VXLAN overlay can carry Ethernet between endpoints or sites over an IP network.",
+            "Zero trust evaluates identity, device and context and enforces limited authorization. SASE combines cloud-delivered network and security functions, while SSE focuses on the security services. Version-controlled IaC uses reviewed branches, reusable templates, dynamic inventory, drift checks and repeatable upgrades. IPv6 supports expanded addressing, with tunneling, dual stack and translation addressing different coexistence needs."
+          ],
+          "gloss": [
+            [
+              "Modern networking environments",
+              "SD-WAN centralizes WAN policy across transports. VXLAN carries Layer 2 frames over an IP underlay. Version-controlled network configuration helps detect drift. Dual stack runs IPv4 and IPv6 together; NAT64 translates for suitable IPv6-only clients reaching IPv4 services."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Modern networking environments",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "idea": [
+                "IPv6, SDN, overlay networks, zero-trust access and infrastructure as code change how networks are managed. Separate the control plane from data forwarding.",
+                "SD-WAN centralizes WAN policy across transports. VXLAN carries Layer 2 frames over an IP underlay. Version-controlled network configuration helps detect drift. Dual stack runs IPv4 and IPv6 together; NAT64 translates for suitable IPv6-only clients reaching IPv4 services.",
+                "An SDN controller programs forwarding policy. SD-WAN can select paths by application over different transports and provision branches centrally. A VXLAN overlay can carry Ethernet between endpoints or sites over an IP network.",
+                "Zero trust evaluates identity, device and context and enforces limited authorization. SASE combines cloud-delivered network and security functions, while SSE focuses on the security services. Version-controlled IaC uses reviewed branches, reusable templates, dynamic inventory, drift checks and repeatable upgrades. IPv6 supports expanded addressing, with tunneling, dual stack and translation addressing different coexistence needs."
+              ],
+              "recipe": [
+                "A branch pilot needs both IPv4-only and IPv6-only destinations. With both address families active on the pilot hosts and network, traffic can use the family supported by each destination."
+              ],
+              "oops": [
+                "VXLAN overlays and IPv6 transition methods solve different problems."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "IPv6, SDN, overlay networks, zero-trust access and infrastructure as code change how networks are managed. Separate the control plane from data forwarding."
+                },
+                {
+                  "text": "SD-WAN centralizes WAN policy across transports. VXLAN carries Layer 2 frames over an IP underlay. Version-controlled network configuration helps detect drift. Dual stack runs IPv4 and IPv6 together; NAT64 translates for suitable IPv6-only clients reaching IPv4 services."
+                },
+                {
+                  "text": "A branch pilot needs both IPv4-only and IPv6-only destinations. With both address families active on the pilot hosts and network, traffic can use the family supported by each destination."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_1_8_01",
+              "q": "A controller centrally defines forwarding policy for many devices. Which idea is illustrated?",
+              "c": [
+                "Software-defined networking",
+                "Passive cabling",
+                "Analog modulation",
+                "Half-duplex Ethernet"
+              ],
+              "why": "A controller-defined policy is characteristic of SDN.",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_8_02",
+              "q": "What describes a host using native IPv4 and IPv6 at the same time?",
+              "c": [
+                "Dual stack",
+                "NAT64 translation",
+                "VXLAN encapsulation",
+                "An IPv6-only tunnel"
+              ],
+              "why": "Dual stack keeps both protocols available. NAT64 translates between address families and VXLAN provides an overlay.",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_1_8_03",
+              "q": "A traffic policy can use broadband or a private circuit based on which application is sending traffic. Which approach fits?",
+              "c": [
+                "Application-aware SD-WAN",
+                "A single static unmanaged switch",
+                "NAT64 exclusively",
+                "A traditional DNS reverse zone"
+              ],
+              "why": "SD-WAN can apply centralized application policy across different underlay transports.",
+              "objectives": [
+                "1.8"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "1.8"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Compare platform-specific policy and test IPv6 coexistence with real tool output."
+        },
+        {
+          "id": "network009_2_1",
+          "name": "Routing",
+          "objectives": [
+            "2.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.1"
+            }
+          ],
+          "notes": [
+            "In a forwarding table with 10.20.0.0/16 via A and 10.20.30.0/24 via B, traffic to 10.20.30.8 uses B.",
+            "Routers forward using the most specific matching prefix installed in the forwarding table. Route preference and protocol metrics affect which routes to the same prefix are installed. Static routes are explicit; OSPF commonly distributes routes internally and BGP exchanges reachability between autonomous systems.",
+            "A static route is configured explicitly. OSPF is a link-state interior protocol, EIGRP is an advanced distance-vector interior protocol, and BGP exchanges reachability using policy, often across autonomous systems. On commonly taught platforms, administrative distance ranks different route sources for the same prefix; a protocol metric ranks paths within its own rules.",
+            "NAT rewrites addresses. PAT distinguishes simultaneous flows sharing one translated address by transport ports. First-hop redundancy lets devices share a virtual gateway address. A tagged router subinterface can route for a VLAN on one physical link."
+          ],
+          "gloss": [
+            [
+              "Routing",
+              "Routers forward using the most specific matching prefix installed in the forwarding table. Route preference and protocol metrics affect which routes to the same prefix are installed. Static routes are explicit; OSPF commonly distributes routes internally and BGP exchanges reachability between autonomous systems."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Routing",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "idea": [
+                "In a forwarding table with 10.20.0.0/16 via A and 10.20.30.0/24 via B, traffic to 10.20.30.8 uses B.",
+                "Routers forward using the most specific matching prefix installed in the forwarding table. Route preference and protocol metrics affect which routes to the same prefix are installed. Static routes are explicit; OSPF commonly distributes routes internally and BGP exchanges reachability between autonomous systems.",
+                "A static route is configured explicitly. OSPF is a link-state interior protocol, EIGRP is an advanced distance-vector interior protocol, and BGP exchanges reachability using policy, often across autonomous systems. On commonly taught platforms, administrative distance ranks different route sources for the same prefix; a protocol metric ranks paths within its own rules.",
+                "NAT rewrites addresses. PAT distinguishes simultaneous flows sharing one translated address by transport ports. First-hop redundancy lets devices share a virtual gateway address. A tagged router subinterface can route for a VLAN on one physical link."
+              ],
+              "recipe": [
+                "An installed /24 and /16 both match the destination. The /24 wins. If no specific prefix matches, an installed default route is the fallback."
+              ],
+              "oops": [
+                "The longest installed matching prefix wins even when a less-specific route looks cheaper."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "In a forwarding table with 10.20.0.0/16 via A and 10.20.30.0/24 via B, traffic to 10.20.30.8 uses B."
+                },
+                {
+                  "text": "Routers forward using the most specific matching prefix installed in the forwarding table. Route preference and protocol metrics affect which routes to the same prefix are installed. Static routes are explicit; OSPF commonly distributes routes internally and BGP exchanges reachability between autonomous systems."
+                },
+                {
+                  "text": "An installed /24 and /16 both match the destination. The /24 wins. If no specific prefix matches, an installed default route is the fallback."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_1_01",
+              "q": "Routes to 10.20.0.0/16 via A and 10.20.30.0/24 via B exist. Which next hop serves 10.20.30.8?",
+              "c": [
+                "B, the /24 route",
+                "A, the /16 route",
+                "Both at once by default",
+                "Neither route"
+              ],
+              "why": "Longest prefix match chooses /24 before /16.",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_1_02",
+              "q": "An IPv4 router has an installed default route through C and no more specific match for a destination. Which route is selected?",
+              "c": [
+                "0.0.0.0/0 through C",
+                "The route with the longest prefix anywhere in the table",
+                "Any directly connected subnet",
+                "The default route only if the destination is private"
+              ],
+              "why": "The default route matches every IPv4 destination and loses to any longer matching prefix. Here it is the only match.",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_1_03",
+              "q": "Hosts need to keep one default-gateway address during router failover. Which feature fits?",
+              "c": [
+                "First-hop redundancy with a virtual IP",
+                "PAT on every host",
+                "A larger VLAN MTU",
+                "A DNS CNAME record"
+              ],
+              "why": "The gateway virtual IP stays stable while the active forwarding device changes.",
+              "objectives": [
+                "2.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Configure and observe routing protocol convergence and gateway failover in a lab."
+        },
+        {
+          "id": "network009_2_2",
+          "name": "Switching",
+          "objectives": [
+            "2.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.2"
+            }
+          ],
+          "notes": [
+            "An access port carries one VLAN; an 802.1Q trunk can carry multiple tagged VLANs. A switch learns source MAC addresses per VLAN. If two offices share a switch but need separated broadcasts, assign distinct VLANs and route between them when authorized.",
+            "An access port usually carries one untagged data VLAN. A trunk carries multiple VLANs via 802.1Q, with platform-dependent native VLAN behavior. Spanning Tree prevents Layer 2 loops by keeping a loop-free active topology. Both ends must allow a VLAN that crosses a trunk.",
+            "A VLAN database defines the VLANs the switch knows. An SVI is a logical interface for a VLAN and can act as a gateway on a Layer 3 switch. Native VLAN configuration governs untagged traffic on many 802.1Q trunks; a voice VLAN may be tagged on an access-facing phone port.",
+            "Link aggregation uses compatible member links as one logical path, often with LACP. Match speed and duplex as needed. STP selects a root and blocks redundant forwarding paths; MTU and jumbo frame support must fit the entire path."
+          ],
+          "gloss": [
+            [
+              "Switching",
+              "An access port usually carries one untagged data VLAN. A trunk carries multiple VLANs via 802.1Q, with platform-dependent native VLAN behavior. Spanning Tree prevents Layer 2 loops by keeping a loop-free active topology. Both ends must allow a VLAN that crosses a trunk."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Switching",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "idea": [
+                "An access port carries one VLAN; an 802.1Q trunk can carry multiple tagged VLANs. A switch learns source MAC addresses per VLAN. If two offices share a switch but need separated broadcasts, assign distinct VLANs and route between them when authorized.",
+                "An access port usually carries one untagged data VLAN. A trunk carries multiple VLANs via 802.1Q, with platform-dependent native VLAN behavior. Spanning Tree prevents Layer 2 loops by keeping a loop-free active topology. Both ends must allow a VLAN that crosses a trunk.",
+                "A VLAN database defines the VLANs the switch knows. An SVI is a logical interface for a VLAN and can act as a gateway on a Layer 3 switch. Native VLAN configuration governs untagged traffic on many 802.1Q trunks; a voice VLAN may be tagged on an access-facing phone port.",
+                "Link aggregation uses compatible member links as one logical path, often with LACP. Match speed and duplex as needed. STP selects a root and blocks redundant forwarding paths; MTU and jumbo frame support must fit the entire path."
+              ],
+              "recipe": [
+                "A user joins VLAN 30 on switch A and cannot reach peers on switch B. The link is up, but A allows VLAN 30 on the trunk and B omits it. Compare both ends, permit VLAN 30 through the approved change, then retest within that VLAN."
+              ],
+              "oops": [
+                "An up trunk can still drop traffic from a VLAN omitted from its allowed list."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "An access port carries one VLAN; an 802.1Q trunk can carry multiple tagged VLANs. A switch learns source MAC addresses per VLAN. If two offices share a switch but need separated broadcasts, assign distinct VLANs and route between them when authorized."
+                },
+                {
+                  "text": "An access port usually carries one untagged data VLAN. A trunk carries multiple VLANs via 802.1Q, with platform-dependent native VLAN behavior. Spanning Tree prevents Layer 2 loops by keeping a loop-free active topology. Both ends must allow a VLAN that crosses a trunk."
+                },
+                {
+                  "text": "A user joins VLAN 30 on switch A and cannot reach peers on switch B. The link is up, but A allows VLAN 30 on the trunk and B omits it. Compare both ends, permit VLAN 30 through the approved change, then retest within that VLAN."
+                }
+              ]
+            },
+            {
+              "t": "Interactive case: restore a VLAN across two switches",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "idea": [
+                "Read the synthetic switch records. Restore connectivity between the two VLAN 24 access hosts and preserve VLAN 30."
+              ],
+              "recipe": [
+                "Turn on Predict mode to answer before seeing the explanation.",
+                "Use the fixture evidence, then verify the expected result."
+              ],
+              "oops": [
+                "Keep the case within the stated evidence and requirements."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Read the synthetic switch records. Restore connectivity between the two VLAN 24 access hosts and preserve VLAN 30.",
+                  "code": "Switch A: access port A3 VLAN 24; trunk A48 allows 24,30\nSwitch B: access port B3 VLAN 24; trunk B48 allows 30\nBoth trunks link up; VLANs 24 and 30 exist on both switches."
+                },
+                {
+                  "text": "A physical link can be up while its policy excludes a VLAN. The allowed list on B48 is the asymmetric setting.",
+                  "ask": {
+                    "q": "Which evidence best explains why only the across-switch VLAN 24 traffic fails?",
+                    "a": "VLAN 24 is missing from the B48 allowed list",
+                    "wrong": [
+                      "Both access ports have the same correct VLAN",
+                      "VLAN 30 is allowed on both ends",
+                      "The trunk links are up"
+                    ]
+                  },
+                  "code": "Switch A: access port A3 VLAN 24; trunk A48 allows 24,30\nSwitch B: access port B3 VLAN 24; trunk B48 allows 30\nBoth trunks link up; VLANs 24 and 30 exist on both switches."
+                },
+                {
+                  "text": "The approved change should add the missing VLAN without disturbing traffic already using the trunk.",
+                  "ask": {
+                    "q": "What change matches the requirement?",
+                    "a": "Add VLAN 24 to B48 while retaining VLAN 30",
+                    "wrong": [
+                      "Convert B3 and A3 to trunks",
+                      "Remove VLAN 30 from both trunks",
+                      "Change both access ports to VLAN 30"
+                    ]
+                  },
+                  "code": "Switch A: access port A3 VLAN 24; trunk A48 allows 24,30\nSwitch B: access port B3 VLAN 24; trunk B48 allows 30\nBoth trunks link up; VLANs 24 and 30 exist on both switches."
+                },
+                {
+                  "text": "Check the repaired VLAN and the existing VLAN. Verify the separation and connectivity the design requires.",
+                  "ask": {
+                    "q": "What result verifies the fix and checks a regression?",
+                    "a": "Both VLANs work across their intended access ports and remain separate",
+                    "wrong": [
+                      "Only the trunk shows link-up",
+                      "Only a VLAN 30 client receives an IP address",
+                      "Hosts in different VLANs share all broadcasts"
+                    ]
+                  },
+                  "code": "Switch A: access port A3 VLAN 24; trunk A48 allows 24,30\nSwitch B: access port B3 VLAN 24; trunk B48 allows 30\nBoth trunks link up; VLANs 24 and 30 exist on both switches."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_2_01",
+              "q": "Two departments need separate layer 2 broadcast domains on one switch. What is a suitable design?",
+              "c": [
+                "Separate VLANs",
+                "One unmanaged hub",
+                "Duplicate IP addresses",
+                "Disable the switch uplink"
+              ],
+              "why": "VLANs isolate layer 2 broadcast domains.",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_2_02",
+              "q": "A healthy trunk forwards VLAN 10 but omits required VLAN 30 on one side. Which change most directly restores VLAN 30 across the link?",
+              "c": [
+                "Permit VLAN 30 on the restricted trunk side",
+                "Convert every user port to a trunk",
+                "Raise the IP TTL",
+                "Replace the DNS resolver"
+              ],
+              "why": "A VLAN must be allowed across the trunk on both sides. Clients can stay on access ports; DNS and IP TTL do not govern the Layer 2 path.",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_2_03",
+              "q": "A workstation is on access VLAN 40. Both switch trunks permit VLAN 40, but the switch port for its intended peer is in access VLAN 10. They should share one Layer 2 segment. Which change directly corrects the mismatch?",
+              "c": [
+                "Move the peer’s access port to VLAN 40 after verifying the design",
+                "Add VLAN 40 to only one trunk side again",
+                "Change the DNS server on both clients",
+                "Change the trunk to carry only VLAN 10"
+              ],
+              "why": "The trunk already transports VLAN 40. The peers are separated at the access-port assignments, so verify the intended change and place the peer in VLAN 40.",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_2_04",
+              "q": "A switch must provide a default gateway for hosts in VLAN 24. Which logical interface is appropriate on a Layer 3 switch?",
+              "c": [
+                "A switch virtual interface for VLAN 24",
+                "A patch panel port",
+                "A link aggregation member with no Layer 3 address",
+                "The native VLAN setting alone"
+              ],
+              "why": "An addressed SVI supplies Layer 3 service for that VLAN. A native VLAN setting governs handling of untagged frames.",
+              "objectives": [
+                "2.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Use a switch simulator to compare SVI state, LACP and STP transitions."
+        },
+        {
+          "id": "network009_2_3",
+          "name": "Wireless",
+          "objectives": [
+            "2.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.3"
+            }
+          ],
+          "notes": [
+            "Plan channel and band use, signal coverage, authentication and guest isolation. A crowded 2.4 GHz channel may cause contention; a clean 5 GHz channel can improve throughput within its shorter coverage range. WPA3 with supported clients improves protection.",
+            "Select channels using a site survey and applicable channel rules. In a common 2.4 GHz plan with 20 MHz channels, channels 1, 6 and 11 avoid overlap. Enterprise Wi-Fi can use 802.1X with individual or device credentials. A guest captive portal alone does not enforce network isolation.",
+            "Use channel width and reuse appropriate to the region and survey. 2.4 GHz has fewer non-overlapping choices; 5 and 6 GHz offer other channel options with device and regulatory limits. 802.11h includes radar-related channel selection and power-control mechanisms where applicable. Band steering can encourage clients onto a preferred band.",
+            "SSID is the network name; BSSID identifies a basic service set, often a radio MAC address. An extended service set can share a name across multiple access points. Compare infrastructure, ad hoc, point-to-point and mesh designs. Match WPA2/WPA3 and PSK versus enterprise authentication to requirements; choose omnidirectional or directional coverage and autonomous or controller-managed APs."
+          ],
+          "gloss": [
+            [
+              "Wireless",
+              "Select channels using a site survey and applicable channel rules. In a common 2.4 GHz plan with 20 MHz channels, channels 1, 6 and 11 avoid overlap. Enterprise Wi-Fi can use 802.1X with individual or device credentials. A guest captive portal alone does not enforce network isolation."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Wireless",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "idea": [
+                "Plan channel and band use, signal coverage, authentication and guest isolation. A crowded 2.4 GHz channel may cause contention; a clean 5 GHz channel can improve throughput within its shorter coverage range. WPA3 with supported clients improves protection.",
+                "Select channels using a site survey and applicable channel rules. In a common 2.4 GHz plan with 20 MHz channels, channels 1, 6 and 11 avoid overlap. Enterprise Wi-Fi can use 802.1X with individual or device credentials. A guest captive portal alone does not enforce network isolation.",
+                "Use channel width and reuse appropriate to the region and survey. 2.4 GHz has fewer non-overlapping choices; 5 and 6 GHz offer other channel options with device and regulatory limits. 802.11h includes radar-related channel selection and power-control mechanisms where applicable. Band steering can encourage clients onto a preferred band.",
+                "SSID is the network name; BSSID identifies a basic service set, often a radio MAC address. An extended service set can share a name across multiple access points. Compare infrastructure, ad hoc, point-to-point and mesh designs. Match WPA2/WPA3 and PSK versus enterprise authentication to requirements; choose omnidirectional or directional coverage and autonomous or controller-managed APs."
+              ],
+              "recipe": [
+                "Two nearby access points on channels 1 and 3 interfere in this deployment. Survey the area and move one to another permitted, clear, non-overlapping channel, then compare retries and throughput."
+              ],
+              "oops": [
+                "Guest client isolation by itself does not define routed access to the management network."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Plan channel and band use, signal coverage, authentication and guest isolation. A crowded 2.4 GHz channel may cause contention; a clean 5 GHz channel can improve throughput within its shorter coverage range. WPA3 with supported clients improves protection."
+                },
+                {
+                  "text": "Select channels using a site survey and applicable channel rules. In a common 2.4 GHz plan with 20 MHz channels, channels 1, 6 and 11 avoid overlap. Enterprise Wi-Fi can use 802.1X with individual or device credentials. A guest captive portal alone does not enforce network isolation."
+                },
+                {
+                  "text": "Two nearby access points on channels 1 and 3 interfere in this deployment. Survey the area and move one to another permitted, clear, non-overlapping channel, then compare retries and throughput."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_3_01",
+              "q": "A guest WLAN must reach the internet and stay separated from the internal management network. Which design fits?",
+              "c": [
+                "Use a guest VLAN and firewall rules denying access to the management network",
+                "Give the guest SSID a different name on the same unrestricted network",
+                "Use a captive portal with unrestricted internal routing",
+                "Assign static IPs to guest clients on the management network"
+              ],
+              "why": "A separate VLAN and enforced routing policy isolate the management network. A name, captive portal or static IP assignment alone does not establish that boundary.",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_3_02",
+              "q": "Which change best addresses overlap between nearby 2.4 GHz access points on channels 1 and 3 in a 20 MHz 1/6/11 plan?",
+              "c": [
+                "Move one access point to a clear channel 6 or 11",
+                "Keep the channels and increase both channel widths",
+                "Change the guest portal branding",
+                "Raise DNS cache lifetimes"
+              ],
+              "why": "Separating the radios onto non-overlapping channels reduces adjacent-channel interference. Wider channels could worsen overlap.",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_3_03",
+              "q": "Two APs advertise the same SSID. What identifies which basic service set a device is associated with?",
+              "c": [
+                "BSSID",
+                "The DHCP lease duration",
+                "The PDU voltage",
+                "The public WAN address"
+              ],
+              "why": "The BSSID identifies the basic service set. Several AP radios can advertise the same network name.",
+              "objectives": [
+                "2.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Use a survey tool and test regional constraints, roaming and authentication."
+        },
+        {
+          "id": "network009_2_4",
+          "name": "Physical installations",
+          "objectives": [
+            "2.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "2.4"
+            }
+          ],
+          "notes": [
+            "Check rack space, power budgets, cooling, cable pathways, labeling and grounding requirements before installation. A PoE switch must have adequate total power for all powered devices.",
+            "An MDF is the main distribution point. IDFs often serve floors or areas and connect back to the MDF. A UPS provides temporary power during an outage; a PDU distributes power within a rack. Check airflow, power load and environmental requirements.",
+            "Document rack units, depth, cable clearance, airflow direction and authorized access. A patch panel terminates and organizes copper; a fiber distribution panel manages optical trunks and patch leads. Plan MDF and IDFs around pathways and service needs.",
+            "Check circuit voltage, load, UPS power and runtime ratings, PDU capacity and environmental requirements. Use equipment guidance and local facility rules for temperature, humidity and fire suppression."
+          ],
+          "gloss": [
+            [
+              "Physical installations",
+              "An MDF is the main distribution point. IDFs often serve floors or areas and connect back to the MDF. A UPS provides temporary power during an outage; a PDU distributes power within a rack. Check airflow, power load and environmental requirements."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Physical installations",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "idea": [
+                "Check rack space, power budgets, cooling, cable pathways, labeling and grounding requirements before installation. A PoE switch must have adequate total power for all powered devices.",
+                "An MDF is the main distribution point. IDFs often serve floors or areas and connect back to the MDF. A UPS provides temporary power during an outage; a PDU distributes power within a rack. Check airflow, power load and environmental requirements.",
+                "Document rack units, depth, cable clearance, airflow direction and authorized access. A patch panel terminates and organizes copper; a fiber distribution panel manages optical trunks and patch leads. Plan MDF and IDFs around pathways and service needs.",
+                "Check circuit voltage, load, UPS power and runtime ratings, PDU capacity and environmental requirements. Use equipment guidance and local facility rules for temperature, humidity and fire suppression."
+              ],
+              "recipe": [
+                "A floor closet needs temporary continuity through a power interruption. Size a UPS for the connected load and required runtime, then check the PDU and circuit ratings."
+              ],
+              "oops": [
+                "Check per-port PoE support as well as the total wattage budget."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Check rack space, power budgets, cooling, cable pathways, labeling and grounding requirements before installation. A PoE switch must have adequate total power for all powered devices."
+                },
+                {
+                  "text": "An MDF is the main distribution point. IDFs often serve floors or areas and connect back to the MDF. A UPS provides temporary power during an outage; a PDU distributes power within a rack. Check airflow, power load and environmental requirements."
+                },
+                {
+                  "text": "A floor closet needs temporary continuity through a power interruption. Size a UPS for the connected load and required runtime, then check the PDU and circuit ratings."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_2_4_01",
+              "q": "Eight access points each require 20 W and a switch has a 120 W PoE budget. What is the planning issue?",
+              "c": [
+                "The budget is 40 W short",
+                "The budget exceeds demand by 40 W",
+                "PoE does not use a budget",
+                "The cable type alone adds 40 W"
+              ],
+              "why": "Eight times 20 W is 160 W, exceeding the 120 W budget.",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_4_02",
+              "q": "Which device supplies temporary power to the switch during a building power outage?",
+              "c": [
+                "UPS",
+                "Passive patch panel",
+                "Ordinary rack PDU without backup power",
+                "Fiber distribution panel"
+              ],
+              "why": "A UPS provides backup power. A typical PDU distributes available power; the patch and fiber panels manage connections.",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_2_4_03",
+              "q": "Which installation detail should drive the orientation of a network switch in a hot/cold aisle rack?",
+              "c": [
+                "The switch’s documented intake and exhaust direction",
+                "The VLAN numbering scheme",
+                "The host DNS suffix",
+                "The switch management password length"
+              ],
+              "why": "Orient equipment so intake and exhaust align with the facility airflow design and the hardware requirements.",
+              "objectives": [
+                "2.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "2.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Read installation labels and verify load and airflow in a real supervised rack design."
+        },
+        {
+          "id": "network009_3_1",
+          "name": "Documentation and change",
+          "objectives": [
+            "3.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.1"
+            }
+          ],
+          "notes": [
+            "Keep diagrams, IP inventories and approved changes current. Record a rollback plan before modifying a production switch.",
+            "Keep physical diagrams and cable maps for actual links. Logical diagrams describe VLANs, subnets and routing relationships. IP address management tracks allocation. A golden configuration is an approved baseline; a backup captures a recoverable instance.",
+            "Layer 1 diagrams show media paths, Layer 2 diagrams show switch and VLAN relationships, and Layer 3 diagrams show addressing and routing. Keep rack diagrams, asset inventory including licenses and warranty, IPAM, coverage surveys and SLA commitments available to operators.",
+            "Track vendor lifecycle milestones, OS and firmware patches, and secure retirement. Associate approved requests with changes, record impact and rollback, preserve recoverable backups, and compare production settings with the approved baseline."
+          ],
+          "gloss": [
+            [
+              "Documentation and change",
+              "Keep physical diagrams and cable maps for actual links. Logical diagrams describe VLANs, subnets and routing relationships. IP address management tracks allocation. A golden configuration is an approved baseline; a backup captures a recoverable instance."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Documentation and change",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "idea": [
+                "Keep diagrams, IP inventories and approved changes current. Record a rollback plan before modifying a production switch.",
+                "Keep physical diagrams and cable maps for actual links. Logical diagrams describe VLANs, subnets and routing relationships. IP address management tracks allocation. A golden configuration is an approved baseline; a backup captures a recoverable instance.",
+                "Layer 1 diagrams show media paths, Layer 2 diagrams show switch and VLAN relationships, and Layer 3 diagrams show addressing and routing. Keep rack diagrams, asset inventory including licenses and warranty, IPAM, coverage surveys and SLA commitments available to operators.",
+                "Track vendor lifecycle milestones, OS and firmware patches, and secure retirement. Associate approved requests with changes, record impact and rollback, preserve recoverable backups, and compare production settings with the approved baseline."
+              ],
+              "recipe": [
+                "After reducing a network segment from /24 to /26, update the logical diagram and IPAM, and retain the approved change and previous configuration for rollback."
+              ],
+              "oops": [
+                "Compare production to the approved baseline before treating a difference as intended."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Keep diagrams, IP inventories and approved changes current. Record a rollback plan before modifying a production switch."
+                },
+                {
+                  "text": "Keep physical diagrams and cable maps for actual links. Logical diagrams describe VLANs, subnets and routing relationships. IP address management tracks allocation. A golden configuration is an approved baseline; a backup captures a recoverable instance."
+                },
+                {
+                  "text": "After reducing a network segment from /24 to /26, update the logical diagram and IPAM, and retain the approved change and previous configuration for rollback."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_1_01",
+              "q": "A production VLAN change is scheduled. What should be prepared before implementation?",
+              "c": [
+                "Documented change and rollback plan",
+                "Only a verbal promise",
+                "Delete the network diagram",
+                "Disable monitoring permanently"
+              ],
+              "why": "A reviewed change and rollback procedure reduce recovery time.",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_1_02",
+              "q": "Which record best tracks assigned and available addresses when planning a new subnet?",
+              "c": [
+                "IP address management inventory",
+                "Rack elevation drawing",
+                "Warranty register",
+                "Wireless heat map"
+              ],
+              "why": "IPAM records address space and assignments. The other records answer physical, support or coverage questions.",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_1_03",
+              "q": "Which artifact gives the approved starting point for comparing a switch's running configuration?",
+              "c": [
+                "Golden configuration",
+                "A wireless heat map",
+                "A service desk phone queue",
+                "An equipment purchase invoice"
+              ],
+              "why": "The golden configuration is the approved baseline. The production file and backup may differ legitimately and should be compared with context.",
+              "objectives": [
+                "3.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Run a real change request and recovery drill using approved sample configurations."
+        },
+        {
+          "id": "network009_3_2",
+          "name": "Monitoring",
+          "objectives": [
+            "3.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.2"
+            }
+          ],
+          "notes": [
+            "Establish a baseline and compare latency, loss, utilization and logs over time. An alert without context may be a false lead.",
+            "SNMP polling can collect interface counters; traps are event notifications. Flow records summarize conversations, a packet capture can inspect packet details, and a syslog collector centralizes event messages.",
+            "MIB objects describe SNMP management data. v2c uses community strings; v3 can provide authenticated and encrypted operation. Collect counters by polling and events via traps. Use flow summaries for who talked to whom, captures for packet detail, and syslog or SIEM for event collection or correlation.",
+            "Use authorized port mirroring to copy observed traffic, APIs to integrate telemetry, and ad hoc or scheduled discovery for inventory. Compare baselines for availability, performance, traffic and configuration. Confirm that alerts represent sustained, relevant changes."
+          ],
+          "gloss": [
+            [
+              "Monitoring",
+              "SNMP polling can collect interface counters; traps are event notifications. Flow records summarize conversations, a packet capture can inspect packet details, and a syslog collector centralizes event messages."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Monitoring",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "idea": [
+                "Establish a baseline and compare latency, loss, utilization and logs over time. An alert without context may be a false lead.",
+                "SNMP polling can collect interface counters; traps are event notifications. Flow records summarize conversations, a packet capture can inspect packet details, and a syslog collector centralizes event messages.",
+                "MIB objects describe SNMP management data. v2c uses community strings; v3 can provide authenticated and encrypted operation. Collect counters by polling and events via traps. Use flow summaries for who talked to whom, captures for packet detail, and syslog or SIEM for event collection or correlation.",
+                "Use authorized port mirroring to copy observed traffic, APIs to integrate telemetry, and ad hoc or scheduled discovery for inventory. Compare baselines for availability, performance, traffic and configuration. Confirm that alerts represent sustained, relevant changes."
+              ],
+              "recipe": [
+                "Utilization climbs every afternoon. Compare a time-matched baseline first. Then use flow records to see which pairs of endpoints account for traffic on the busy link."
+              ],
+              "oops": [
+                "One peak needs context from comparable time windows and independent measurements."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Establish a baseline and compare latency, loss, utilization and logs over time. An alert without context may be a false lead."
+                },
+                {
+                  "text": "SNMP polling can collect interface counters; traps are event notifications. Flow records summarize conversations, a packet capture can inspect packet details, and a syslog collector centralizes event messages."
+                },
+                {
+                  "text": "Utilization climbs every afternoon. Compare a time-matched baseline first. Then use flow records to see which pairs of endpoints account for traffic on the busy link."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_2_01",
+              "q": "A link alert reports 90% utilization. What helps establish whether this is abnormal?",
+              "c": [
+                "Historical baseline",
+                "A single screenshot alone",
+                "The port label only",
+                "Ignoring peak-hour patterns"
+              ],
+              "why": "Historical measurements show normal variation.",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_2_02",
+              "q": "Which data source can summarize top endpoint conversations without recording their full packet payloads?",
+              "c": [
+                "Flow records",
+                "Rack drawing",
+                "DNS zone file",
+                "UPS battery log"
+              ],
+              "why": "Flow records aggregate characteristics such as endpoint pairs and byte counts, unlike a packet capture containing packets.",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_2_03",
+              "q": "A monitoring platform needs authenticated, encrypted SNMP polling. Which version and mode fits?",
+              "c": [
+                "SNMPv3 with authentication and privacy",
+                "SNMPv2c with a shared community string",
+                "SNMPv1 with a different poll interval",
+                "Plaintext syslog forwarding"
+              ],
+              "why": "SNMPv3 authPriv enables authentication and privacy. A v2c community string does not encrypt traffic.",
+              "objectives": [
+                "3.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Interpret multivendor MIBs, mirrored captures and real alert data."
+        },
+        {
+          "id": "network009_3_3",
+          "name": "Disaster recovery",
+          "objectives": [
+            "3.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.3"
+            }
+          ],
+          "notes": [
+            "Back up device configurations and practice restoration; know RTO and RPO separately. RTO is time to restore service, RPO is acceptable data loss.",
+            "RTO describes the target restoration time and RPO the tolerable data loss measured as time before the incident. MTTR and MTBF describe observed reliability and repair behavior. A hot site is prepared to take over faster than a cold site.",
+            "Cold recovery sites provide basic facilities; warm sites have partial readiness; hot sites are prepared for rapid operation. Active-active runs multiple instances serving traffic, while active-passive keeps a secondary for failover. Choose based on recovery requirements and cost.",
+            "MTBF measures average time between failures or estimates reliability under stated conditions. MTTR needs a defined repair or recovery endpoint. A tabletop rehearses decisions; a validation test uses a controlled restoration or failover to confirm the plan meets objectives."
+          ],
+          "gloss": [
+            [
+              "Disaster recovery",
+              "RTO describes the target restoration time and RPO the tolerable data loss measured as time before the incident. MTTR and MTBF describe observed reliability and repair behavior. A hot site is prepared to take over faster than a cold site."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Disaster recovery",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "idea": [
+                "Back up device configurations and practice restoration; know RTO and RPO separately. RTO is time to restore service, RPO is acceptable data loss.",
+                "RTO describes the target restoration time and RPO the tolerable data loss measured as time before the incident. MTTR and MTBF describe observed reliability and repair behavior. A hot site is prepared to take over faster than a cold site.",
+                "Cold recovery sites provide basic facilities; warm sites have partial readiness; hot sites are prepared for rapid operation. Active-active runs multiple instances serving traffic, while active-passive keeps a secondary for failover. Choose based on recovery requirements and cost.",
+                "MTBF measures average time between failures or estimates reliability under stated conditions. MTTR needs a defined repair or recovery endpoint. A tabletop rehearses decisions; a validation test uses a controlled restoration or failover to confirm the plan meets objectives."
+              ],
+              "recipe": [
+                "An outage at 14:00 is recovered from a 13:20 backup. The recovery point is 40 minutes back; that misses a 30-minute RPO even if restoration meets the RTO."
+              ],
+              "oops": [
+                "A fast restore can still miss the recovery point objective if the backup is too old."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Back up device configurations and practice restoration; know RTO and RPO separately. RTO is time to restore service, RPO is acceptable data loss."
+                },
+                {
+                  "text": "RTO describes the target restoration time and RPO the tolerable data loss measured as time before the incident. MTTR and MTBF describe observed reliability and repair behavior. A hot site is prepared to take over faster than a cold site."
+                },
+                {
+                  "text": "An outage at 14:00 is recovered from a 13:20 backup. The recovery point is 40 minutes back; that misses a 30-minute RPO even if restoration meets the RTO."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_3_01",
+              "q": "An outage plan allows four hours to restore the network. Which metric describes that target?",
+              "c": [
+                "RTO",
+                "RPO",
+                "MTU",
+                "TTL"
+              ],
+              "why": "Recovery time objective measures the target restoration time.",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_3_02",
+              "q": "An outage begins at 14:00 and the most recent usable backup is from 13:20. Which target did a 30-minute RPO miss?",
+              "c": [
+                "The maximum acceptable data-loss window",
+                "The maximum allowed repair duration",
+                "The mean time between failures",
+                "The restoration site's activation time"
+              ],
+              "why": "The backup is 40 minutes before the outage. RPO measures acceptable data loss in time, while RTO is about restoring service.",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_3_03",
+              "q": "A team needs evidence that restoring from backup meets its target recovery time. What is the strongest exercise?",
+              "c": [
+                "A timed validation restore with a service health check",
+                "A tabletop discussion alone",
+                "Reviewing the acquisition price of the backup system",
+                "A slide showing the target recovery time"
+              ],
+              "why": "A timed restore and service check demonstrate operation and elapsed time in the test conditions. A tabletop is useful for roles and decisions.",
+              "objectives": [
+                "3.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Measure an actual recovery test with dependencies, monitoring and business sign-off."
+        },
+        {
+          "id": "network009_3_4",
+          "name": "Network services",
+          "objectives": [
+            "3.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.4"
+            }
+          ],
+          "notes": [
+            "DHCP offers addressing, DNS resolves names, and NTP synchronizes clocks. Verify client settings and server reachability before changing service configuration.",
+            "A DHCP scope defines a subnet’s dynamic addresses and options. A relay forwards DHCP messages between subnets. IPv6 hosts may form addresses through SLAAC with router advertisements. DNS A and AAAA store IPv4 and IPv6 addresses respectively, and PTR supports reverse lookup.",
+            "DHCP reservations link an identifier to a planned address; exclusions keep addresses out of dynamic allocation. Check leases and options such as router and DNS. IPv6 SLAAC uses Router Advertisements and is different from DHCPv6. A, AAAA, CNAME, MX, TXT, NS and PTR serve address, alias, mail, text, delegation and reverse roles.",
+            "Authoritative servers serve zone data; recursive resolvers look up answers and may cache them. Primary and secondary identify where zone data originates or replicates. A local hosts file can override ordinary lookup paths depending on the host. DNSSEC validates DNS data, DoH/DoT encrypt transport, NTP synchronizes clocks, NTS authenticates supported NTP exchanges, and PTP serves high-precision networks."
+          ],
+          "gloss": [
+            [
+              "Network services",
+              "A DHCP scope defines a subnet’s dynamic addresses and options. A relay forwards DHCP messages between subnets. IPv6 hosts may form addresses through SLAAC with router advertisements. DNS A and AAAA store IPv4 and IPv6 addresses respectively, and PTR supports reverse lookup."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Network services",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "idea": [
+                "DHCP offers addressing, DNS resolves names, and NTP synchronizes clocks. Verify client settings and server reachability before changing service configuration.",
+                "A DHCP scope defines a subnet’s dynamic addresses and options. A relay forwards DHCP messages between subnets. IPv6 hosts may form addresses through SLAAC with router advertisements. DNS A and AAAA store IPv4 and IPv6 addresses respectively, and PTR supports reverse lookup.",
+                "DHCP reservations link an identifier to a planned address; exclusions keep addresses out of dynamic allocation. Check leases and options such as router and DNS. IPv6 SLAAC uses Router Advertisements and is different from DHCPv6. A, AAAA, CNAME, MX, TXT, NS and PTR serve address, alias, mail, text, delegation and reverse roles.",
+                "Authoritative servers serve zone data; recursive resolvers look up answers and may cache them. Primary and secondary identify where zone data originates or replicates. A local hosts file can override ordinary lookup paths depending on the host. DNSSEC validates DNS data, DoH/DoT encrypt transport, NTP synchronizes clocks, NTS authenticates supported NTP exchanges, and PTP serves high-precision networks."
+              ],
+              "recipe": [
+                "A new VLAN can reach the DHCP server by routed unicast, but clients never get offers and the server never sees their initial broadcasts. Configure the authorized relay at the VLAN gateway, verify scope selection and renew a lease."
+              ],
+              "oops": [
+                "Unicast reachability to the DHCP server does not show that initial client broadcasts reach it."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "DHCP offers addressing, DNS resolves names, and NTP synchronizes clocks. Verify client settings and server reachability before changing service configuration."
+                },
+                {
+                  "text": "A DHCP scope defines a subnet’s dynamic addresses and options. A relay forwards DHCP messages between subnets. IPv6 hosts may form addresses through SLAAC with router advertisements. DNS A and AAAA store IPv4 and IPv6 addresses respectively, and PTR supports reverse lookup."
+                },
+                {
+                  "text": "A new VLAN can reach the DHCP server by routed unicast, but clients never get offers and the server never sees their initial broadcasts. Configure the authorized relay at the VLAN gateway, verify scope selection and renew a lease."
+                }
+              ]
+            },
+            {
+              "t": "Interactive case: restore addressing and check IPv6 DNS",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "idea": [
+                "Read synthetic addressing and DNS results for a new branch. Verify one dependency at a time."
+              ],
+              "recipe": [
+                "Turn on Predict mode to answer before seeing the explanation.",
+                "Use the fixture evidence, then verify the expected result."
+              ],
+              "oops": [
+                "Keep the case within the stated evidence and requirements."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Read synthetic addressing and DNS results for a new branch. Verify one dependency at a time.",
+                  "code": "Client VLAN 40: 192.0.2.0/26; gateway 192.0.2.1\nDHCP server: 198.51.100.8; correct scope has 21 free leases\nServer log: no request from VLAN 40\nClient IPv6 resolver is reachable."
+                },
+                {
+                  "text": "Initial DHCP broadcasts need a relay to reach a server on a different subnet. Available leases make exhaustion an unlikely explanation.",
+                  "ask": {
+                    "q": "Which configuration should be checked on the VLAN gateway first?",
+                    "a": "The DHCP relay destination",
+                    "wrong": [
+                      "The DNS reverse zone serial",
+                      "The IPv4 MTU on an unrelated site",
+                      "The NTP authentication keys"
+                    ]
+                  },
+                  "code": "Client VLAN 40: 192.0.2.0/26; gateway 192.0.2.1\nDHCP server: 198.51.100.8; correct scope has 21 free leases\nServer log: no request from VLAN 40\nClient IPv6 resolver is reachable."
+                },
+                {
+                  "text": "Check the assigned configuration, then verify the client actually reaches its gateway and intended service.",
+                  "ask": {
+                    "q": "What evidence confirms IPv4 addressing after repair?",
+                    "a": "A renewed lease with the expected mask, gateway and DNS options",
+                    "wrong": [
+                      "An interface is physically cabled",
+                      "An IPv6 name has resolved once",
+                      "A reverse DNS record exists"
+                    ]
+                  },
+                  "code": "Client VLAN 40: 192.0.2.0/26; gateway 192.0.2.1\nDHCP server: 198.51.100.8; correct scope has 21 free leases\nServer log: no request from VLAN 40\nClient IPv6 resolver is reachable."
+                },
+                {
+                  "text": "An AAAA record supplies the hostname’s IPv6 address. Compare the expected record with an approved resolver reply.",
+                  "ask": {
+                    "q": "IPv6 connectivity works by address, but the expected host name lacks an IPv6 result. Which record should you compare?",
+                    "a": "AAAA",
+                    "wrong": [
+                      "MX",
+                      "PTR only",
+                      "NS only"
+                    ]
+                  },
+                  "code": "Client VLAN 40: 192.0.2.0/26; gateway 192.0.2.1\nDHCP server: 198.51.100.8; correct scope has 21 free leases\nServer log: no request from VLAN 40\nClient IPv6 resolver is reachable."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_4_01",
+              "q": "New clients receive self-assigned 169.254 addresses. Which service path should be investigated?",
+              "c": [
+                "DHCP",
+                "DNS only",
+                "NTP only",
+                "SMTP"
+              ],
+              "why": "A self-assigned link-local address suggests DHCP configuration or reachability trouble.",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_4_02",
+              "q": "Which service function forwards DHCP requests from a client VLAN to a DHCP server on another subnet?",
+              "c": [
+                "DHCP relay",
+                "DNS recursion",
+                "NTP synchronization",
+                "Link aggregation"
+              ],
+              "why": "Initial DHCPv4 client broadcasts stay within their broadcast domain. A relay forwards requests across the routed boundary.",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_4_03",
+              "q": "Lease evidence shows no server offer on the new client VLAN, no requests reaching the server, and unused addresses in the correct scope. The server sits on a different subnet. Which check should come first?",
+              "c": [
+                "Verify the gateway’s DHCP relay and the approved path to the server",
+                "Increase the scope size",
+                "Add an AAAA record for the gateway",
+                "Change the clients’ NTP server"
+              ],
+              "why": "An empty scope is ruled out by free addresses. The initial requests need a working relay path to reach a DHCP server across a routed boundary.",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_4_04",
+              "q": "A resolver needs to verify that signed DNS data came from the authoritative chain and was not altered. Which feature meets that goal?",
+              "c": [
+                "DNSSEC validation",
+                "DNS over HTTPS alone",
+                "A longer client DHCP lease",
+                "NTP with NTS"
+              ],
+              "why": "DNSSEC validates signed DNS data. DoH encrypts the transport to the resolver but does not itself validate authoritative DNS records.",
+              "objectives": [
+                "3.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Configure or inspect real DHCP, DNS, IPv6 and time-service output."
+        },
+        {
+          "id": "network009_3_5",
+          "name": "Network management",
+          "objectives": [
+            "3.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "3.5"
+            }
+          ],
+          "notes": [
+            "Use controlled configuration access, backups, logging, monitoring and approved automation. Limit management interfaces to authorized networks.",
+            "A site-to-site VPN connects networks, while client-to-site serves individual clients. In-band management depends on a production path. An independent management network or console service can provide out-of-band access when the production path fails.",
+            "Site-to-site links networks; client-to-site connects individual endpoints. Full tunnel sends all covered traffic through the VPN; split tunnel sends selected traffic. Clientless access may expose approved resources through a browser portal.",
+            "SSH provides encrypted remote CLI, a GUI is useful for visual management, and an API enables automation. A jump host brokers authorized access from a controlled point. A local or independently networked console can support recovery when in-band connectivity fails."
+          ],
+          "gloss": [
+            [
+              "Network management",
+              "A site-to-site VPN connects networks, while client-to-site serves individual clients. In-band management depends on a production path. An independent management network or console service can provide out-of-band access when the production path fails."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Network management",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "idea": [
+                "Use controlled configuration access, backups, logging, monitoring and approved automation. Limit management interfaces to authorized networks.",
+                "A site-to-site VPN connects networks, while client-to-site serves individual clients. In-band management depends on a production path. An independent management network or console service can provide out-of-band access when the production path fails.",
+                "Site-to-site links networks; client-to-site connects individual endpoints. Full tunnel sends all covered traffic through the VPN; split tunnel sends selected traffic. Clientless access may expose approved resources through a browser portal.",
+                "SSH provides encrypted remote CLI, a GUI is useful for visual management, and an API enables automation. A jump host brokers authorized access from a controlled point. A local or independently networked console can support recovery when in-band connectivity fails."
+              ],
+              "recipe": [
+                "A policy change breaks routing to a switch. The team uses its console through a separate management path to recover the approved configuration."
+              ],
+              "oops": [
+                "A separate login on the same failed network does not provide out-of-band access."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use controlled configuration access, backups, logging, monitoring and approved automation. Limit management interfaces to authorized networks."
+                },
+                {
+                  "text": "A site-to-site VPN connects networks, while client-to-site serves individual clients. In-band management depends on a production path. An independent management network or console service can provide out-of-band access when the production path fails."
+                },
+                {
+                  "text": "A policy change breaks routing to a switch. The team uses its console through a separate management path to recover the approved configuration."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_3_5_01",
+              "q": "A switch management interface is reachable from the public guest VLAN. What is the priority?",
+              "c": [
+                "Restrict management access",
+                "Turn off all logging",
+                "Share the admin account",
+                "Leave the path open for convenience"
+              ],
+              "why": "Management access should be restricted to authorized paths.",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_5_02",
+              "q": "Which design gives a remote administrator a separate recovery path when production routing fails?",
+              "c": [
+                "Out-of-band console access",
+                "A management VLAN that relies on the same failed routing path",
+                "A longer production subnet lease",
+                "A second browser on the same production path"
+              ],
+              "why": "Out-of-band access uses a distinct management path. Reusing the production routing path preserves the same failure dependency.",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_3_5_03",
+              "q": "A managed remote laptop should send both internal and internet-bound traffic through the corporate VPN. Which mode fits?",
+              "c": [
+                "Full tunnel",
+                "Split tunnel for internal ranges only",
+                "A console cable",
+                "An isolated VLAN with no VPN"
+              ],
+              "why": "A full tunnel places both destinations within the configured VPN path. A split tunnel leaves some traffic outside it.",
+              "objectives": [
+                "3.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "3.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Practice management recovery with real consoles, access reviews and VPN route tables."
+        },
+        {
+          "id": "network009_4_1",
+          "name": "Security concepts",
+          "objectives": [
+            "4.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.1"
+            }
+          ],
+          "notes": [
+            "Apply least privilege, segmentation, encryption and physical controls to the relevant asset. Classify what must be protected before choosing controls.",
+            "Authentication verifies identity. Authorization decides which actions that identity can take. Certificates support identity verification, and encryption can protect data in transit or at rest. The CIA triad distinguishes confidentiality, integrity and availability.",
+            "A CA-backed PKI establishes certificate trust through a chain; a self-signed certificate needs a separate trust decision. IAM combines MFA and SSO with identity protocols: RADIUS is common for network access, TACACS+ for device administration, LDAP for directory access, and SAML for federated identity. Time-based codes and geofencing are separate controls.",
+            "Risk combines likelihood and impact given threats and weaknesses. CIA distinguishes confidentiality, integrity and availability. Locks and cameras provide physical protection; honeypots and honeynets observe suspicious behavior in controlled environments. Segment guest, BYOD, IoT/IIoT and OT/ICS/SCADA according to risk. Check applicable data location rules and PCI DSS or GDPR requirements with the appropriate owner."
+          ],
+          "gloss": [
+            [
+              "Security concepts",
+              "Authentication verifies identity. Authorization decides which actions that identity can take. Certificates support identity verification, and encryption can protect data in transit or at rest. The CIA triad distinguishes confidentiality, integrity and availability."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Security concepts",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "idea": [
+                "Apply least privilege, segmentation, encryption and physical controls to the relevant asset. Classify what must be protected before choosing controls.",
+                "Authentication verifies identity. Authorization decides which actions that identity can take. Certificates support identity verification, and encryption can protect data in transit or at rest. The CIA triad distinguishes confidentiality, integrity and availability.",
+                "A CA-backed PKI establishes certificate trust through a chain; a self-signed certificate needs a separate trust decision. IAM combines MFA and SSO with identity protocols: RADIUS is common for network access, TACACS+ for device administration, LDAP for directory access, and SAML for federated identity. Time-based codes and geofencing are separate controls.",
+                "Risk combines likelihood and impact given threats and weaknesses. CIA distinguishes confidentiality, integrity and availability. Locks and cameras provide physical protection; honeypots and honeynets observe suspicious behavior in controlled environments. Segment guest, BYOD, IoT/IIoT and OT/ICS/SCADA according to risk. Check applicable data location rules and PCI DSS or GDPR requirements with the appropriate owner."
+              ],
+              "recipe": [
+                "A network operator authenticates with MFA. A read-only role permits viewing port status while restricting configuration edits."
+              ],
+              "oops": [
+                "Successful sign-in does not determine which actions the account is permitted to perform."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Apply least privilege, segmentation, encryption and physical controls to the relevant asset. Classify what must be protected before choosing controls."
+                },
+                {
+                  "text": "Authentication verifies identity. Authorization decides which actions that identity can take. Certificates support identity verification, and encryption can protect data in transit or at rest. The CIA triad distinguishes confidentiality, integrity and availability."
+                },
+                {
+                  "text": "A network operator authenticates with MFA. A read-only role permits viewing port status while restricting configuration edits."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_1_01",
+              "q": "A printer needs only access to a print server. Which rule best expresses least privilege?",
+              "c": [
+                "Permit only required printer-server flows",
+                "Permit all internal traffic",
+                "Disable authentication for the VLAN",
+                "Publish the printer to the internet"
+              ],
+              "why": "The narrow required flow limits unnecessary access.",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_1_02",
+              "q": "Which control limits an authenticated operator to viewing network status?",
+              "c": [
+                "Role-based authorization",
+                "Multifactor authentication alone",
+                "Disk encryption",
+                "A camera at the entrance"
+              ],
+              "why": "The role defines permitted actions after authentication. MFA strengthens sign-in and does not decide which commands are permitted.",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_1_03",
+              "q": "Which network access protocol is commonly paired with enterprise Wi-Fi and centralized 802.1X authentication?",
+              "c": [
+                "RADIUS",
+                "NTP",
+                "TFTP",
+                "PTP"
+              ],
+              "why": "RADIUS commonly carries authentication between the access infrastructure and the authentication service. The alternatives serve file transfer or time synchronization.",
+              "objectives": [
+                "4.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Review PKI validation, role design and policy constraints with a technical reviewer."
+        },
+        {
+          "id": "network009_4_2",
+          "name": "Threats and attacks",
+          "objectives": [
+            "4.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.2"
+            }
+          ],
+          "notes": [
+            "Recognize spoofing, rogue access points, denial of service and interception. Preserve evidence and follow reporting procedures instead of testing a suspicious device casually.",
+            "Look for the impact and observed evidence. Denial of service reduces availability. A fake lookalike wireless network can solicit users who expect a trusted network. An unauthorized DHCP service can give clients unexpected gateway or resolver settings.",
+            "Recognize impact from defensive evidence. Denial of service degrades availability; distributed incidents arrive from many sources. Abnormal address-learning rates or unexpected VLAN reachability can indicate Layer 2 problems. ARP anomalies can misdirect local traffic; unexpected DNS answers or unauthorized resolvers can direct clients to the wrong destination.",
+            "Lookalike APs, rogue DHCP, on-path interception, malware and human manipulation can produce different signs. Compare baselines and authorized inventories, report events, and preserve evidence. Recognize social-engineering indicators from caller requests, unescorted access, visible sensitive screens and insecure disposal."
+          ],
+          "gloss": [
+            [
+              "Threats and attacks",
+              "Look for the impact and observed evidence. Denial of service reduces availability. A fake lookalike wireless network can solicit users who expect a trusted network. An unauthorized DHCP service can give clients unexpected gateway or resolver settings."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Threats and attacks",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "idea": [
+                "Recognize spoofing, rogue access points, denial of service and interception. Preserve evidence and follow reporting procedures instead of testing a suspicious device casually.",
+                "Look for the impact and observed evidence. Denial of service reduces availability. A fake lookalike wireless network can solicit users who expect a trusted network. An unauthorized DHCP service can give clients unexpected gateway or resolver settings.",
+                "Recognize impact from defensive evidence. Denial of service degrades availability; distributed incidents arrive from many sources. Abnormal address-learning rates or unexpected VLAN reachability can indicate Layer 2 problems. ARP anomalies can misdirect local traffic; unexpected DNS answers or unauthorized resolvers can direct clients to the wrong destination.",
+                "Lookalike APs, rogue DHCP, on-path interception, malware and human manipulation can produce different signs. Compare baselines and authorized inventories, report events, and preserve evidence. Recognize social-engineering indicators from caller requests, unescorted access, visible sensitive screens and insecure disposal."
+              ],
+              "recipe": [
+                "Several clients suddenly report the same unfamiliar gateway after renewing their leases. Compare the recorded lease source with the authorized server list and escalate through the incident process."
+              ],
+              "oops": [
+                "Unexpected addressing is evidence to investigate through authorized channels, not a complete diagnosis."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Recognize spoofing, rogue access points, denial of service and interception. Preserve evidence and follow reporting procedures instead of testing a suspicious device casually."
+                },
+                {
+                  "text": "Look for the impact and observed evidence. Denial of service reduces availability. A fake lookalike wireless network can solicit users who expect a trusted network. An unauthorized DHCP service can give clients unexpected gateway or resolver settings."
+                },
+                {
+                  "text": "Several clients suddenly report the same unfamiliar gateway after renewing their leases. Compare the recorded lease source with the authorized server list and escalate through the incident process."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_2_01",
+              "q": "An unknown SSID imitates the office network. What should a technician do first?",
+              "c": [
+                "Report and investigate through approved process",
+                "Connect with admin credentials",
+                "Advertise it to coworkers",
+                "Disable all access points blindly"
+              ],
+              "why": "A possible rogue AP should be handled through authorized investigation.",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_2_02",
+              "q": "Which observation most directly suggests a rogue DHCP service?",
+              "c": [
+                "Multiple clients received gateway and resolver settings from an unauthorized lease source",
+                "Clients lost power when a UPS shut down",
+                "A known switch port was administratively disabled",
+                "A resolver returned an approved new website address"
+              ],
+              "why": "The shared unexpected settings and the unauthorized lease source point toward rogue DHCP. The other events have different observed causes.",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_2_03",
+              "q": "Unfamiliar DNS answers appear on multiple clients using the same resolver. Which defensive action best checks the scope?",
+              "c": [
+                "Compare resolver responses with an authorized reference and notify incident responders",
+                "Scan an unrelated external network",
+                "Approve all new DNS records",
+                "Replace all client displays"
+              ],
+              "why": "Comparing trusted DNS evidence helps establish scope without treating an anomaly as a confirmed cause. Follow the designated response process.",
+              "objectives": [
+                "4.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Practice distinguishing defensive indicators with controlled logs and authorized evidence."
+        },
+        {
+          "id": "network009_4_3",
+          "name": "Security controls",
+          "objectives": [
+            "4.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "4.3"
+            }
+          ],
+          "notes": [
+            "Use NAC, ACLs, secure management and segmentation where appropriate. Verify control behavior from allowed and denied paths.",
+            "802.1X supports authentication for access at a wired switch port or WLAN. ACLs constrain traffic between zones according to policy. Put a public-facing service in a screened subnet and limit connections to internal systems.",
+            "Hardening includes changing defaults and disabling unused interfaces and services. 802.1X authenticates access. Port security can constrain learned MAC addresses; MAC filtering only screens a claimed identifier. Establish certificate and credential rotation, revocation and storage procedures.",
+            "ACLs restrict network flows; URL and content filters apply different forms of policy. Treat trust boundaries explicitly. A screened subnet limits exposure of public services and should have narrowly defined traffic to internal systems."
+          ],
+          "gloss": [
+            [
+              "Security controls",
+              "802.1X supports authentication for access at a wired switch port or WLAN. ACLs constrain traffic between zones according to policy. Put a public-facing service in a screened subnet and limit connections to internal systems."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Security controls",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "idea": [
+                "Use NAC, ACLs, secure management and segmentation where appropriate. Verify control behavior from allowed and denied paths.",
+                "802.1X supports authentication for access at a wired switch port or WLAN. ACLs constrain traffic between zones according to policy. Put a public-facing service in a screened subnet and limit connections to internal systems.",
+                "Hardening includes changing defaults and disabling unused interfaces and services. 802.1X authenticates access. Port security can constrain learned MAC addresses; MAC filtering only screens a claimed identifier. Establish certificate and credential rotation, revocation and storage procedures.",
+                "ACLs restrict network flows; URL and content filters apply different forms of policy. Treat trust boundaries explicitly. A screened subnet limits exposure of public services and should have narrowly defined traffic to internal systems."
+              ],
+              "recipe": [
+                "A public web server needs one application flow to an internal service. Allow that specific flow and deny other paths from the screened subnet to internal networks, then verify from both sides."
+              ],
+              "oops": [
+                "Verify allowed and denied paths from the relevant zones after enforcing a rule."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use NAC, ACLs, secure management and segmentation where appropriate. Verify control behavior from allowed and denied paths."
+                },
+                {
+                  "text": "802.1X supports authentication for access at a wired switch port or WLAN. ACLs constrain traffic between zones according to policy. Put a public-facing service in a screened subnet and limit connections to internal systems."
+                },
+                {
+                  "text": "A public web server needs one application flow to an internal service. Allow that specific flow and deny other paths from the screened subnet to internal networks, then verify from both sides."
+                }
+              ]
+            },
+            {
+              "t": "Interactive case: verify guest zone rules",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "idea": [
+                "Read a fictional traffic request. The approval grants guest DNS to one resolver and public HTTPS. The management zone stays isolated."
+              ],
+              "recipe": [
+                "Turn on Predict mode to answer before seeing the explanation.",
+                "Use the fixture evidence, then verify the expected result."
+              ],
+              "oops": [
+                "Keep the case within the stated evidence and requirements."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Read a fictional traffic request. The approval grants guest DNS to one resolver and public HTTPS. The management zone stays isolated.",
+                  "code": "Guest may reach: approved resolver for DNS; public web destinations for HTTPS\nGuest must be denied: management subnet and unrelated internal hosts\nManagement access uses a separate authorized network."
+                },
+                {
+                  "text": "Zone policy distinguishes the allowed service and destination from addresses that must stay protected.",
+                  "ask": {
+                    "q": "Which permissions match the approval?",
+                    "a": "Allow approved DNS and public HTTPS, deny guest access to protected internal zones",
+                    "wrong": [
+                      "Allow all guest traffic to any destination",
+                      "Allow all traffic to management if it uses HTTPS",
+                      "Share the management network’s unrestricted access policy"
+                    ]
+                  },
+                  "code": "Guest may reach: approved resolver for DNS; public web destinations for HTTPS\nGuest must be denied: management subnet and unrelated internal hosts\nManagement access uses a separate authorized network."
+                },
+                {
+                  "text": "A denied-path check must start in the guest zone and target what the policy protects.",
+                  "ask": {
+                    "q": "Which test verifies the management boundary?",
+                    "a": "From an approved guest test device, confirm an expected management connection is denied",
+                    "wrong": [
+                      "From a management device, confirm its usual portal works",
+                      "From a guest device, confirm the network name is visible",
+                      "From any device, confirm the switch is powered"
+                    ]
+                  },
+                  "code": "Guest may reach: approved resolver for DNS; public web destinations for HTTPS\nGuest must be denied: management subnet and unrelated internal hosts\nManagement access uses a separate authorized network."
+                },
+                {
+                  "text": "The tests exercise both required allowed services in addition to the denied path.",
+                  "ask": {
+                    "q": "What other checks establish the intended guest function?",
+                    "a": "Resolve a name through the approved resolver and load an approved public HTTPS test endpoint",
+                    "wrong": [
+                      "Try only a local file open",
+                      "Check which icon appears on the guest portal",
+                      "Check only the number of VLANs on the switch"
+                    ]
+                  },
+                  "code": "Guest may reach: approved resolver for DNS; public web destinations for HTTPS\nGuest must be denied: management subnet and unrelated internal hosts\nManagement access uses a separate authorized network."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_4_3_01",
+              "q": "A contractor device should access only a designated service segment. Which control fits?",
+              "c": [
+                "Network access policy and segmentation",
+                "A shared local admin password",
+                "A public management port",
+                "No device inventory"
+              ],
+              "why": "Access control and segmentation constrain the path.",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_3_02",
+              "q": "Which policy best limits a public web server’s access to an internal application service?",
+              "c": [
+                "Permit the required service flow and deny unrelated internal traffic",
+                "Allow all screened-subnet traffic to the internal network",
+                "Put public and internal services on the same unrestricted segment",
+                "Permit all destinations as long as the source IP is static"
+              ],
+              "why": "A narrowly scoped rule meets the application dependency while limiting lateral access. The alternatives grant broader access than the service requires.",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_3_03",
+              "q": "A guest zone must use an approved resolver and reach public sites, while the management zone must remain unreachable from it. Which verification set covers those requirements?",
+              "c": [
+                "Test approved DNS and public site access from guests, then verify guest-to-management access is denied",
+                "Test only public browsing from the administrator network",
+                "Test only whether the guest SSID is visible",
+                "Verify a guest can reach a management address, then stop"
+              ],
+              "why": "A control check includes expected allowed paths and the expected denied path. Tests from another zone cannot establish guest policy.",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_4_3_04",
+              "q": "Which change directly reduces exposure from unused administration protocols on a new switch?",
+              "c": [
+                "Disable the unused services and restrict approved management access",
+                "Increase the MTU on every switch port",
+                "Give every client a static IP",
+                "Add a DNS alias for the management interface"
+              ],
+              "why": "Removing unused listening services and limiting approved management paths reduces reachable attack surface.",
+              "objectives": [
+                "4.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "4.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Apply controls and validate intended permits and denies in a supervised network lab."
+        },
+        {
+          "id": "network009_5_1",
+          "name": "Troubleshooting method",
+          "objectives": [
+            "5.1"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.1"
+            }
+          ],
+          "notes": [
+            "Identify symptoms, establish a theory, test it, plan and implement a fix, verify full functionality, and document findings. Change one factor at a time when possible.",
+            "Gather scope, recent changes and reproducible symptoms. Test one likely cause at a time, revise the theory if evidence disagrees, plan and approve the fix, verify full service and document the outcome.",
+            "Ask about scope and changes, reproduce safely, split unrelated symptoms, and compare with a known-good endpoint. Top-down starts with the application, bottom-up starts with the physical link, and divide-and-conquer checks a mid-layer dependency first.",
+            "If evidence supports a theory, plan remediation and side effects, get approval where required, implement or escalate, verify full service including related users, consider prevention, and document actions and observations throughout."
+          ],
+          "gloss": [
+            [
+              "Troubleshooting method",
+              "Gather scope, recent changes and reproducible symptoms. Test one likely cause at a time, revise the theory if evidence disagrees, plan and approve the fix, verify full service and document the outcome."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Troubleshooting method",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "idea": [
+                "Identify symptoms, establish a theory, test it, plan and implement a fix, verify full functionality, and document findings. Change one factor at a time when possible.",
+                "Gather scope, recent changes and reproducible symptoms. Test one likely cause at a time, revise the theory if evidence disagrees, plan and approve the fix, verify full service and document the outcome.",
+                "Ask about scope and changes, reproduce safely, split unrelated symptoms, and compare with a known-good endpoint. Top-down starts with the application, bottom-up starts with the physical link, and divide-and-conquer checks a mid-layer dependency first.",
+                "If evidence supports a theory, plan remediation and side effects, get approval where required, implement or escalate, verify full service including related users, consider prevention, and document actions and observations throughout."
+              ],
+              "recipe": [
+                "One floor loses connectivity after a patch change. Confirm other floors work and compare a known working port, test the affected cable path, restore service, then verify both local and routed access."
+              ],
+              "oops": [
+                "Do not make a broad change before isolating the failing path."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Identify symptoms, establish a theory, test it, plan and implement a fix, verify full functionality, and document findings. Change one factor at a time when possible."
+                },
+                {
+                  "text": "Gather scope, recent changes and reproducible symptoms. Test one likely cause at a time, revise the theory if evidence disagrees, plan and approve the fix, verify full service and document the outcome."
+                },
+                {
+                  "text": "One floor loses connectivity after a patch change. Confirm other floors work and compare a known working port, test the affected cable path, restore service, then verify both local and routed access."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_1_01",
+              "q": "A user reports no network access. What comes before replacing the switch?",
+              "c": [
+                "Gather symptoms and scope",
+                "Replace every cable",
+                "Reboot all routers",
+                "Close the ticket"
+              ],
+              "why": "First determine where and how broadly the fault appears.",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_1_02",
+              "q": "A reversible test disproves your first theory. What should you do next?",
+              "c": [
+                "Form a new evidence-based theory or escalate",
+                "Implement the disproven fix",
+                "Close the incident because a test ran",
+                "Treat every reported symptom as the same fault"
+              ],
+              "why": "A failed test narrows the possibilities. Choose another theory based on the evidence or escalate with observations.",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_1_03",
+              "q": "A quick gateway test is available and symptoms could arise above or below IP. Which troubleshooting approach starts with that intermediate check?",
+              "c": [
+                "Divide and conquer",
+                "Bottom-up only",
+                "Top-down only",
+                "Replace and retest"
+              ],
+              "why": "Testing a middle layer can narrow the search before investigating the relevant higher or lower layers.",
+              "objectives": [
+                "5.1"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.1"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Rehearse larger incidents with overlapping symptoms and operational approvals."
+        },
+        {
+          "id": "network009_5_2",
+          "name": "Physical and interface faults",
+          "objectives": [
+            "5.2"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.2"
+            }
+          ],
+          "notes": [
+            "Check link state, negotiated speed, errors and cable condition. A port with increasing CRC errors merits physical inspection before changing routes.",
+            "Compare both link ends and changes in counters over time. CRC errors can indicate a degraded physical path. A port that is administratively down differs from one with no carrier. Optical reach and signal levels must fit the link.",
+            "Check copper category, shielding and termination; interference, crosstalk and distance-related attenuation can reduce signal quality. Check optic mode, reach and receive power and rule out incorrectly paired TX/RX. Compare CRC, runts, giants and drops with baselines instead of treating one counter as a diagnosis.",
+            "Administrative shutdown differs from automatic error-disabled state. A suspended aggregation member can be an incompatible configuration. Check both PoE device requirements and total/per-port switch budget, and verify transceiver and fiber compatibility."
+          ],
+          "gloss": [
+            [
+              "Physical and interface faults",
+              "Compare both link ends and changes in counters over time. CRC errors can indicate a degraded physical path. A port that is administratively down differs from one with no carrier. Optical reach and signal levels must fit the link."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Physical and interface faults",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "idea": [
+                "Check link state, negotiated speed, errors and cable condition. A port with increasing CRC errors merits physical inspection before changing routes.",
+                "Compare both link ends and changes in counters over time. CRC errors can indicate a degraded physical path. A port that is administratively down differs from one with no carrier. Optical reach and signal levels must fit the link.",
+                "Check copper category, shielding and termination; interference, crosstalk and distance-related attenuation can reduce signal quality. Check optic mode, reach and receive power and rule out incorrectly paired TX/RX. Compare CRC, runts, giants and drops with baselines instead of treating one counter as a diagnosis.",
+                "Administrative shutdown differs from automatic error-disabled state. A suspended aggregation member can be an incompatible configuration. Check both PoE device requirements and total/per-port switch budget, and verify transceiver and fiber compatibility."
+              ],
+              "recipe": [
+                "A replacement optic leaves a fiber port down. Inspect the approved optic and fiber specifications and compare transmit/receive orientation and receive power to the valid range."
+              ],
+              "oops": [
+                "An illuminated link indicator does not establish an error-free connection."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Check link state, negotiated speed, errors and cable condition. A port with increasing CRC errors merits physical inspection before changing routes."
+                },
+                {
+                  "text": "Compare both link ends and changes in counters over time. CRC errors can indicate a degraded physical path. A port that is administratively down differs from one with no carrier. Optical reach and signal levels must fit the link."
+                },
+                {
+                  "text": "A replacement optic leaves a fiber port down. Inspect the approved optic and fiber specifications and compare transmit/receive orientation and receive power to the valid range."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_2_01",
+              "q": "A switch port is up but CRC errors rise quickly. What should be checked first?",
+              "c": [
+                "Cable and interface physical path",
+                "DNS records",
+                "Email filters",
+                "Application theme"
+              ],
+              "why": "CRC errors commonly indicate a physical or interface problem.",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_2_02",
+              "q": "One end of a newly patched duplex fiber link sees no received light. Which physical check is most relevant?",
+              "c": [
+                "Verify transmitter-to-receiver polarity and the optical path",
+                "Add a DNS PTR record",
+                "Change the destination subnet mask",
+                "Move the VLAN’s default gateway"
+              ],
+              "why": "Each transmitter must reach the opposite receiver. Polarity or physical-path errors can leave the receiver dark regardless of IP configuration.",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_2_03",
+              "q": "A new camera draws more power than the port can supply. The switch still has unused total PoE capacity. What should you compare?",
+              "c": [
+                "The camera’s PoE requirements and that interface’s supported power class",
+                "The DNS server and search suffix",
+                "The number of other leases",
+                "The installation’s public IP address"
+              ],
+              "why": "PoE compatibility and per-port capacity can limit a device even if the switch has spare total wattage.",
+              "objectives": [
+                "5.2"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.2"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Use actual wire-map, optical-power and PoE readings to validate diagnosis."
+        },
+        {
+          "id": "network009_5_3",
+          "name": "Service faults",
+          "objectives": [
+            "5.3"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.3"
+            }
+          ],
+          "notes": [
+            "Follow the dependency chain: address, gateway, DNS, service endpoint. If ping by IP works but hostname lookup fails, isolate DNS before routing.",
+            "Separate addressing failures from switching and routing failures. Check VLAN assignment, subnet mask, gateway and pool usage. A lease, gateway reachability and a successful application test are different evidence.",
+            "Check addressing, mask and default gateway before changing routing. Duplicate IPs can cause intermittent connectivity, while an incorrect mask changes which addresses are treated as local. Inspect the installed route table and default route. A pool exhausted of leases affects new clients first.",
+            "Check port VLAN, trunk allowance, ACL decisions and STP root, roles and states. A Layer 2 loop can produce widespread broadcast load or unstable learning. Confirm that diagnostic traffic reflects the intended policy and path."
+          ],
+          "gloss": [
+            [
+              "Service faults",
+              "Separate addressing failures from switching and routing failures. Check VLAN assignment, subnet mask, gateway and pool usage. A lease, gateway reachability and a successful application test are different evidence."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Service faults",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "idea": [
+                "Follow the dependency chain: address, gateway, DNS, service endpoint. If ping by IP works but hostname lookup fails, isolate DNS before routing.",
+                "Separate addressing failures from switching and routing failures. Check VLAN assignment, subnet mask, gateway and pool usage. A lease, gateway reachability and a successful application test are different evidence.",
+                "Check addressing, mask and default gateway before changing routing. Duplicate IPs can cause intermittent connectivity, while an incorrect mask changes which addresses are treated as local. Inspect the installed route table and default route. A pool exhausted of leases affects new clients first.",
+                "Check port VLAN, trunk allowance, ACL decisions and STP root, roles and states. A Layer 2 loop can produce widespread broadcast load or unstable learning. Confirm that diagnostic traffic reflects the intended policy and path."
+              ],
+              "recipe": [
+                "Existing devices work, new devices fail, and the DHCP server reports zero free addresses. Check current leases and the scope before changing VLAN or routing settings."
+              ],
+              "oops": [
+                "A current lease on one client does not prove enough free addresses exist for new clients."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Follow the dependency chain: address, gateway, DNS, service endpoint. If ping by IP works but hostname lookup fails, isolate DNS before routing."
+                },
+                {
+                  "text": "Separate addressing failures from switching and routing failures. Check VLAN assignment, subnet mask, gateway and pool usage. A lease, gateway reachability and a successful application test are different evidence."
+                },
+                {
+                  "text": "Existing devices work, new devices fail, and the DHCP server reports zero free addresses. Check current leases and the scope before changing VLAN or routing settings."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_3_01",
+              "q": "A host reaches 203.0.113.10 by IP but not by its hostname. Which test narrows the fault?",
+              "c": [
+                "Query the configured DNS resolver",
+                "Replace the monitor",
+                "Change the keyboard",
+                "Reset all switch VLANs"
+              ],
+              "why": "Successful IP reachability with failed name access points toward resolution.",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_3_02",
+              "q": "Established clients remain connected, but new clients cannot obtain leases and the scope has no free addresses. What best explains the symptoms?",
+              "c": [
+                "DHCP pool exhaustion",
+                "A new switch loop affecting every host",
+                "Wrong DNS MX records",
+                "Loss of all gateway routes"
+              ],
+              "why": "Existing leases can keep working when no addresses are available to new clients. The scope evidence explains the split in symptoms.",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_3_03",
+              "q": "A host can reach its own VLAN peers, but remote networks fail. The device has no default gateway or matching route. What should you inspect first?",
+              "c": [
+                "The intended default gateway and route configuration",
+                "The optical polarity between two working peers",
+                "The hostname's mail exchanger record",
+                "The cable jacket rating"
+              ],
+              "why": "Local reachability can work without a default gateway. The host needs a route for off-subnet destinations.",
+              "objectives": [
+                "5.3"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.3"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Practice mixed switch and routing faults with platform output."
+        },
+        {
+          "id": "network009_5_4",
+          "name": "Performance faults",
+          "objectives": [
+            "5.4"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.4"
+            }
+          ],
+          "notes": [
+            "Compare loss, latency, jitter, utilization and wireless signal against baseline. Congestion and interference require different remedies.",
+            "Bandwidth is capacity, throughput is achieved delivery rate, latency is one-way delay, and jitter is delay variation. Queue drops that rise with utilization suggest congestion. Signal loss and interference need separate wireless measurements.",
+            "Compare a repeatable measurement with link capacity and normal throughput. A narrow uplink may bottleneck many flows; competing Wi-Fi stations create contention even when wired utilization is modest. Track loss and latency variation over time.",
+            "Measure signal, retries, channel overlap and coverage before changing AP power or channels. Disassociation and roaming events should be correlated with movement, authentication logs and AP settings."
+          ],
+          "gloss": [
+            [
+              "Performance faults",
+              "Bandwidth is capacity, throughput is achieved delivery rate, latency is one-way delay, and jitter is delay variation. Queue drops that rise with utilization suggest congestion. Signal loss and interference need separate wireless measurements."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Performance faults",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "idea": [
+                "Compare loss, latency, jitter, utilization and wireless signal against baseline. Congestion and interference require different remedies.",
+                "Bandwidth is capacity, throughput is achieved delivery rate, latency is one-way delay, and jitter is delay variation. Queue drops that rise with utilization suggest congestion. Signal loss and interference need separate wireless measurements.",
+                "Compare a repeatable measurement with link capacity and normal throughput. A narrow uplink may bottleneck many flows; competing Wi-Fi stations create contention even when wired utilization is modest. Track loss and latency variation over time.",
+                "Measure signal, retries, channel overlap and coverage before changing AP power or channels. Disassociation and roaming events should be correlated with movement, authentication logs and AP settings."
+              ],
+              "recipe": [
+                "Synthetic one-way voice samples are 20, 75, 21 and 80 ms with no lost packets. The wide variation can disrupt real-time playback even when capacity is sufficient."
+              ],
+              "oops": [
+                "Average delay can hide sharp packet-to-packet variation."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Compare loss, latency, jitter, utilization and wireless signal against baseline. Congestion and interference require different remedies."
+                },
+                {
+                  "text": "Bandwidth is capacity, throughput is achieved delivery rate, latency is one-way delay, and jitter is delay variation. Queue drops that rise with utilization suggest congestion. Signal loss and interference need separate wireless measurements."
+                },
+                {
+                  "text": "Synthetic one-way voice samples are 20, 75, 21 and 80 ms with no lost packets. The wide variation can disrupt real-time playback even when capacity is sufficient."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_4_01",
+              "q": "Voice calls break up only during peak utilization and loss rises. What is a likely first hypothesis?",
+              "c": [
+                "Congestion on a shared path",
+                "A DNS typo alone",
+                "A wrong screen resolution",
+                "A dead keyboard"
+              ],
+              "why": "Load-correlated loss is consistent with congestion, to be tested against metrics.",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_4_02",
+              "q": "A voice stream has no missing packets, but packet delays swing from 20 to 80 ms. Which metric captures the variation?",
+              "c": [
+                "Jitter",
+                "Bandwidth",
+                "Packet loss",
+                "Signal strength"
+              ],
+              "why": "Jitter measures delay variation. The samples show an unstable arrival pattern even with no loss.",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_4_03",
+              "q": "Calls drop only when users walk between two AP coverage areas. What evidence would best test the first hypothesis?",
+              "c": [
+                "Client association and roaming logs correlated with signal measurements",
+                "The ISP billing history",
+                "Copper patch panel labels alone",
+                "The DNS zone serial number"
+              ],
+              "why": "Correlation between coverage, association changes and timestamps tests a wireless roaming or coverage hypothesis.",
+              "objectives": [
+                "5.4"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.4"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Perform an on-site wireless survey and compare real contention and roaming traces."
+        },
+        {
+          "id": "network009_5_5",
+          "name": "Troubleshooting tools",
+          "objectives": [
+            "5.5"
+          ],
+          "refs": [
+            {
+              "source": "net009",
+              "section": "5.5"
+            }
+          ],
+          "notes": [
+            "Select ping for reachability, traceroute for path clues, nslookup/dig for DNS, packet capture for traffic details, and cable testers for media. Follow authorization.",
+            "Choose tools for the layer being checked. A DNS lookup tests name resolution. A protocol analyzer inspects authorized captures. Read interface, VLAN and route tables to check device state, and use a cable tester to check wiring.",
+            "Use packet analyzers or an approved tcpdump capture for packet detail, ping for reachability clues, traceroute for hops, dig/nslookup for DNS, netstat for sockets, ip/ipconfig/ifconfig for local interface details and arp for neighbor mappings. LLDP/CDP report adjacent devices; inventory scans require authorization.",
+            "Use a toner to find a cable, wire-map tester for conductor faults, a tap to copy traffic, a Wi-Fi analyzer for radio evidence and a visual fault locator for suitable fiber faults. Check the device's interface, MAC, route, configuration, ARP, VLAN and power views with its read-only show commands."
+          ],
+          "gloss": [
+            [
+              "Troubleshooting tools",
+              "Choose tools for the layer being checked. A DNS lookup tests name resolution. A protocol analyzer inspects authorized captures. Read interface, VLAN and route tables to check device state, and use a cable tester to check wiring."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Troubleshooting tools",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "idea": [
+                "Select ping for reachability, traceroute for path clues, nslookup/dig for DNS, packet capture for traffic details, and cable testers for media. Follow authorization.",
+                "Choose tools for the layer being checked. A DNS lookup tests name resolution. A protocol analyzer inspects authorized captures. Read interface, VLAN and route tables to check device state, and use a cable tester to check wiring.",
+                "Use packet analyzers or an approved tcpdump capture for packet detail, ping for reachability clues, traceroute for hops, dig/nslookup for DNS, netstat for sockets, ip/ipconfig/ifconfig for local interface details and arp for neighbor mappings. LLDP/CDP report adjacent devices; inventory scans require authorization.",
+                "Use a toner to find a cable, wire-map tester for conductor faults, a tap to copy traffic, a Wi-Fi analyzer for radio evidence and a visual fault locator for suitable fiber faults. Check the device's interface, MAC, route, configuration, ARP, VLAN and power views with its read-only show commands."
+              ],
+              "recipe": [
+                "A desk link has no carrier. A wire-map test identifies an open conductor. Repair the identified path and confirm carrier and client connectivity before moving up the stack."
+              ],
+              "oops": [
+                "An unresponsive traceroute hop can still forward traffic."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Select ping for reachability, traceroute for path clues, nslookup/dig for DNS, packet capture for traffic details, and cable testers for media. Follow authorization."
+                },
+                {
+                  "text": "Choose tools for the layer being checked. A DNS lookup tests name resolution. A protocol analyzer inspects authorized captures. Read interface, VLAN and route tables to check device state, and use a cable tester to check wiring."
+                },
+                {
+                  "text": "A desk link has no carrier. A wire-map test identifies an open conductor. Repair the identified path and confirm carrier and client connectivity before moving up the stack."
+                }
+              ]
+            },
+            {
+              "t": "Interactive case: interpret physical and packet evidence",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "idea": [
+                "Use fixture data to separate a wiring problem, an addressing problem, and a normal DNS reply. No network access is needed."
+              ],
+              "recipe": [
+                "Turn on Predict mode to answer before seeing the explanation.",
+                "Use the fixture evidence, then verify the expected result."
+              ],
+              "oops": [
+                "Keep the case within the stated evidence and requirements."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use fixture data to separate a wiring problem, an addressing problem, and a normal DNS reply. No network access is needed.",
+                  "code": "Initial switch interface: link flaps, CRC increasing\nWire map: open on one conductor\nAfter repair: link stable, CRC no longer increasing\nAuthorized capture summary: DHCP Discover → Offer → Request → ACK; DNS reply contains an AAAA record."
+                },
+                {
+                  "text": "The failed wire-map test and rising CRC point to the physical link. Recheck carrier and counters after the repair.",
+                  "ask": {
+                    "q": "What is the first supported repair target?",
+                    "a": "The copper cable path with a failed conductor",
+                    "wrong": [
+                      "The DNS record",
+                      "The Internet default gateway",
+                      "The wireless channel width"
+                    ]
+                  },
+                  "code": "Initial switch interface: link flaps, CRC increasing\nWire map: open on one conductor\nAfter repair: link stable, CRC no longer increasing\nAuthorized capture summary: DHCP Discover → Offer → Request → ACK; DNS reply contains an AAAA record."
+                },
+                {
+                  "text": "The exchange confirms lease negotiation; check the assigned settings and keep testing the service path.",
+                  "ask": {
+                    "q": "What does the synthetic DHCP exchange establish?",
+                    "a": "The host and DHCP server completed a lease exchange",
+                    "wrong": [
+                      "All applications are now healthy",
+                      "The physical cable must still be faulty",
+                      "DNSSEC validation succeeded"
+                    ]
+                  },
+                  "code": "Initial switch interface: link flaps, CRC increasing\nWire map: open on one conductor\nAfter repair: link stable, CRC no longer increasing\nAuthorized capture summary: DHCP Discover → Offer → Request → ACK; DNS reply contains an AAAA record."
+                },
+                {
+                  "text": "AAAA maps a name to an IPv6 address. A DNS reply is separate from proof that the application itself works.",
+                  "ask": {
+                    "q": "What does the AAAA response represent?",
+                    "a": "An IPv6 address result for the queried name",
+                    "wrong": [
+                      "An IPv4-only gateway address",
+                      "A clock synchronization acknowledgement",
+                      "An Ethernet switch VLAN assignment"
+                    ]
+                  },
+                  "code": "Initial switch interface: link flaps, CRC increasing\nWire map: open on one conductor\nAfter repair: link stable, CRC no longer increasing\nAuthorized capture summary: DHCP Discover → Offer → Request → ACK; DNS reply contains an AAAA record."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "network009_5_5_01",
+              "q": "Which tool shows responses from successive hops along an IP path?",
+              "c": [
+                "Traceroute",
+                "DNS lookup utility",
+                "Wire-map tester",
+                "IP address manager"
+              ],
+              "why": "Traceroute elicits hop responses using increasing TTL or hop-limit values. A silent intermediate hop may be filtering responses while still forwarding traffic.",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_5_02",
+              "q": "Which tool most directly verifies opens and miswires in a copper Ethernet run?",
+              "c": [
+                "Wire-map cable tester",
+                "DNS lookup utility",
+                "Traceroute",
+                "Switch routing table"
+              ],
+              "why": "A wire-map tester checks the conductors and pin order. IP and DNS tools require a usable path and do not diagnose cable wiring.",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_5_03",
+              "q": "A cable map passes and the client can reach its gateway, but the configured resolver returns no record for a known internal name. Which diagnostic evidence would most directly separate a missing record from a routing issue?",
+              "c": [
+                "Compare the resolver’s response with the expected DNS record and zone",
+                "Repeat the wire-map test on the same cable",
+                "Read the UPS power display",
+                "Change the switch’s administrative address"
+              ],
+              "why": "The client already received a DNS response. Inspect the resolver response and expected record before changing the physical or routed path.",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "network009_5_5_04",
+              "q": "You know an endpoint MAC address and need to find the switch port where it was learned. Which view should you start with?",
+              "c": [
+                "The switch MAC address table",
+                "The IP routing table",
+                "The NTP status view",
+                "The DHCP options list"
+              ],
+              "why": "A switch MAC address table maps learned MAC addresses to interfaces and VLANs. IP routing tables answer a different question.",
+              "objectives": [
+                "5.5"
+              ],
+              "refs": [
+                {
+                  "source": "net009",
+                  "section": "5.5"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ],
+          "remainingCoverage": "Interpret more real device output and captures in controlled practice."
+        }
+      ],
+      "exam": {
+        "mode": "practice",
+        "count": 10,
+        "minutes": 10
+      },
+      "practiceBlueprint": {
+        "id": "n10009_mc50",
+        "title": "50-question weighted Network+ practice",
+        "count": 50,
+        "suggestedMinutes": 55,
+        "checked": "2026-12-08",
+        "scope": "Original multiple-choice practice. The five groups use rounded published domain weights. Interactive cases are available under Learn.",
+        "refs": [
+          {
+            "source": "net009",
+            "section": "Exam details and domain weights, PDF page 3"
+          }
+        ],
+        "groups": [
+          {
+            "id": "1",
+            "title": "Networking Concepts",
+            "count": 12,
+            "publishedPercent": 23
+          },
+          {
+            "id": "2",
+            "title": "Network Implementation",
+            "count": 10,
+            "publishedPercent": 20
+          },
+          {
+            "id": "3",
+            "title": "Network Operations",
+            "count": 9,
+            "publishedPercent": 19
+          },
+          {
+            "id": "4",
+            "title": "Network Security",
+            "count": 7,
+            "publishedPercent": 14
+          },
+          {
+            "id": "5",
+            "title": "Network Troubleshooting",
+            "count": 12,
+            "publishedPercent": 24
+          }
+        ],
+        "assignments": {
+          "network009_1_1_01": "1",
+          "network009_1_1_02": "1",
+          "network009_1_1_03": "1",
+          "network009_1_2_01": "1",
+          "network009_1_2_02": "1",
+          "network009_1_2_03": "1",
+          "network009_1_3_01": "1",
+          "network009_1_3_02": "1",
+          "network009_1_3_03": "1",
+          "network009_1_4_01": "1",
+          "network009_1_4_02": "1",
+          "network009_1_4_03": "1",
+          "network009_1_5_01": "1",
+          "network009_1_5_02": "1",
+          "network009_1_5_03": "1",
+          "network009_1_6_01": "1",
+          "network009_1_6_02": "1",
+          "network009_1_6_03": "1",
+          "network009_1_7_01": "1",
+          "network009_1_7_02": "1",
+          "network009_1_7_03": "1",
+          "network009_1_7_04": "1",
+          "network009_1_8_01": "1",
+          "network009_1_8_02": "1",
+          "network009_1_8_03": "1",
+          "network009_2_1_01": "2",
+          "network009_2_1_02": "2",
+          "network009_2_1_03": "2",
+          "network009_2_2_01": "2",
+          "network009_2_2_02": "2",
+          "network009_2_2_03": "2",
+          "network009_2_2_04": "2",
+          "network009_2_3_01": "2",
+          "network009_2_3_02": "2",
+          "network009_2_3_03": "2",
+          "network009_2_4_01": "2",
+          "network009_2_4_02": "2",
+          "network009_2_4_03": "2",
+          "network009_3_1_01": "3",
+          "network009_3_1_02": "3",
+          "network009_3_1_03": "3",
+          "network009_3_2_01": "3",
+          "network009_3_2_02": "3",
+          "network009_3_2_03": "3",
+          "network009_3_3_01": "3",
+          "network009_3_3_02": "3",
+          "network009_3_3_03": "3",
+          "network009_3_4_01": "3",
+          "network009_3_4_02": "3",
+          "network009_3_4_03": "3",
+          "network009_3_4_04": "3",
+          "network009_3_5_01": "3",
+          "network009_3_5_02": "3",
+          "network009_3_5_03": "3",
+          "network009_4_1_01": "4",
+          "network009_4_1_02": "4",
+          "network009_4_1_03": "4",
+          "network009_4_2_01": "4",
+          "network009_4_2_02": "4",
+          "network009_4_2_03": "4",
+          "network009_4_3_01": "4",
+          "network009_4_3_02": "4",
+          "network009_4_3_03": "4",
+          "network009_4_3_04": "4",
+          "network009_5_1_01": "5",
+          "network009_5_1_02": "5",
+          "network009_5_1_03": "5",
+          "network009_5_2_01": "5",
+          "network009_5_2_02": "5",
+          "network009_5_2_03": "5",
+          "network009_5_3_01": "5",
+          "network009_5_3_02": "5",
+          "network009_5_3_03": "5",
+          "network009_5_4_01": "5",
+          "network009_5_4_02": "5",
+          "network009_5_4_03": "5",
+          "network009_5_5_01": "5",
+          "network009_5_5_02": "5",
+          "network009_5_5_03": "5",
+          "network009_5_5_04": "5"
+        }
+      },
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "dodcui",
+      "code": "DoD Mandatory CUI Training prep",
+      "name": "Supplemental preparation",
+      "version": "CDSE IF141 supplemental",
+      "status": "partial",
+      "notice": "Selected training on CUI policy, handling, marking, reporting and lifecycle; official completion follows the assigned training route.",
+      "coverageSummary": "Seven topic lessons and original scenarios; supplemental study",
+      "gaps": [
+        "Program-specific handling and release rules remain with the designated authority. Use the assigned official training for credit."
+      ],
+      "objectives": [
+        "Handling",
+        "Marking",
+        "Reporting",
+        "CUI registries",
+        "Safeguarding",
+        "Decontrol",
+        "Destruction"
+      ],
+      "topics": [
+        {
+          "id": "dodcui_1",
+          "name": "CUI handling",
+          "objectives": [
+            "Handling"
+          ],
+          "refs": [
+            {
+              "source": "cuitraining",
+              "section": "Handling"
+            }
+          ],
+          "notes": [
+            "Use authorized systems, recipients and dissemination controls for CUI; an unclassified label does not mean unrestricted sharing.",
+            "Before sharing CUI, confirm the disclosure advances a lawful government purpose, complies with any dissemination controls, and uses an approved system. Follow the originating component’s handling rules."
+          ],
+          "gloss": [
+            [
+              "CUI handling",
+              "Before sharing CUI, confirm the disclosure advances a lawful government purpose, complies with any dissemination controls, and uses an approved system. Follow the originating component’s handling rules."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "CUI handling",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Handling"
+                }
+              ],
+              "idea": [
+                "Use authorized systems, recipients and dissemination controls for CUI; an unclassified label does not mean unrestricted sharing.",
+                "Before sharing CUI, confirm the disclosure advances a lawful government purpose, complies with any dissemination controls, and uses an approved system. Follow the originating component’s handling rules."
+              ],
+              "recipe": [
+                "A teammate requests a marked file for assigned work. Confirm the purpose and recipient access, review the markings, and use the component’s approved sharing system."
+              ],
+              "oops": [
+                "A government account alone does not authorize a particular CUI disclosure."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use authorized systems, recipients and dissemination controls for CUI; an unclassified label does not mean unrestricted sharing."
+                },
+                {
+                  "text": "Before sharing CUI, confirm the disclosure advances a lawful government purpose, complies with any dissemination controls, and uses an approved system. Follow the originating component’s handling rules."
+                },
+                {
+                  "text": "A teammate requests a marked file for assigned work. Confirm the purpose and recipient access, review the markings, and use the component’s approved sharing system."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_1_01",
+              "q": "A teammate asks you to send a CUI file to a personal email so they can work at home. What should you do?",
+              "c": [
+                "Use an authorized workflow and verify access",
+                "Send it because it is unclassified",
+                "Remove the marking and send it",
+                "Post a public link"
+              ],
+              "why": "Personal email is not automatically an approved CUI channel.",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Handling"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_1_02",
+              "q": "A verified teammate needs CUI for assigned work. What should you check before sharing it?",
+              "c": [
+                "Lawful government purpose, applicable controls, and the approved transfer method",
+                "Whether the attachment is small enough for email",
+                "Whether the teammate has a government email address alone",
+                "Whether the file name includes the word private"
+              ],
+              "why": "An official account alone is insufficient. The disclosure must meet the applicable purpose, dissemination and safeguarding rules.",
+              "objectives": [
+                "Handling"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Handling"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcui_2",
+          "name": "CUI identification and markings",
+          "objectives": [
+            "Marking"
+          ],
+          "refs": [
+            {
+              "source": "cuitraining",
+              "section": "Marking"
+            }
+          ],
+          "notes": [
+            "Check the governing category and agency instructions before applying or changing CUI markings; ask the designated official when uncertain.",
+            "Use the DoD CUI Registry to determine whether information belongs to a CUI category. When generating a DoD CUI document, follow component guidance for page banners and the designation indicator on the first page."
+          ],
+          "gloss": [
+            [
+              "CUI identification and markings",
+              "Use the DoD CUI Registry to determine whether information belongs to a CUI category. When generating a DoD CUI document, follow component guidance for page banners and the designation indicator on the first page."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "CUI identification and markings",
+              "objectives": [
+                "Marking"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Marking"
+                }
+              ],
+              "idea": [
+                "Check the governing category and agency instructions before applying or changing CUI markings; ask the designated official when uncertain.",
+                "Use the DoD CUI Registry to determine whether information belongs to a CUI category. When generating a DoD CUI document, follow component guidance for page banners and the designation indicator on the first page."
+              ],
+              "recipe": [
+                "A new draft resembles an old file marked FOUO. Check the current category and required markings with the designated authority before circulating the draft."
+              ],
+              "oops": [
+                "An old FOUO marking is not an instruction to apply it to new DoD documents."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Check the governing category and agency instructions before applying or changing CUI markings; ask the designated official when uncertain."
+                },
+                {
+                  "text": "Use the DoD CUI Registry to determine whether information belongs to a CUI category. When generating a DoD CUI document, follow component guidance for page banners and the designation indicator on the first page."
+                },
+                {
+                  "text": "A new draft resembles an old file marked FOUO. Check the current category and required markings with the designated authority before circulating the draft."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_2_01",
+              "q": "A document appears to contain CUI but has no marking. What is the best action?",
+              "c": [
+                "Consult the designated CUI authority and protect it pending guidance",
+                "Publish it because it has no banner",
+                "Invent a classification level",
+                "Delete the original"
+              ],
+              "why": "Missing markings do not make sensitive content unrestricted.",
+              "objectives": [
+                "Marking"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Marking"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_2_02",
+              "q": "A coworker suggests copying the legacy FOUO marking onto a new DoD document. What should you do?",
+              "c": [
+                "Check the DoD CUI Registry and apply current authorized markings with component guidance",
+                "Copy the old FOUO marking unchanged",
+                "Mark every internal draft as CUI by default",
+                "Remove markings because the work is unclassified"
+              ],
+              "why": "The official course explains that FOUO is a legacy marking. Determine whether the new material meets a listed category and follow current marking guidance.",
+              "objectives": [
+                "Marking"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Marking"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcui_3",
+          "name": "CUI mishandling reports",
+          "objectives": [
+            "Reporting"
+          ],
+          "refs": [
+            {
+              "source": "cuitraining",
+              "section": "Reporting"
+            }
+          ],
+          "notes": [
+            "Follow the component reporting procedure promptly if CUI is misdirected or exposed; preserve relevant facts and avoid spreading the content further.",
+            "A missing paper copy and a misdirected digital attachment are both potential mishandling. Protect any remaining copies, preserve the facts, and follow the component’s incident reporting and containment instructions."
+          ],
+          "gloss": [
+            [
+              "CUI mishandling reports",
+              "A missing paper copy and a misdirected digital attachment are both potential mishandling. Protect any remaining copies, preserve the facts, and follow the component’s incident reporting and containment instructions."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "CUI mishandling reports",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Reporting"
+                }
+              ],
+              "idea": [
+                "Follow the component reporting procedure promptly if CUI is misdirected or exposed; preserve relevant facts and avoid spreading the content further.",
+                "A missing paper copy and a misdirected digital attachment are both potential mishandling. Protect any remaining copies, preserve the facts, and follow the component’s incident reporting and containment instructions."
+              ],
+              "recipe": [
+                "A paper packet cannot be accounted for after a meeting. Record which copy is missing and when it was last seen, then report through the designated channel instead of circulating a duplicate."
+              ],
+              "oops": [
+                "Do not redistribute the file while collecting facts about possible exposure."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Follow the component reporting procedure promptly if CUI is misdirected or exposed; preserve relevant facts and avoid spreading the content further."
+                },
+                {
+                  "text": "A missing paper copy and a misdirected digital attachment are both potential mishandling. Protect any remaining copies, preserve the facts, and follow the component’s incident reporting and containment instructions."
+                },
+                {
+                  "text": "A paper packet cannot be accounted for after a meeting. Record which copy is missing and when it was last seen, then report through the designated channel instead of circulating a duplicate."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_3_01",
+              "q": "You sent a CUI attachment to the wrong internal distribution list. What should happen next?",
+              "c": [
+                "Report promptly through the designated channel",
+                "Wait for someone else to notice",
+                "Forward it again to explain",
+                "Erase all evidence"
+              ],
+              "why": "Prompt reporting enables authorized containment and review.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_3_02",
+              "q": "What should an employee do when a controlled paper copy cannot be accounted for?",
+              "c": [
+                "Report promptly through the designated channel with the known facts",
+                "Wait for the next inventory cycle before telling anyone",
+                "Attach a duplicate to an unrestricted message",
+                "Assume someone properly destroyed it"
+              ],
+              "why": "Prompt reporting enables authorized assessment and containment. Do not compound the problem by sharing uncontrolled copies.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cuitraining",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcui_4",
+          "name": "CUI program and registries",
+          "objectives": [
+            "CUI registries"
+          ],
+          "refs": [
+            {
+              "source": "cuitoolkit",
+              "section": "CUI registries"
+            }
+          ],
+          "notes": [
+            "CUI protection depends on an applicable law, regulation, or government-wide policy. The national CUI Registry and DoD CUI Registry identify authorized categories and controls. Consult your component’s CUI authority when the basis or category is unclear.",
+            "A draft includes technical details from several sources. Check whether the applicable registry category and handling authority apply to the draft before choosing markings or sharing it."
+          ],
+          "gloss": [
+            [
+              "CUI",
+              "Unclassified information subject to established safeguarding or dissemination controls"
+            ],
+            [
+              "Category",
+              "An authorized grouping of information under a documented authority"
+            ],
+            [
+              "CUI Registry",
+              "Reference for authorized categories and controls"
+            ],
+            [
+              "Component authority",
+              "The designated source of local implementation guidance"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "CUI program and registries",
+              "objectives": [
+                "CUI registries"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "CUI registries"
+                }
+              ],
+              "idea": [
+                "CUI protection depends on an applicable law, regulation, or government-wide policy. The national CUI Registry and DoD CUI Registry identify authorized categories and controls. Consult your component’s CUI authority when the basis or category is unclear."
+              ],
+              "recipe": [
+                "A draft includes technical details from several sources. Check whether the applicable registry category and handling authority apply to the draft before choosing markings or sharing it."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "CUI protection depends on an applicable law, regulation, or government-wide policy. The national CUI Registry and DoD CUI Registry identify authorized categories and controls. Consult your component’s CUI authority when the basis or category is unclear."
+                },
+                {
+                  "text": "A draft includes technical details from several sources. Check whether the applicable registry category and handling authority apply to the draft before choosing markings or sharing it."
+                },
+                {
+                  "text": "The official registries and component guidance establish how to apply the authorized controls.",
+                  "ask": {
+                    "q": "Where should you start when choosing a CUI category for a DoD document?",
+                    "a": "The relevant registry and the component’s designated guidance",
+                    "wrong": [
+                      "The category used in an unrelated office",
+                      "The word confidential in an email subject",
+                      "A label created for convenience"
+                    ]
+                  }
+                },
+                {
+                  "text": "Follow the component process to resolve uncertainty before assigning a category or releasing the information.",
+                  "ask": {
+                    "q": "A draft looks sensitive, but no applicable CUI category has been identified. What should you do?",
+                    "a": "Protect it while verifying the basis with the designated CUI authority",
+                    "wrong": [
+                      "Invent a new CUI category",
+                      "Treat appearance alone as legal authority",
+                      "Release it before checking"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_4_01",
+              "q": "Where should you start when choosing a CUI category for a DoD document?",
+              "c": [
+                "The relevant registry and the component’s designated guidance",
+                "The category used in an unrelated office",
+                "The word confidential in an email subject",
+                "A label created for convenience"
+              ],
+              "why": "The official registries and component guidance establish how to apply the authorized controls.",
+              "objectives": [
+                "CUI registries"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "CUI registries"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_4_02",
+              "q": "A draft looks sensitive, but no applicable CUI category has been identified. What should you do?",
+              "c": [
+                "Protect it while verifying the basis with the designated CUI authority",
+                "Invent a new CUI category",
+                "Treat appearance alone as legal authority",
+                "Release it before checking"
+              ],
+              "why": "Follow the component process to resolve uncertainty before assigning a category or releasing the information.",
+              "objectives": [
+                "CUI registries"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "CUI registries"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcui_5",
+          "name": "Storage and transmission",
+          "objectives": [
+            "Safeguarding"
+          ],
+          "refs": [
+            {
+              "source": "cuitoolkit",
+              "section": "Safeguarding"
+            }
+          ],
+          "notes": [
+            "Protect CUI in approved physical storage and authorized systems. Follow the applicable dissemination limits, recipient checks and agency procedure for electronic or physical transfer.",
+            "A recipient requests the same document through a service your team has never used. Verify the information controls, recipient, and authorized transfer channel before sending."
+          ],
+          "gloss": [
+            [
+              "Controlled environment",
+              "An area with measures for authorized access"
+            ],
+            [
+              "Safeguarding",
+              "Measures that protect information from unauthorized access"
+            ],
+            [
+              "Transmission",
+              "Transfer of information by an approved method"
+            ],
+            [
+              "Dissemination control",
+              "An applicable restriction on sharing"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Storage and transmission",
+              "objectives": [
+                "Safeguarding"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Safeguarding"
+                }
+              ],
+              "idea": [
+                "Protect CUI in approved physical storage and authorized systems. Follow the applicable dissemination limits, recipient checks and agency procedure for electronic or physical transfer."
+              ],
+              "recipe": [
+                "A recipient requests the same document through a service your team has never used. Verify the information controls, recipient, and authorized transfer channel before sending."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Protect CUI in approved physical storage and authorized systems. Follow the applicable dissemination limits, recipient checks and agency procedure for electronic or physical transfer."
+                },
+                {
+                  "text": "A recipient requests the same document through a service your team has never used. Verify the information controls, recipient, and authorized transfer channel before sending."
+                },
+                {
+                  "text": "A privacy feature alone does not establish authorization to hold CUI.",
+                  "ask": {
+                    "q": "A new file-sharing tool is convenient, but authorization to store CUI cannot be confirmed. What should you use?",
+                    "a": "The component’s approved CUI channel",
+                    "wrong": [
+                      "Any private link with a long password",
+                      "A personal account with MFA",
+                      "A public folder with an unlisted name"
+                    ]
+                  }
+                },
+                {
+                  "text": "Recipient and method checks reduce the risk of unauthorized sharing.",
+                  "ask": {
+                    "q": "What can prevent misdelivery before authorized electronic transmission?",
+                    "a": "Verify the intended recipient and transfer procedure before sending",
+                    "wrong": [
+                      "Assume the first autocomplete entry is correct",
+                      "Copy the largest distribution list",
+                      "Send the file and verify afterward"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_5_01",
+              "q": "A new file-sharing tool is convenient, but authorization to store CUI cannot be confirmed. What should you use?",
+              "c": [
+                "The component’s approved CUI channel",
+                "Any private link with a long password",
+                "A personal account with MFA",
+                "A public folder with an unlisted name"
+              ],
+              "why": "A privacy feature alone does not establish authorization to hold CUI.",
+              "objectives": [
+                "Safeguarding"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Safeguarding"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_5_02",
+              "q": "What can prevent misdelivery before authorized electronic transmission?",
+              "c": [
+                "Verify the intended recipient and transfer procedure before sending",
+                "Assume the first autocomplete entry is correct",
+                "Copy the largest distribution list",
+                "Send the file and verify afterward"
+              ],
+              "why": "Recipient and method checks reduce the risk of unauthorized sharing.",
+              "objectives": [
+                "Safeguarding"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Safeguarding"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcui_6",
+          "name": "Decontrol and release",
+          "objectives": [
+            "Decontrol"
+          ],
+          "refs": [
+            {
+              "source": "cuitoolkit",
+              "section": "Decontrol"
+            }
+          ],
+          "notes": [
+            "Decontrol ends the requirement to handle an item as CUI when authorized under applicable procedures. Public release follows its own authorization process. Verify the authorized decision and update markings or records as directed.",
+            "A date shown on a document has passed. Verify the applicable decontrol instruction and component procedure before changing its markings or distribution."
+          ],
+          "gloss": [
+            [
+              "Decontrol",
+              "A documented end to applicable CUI controls"
+            ],
+            [
+              "Authority",
+              "The applicable person or rule that can authorize an action"
+            ],
+            [
+              "Marking",
+              "Document indicator that communicates status and controls"
+            ],
+            [
+              "Public release",
+              "A separate decision to make information publicly available"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Decontrol and release",
+              "objectives": [
+                "Decontrol"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Decontrol"
+                }
+              ],
+              "idea": [
+                "Decontrol ends the requirement to handle an item as CUI when authorized under applicable procedures. Public release follows its own authorization process. Verify the authorized decision and update markings or records as directed."
+              ],
+              "recipe": [
+                "A date shown on a document has passed. Verify the applicable decontrol instruction and component procedure before changing its markings or distribution."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Decontrol ends the requirement to handle an item as CUI when authorized under applicable procedures. Public release follows its own authorization process. Verify the authorized decision and update markings or records as directed."
+                },
+                {
+                  "text": "A date shown on a document has passed. Verify the applicable decontrol instruction and component procedure before changing its markings or distribution."
+                },
+                {
+                  "text": "A decontrol decision removes applicable CUI controls; release still follows the organization’s authorization process.",
+                  "ask": {
+                    "q": "A document is decontrolled. What else should you check before posting it publicly?",
+                    "a": "The applicable public release authorization",
+                    "wrong": [
+                      "Whether it opens on a personal device",
+                      "Whether the file extension changed",
+                      "Whether it appears in an inbox"
+                    ]
+                  }
+                },
+                {
+                  "text": "Ask the designated authority to validate the applicable instruction before changing the document’s status.",
+                  "ask": {
+                    "q": "Who should verify an uncertain decontrol instruction?",
+                    "a": "The designated CUI authority under the applicable procedure",
+                    "wrong": [
+                      "Anyone with access to the document",
+                      "The sender’s email service",
+                      "An unrelated document owner"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_6_01",
+              "q": "A document is decontrolled. What else should you check before posting it publicly?",
+              "c": [
+                "The applicable public release authorization",
+                "Whether it opens on a personal device",
+                "Whether the file extension changed",
+                "Whether it appears in an inbox"
+              ],
+              "why": "A decontrol decision removes applicable CUI controls; release still follows the organization’s authorization process.",
+              "objectives": [
+                "Decontrol"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Decontrol"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_6_02",
+              "q": "Who should verify an uncertain decontrol instruction?",
+              "c": [
+                "The designated CUI authority under the applicable procedure",
+                "Anyone with access to the document",
+                "The sender’s email service",
+                "An unrelated document owner"
+              ],
+              "why": "Ask the designated authority to validate the applicable instruction before changing the document’s status.",
+              "objectives": [
+                "Decontrol"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Decontrol"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcui_7",
+          "name": "Retention and destruction",
+          "objectives": [
+            "Destruction"
+          ],
+          "refs": [
+            {
+              "source": "cuitoolkit",
+              "section": "Destruction"
+            }
+          ],
+          "notes": [
+            "Follow the applicable records schedule and any hold before disposal. Use an approved destruction method for the type of material and the relevant control. When a rule specifies a method, follow the applicable requirement and component procedure.",
+            "A CUI file’s retention period has ended, but the file is subject to an active records hold. Preserve it using approved safeguards and confirm next steps with the appropriate owner."
+          ],
+          "gloss": [
+            [
+              "Retention",
+              "How long a record must be kept"
+            ],
+            [
+              "Hold",
+              "A direction to preserve records past normal disposal"
+            ],
+            [
+              "Destruction",
+              "Approved disposal that prevents reconstruction or retrieval"
+            ],
+            [
+              "Media",
+              "The physical or electronic form of the material"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Retention and destruction",
+              "objectives": [
+                "Destruction"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Destruction"
+                }
+              ],
+              "idea": [
+                "Follow the applicable records schedule and any hold before disposal. Use an approved destruction method for the type of material and the relevant control. When a rule specifies a method, follow the applicable requirement and component procedure."
+              ],
+              "recipe": [
+                "A CUI file’s retention period has ended, but the file is subject to an active records hold. Preserve it using approved safeguards and confirm next steps with the appropriate owner."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Follow the applicable records schedule and any hold before disposal. Use an approved destruction method for the type of material and the relevant control. When a rule specifies a method, follow the applicable requirement and component procedure."
+                },
+                {
+                  "text": "A CUI file’s retention period has ended, but the file is subject to an active records hold. Preserve it using approved safeguards and confirm next steps with the appropriate owner."
+                },
+                {
+                  "text": "A hold requires preservation under the applicable procedure. The original disposal date does not cancel the hold.",
+                  "ask": {
+                    "q": "A scheduled disposal coincides with an active records hold. What is appropriate?",
+                    "a": "Preserve the material and follow the hold procedure",
+                    "wrong": [
+                      "Dispose of it on the original schedule",
+                      "Transfer the only copy to personal storage",
+                      "Remove all markings and redeclare it public"
+                    ]
+                  }
+                },
+                {
+                  "text": "Follow retention and any required destruction process for the media type.",
+                  "ask": {
+                    "q": "What determines the handling of obsolete CUI media?",
+                    "a": "The applicable retention rules, media-specific destruction requirements and approved procedure",
+                    "wrong": [
+                      "The age of the device alone",
+                      "Whether the file showed up in search",
+                      "The office recycling schedule alone"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcui_7_01",
+              "q": "A scheduled disposal coincides with an active records hold. What is appropriate?",
+              "c": [
+                "Preserve the material and follow the hold procedure",
+                "Dispose of it on the original schedule",
+                "Transfer the only copy to personal storage",
+                "Remove all markings and redeclare it public"
+              ],
+              "why": "A hold requires preservation under the applicable procedure. The original disposal date does not cancel the hold.",
+              "objectives": [
+                "Destruction"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Destruction"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcui_7_02",
+              "q": "What determines the handling of obsolete CUI media?",
+              "c": [
+                "The applicable retention rules, media-specific destruction requirements and approved procedure",
+                "The age of the device alone",
+                "Whether the file showed up in search",
+                "The office recycling schedule alone"
+              ],
+              "why": "Follow retention and any required destruction process for the media type.",
+              "objectives": [
+                "Destruction"
+              ],
+              "refs": [
+                {
+                  "source": "cuitoolkit",
+                  "section": "Destruction"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 12,
+        "minutes": 15
+      },
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "dodcyber",
+      "code": "DoD Cyber Awareness Challenge prep",
+      "name": "Supplemental preparation",
+      "version": "Public guidance reviewed December 2026",
+      "status": "partial",
+      "notice": "Selected scenarios on phishing, reporting, devices, identity, privacy, telework and social media. Follow the assigned official training route.",
+      "coverageSummary": "Seven topic lessons and original scenarios; supplemental study",
+      "gaps": [
+        "The official Challenge includes further scenarios and role-specific requirements. Issuing-provider training is required for completion."
+      ],
+      "objectives": [
+        "Phishing",
+        "Reporting",
+        "Devices",
+        "Identity management",
+        "Information security and privacy",
+        "Telework",
+        "Social networking and insider risk"
+      ],
+      "topics": [
+        {
+          "id": "dodcyber_1",
+          "name": "Phishing and impersonation",
+          "objectives": [
+            "Phishing"
+          ],
+          "refs": [
+            {
+              "source": "cyberchallenge",
+              "section": "Phishing"
+            }
+          ],
+          "notes": [
+            "Check unexpected requests through a trusted channel, including messages that appear to come from a coworker or help desk.",
+            "Verify unexpected requests using a known contact method. A familiar display name and urgency are weak evidence of identity. Decline MFA prompts you did not initiate and follow policy for reporting them."
+          ],
+          "gloss": [
+            [
+              "Phishing and impersonation",
+              "Verify unexpected requests using a known contact method. A familiar display name and urgency are weak evidence of identity. Decline MFA prompts you did not initiate and follow policy for reporting them."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Phishing and impersonation",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Phishing"
+                }
+              ],
+              "idea": [
+                "Check unexpected requests through a trusted channel, including messages that appear to come from a coworker or help desk.",
+                "Verify unexpected requests using a known contact method. A familiar display name and urgency are weak evidence of identity. Decline MFA prompts you did not initiate and follow policy for reporting them."
+              ],
+              "recipe": [
+                "A message that looks like a manager requests a new sign-in. Contact the manager using the work directory and use the approved report channel if the request is suspicious."
+              ],
+              "oops": [
+                "Do not use a link or phone number from the suspicious message to verify its sender."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Check unexpected requests through a trusted channel, including messages that appear to come from a coworker or help desk."
+                },
+                {
+                  "text": "Verify unexpected requests using a known contact method. A familiar display name and urgency are weak evidence of identity. Decline MFA prompts you did not initiate and follow policy for reporting them."
+                },
+                {
+                  "text": "A message that looks like a manager requests a new sign-in. Contact the manager using the work directory and use the approved report channel if the request is suspicious."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_1_01",
+              "q": "A message asks you to approve an unexpected MFA prompt. What is the safest action?",
+              "c": [
+                "Deny and report through approved channels",
+                "Approve it once and ask the sender afterward",
+                "Ignore the prompt and reply to the sender with your username",
+                "Approve if the message contains the help desk logo"
+              ],
+              "why": "A prompt you did not initiate can indicate credential abuse. Deny it and use the independent reporting channel.",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Phishing"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_1_02",
+              "q": "How should you verify an unexpected help desk message asking you to sign in immediately?",
+              "c": [
+                "Contact the help desk using the official directory or support portal",
+                "Use the phone number in the message",
+                "Reply with account details",
+                "Open the link and judge the page by its logo"
+              ],
+              "why": "An independent channel avoids trusting contact details supplied by the message sender.",
+              "objectives": [
+                "Phishing"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Phishing"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyber_2",
+          "name": "Cyber incident reporting",
+          "objectives": [
+            "Reporting"
+          ],
+          "refs": [
+            {
+              "source": "cyberchallenge",
+              "section": "Reporting"
+            }
+          ],
+          "notes": [
+            "Report suspicious links, lost devices and unusual account activity through your organization’s designated channel promptly.",
+            "Report suspicious account activity, unexpected links you opened, and loss of work devices through the designated incident channel. Preserve the time and relevant observations and follow responder instructions."
+          ],
+          "gloss": [
+            [
+              "Cyber incident reporting",
+              "Report suspicious account activity, unexpected links you opened, and loss of work devices through the designated incident channel. Preserve the time and relevant observations and follow responder instructions."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Cyber incident reporting",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Reporting"
+                }
+              ],
+              "idea": [
+                "Report suspicious links, lost devices and unusual account activity through your organization’s designated channel promptly.",
+                "Report suspicious account activity, unexpected links you opened, and loss of work devices through the designated incident channel. Preserve the time and relevant observations and follow responder instructions."
+              ],
+              "recipe": [
+                "After opening a suspicious link, note the time and actions taken. Report them through the approved channel and follow guidance about retaining the message and device state."
+              ],
+              "oops": [
+                "Do not delay reporting while trying to prove an incident yourself."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Report suspicious links, lost devices and unusual account activity through your organization’s designated channel promptly."
+                },
+                {
+                  "text": "Report suspicious account activity, unexpected links you opened, and loss of work devices through the designated incident channel. Preserve the time and relevant observations and follow responder instructions."
+                },
+                {
+                  "text": "After opening a suspicious link, note the time and actions taken. Report them through the approved channel and follow guidance about retaining the message and device state."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_2_01",
+              "q": "You clicked a suspicious link on a work device. What is the best next step?",
+              "c": [
+                "Report it promptly and follow incident instructions",
+                "Hide it because nothing appeared",
+                "Forward it to friends",
+                "Factory reset without approval"
+              ],
+              "why": "Early reporting supports investigation and containment.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_2_02",
+              "q": "A work device with sensitive material is missing. What should you do when you notice?",
+              "c": [
+                "Use the designated reporting channel promptly and provide the known facts",
+                "Wait until tomorrow in case it turns up",
+                "Post the device and file details publicly",
+                "Ask acquaintances to investigate the device remotely"
+              ],
+              "why": "Timely reporting allows authorized responders to contain the risk. Share sensitive facts only through the designated process.",
+              "objectives": [
+                "Reporting"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Reporting"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyber_3",
+          "name": "Safe device and information handling",
+          "objectives": [
+            "Devices"
+          ],
+          "refs": [
+            {
+              "source": "cyberchallenge",
+              "section": "Devices"
+            }
+          ],
+          "notes": [
+            "Use approved devices, updates and storage. Do not connect unknown removable media or move work data to unapproved services.",
+            "Use approved equipment, connections and storage for work data. Follow organization policy for peripherals, cloud services and sensitive information. Report unrecognized media without connecting it."
+          ],
+          "gloss": [
+            [
+              "Safe device and information handling",
+              "Use approved equipment, connections and storage for work data. Follow organization policy for peripherals, cloud services and sensitive information. Report unrecognized media without connecting it."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Safe device and information handling",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Devices"
+                }
+              ],
+              "idea": [
+                "Use approved devices, updates and storage. Do not connect unknown removable media or move work data to unapproved services.",
+                "Use approved equipment, connections and storage for work data. Follow organization policy for peripherals, cloud services and sensitive information. Report unrecognized media without connecting it."
+              ],
+              "recipe": [
+                "An approved file service is unavailable during a deadline. Ask for an approved alternative instead of moving the work through a personal cloud account."
+              ],
+              "oops": [
+                "A private sharing link on a personal service does not establish authorization."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use approved devices, updates and storage. Do not connect unknown removable media or move work data to unapproved services."
+                },
+                {
+                  "text": "Use approved equipment, connections and storage for work data. Follow organization policy for peripherals, cloud services and sensitive information. Report unrecognized media without connecting it."
+                },
+                {
+                  "text": "An approved file service is unavailable during a deadline. Ask for an approved alternative instead of moving the work through a personal cloud account."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_3_01",
+              "q": "You find an unknown USB drive in a shared office. What should you do?",
+              "c": [
+                "Follow the local reporting procedure without plugging it in",
+                "Plug it into a work laptop",
+                "Copy its files to personal cloud storage",
+                "Give it to an unverified visitor"
+              ],
+              "why": "Unknown media can create an avoidable exposure.",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Devices"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_3_02",
+              "q": "The approved work file service fails during a deadline. Which action best protects the work file?",
+              "c": [
+                "Use a policy-approved alternative or ask the support team for one",
+                "Upload it to personal cloud storage using a private link",
+                "Send it to personal webmail for later transfer",
+                "Copy it to unknown removable media"
+              ],
+              "why": "A private link or a personal account does not establish organizational approval or the required controls.",
+              "objectives": [
+                "Devices"
+              ],
+              "refs": [
+                {
+                  "source": "cyberchallenge",
+                  "section": "Devices"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyber_4",
+          "name": "Identity and credentials",
+          "objectives": [
+            "Identity management"
+          ],
+          "refs": [
+            {
+              "source": "cyberresources",
+              "section": "Identity management"
+            }
+          ],
+          "notes": [
+            "Protect credentials and authenticators, lock your session when stepping away, and use approved sign-in and recovery methods. Report a missing identity credential through the designated process.",
+            "Your work badge is missing. Follow the designated notification and replacement procedure promptly; avoid sharing identifying details through an unapproved message."
+          ],
+          "gloss": [
+            [
+              "Credential",
+              "An item used to prove identity"
+            ],
+            [
+              "MFA",
+              "Authentication using distinct factors"
+            ],
+            [
+              "Authenticator",
+              "A device or method used to prove control"
+            ],
+            [
+              "Session lock",
+              "A way to prevent direct access to an unattended signed-in session"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Identity and credentials",
+              "objectives": [
+                "Identity management"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Identity management"
+                }
+              ],
+              "idea": [
+                "Protect credentials and authenticators, lock your session when stepping away, and use approved sign-in and recovery methods. Report a missing identity credential through the designated process."
+              ],
+              "recipe": [
+                "Your work badge is missing. Follow the designated notification and replacement procedure promptly; avoid sharing identifying details through an unapproved message."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Protect credentials and authenticators, lock your session when stepping away, and use approved sign-in and recovery methods. Report a missing identity credential through the designated process."
+                },
+                {
+                  "text": "Your work badge is missing. Follow the designated notification and replacement procedure promptly; avoid sharing identifying details through an unapproved message."
+                },
+                {
+                  "text": "Work credentials identify their assigned holder. Use approved individual access and recovery.",
+                  "ask": {
+                    "q": "A colleague asks to borrow your work credential to finish an urgent task. What should you do?",
+                    "a": "Keep it under your control and direct them to approved access support",
+                    "wrong": [
+                      "Share it while watching them use it",
+                      "Send the access code separately",
+                      "Leave it at the workstation"
+                    ]
+                  }
+                },
+                {
+                  "text": "Prompt notification allows the organization to revoke or replace a potentially exposed credential.",
+                  "ask": {
+                    "q": "What is appropriate when a work badge used to sign in is missing?",
+                    "a": "Report it through the designated process promptly",
+                    "wrong": [
+                      "Wait to see whether someone uses it",
+                      "Ask a coworker for their badge code",
+                      "Post the identifying details online"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_4_01",
+              "q": "A colleague asks to borrow your work credential to finish an urgent task. What should you do?",
+              "c": [
+                "Keep it under your control and direct them to approved access support",
+                "Share it while watching them use it",
+                "Send the access code separately",
+                "Leave it at the workstation"
+              ],
+              "why": "Work credentials identify their assigned holder. Use approved individual access and recovery.",
+              "objectives": [
+                "Identity management"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Identity management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_4_02",
+              "q": "What is appropriate when a work badge used to sign in is missing?",
+              "c": [
+                "Report it through the designated process promptly",
+                "Wait to see whether someone uses it",
+                "Ask a coworker for their badge code",
+                "Post the identifying details online"
+              ],
+              "why": "Prompt notification allows the organization to revoke or replace a potentially exposed credential.",
+              "objectives": [
+                "Identity management"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Identity management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyber_5",
+          "name": "Protecting classified information, CUI and PII",
+          "objectives": [
+            "Information security and privacy"
+          ],
+          "refs": [
+            {
+              "source": "cyberresources",
+              "section": "Information security and privacy"
+            }
+          ],
+          "notes": [
+            "The type of information and applicable rules determine which systems, recipients and channels can handle it. Minimize personal information and use approved storage and transfer. Report suspected classified spillage through the designated security channel.",
+            "An unexpected attachment appears to contain classified information on a system that is not authorized for it. Stop interacting with it, avoid copying or forwarding, and report via the approved procedure."
+          ],
+          "gloss": [
+            [
+              "PII",
+              "Information that identifies or can be linked to a person"
+            ],
+            [
+              "Classified information",
+              "Information formally protected at a national security classification level"
+            ],
+            [
+              "Spillage",
+              "Sensitive material appearing on a system or channel unauthorized for it"
+            ],
+            [
+              "Minimum necessary",
+              "Use only the information needed for the task under the applicable rules"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Protecting classified information, CUI and PII",
+              "objectives": [
+                "Information security and privacy"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Information security and privacy"
+                }
+              ],
+              "idea": [
+                "The type of information and applicable rules determine which systems, recipients and channels can handle it. Minimize personal information and use approved storage and transfer. Report suspected classified spillage through the designated security channel."
+              ],
+              "recipe": [
+                "An unexpected attachment appears to contain classified information on a system that is not authorized for it. Stop interacting with it, avoid copying or forwarding, and report via the approved procedure."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "The type of information and applicable rules determine which systems, recipients and channels can handle it. Minimize personal information and use approved storage and transfer. Report suspected classified spillage through the designated security channel."
+                },
+                {
+                  "text": "An unexpected attachment appears to contain classified information on a system that is not authorized for it. Stop interacting with it, avoid copying or forwarding, and report via the approved procedure."
+                },
+                {
+                  "text": "The security team can determine safe containment. Copying or forwarding may expand exposure.",
+                  "ask": {
+                    "q": "An unexpected file appears to contain classified material on an unauthorized system. What is the appropriate response?",
+                    "a": "Stop handling the file and follow the designated reporting process",
+                    "wrong": [
+                      "Forward it to peers for identification",
+                      "Open it on another public device",
+                      "Delete everything and report only if asked"
+                    ]
+                  }
+                },
+                {
+                  "text": "Share only the needed information under the applicable data rules and use the approved channel.",
+                  "ask": {
+                    "q": "A team needs a count of requests for a report. The underlying table contains personal data. Which result should be shared if policy allows it?",
+                    "a": "The approved aggregate count using the authorized channel",
+                    "wrong": [
+                      "The original table with all identifiers",
+                      "A public link to the source records",
+                      "The entire table with changed column headings"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_5_01",
+              "q": "An unexpected file appears to contain classified material on an unauthorized system. What is the appropriate response?",
+              "c": [
+                "Stop handling the file and follow the designated reporting process",
+                "Forward it to peers for identification",
+                "Open it on another public device",
+                "Delete everything and report only if asked"
+              ],
+              "why": "The security team can determine safe containment. Copying or forwarding may expand exposure.",
+              "objectives": [
+                "Information security and privacy"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Information security and privacy"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_5_02",
+              "q": "A team needs a count of requests for a report. The underlying table contains personal data. Which result should be shared if policy allows it?",
+              "c": [
+                "The approved aggregate count using the authorized channel",
+                "The original table with all identifiers",
+                "A public link to the source records",
+                "The entire table with changed column headings"
+              ],
+              "why": "Share only the needed information under the applicable data rules and use the approved channel.",
+              "objectives": [
+                "Information security and privacy"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Information security and privacy"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyber_6",
+          "name": "Telework and travel",
+          "objectives": [
+            "Telework"
+          ],
+          "refs": [
+            {
+              "source": "cyberresources",
+              "section": "Telework"
+            }
+          ],
+          "notes": [
+            "Use approved devices, networks, remote-access tools and storage. Protect screens and conversations from bystanders. Follow the organization’s specific travel, peripheral and connection rules.",
+            "A time-sensitive work call includes sensitive information, and you are in a shared public space. Move to an approved private setting or reschedule under the applicable rules."
+          ],
+          "gloss": [
+            [
+              "Telework",
+              "Work carried out from an approved remote setting"
+            ],
+            [
+              "Remote access",
+              "An authorized method of reaching work resources remotely"
+            ],
+            [
+              "Peripheral",
+              "Equipment connected to a computer, such as a drive or camera"
+            ],
+            [
+              "Visual privacy",
+              "Protecting screen content from unauthorized viewers"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Telework and travel",
+              "objectives": [
+                "Telework"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Telework"
+                }
+              ],
+              "idea": [
+                "Use approved devices, networks, remote-access tools and storage. Protect screens and conversations from bystanders. Follow the organization’s specific travel, peripheral and connection rules."
+              ],
+              "recipe": [
+                "A time-sensitive work call includes sensitive information, and you are in a shared public space. Move to an approved private setting or reschedule under the applicable rules."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Use approved devices, networks, remote-access tools and storage. Protect screens and conversations from bystanders. Follow the organization’s specific travel, peripheral and connection rules."
+                },
+                {
+                  "text": "A time-sensitive work call includes sensitive information, and you are in a shared public space. Move to an approved private setting or reschedule under the applicable rules."
+                },
+                {
+                  "text": "Use authorized devices and connections and prevent unauthorized viewing or listening.",
+                  "ask": {
+                    "q": "Which approach protects a work session with sensitive material while traveling?",
+                    "a": "Use the approved equipment and access method in an authorized private setting",
+                    "wrong": [
+                      "Use a public shared workstation",
+                      "Print the material at a public counter",
+                      "Use an unknown USB device for transfer"
+                    ]
+                  }
+                },
+                {
+                  "text": "Peripheral rules address connection and data risks. Check approved options before connecting devices.",
+                  "ask": {
+                    "q": "A work laptop needs a camera for remote meetings. Which should you choose?",
+                    "a": "A peripheral permitted by organization policy",
+                    "wrong": [
+                      "Any found USB-connected camera",
+                      "A borrowed peripheral with an unknown history",
+                      "The cheapest peripheral regardless of policy"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_6_01",
+              "q": "Which approach protects a work session with sensitive material while traveling?",
+              "c": [
+                "Use the approved equipment and access method in an authorized private setting",
+                "Use a public shared workstation",
+                "Print the material at a public counter",
+                "Use an unknown USB device for transfer"
+              ],
+              "why": "Use authorized devices and connections and prevent unauthorized viewing or listening.",
+              "objectives": [
+                "Telework"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Telework"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_6_02",
+              "q": "A work laptop needs a camera for remote meetings. Which should you choose?",
+              "c": [
+                "A peripheral permitted by organization policy",
+                "Any found USB-connected camera",
+                "A borrowed peripheral with an unknown history",
+                "The cheapest peripheral regardless of policy"
+              ],
+              "why": "Peripheral rules address connection and data risks. Check approved options before connecting devices.",
+              "objectives": [
+                "Telework"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Telework"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "dodcyber_7",
+          "name": "Social media and insider-risk reporting",
+          "objectives": [
+            "Social networking and insider risk"
+          ],
+          "refs": [
+            {
+              "source": "cyberresources",
+              "section": "Social networking and insider risk"
+            }
+          ],
+          "notes": [
+            "Protect details about location, work, travel and sensitive duties. A concerning pattern should be reported through the designated channel using observed facts. Avoid public speculation and avoid investigating people on your own.",
+            "A public post appears to reveal nonpublic work details. Report the observed concern privately through the appropriate process and avoid reposting the material."
+          ],
+          "gloss": [
+            [
+              "Oversharing",
+              "Publishing details beyond what is authorized or needed"
+            ],
+            [
+              "Insider risk",
+              "Potential harm from a person with access or knowledge"
+            ],
+            [
+              "Observed fact",
+              "A specific event you can report without speculating"
+            ],
+            [
+              "Designated channel",
+              "The organization's authorized route for a concern"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Social media and insider-risk reporting",
+              "objectives": [
+                "Social networking and insider risk"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Social networking and insider risk"
+                }
+              ],
+              "idea": [
+                "Protect details about location, work, travel and sensitive duties. A concerning pattern should be reported through the designated channel using observed facts. Avoid public speculation and avoid investigating people on your own."
+              ],
+              "recipe": [
+                "A public post appears to reveal nonpublic work details. Report the observed concern privately through the appropriate process and avoid reposting the material."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Protect details about location, work, travel and sensitive duties. A concerning pattern should be reported through the designated channel using observed facts. Avoid public speculation and avoid investigating people on your own."
+                },
+                {
+                  "text": "A public post appears to reveal nonpublic work details. Report the observed concern privately through the appropriate process and avoid reposting the material."
+                },
+                {
+                  "text": "Report facts through the proper channel and avoid further dissemination.",
+                  "ask": {
+                    "q": "You notice a public post that may expose nonpublic work information. How should you respond?",
+                    "a": "Report the observed concern through the designated channel",
+                    "wrong": [
+                      "Share the post widely to ask for opinions",
+                      "Ask unrelated contacts to investigate",
+                      "Publish a copy with identifying details"
+                    ]
+                  }
+                },
+                {
+                  "text": "Specific observed facts give responders a basis for assessment without spreading speculation.",
+                  "ask": {
+                    "q": "Which information is most useful in an authorized report about concerning activity?",
+                    "a": "What you observed, when it happened, and the affected work context",
+                    "wrong": [
+                      "Speculation about motive presented as fact",
+                      "Personal gossip from unrelated sources",
+                      "Private details unrelated to the incident"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "dodcyber_7_01",
+              "q": "You notice a public post that may expose nonpublic work information. How should you respond?",
+              "c": [
+                "Report the observed concern through the designated channel",
+                "Share the post widely to ask for opinions",
+                "Ask unrelated contacts to investigate",
+                "Publish a copy with identifying details"
+              ],
+              "why": "Report facts through the proper channel and avoid further dissemination.",
+              "objectives": [
+                "Social networking and insider risk"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Social networking and insider risk"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "dodcyber_7_02",
+              "q": "Which information is most useful in an authorized report about concerning activity?",
+              "c": [
+                "What you observed, when it happened, and the affected work context",
+                "Speculation about motive presented as fact",
+                "Personal gossip from unrelated sources",
+                "Private details unrelated to the incident"
+              ],
+              "why": "Specific observed facts give responders a basis for assessment without spreading speculation.",
+              "objectives": [
+                "Social networking and insider risk"
+              ],
+              "refs": [
+                {
+                  "source": "cyberresources",
+                  "section": "Social networking and insider risk"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 12,
+        "minutes": 15
+      },
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "supplychain",
+      "code": "Cyber Supply Chain Risk Management prep",
+      "name": "Supplemental preparation",
+      "version": "Topic-based study using public CISA guidance",
+      "status": "partial",
+      "notice": "Topic-based practice on supplier risk, procurement, assurance, continuity and incident coordination.",
+      "coverageSummary": "Seven topic lessons and original scenarios; supplemental study",
+      "gaps": [
+        "A current exact DHS or CISA course listing, enrollment route and equivalence remain unconfirmed.",
+        "Organization-specific assessments, contract review and incident exercises require additional practice."
+      ],
+      "objectives": [
+        "Cyber Supply Chain Risk Management",
+        "Procurement",
+        "Incident coordination",
+        "Inventory and criticality",
+        "Evidence and acceptance",
+        "Continuity and supplier exit",
+        "Supplier incident exercise"
+      ],
+      "topics": [
+        {
+          "id": "supplychain_1",
+          "name": "Supplier risk",
+          "objectives": [
+            "Cyber Supply Chain Risk Management"
+          ],
+          "refs": [
+            {
+              "source": "scrm",
+              "section": "Cyber Supply Chain Risk Management"
+            }
+          ],
+          "notes": [
+            "Identify critical suppliers, their dependencies and the effect of compromise or disruption on a service. Reassess throughout the relationship.",
+            "Start with the service’s critical components, direct suppliers and upstream dependencies. Record the impact of losing each dependency and whether another supplier or process can meet the need."
+          ],
+          "gloss": [
+            [
+              "Supplier risk",
+              "Start with the service’s critical components, direct suppliers and upstream dependencies. Record the impact of losing each dependency and whether another supplier or process can meet the need."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Supplier risk",
+              "objectives": [
+                "Cyber Supply Chain Risk Management"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Cyber Supply Chain Risk Management"
+                }
+              ],
+              "idea": [
+                "Identify critical suppliers, their dependencies and the effect of compromise or disruption on a service. Reassess throughout the relationship.",
+                "Start with the service’s critical components, direct suppliers and upstream dependencies. Record the impact of losing each dependency and whether another supplier or process can meet the need."
+              ],
+              "recipe": [
+                "Two suppliers appear independent but use the same signing service. Record that shared dependency and test how a disruption would affect both supply paths."
+              ],
+              "oops": [
+                "Separate direct suppliers can still share a critical upstream dependency."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Identify critical suppliers, their dependencies and the effect of compromise or disruption on a service. Reassess throughout the relationship."
+                },
+                {
+                  "text": "Start with the service’s critical components, direct suppliers and upstream dependencies. Record the impact of losing each dependency and whether another supplier or process can meet the need."
+                },
+                {
+                  "text": "Two suppliers appear independent but use the same signing service. Record that shared dependency and test how a disruption would affect both supply paths."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_1_01",
+              "q": "A key software supplier depends on one unreviewed update distributor. What should the risk team examine?",
+              "c": [
+                "The distributor dependency and update trust path",
+                "Only the supplier logo",
+                "Only the contract date",
+                "The office furniture"
+              ],
+              "why": "A downstream dependency can affect integrity and continuity.",
+              "objectives": [
+                "Cyber Supply Chain Risk Management"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Cyber Supply Chain Risk Management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_1_02",
+              "q": "Two critical vendors depend on the same upstream service. What should be captured in the risk assessment?",
+              "c": [
+                "A shared dependency and its potential impact on both vendors",
+                "Two fully independent paths with no shared failure impact",
+                "Only the direct purchase price from each vendor",
+                "Only the names of the purchasing staff"
+              ],
+              "why": "A shared upstream dependency can fail both apparently separate supply paths. Document and assess that concentration risk.",
+              "objectives": [
+                "Cyber Supply Chain Risk Management"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Cyber Supply Chain Risk Management"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "supplychain_2",
+          "name": "Risk-aware procurement",
+          "objectives": [
+            "Procurement"
+          ],
+          "refs": [
+            {
+              "source": "scrm",
+              "section": "Procurement"
+            }
+          ],
+          "notes": [
+            "Include security requirements, evidence requests, update practices, incident notification and exit provisions in procurement review.",
+            "Translate security needs into requirements tied to evidence, ownership and review intervals. Vendor assurance can combine documented controls, audit evidence and contract terms appropriate to the risk."
+          ],
+          "gloss": [
+            [
+              "Risk-aware procurement",
+              "Translate security needs into requirements tied to evidence, ownership and review intervals. Vendor assurance can combine documented controls, audit evidence and contract terms appropriate to the risk."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Risk-aware procurement",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Procurement"
+                }
+              ],
+              "idea": [
+                "Include security requirements, evidence requests, update practices, incident notification and exit provisions in procurement review.",
+                "Translate security needs into requirements tied to evidence, ownership and review intervals. Vendor assurance can combine documented controls, audit evidence and contract terms appropriate to the risk."
+              ],
+              "recipe": [
+                "For a supported appliance, request the supported lifetime, security update process, and how the vendor communicates serious incidents. Use that evidence in the decision and follow-up."
+              ],
+              "oops": [
+                "A security promise without evidence gives reviewers little to verify."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Include security requirements, evidence requests, update practices, incident notification and exit provisions in procurement review."
+                },
+                {
+                  "text": "Translate security needs into requirements tied to evidence, ownership and review intervals. Vendor assurance can combine documented controls, audit evidence and contract terms appropriate to the risk."
+                },
+                {
+                  "text": "For a supported appliance, request the supported lifetime, security update process, and how the vendor communicates serious incidents. Use that evidence in the decision and follow-up."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_2_01",
+              "q": "A vendor promises secure updates but offers no process or evidence. What is a useful next step?",
+              "c": [
+                "Request documented controls and assess the gap",
+                "Assume the promise is sufficient",
+                "Skip security review for speed",
+                "Give full production access immediately"
+              ],
+              "why": "Evidence and contract requirements help assess supplier claims.",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Procurement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_2_02",
+              "q": "Which procurement requirement makes incident reporting easier to verify?",
+              "c": [
+                "A defined notification deadline, designated contact and required information",
+                "A generic promise to prioritize security",
+                "An informal promise to call someone when convenient",
+                "A purchase discount tied to annual volume"
+              ],
+              "why": "A deadline, owner and expected information turn a general expectation into a requirement that can be checked.",
+              "objectives": [
+                "Procurement"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Procurement"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "supplychain_3",
+          "name": "Supplier incident coordination",
+          "objectives": [
+            "Incident coordination"
+          ],
+          "refs": [
+            {
+              "source": "scrm",
+              "section": "Incident coordination"
+            }
+          ],
+          "notes": [
+            "Define who contacts the supplier and internal responders, what evidence is shared, and how affected services are isolated and restored.",
+            "Use a current component inventory to scope a supplier incident. Coordinate with the supplier and internal responders through established channels, and validate any recovery action before returning affected services to use."
+          ],
+          "gloss": [
+            [
+              "Supplier incident coordination",
+              "Use a current component inventory to scope a supplier incident. Coordinate with the supplier and internal responders through established channels, and validate any recovery action before returning affected services to use."
+            ],
+            [
+              "Scenario",
+              "Apply the lesson to a fictional situation"
+            ],
+            [
+              "Evidence",
+              "Observed facts before a decision"
+            ],
+            [
+              "Verification",
+              "Check the result after action"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Supplier incident coordination",
+              "objectives": [
+                "Incident coordination"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Incident coordination"
+                }
+              ],
+              "idea": [
+                "Define who contacts the supplier and internal responders, what evidence is shared, and how affected services are isolated and restored.",
+                "Use a current component inventory to scope a supplier incident. Coordinate with the supplier and internal responders through established channels, and validate any recovery action before returning affected services to use."
+              ],
+              "recipe": [
+                "A supplier lists affected releases. Match those versions against your inventory, confirm the scope with service owners, and follow the incident plan for containment and recovery."
+              ],
+              "oops": [
+                "Use the deployed versions, not purchase dates alone, to scope a software incident."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Define who contacts the supplier and internal responders, what evidence is shared, and how affected services are isolated and restored."
+                },
+                {
+                  "text": "Use a current component inventory to scope a supplier incident. Coordinate with the supplier and internal responders through established channels, and validate any recovery action before returning affected services to use."
+                },
+                {
+                  "text": "A supplier lists affected releases. Match those versions against your inventory, confirm the scope with service owners, and follow the incident plan for containment and recovery."
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_3_01",
+              "q": "A vendor reports a compromised update package. What should your team do first?",
+              "c": [
+                "Activate the incident plan and coordinate affected inventory and containment",
+                "Deploy the package everywhere",
+                "Wait for a marketing statement",
+                "Erase supplier records"
+              ],
+              "why": "Coordinated inventory and containment limit downstream impact.",
+              "objectives": [
+                "Incident coordination"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Incident coordination"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_3_02",
+              "q": "A supplier identifies the affected software versions. What should responders use first to identify potentially affected systems?",
+              "c": [
+                "An asset and software version inventory",
+                "The supplier’s marketing brochure",
+                "The team’s general contact list alone",
+                "The last vendor invoice without deployment records"
+              ],
+              "why": "Comparing affected versions with deployed versions produces a defensible first scope for containment and verification.",
+              "objectives": [
+                "Incident coordination"
+              ],
+              "refs": [
+                {
+                  "source": "scrm",
+                  "section": "Incident coordination"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "supplychain_4",
+          "name": "Inventory and supplier criticality",
+          "objectives": [
+            "Inventory and criticality"
+          ],
+          "refs": [
+            {
+              "source": "nist161",
+              "section": "Inventory and criticality"
+            }
+          ],
+          "notes": [
+            "Link products, versions, hosted services and dependencies to the business functions they support. Identify suppliers with privileged access or a large service impact. Reassess when versions, ownership or service dependencies change.",
+            "A public scheduling service depends on a hosted messaging service. Add the hosted dependency to the inventory and prioritize it according to the service impact if it fails."
+          ],
+          "gloss": [
+            [
+              "Dependency",
+              "A component or service that another capability relies on"
+            ],
+            [
+              "Criticality",
+              "How much a failure would affect important functions"
+            ],
+            [
+              "Inventory",
+              "A record of known products, versions and service owners"
+            ],
+            [
+              "Concentration",
+              "Reliance on one supplier or a shared upstream service"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Inventory and supplier criticality",
+              "objectives": [
+                "Inventory and criticality"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Inventory and criticality"
+                }
+              ],
+              "idea": [
+                "Link products, versions, hosted services and dependencies to the business functions they support. Identify suppliers with privileged access or a large service impact. Reassess when versions, ownership or service dependencies change."
+              ],
+              "recipe": [
+                "A public scheduling service depends on a hosted messaging service. Add the hosted dependency to the inventory and prioritize it according to the service impact if it fails."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Link products, versions, hosted services and dependencies to the business functions they support. Identify suppliers with privileged access or a large service impact. Reassess when versions, ownership or service dependencies change."
+                },
+                {
+                  "text": "A public scheduling service depends on a hosted messaging service. Add the hosted dependency to the inventory and prioritize it according to the service impact if it fails."
+                },
+                {
+                  "text": "Link the dependency and owner to the affected business function so the risk can be prioritized.",
+                  "ask": {
+                    "q": "What belongs in a supplier inventory for an externally hosted critical service?",
+                    "a": "The hosted dependency, service owner and business impact",
+                    "wrong": [
+                      "Only the local server serial numbers",
+                      "Only travel and office expenses",
+                      "Only renewal dates without services"
+                    ]
+                  }
+                },
+                {
+                  "text": "A subcontractor change can alter access, concentration and recovery assumptions.",
+                  "ask": {
+                    "q": "Which change should trigger a fresh supplier risk review?",
+                    "a": "A merger moves a critical service to a different subcontractor",
+                    "wrong": [
+                      "A typo in an internal note is corrected",
+                      "An unrelated printer is renamed",
+                      "A user changes their theme"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_4_01",
+              "q": "What belongs in a supplier inventory for an externally hosted critical service?",
+              "c": [
+                "The hosted dependency, service owner and business impact",
+                "Only the local server serial numbers",
+                "Only travel and office expenses",
+                "Only renewal dates without services"
+              ],
+              "why": "Link the dependency and owner to the affected business function so the risk can be prioritized.",
+              "objectives": [
+                "Inventory and criticality"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Inventory and criticality"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_4_02",
+              "q": "Which change should trigger a fresh supplier risk review?",
+              "c": [
+                "A merger moves a critical service to a different subcontractor",
+                "A typo in an internal note is corrected",
+                "An unrelated printer is renamed",
+                "A user changes their theme"
+              ],
+              "why": "A subcontractor change can alter access, concentration and recovery assumptions.",
+              "objectives": [
+                "Inventory and criticality"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Inventory and criticality"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "supplychain_5",
+          "name": "Supplier assurance and acceptance",
+          "objectives": [
+            "Evidence and acceptance"
+          ],
+          "refs": [
+            {
+              "source": "nist161",
+              "section": "Evidence and acceptance"
+            }
+          ],
+          "notes": [
+            "Seek evidence proportionate to risk, such as support commitments, control documentation, tested update processes or independent assessment. Assign an owner and record accepted residual risk, mitigations and review dates.",
+            "A supplier documents timely updates but provides no evidence that the recovery process has been tested. Record the gap and ask for evidence or a compensating measure before approval."
+          ],
+          "gloss": [
+            [
+              "Assurance evidence",
+              "Material that supports a claim about controls"
+            ],
+            [
+              "Residual risk",
+              "Risk that remains after controls or mitigations"
+            ],
+            [
+              "Mitigation",
+              "A measure that reduces likelihood or impact"
+            ],
+            [
+              "Acceptance",
+              "An accountable decision about the remaining risk"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Supplier assurance and acceptance",
+              "objectives": [
+                "Evidence and acceptance"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Evidence and acceptance"
+                }
+              ],
+              "idea": [
+                "Seek evidence proportionate to risk, such as support commitments, control documentation, tested update processes or independent assessment. Assign an owner and record accepted residual risk, mitigations and review dates."
+              ],
+              "recipe": [
+                "A supplier documents timely updates but provides no evidence that the recovery process has been tested. Record the gap and ask for evidence or a compensating measure before approval."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Seek evidence proportionate to risk, such as support commitments, control documentation, tested update processes or independent assessment. Assign an owner and record accepted residual risk, mitigations and review dates."
+                },
+                {
+                  "text": "A supplier documents timely updates but provides no evidence that the recovery process has been tested. Record the gap and ask for evidence or a compensating measure before approval."
+                },
+                {
+                  "text": "Evidence and an owner decision make the risk judgment reviewable.",
+                  "ask": {
+                    "q": "A supplier’s claim is important to service continuity. What supports a stronger acceptance decision?",
+                    "a": "Relevant evidence and a documented owner decision",
+                    "wrong": [
+                      "A logo on their marketing website",
+                      "An informal promise with no scope",
+                      "A lower price without risk review"
+                    ]
+                  }
+                },
+                {
+                  "text": "Record the remaining exposure and who accepted it with the applicable controls and follow-up.",
+                  "ask": {
+                    "q": "A risk cannot be fully removed before launch. What should be recorded?",
+                    "a": "The remaining risk, chosen mitigation, approving owner and review date",
+                    "wrong": [
+                      "Only the vendor’s contact email",
+                      "Only a passing marketing score",
+                      "Only the requested go-live date"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_5_01",
+              "q": "A supplier’s claim is important to service continuity. What supports a stronger acceptance decision?",
+              "c": [
+                "Relevant evidence and a documented owner decision",
+                "A logo on their marketing website",
+                "An informal promise with no scope",
+                "A lower price without risk review"
+              ],
+              "why": "Evidence and an owner decision make the risk judgment reviewable.",
+              "objectives": [
+                "Evidence and acceptance"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Evidence and acceptance"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_5_02",
+              "q": "A risk cannot be fully removed before launch. What should be recorded?",
+              "c": [
+                "The remaining risk, chosen mitigation, approving owner and review date",
+                "Only the vendor’s contact email",
+                "Only a passing marketing score",
+                "Only the requested go-live date"
+              ],
+              "why": "Record the remaining exposure and who accepted it with the applicable controls and follow-up.",
+              "objectives": [
+                "Evidence and acceptance"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Evidence and acceptance"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "supplychain_6",
+          "name": "Continuity and supplier exit",
+          "objectives": [
+            "Continuity and supplier exit"
+          ],
+          "refs": [
+            {
+              "source": "nist161",
+              "section": "Continuity and supplier exit"
+            }
+          ],
+          "notes": [
+            "Plan for unavailability and termination before they happen. Define data return, account revocation, retention and deletion requirements, portable exports, alternate service paths, and responsibility for transition.",
+            "A supplier ends a critical service. Test a usable export and transition plan before completion, and verify that access and data disposition follow the agreement."
+          ],
+          "gloss": [
+            [
+              "Continuity",
+              "Ability to sustain important functions during disruption"
+            ],
+            [
+              "Exit plan",
+              "Steps to transition away from a provider"
+            ],
+            [
+              "Data portability",
+              "Ability to move usable data to a different system"
+            ],
+            [
+              "Revocation",
+              "Removal of an account or permission"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Continuity and supplier exit",
+              "objectives": [
+                "Continuity and supplier exit"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Continuity and supplier exit"
+                }
+              ],
+              "idea": [
+                "Plan for unavailability and termination before they happen. Define data return, account revocation, retention and deletion requirements, portable exports, alternate service paths, and responsibility for transition."
+              ],
+              "recipe": [
+                "A supplier ends a critical service. Test a usable export and transition plan before completion, and verify that access and data disposition follow the agreement."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Plan for unavailability and termination before they happen. Define data return, account revocation, retention and deletion requirements, portable exports, alternate service paths, and responsibility for transition."
+                },
+                {
+                  "text": "A supplier ends a critical service. Test a usable export and transition plan before completion, and verify that access and data disposition follow the agreement."
+                },
+                {
+                  "text": "A representative restore tests the export’s usability and the transition assumptions.",
+                  "ask": {
+                    "q": "Which step best tests whether a supplier exit is practical?",
+                    "a": "Restore a representative export into the replacement environment",
+                    "wrong": [
+                      "Count the number of vendor employees",
+                      "Archive a screenshot of a pricing page",
+                      "Assume a file extension proves compatibility"
+                    ]
+                  }
+                },
+                {
+                  "text": "Removing and verifying supplier access closes a risk that otherwise persists after termination.",
+                  "ask": {
+                    "q": "Which control closes access when a support contract ends?",
+                    "a": "Revoke supplier accounts, tokens and approved remote access through the exit procedure",
+                    "wrong": [
+                      "Leave access available indefinitely",
+                      "Share the accounts with the next vendor",
+                      "Change only a document title"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_6_01",
+              "q": "Which step best tests whether a supplier exit is practical?",
+              "c": [
+                "Restore a representative export into the replacement environment",
+                "Count the number of vendor employees",
+                "Archive a screenshot of a pricing page",
+                "Assume a file extension proves compatibility"
+              ],
+              "why": "A representative restore tests the export’s usability and the transition assumptions.",
+              "objectives": [
+                "Continuity and supplier exit"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Continuity and supplier exit"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_6_02",
+              "q": "Which control closes access when a support contract ends?",
+              "c": [
+                "Revoke supplier accounts, tokens and approved remote access through the exit procedure",
+                "Leave access available indefinitely",
+                "Share the accounts with the next vendor",
+                "Change only a document title"
+              ],
+              "why": "Removing and verifying supplier access closes a risk that otherwise persists after termination.",
+              "objectives": [
+                "Continuity and supplier exit"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Continuity and supplier exit"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "id": "supplychain_7",
+          "name": "Supplier incident tabletop",
+          "objectives": [
+            "Supplier incident exercise"
+          ],
+          "refs": [
+            {
+              "source": "nist161",
+              "section": "Supplier incident exercise"
+            }
+          ],
+          "notes": [
+            "Exercise supplier incident roles, notice timing and the approved communication channel. Use affected versions and service owners to scope impact. Confirm containment, recovery verification and actions for improving the playbook.",
+            "A vendor reports a problem with two approved service versions. Build a list of deployments and owners, preserve relevant evidence, decide how to handle exposure with responders, and test recovery criteria."
+          ],
+          "gloss": [
+            [
+              "Tabletop",
+              "A discussion-based rehearsal of a response"
+            ],
+            [
+              "Playbook",
+              "An approved plan for a class of incidents"
+            ],
+            [
+              "Scope",
+              "The potentially affected assets or services"
+            ],
+            [
+              "Recovery criteria",
+              "Evidence required before returning service to normal"
+            ]
+          ],
+          "lessons": [
+            {
+              "t": "Supplier incident tabletop",
+              "objectives": [
+                "Supplier incident exercise"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Supplier incident exercise"
+                }
+              ],
+              "idea": [
+                "Exercise supplier incident roles, notice timing and the approved communication channel. Use affected versions and service owners to scope impact. Confirm containment, recovery verification and actions for improving the playbook."
+              ],
+              "recipe": [
+                "A vendor reports a problem with two approved service versions. Build a list of deployments and owners, preserve relevant evidence, decide how to handle exposure with responders, and test recovery criteria."
+              ],
+              "oops": [
+                "Follow the applicable organization procedure before acting on a real case."
+              ],
+              "eli": "",
+              "steps": [
+                {
+                  "text": "Exercise supplier incident roles, notice timing and the approved communication channel. Use affected versions and service owners to scope impact. Confirm containment, recovery verification and actions for improving the playbook."
+                },
+                {
+                  "text": "A vendor reports a problem with two approved service versions. Build a list of deployments and owners, preserve relevant evidence, decide how to handle exposure with responders, and test recovery criteria."
+                },
+                {
+                  "text": "A role-based rehearsal tests whether the required contact and decision path can be found.",
+                  "ask": {
+                    "q": "In a tabletop, which action best checks the supplier notification process?",
+                    "a": "Ask the assigned owner to locate the contact, deadline and required notice details",
+                    "wrong": [
+                      "Review a vendor pricing chart",
+                      "Send a live emergency announcement to all customers",
+                      "Skip contact details and discuss unrelated risks"
+                    ]
+                  }
+                },
+                {
+                  "text": "Verify the remedial action and affected service behavior before returning to normal operation.",
+                  "ask": {
+                    "q": "What evidence should support restoring an affected service?",
+                    "a": "A validated remediation and service check covering the affected deployments",
+                    "wrong": [
+                      "A supplier press release alone",
+                      "Elapsed time since the alert",
+                      "A successful sign-in to an unrelated service"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "bank": [
+            {
+              "id": "supplychain_7_01",
+              "q": "In a tabletop, which action best checks the supplier notification process?",
+              "c": [
+                "Ask the assigned owner to locate the contact, deadline and required notice details",
+                "Review a vendor pricing chart",
+                "Send a live emergency announcement to all customers",
+                "Skip contact details and discuss unrelated risks"
+              ],
+              "why": "A role-based rehearsal tests whether the required contact and decision path can be found.",
+              "objectives": [
+                "Supplier incident exercise"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Supplier incident exercise"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            },
+            {
+              "id": "supplychain_7_02",
+              "q": "What evidence should support restoring an affected service?",
+              "c": [
+                "A validated remediation and service check covering the affected deployments",
+                "A supplier press release alone",
+                "Elapsed time since the alert",
+                "A successful sign-in to an unrelated service"
+              ],
+              "why": "Verify the remedial action and affected service behavior before returning to normal operation.",
+              "objectives": [
+                "Supplier incident exercise"
+              ],
+              "refs": [
+                {
+                  "source": "nist161",
+                  "section": "Supplier incident exercise"
+                }
+              ],
+              "status": "verified",
+              "checked": "2026-12-08"
+            }
+          ]
+        }
+      ],
+      "kind": "government",
+      "exam": {
+        "mode": "practice",
+        "count": 12,
+        "minutes": 15
+      },
+      "checked": "2026-12-08"
     },
     {
       "id": "faa107",
@@ -93572,7 +100746,7 @@ window.STUDYGOAT_CATALOG = {
       ]
     }
   ],
-  "updated": "2026-11-23",
+  "updated": "2026-12-08",
   "technicianPool": {
     "version": "2026-2030-feb19-text-v1",
     "title": "NCVEC Technician question pool study and practice exams",

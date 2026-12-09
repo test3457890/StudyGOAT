@@ -14,5 +14,6 @@ jobs:
       - run: npx playwright install chromium
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm run test:pool
+      - run: npm run catalog:check
       - run: npm test
       - run: npm run test:browser

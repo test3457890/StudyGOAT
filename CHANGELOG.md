@@ -2,6 +2,15 @@
 
 ## December 8, 2026
 
+Build `2026.12.08.3`.
+
+- Added Network+ N10-009 preparation with 30 guided lessons, including five interactive cases, and 80 original questions with a 50-question weighted practice option.
+- Added supplemental DoD CUI, DoD Cyber Awareness Challenge and cyber supply chain risk preparation with 21 lessons and 42 original questions.
+- Generated a full 64-course inventory with separate academic and NCVEC scopes, category navigation, and a detailed state and DC directory.
+
+
+## December 8, 2026
+
 Build `2026.12.08.2`.
 
 - CS 315 Hash table practice has a clearer layout for formulas, slots, and typed answers on desktop and mobile.
