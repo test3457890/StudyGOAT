@@ -11,9 +11,14 @@
 - Passed the local build, catalog and unit checks, all nine Chromium scripts and the official pool comparison. Verified every existing catalog track and pool item against main.
 - Expanded all 25 Network+ objective lessons, authored 25 more questions, added five interactive cases and a weighted practice option, and added four lessons and eight questions to each of the three supplemental tracks.
 
+- Published and verified build `2026.12.08.3` through PR #90, including the live catalog, Pages deployment and public Wiki.
+- Built the first next-segment draft with Cisco's six public path areas, original defensive scenarios and a Network+ overlap check.
+- Added the 30 remaining study modules and reconciled the course list. The two retired FEMA entries are CISA-based topic refreshers. The Microsoft entry uses the active Defender XDR assessment and SANS is recorded as an external opportunity.
+
 ## Pending
 
-- Verify and merge the authorized PR, then check the live application catalog and update the public Wiki course pages.
+- Confirm combined browser and CI results in [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) before a release decision.
+- Current AttackIQ Academy enrollment and any provider-only assessments remain provider-managed. The original track uses the public overview and issuer badge description.
 - Independent Network+ technical review, additional live device configuration and broader physical/wireless lab work remain future work.
 - Manual screen-reader and cross-browser reviews remain future work.
 

@@ -1,15 +1,11 @@
 # Project state
 
-- Release branch `feature/network-government-courses-status`, targeting `main`
-- Build commit `ea12bd0b387f932b1ec138de22358cf4ce3661bf`
-- [Release PR #90](https://github.com/test3457890/StudyGOAT/pull/90) records the merge and deployment evidence.
-- Original base `74419f64f51e09a2c47dba8ede757dce26342cba`. The 24 changed files from the previous Work snapshot matched initial draft head `d66d57042560e826d5cb9a524f3d8f6562db5b14` after line-ending normalization.
-- Build `2026.12.08.3` has 64 built-in courses (3 academic selectors and 61 tracks), 619 catalog lessons, 1,656 original catalog questions, and 409 separate NCVEC items.
-- Network+ has 30 guided lessons, five interactive cases, 80 original questions and a 50-question weighted practice option. Each government or supply-chain module has seven lessons and 14 questions.
-- Modified files are in `courses/`, `docs/`, `tests/`, `StudyGOAT.html`, `README.md`, `CHANGELOG.md`, `package.json`, the verification workflow, the three root agent guides and `.handoff/`. Run `git diff --name-only d66d570..HEAD` for the exact list.
-- The [Wiki course index](https://github.com/test3457890/StudyGOAT/wiki/Draft-Course-Preview) uses the earlier preview URL so existing links continue to work.
-- See [latest tests](TEST_RESULTS.md) for the build SHA and verification links.
-- The [PR](https://github.com/test3457890/StudyGOAT/actions/runs/48202090362) and [push](https://github.com/test3457890/StudyGOAT/actions/runs/48202084381) verification runs passed at `2b36e53ec79097611a034a40fd09b9ffc0dd36c9`.
-- Deferred additions and priorities are in the [next build notes](NEXT_BUILD_NOTES.md).
-- Release to `main` and GitHub Pages was explicitly authorized. Verify the release candidate and final published build before starting the next course segment.
-- Next action after publication: verify the Cisco Junior Cybersecurity Analyst Career Path and map overlap with Network+ using the next-build notes.
+- Current branch `feature/cisco-cybersecurity-path` and draft build `2026.12.08.4`. Run `git rev-parse HEAD` to resolve the latest checkpoint. Expansion work builds on Cisco draft commit `f706f5f7fceb9b05e8fdb3fcd9fd2a74fd572001`.
+- Active [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92).
+- Merged `main` through `2dae31ac04fc354cb4883efe0b33ac658f60cc3e`, which adds the mixed-quiz Previous control. [Release PR #90](https://github.com/test3457890/StudyGOAT/pull/90) records the last catalog release, build `2026.12.08.3`.
+- The Cisco draft adds 12 guided lessons, three interactive cases and 36 original questions mapped to six public NetAcad areas. The source and [Network+ overlap](../docs/wiki/Cisco-Junior-Cybersecurity-Analyst.md#coverage-and-overlap) are documented. Cisco awards the official path completion and any CCST 100-160 credential.
+- The [training expansion](../docs/wiki/Training-Expansion.md) adds 30 provider-linked or topic-based modules, 60 lessons and 120 original questions across federal security, technical cybersecurity, and emergency management. It also records the SANS application opportunity.
+- Draft catalog has 95 built-in courses (3 academic selectors and 92 catalog tracks), 691 catalog lessons, 1,812 original catalog questions and 409 separate NCVEC items. The lesson and original question totals exclude academic modules. All 62 previous draft tracks, their source records and the NCVEC pool match the prior checkpoint.
+- Modified files are the catalog source and generated browser data, release and coverage documentation, the app changelog, content and browser checks, and these handoff files. Use `git diff --name-only origin/main...HEAD` for the exact list.
+- See [test results](TEST_RESULTS.md) for local results and the linked GitHub Actions checks.
+- Next action: verify the combined Chromium and Actions results, review the training expansion inventory, and leave the checked draft ready for a release decision.

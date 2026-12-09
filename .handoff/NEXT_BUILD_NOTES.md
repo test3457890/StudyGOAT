@@ -1,6 +1,6 @@
 # Future build notes
 
-Deferred catalog intake recorded December 8, 2026. Confirm the current official titles, links, availability and scope before authoring. See [tasks](TASKS.md) for current work.
+Course intake recorded December 8, 2026. The combined [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) implements the remaining list. See the [inventory and source reconciliation](../docs/wiki/Training-Expansion.md) for retirements, provider links, and the SANS application opportunity.
 
 ## Seven priorities in the requested order
 
@@ -11,8 +11,8 @@ Deferred catalog intake recorded December 8, 2026. Confirm the current official 
 | Vulnerability Management | Qualys | Enterprise vulnerability-management tools |
 | Counterintelligence Awareness and Reporting | DCSA | Counterintelligence awareness and reporting |
 | Introduction to Risk Management Framework | DCSA | Federal and defense-contractor cybersecurity |
-| Mandatory CUI Training | DoD | Government information protection. Review the existing prep in draft PR #90 before expanding it. |
-| DHS Cyber Supply Chain Management | DHS | Procurement and supply-chain security. Confirm the exact course listing before mapping the existing topic-based prep in draft PR #90. |
+| Mandatory CUI Training | DoD | Government information protection. Released in PR #90. |
+| DHS Cyber Supply Chain Management | DHS | Procurement and supply-chain security. The topic-based prep was released in PR #90. The exact DHS listing remains unconfirmed. |
 
 ## Federal government and Department of Defense
 
@@ -64,8 +64,8 @@ Resolve current FEMA course suffixes and titles when selecting material.
 
 ## SANS Cyber Academy opportunity
 
-Track this as an external application opportunity. The lead describes a competitive, funded pathway of roughly one year that may include GIAC Foundational Cybersecurity Technologies (GFACT), GIAC Security Essentials (GSEC), and GIAC Certified Incident Handler (GCIH). Verify the specific academy track, eligibility, application dates, funding, duration, and included exams before presenting these details as current.
+The [training expansion inventory](../docs/wiki/Training-Expansion.md#sans-cyber-academy) records SANS's approximately nine-month funded program, listed GIAC exams and 2027 application windows as checked December 8, 2026. Eligibility and application dates are maintained by SANS.
 
 ## Where to start
 
-Verify the Cisco Junior Cybersecurity Analyst Career Path and check for overlap with Network+ and the other Cisco courses. Use the ranked list for later course decisions.
+Read the [training inventory](../docs/wiki/Training-Expansion.md) and the [current verification record](TEST_RESULTS.md). Use the list above as intake history when deciding what to expand later. AttackIQ starts with defensive evidence mapping and detection coverage. Qualys starts with asset inventory, prioritization and verification.

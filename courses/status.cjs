@@ -42,6 +42,8 @@ const managed={
  'docs/wiki/Study-Tools.md':['SUMMARY'],
  'docs/Publication Status.md':['SUMMARY'],
  'docs/wiki/Network-Plus.md':['NETWORK009'],
+ 'docs/wiki/Cisco-Junior-Cybersecurity-Analyst.md':['CISCOCCST'],
+ 'docs/wiki/Training-Expansion.md':['TRAINING_EXPANSION'],
  'docs/wiki/DoD-CUI-Training-Prep.md':['DODCUI'],
  'docs/wiki/DoD-Cyber-Awareness-Prep.md':['DODCYBER'],
  'docs/wiki/Cyber-Supply-Chain-Risk-Prep.md':['SUPPLYCHAIN']
@@ -93,10 +95,29 @@ function courseBlock(track){
  return [summary,'### Exam domain weights',domains,'### Objective coverage matrix',
   'Each row maps an official objective number to an in-app lesson title and the suffixes of its question IDs. For example, objective 1.1 item 02 has ID `network009_1_1_02`. All rows are partial.',matrix,'### Course-wide gaps',gaps].join('\n\n');
 }
+function expansionBlock(data){
+ const collections=new Map();
+ for(const track of data.tracks.filter(track=>track.collection)){
+  const {lessons,questions}=totals(track);
+  const source=data.sources[track.topics[0].refs[0].source];
+  const retired=data.sources[track.retiredSource];
+  const extraSources=track.topics[0].refs.slice(1).map(ref=>data.sources[ref.source]);
+  const links=retired
+   ? [`[FEMA retirement notice](${retired.url})`, `[${source.publisher} ${source.title}](${source.url})`]
+   : [`[${source.publisher} – ${track.providerTitle}](${source.url})`, ...extraSources.map(ref=>`[${ref.title}](${ref.url})`)];
+  const skills=track.topics.map(topic=>topic.name).join(' and ');
+  const row=`| ${track.code} | ${lessons} | ${questions} | ${links.join(' · ')} | ${skills} |`;
+  if(!collections.has(track.collection))collections.set(track.collection,[]);
+  collections.get(track.collection).push(row);
+ }
+ const header='| StudyGOAT module | Lessons | Questions | Source | Selected practice |\n| --- | ---: | ---: | --- | --- |';
+ return [...collections].map(([name,rows])=>`## ${name}\n\n${header}\n${rows.join('\n')}`).join('\n\n');
+}
 function block(data,kind,filename){
  let body=summary(data);
  const course=data.tracks.find(track=>track.id.toUpperCase()===kind);
  if(course)body=courseBlock(course);
+ if(kind==='TRAINING_EXPANSION')body=expansionBlock(data);
  if(kind==='TABLE'){
   const academic=academicCourses().map(([,code,description])=>`| ${code} | ${description} |`).join('\n');
   const rows=tracks=>tracks.map(t=>`| ${t.code} | ${totals(t).lessons} | ${totals(t).questions} | ${summaries[t.id]||t.coverageSummary||'Selected topics; see in-app Sources & coverage'} |`).join('\n');
