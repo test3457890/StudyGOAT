@@ -4,7 +4,7 @@
 
 - Windows PowerShell passed the installer regression for path validation, nested runtime dependencies, preserving unrelated local files and rollback when a file is locked.
 - A disposable Windows copy successfully updated from the official GitHub archive and detected the installed revision on a second check. It kept the test backup file and the same app path. An isolated Windows browser profile resumed the same answered quiz after updating and retained its score.
-- All local unit and browser scripts and catalog validation passed. The new browser check covers newer and current hosted versions, cancelled refresh, network failure and offline launcher guidance.
+- All local unit and browser scripts and catalog validation passed. The new browser check covers newer and current hosted versions, cancelled refresh, network failure and offline launcher guidance. The inherited spacing check now uses a known quicksort trace for the Mixed Quiz walkthrough, which passed three consecutive local runs.
 
 ## CS 315 mixed practice control spacing
 
