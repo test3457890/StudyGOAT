@@ -119,3 +119,4 @@
 
 - The push workflow passed the pool, catalog, unit, Chromium and Windows updater checks at `355e41d`. The required PR check on the same file tree stalled at the Chromium step.
 - Set a 15-minute limit on the Linux verification job in `.github/workflows/verify.yml`. Next action: verify the new run on [PR #100](https://github.com/test3457890/StudyGOAT/pull/100), merge after the required checks pass, and confirm the GitHub Pages deployment.
+- The PR workflow passed at `f2419ef`. The duplicate feature-branch push workflow kept the required `verify` check in progress. Run verification on pull requests and pushes to `main` so feature branches produce a single required check.
