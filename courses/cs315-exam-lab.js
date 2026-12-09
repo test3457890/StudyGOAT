@@ -1582,11 +1582,10 @@ function installCs315ExamLab() {
     if(q.steps){
       const steps=element('ol',detail);q.steps.forEach(text=>element('li',steps,text));
     }else element('p',detail,q.why);
-    if(!entry.correct)window.StudyWalk?.offer(detail,()=>q.walk?.()?.steps||labRowTrace(entry.ref.kind==='mc'?entry.ref.id:null)?.steps||StudyWalk.explanation({
-      prompt:q.prompt,
-      viz:q.tree?treeSVG(treeFromSlots(q.tree)):q.graph?graphSVG(q.graph):q.code?codeViz(q.code.split('\n')):'',
-      answer:format(q.kind==='draw'?q.answers:q.correct),why:esc(q.why||''),instructions:q.steps
-    }));
+    if(!entry.correct){
+      if(entry.ref.kind==='mc')offerLabWalk(detail,entry.ref.id);
+      else if(q.walk?.())window.StudyWalk?.offer(detail,()=>q.walk().steps);
+    }
     window.studyUpgrades?.addReadAloud?.(detail,()=>[q.prompt,'Your answer: '+(format(yours||[])||'Skipped'),
       'Correct answer: '+format(q.kind==='draw'?q.answers:q.correct),'Hint: '+q.hint,...(q.steps||[q.why])].join('. '),
     'Read review',{groupLabel:'Assessment review playback'});

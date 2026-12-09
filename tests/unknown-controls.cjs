@@ -124,6 +124,8 @@ const path=require('node:path');
     await page.getByRole('button',{name:/I don't know/}).click();
     assert.equal(await page.evaluate(()=>EX.ans[0]),'__unknown__');
     assert.ok(await page.evaluate(()=>!!EX.unknown[0]));
+    await page.getByRole('button',{name:'Read explanation'}).click();
+    assert.match(await page.evaluate(()=>spoken.join(' ')),/Correct answer:/);
     await page.evaluate(()=>exSet(0));
     assert.equal(await page.evaluate(()=>EX.ans[0]),'__unknown__');
     await page.evaluate(()=>exSubmit(false));

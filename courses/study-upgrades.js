@@ -208,6 +208,13 @@ function installStudyUpgrades() {
     const controls=document.createElement('div');
     question.after(controls);
     control(controls,()=>questionSpeech(question),'Read test question',{groupLabel:'Practice test playback'});
+    const reveal=view.querySelector('#qc .fb.show');
+    if(EX?.unknown?.[EX.i]&&reveal){
+      const item=EX.items[EX.i];
+      const explanation=document.createElement('div');reveal.after(explanation);
+      control(explanation,()=>speechText(reveal),'Read explanation',{groupLabel:'Explanation playback'});
+      if(item.q)StudyWalk.offerQuestion(explanation,item.q);
+    }
   };
   const baseReviewOpen=trOpen;
   trOpen=function(){

@@ -2697,7 +2697,7 @@ function drawStep(){const st=LS.steps[LS.i],n=LS.steps.length,lc=document.getEle
  });
  if(complete&&!S.done[doneKey(LS.id,LS.li)]){S.done[doneKey(LS.id,LS.li)]=1;S.xp+=5;save();hud()}}
 function predictAns(i){const st=LS.steps[LS.i];const pick=st.ask.c[i];const ok=pick===st.ask.a;LS.ans[LS.i]={ok,pick};if(ok){S.xp+=2;save();hud();playCorrectChime()}drawStep()}
-function predictUnknown(){const st=LS?.steps[LS.i];if(!st?.ask||LS.ans[LS.i])return;LS.ans[LS.i]={ok:false,pick:"I don't know",unknown:true};recordMiss({topic:LS.id,prompt:st.ask.q,viz:st.viz||'',choices:st.ask.c,answer:st.ask.a,why:st.text||''});save();drawStep()}
+function predictUnknown(){const st=LS?.steps[LS.i];if(!st?.ask||LS.ans[LS.i])return;LS.ans[LS.i]={ok:false,pick:"I don't know",unknown:true};recordMiss({topic:LS.id,prompt:st.ask.q,viz:st.viz||'',choices:st.ask.c,answer:st.ask.a,why:st.text||''});save();playReviewChime();drawStep()}
 function stepGo(d){const st=LS.steps[LS.i];if(d>0&&LS.predict&&st.ask&&!LS.ans[LS.i])return;LS.i=Math.max(0,Math.min(LS.steps.length-1,LS.i+d));drawStep()}
 document.addEventListener('keydown',e=>{if(!LS||screen!=='learn'||!document.getElementById('lc'))return;const st=LS.steps[LS.i];
  if(e.key==='ArrowRight')stepGo(1);else if(e.key==='ArrowLeft')stepGo(-1);else if(LS.predict&&st.ask&&!LS.ans[LS.i]&&/^[1-4]$/.test(e.key)&&+e.key<=st.ask.c.length)predictAns(+e.key-1)});
@@ -3262,7 +3262,7 @@ function exDraw(){const it=EX.items[EX.i],a=EX.ans[EX.i],unknown=!!EX.unknown?.[
 function exBar(){const b=document.getElementById('exbar');if(!b)return;b.innerHTML=EX.items.map((_,k)=>{const a=EX.ans[k];const done=a!==undefined&&a!==''&&!(typeof a==='object'&&a!==null&&!Object.keys(a).length);return `<button class="${k===EX.i?'cur':''} ${done?'done':''} ${EX.flag[k]?'flag':''}" onclick="EX.i=${k};exDraw()">${k+1}</button>`}).join('')}
 function exSet(v){if(EX.unknown?.[EX.i])return;EX.ans[EX.i]=v;exDraw()}
 function exMatch(k,v){if(EX.unknown?.[EX.i])return;const a=EX.ans[EX.i]||{};if(v==='')delete a[k];else a[k]=+v;EX.ans[EX.i]=a;savePracticeTest();exBar()}
-function exUnknown(){if(!EX||EX.unknown?.[EX.i])return;const it=EX.items[EX.i];EX.unknown=EX.unknown||{};EX.unknown[EX.i]=true;EX.ans[EX.i]='__unknown__';if(it.type==='match')it.pairs.forEach(p=>markCardForReview({id:'g|'+p[2]+'|'+p[0]}));else if(it.q?.choices?.length)recordMiss(Object.assign({},it.q,{topic:it.topic}));else if(it.term)markCardForReview({id:'g|'+it.topic+'|'+stripH(it.q.answer)});save();exDraw()}
+function exUnknown(){if(!EX||EX.unknown?.[EX.i])return;const it=EX.items[EX.i];EX.unknown=EX.unknown||{};EX.unknown[EX.i]=true;EX.ans[EX.i]='__unknown__';if(it.type==='match')it.pairs.forEach(p=>markCardForReview({id:'g|'+p[2]+'|'+p[0]}));else if(it.q?.choices?.length)recordMiss(Object.assign({},it.q,{topic:it.topic}));else if(it.term)markCardForReview({id:'g|'+it.topic+'|'+stripH(it.q.answer)});save();playReviewChime();exDraw()}
 function exGo(d){if(EX.i===EX.n-1&&d>0)return exConfirm();EX.i=Math.max(0,Math.min(EX.n-1,EX.i+d));exDraw()}
 function exConfirm(){const blank=EX.items.filter((_,k)=>EX.ans[k]===undefined||EX.ans[k]==='').length,fl=Object.values(EX.flag).filter(Boolean).length;
  document.getElementById('exConf').innerHTML=`<div class="fb show">${blank?`<b class="bad">${blank} unanswered.</b> `:''}${fl?`${fl} flagged. `:''}Ready to submit? <button class="primary" onclick="exSubmit(false)">Yes, grade it</button></div>`}
