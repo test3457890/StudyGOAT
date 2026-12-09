@@ -1,5 +1,11 @@
 # Latest verified tests
 
+## Build 2026.12.08.3, application commit `ea12bd0b387f932b1ec138de22358cf4ce3661bf`
+
+- Local catalog build, documentation check, unit/content scripts and the independent 409-item PDF comparison passed. Existing 57 course track objects, the NCVEC pool and all 73 earlier draft questions were compared directly with their previous revisions.
+- All nine local Chromium scripts passed. The primary script covered all five Network+ interactive cases, selected new supplemental cases, weighted exam allocation, grading and timeout, along with existing UI regressions.
+- The [PR run](https://github.com/test3457890/StudyGOAT/actions/runs/48215859780), [push run](https://github.com/test3457890/StudyGOAT/actions/runs/48215853813) and [release PR](https://github.com/test3457890/StudyGOAT/pull/90) record completed CI and deployment status as available.
+
 ## Application commit `1f3be0a45bb5b27d3528c6aa3dc46d7bd9541970`
 
 - Passed locally on the final code tree: catalog build, repeat-build hashes for the generated app catalog/README/Network+ matrix, generated documentation consistency, and all eight `npm test` scripts.
