@@ -366,7 +366,7 @@ function hashLabReference({keys,homeFactor,method}){
       });
       return items;
     });
-    assert.equal(fixed.length,140);
+    assert.equal(fixed.length,141);
     for(const [id,answer,expected] of fixed)assert.equal(answer,expected,id);
 
     const labHash=await page.evaluate(()=>{

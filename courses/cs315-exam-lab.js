@@ -548,6 +548,7 @@ function installCs315ExamLab() {
     }
     const actions=element('div',card);actions.className='row';
     if(feedback&&!correct&&s.mode!=='exam')offerLabWalk(card,id,undefined,{actionRow:actions});
+    const previous=button(actions,'Previous question',()=>{s.index--;save();drawQuestion();});previous.disabled=s.index===0;
     const next=button(actions,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
   }
   function relatedRows(id) {
@@ -572,6 +573,7 @@ function installCs315ExamLab() {
     182:["graphTrace",{"mode":"mst","graph":{"edges":[["A","B",2],["A","C",5],["B","C",3],["B","D",6],["C","D",4]]}}],
     183:["primNext",{"edges":[["A","B",1],["A","C",7],["B","D",4],["C","D",2]],"included":["A","B"]}],
     186:["relax",{"from":"U","to":"V","fromDistance":7,"toDistance":9,"weight":4}],
+    243:["bstRootSuccessor",{slots:rows[243][9]}],
     244:["fixedLoop",{"start":6,"limit":6,"stride":1}],
     245:["fixedLoop",{"start":6,"limit":6,"stride":1,"tight":"1"}],
     246:["fixedLoop",{"start":0,"limit":0,"mode":"doOnce"}],
@@ -677,11 +679,8 @@ function installCs315ExamLab() {
   }
 
   function offerLabWalk(parent,id,retry,options){
-    const r=rows[id];
-    window.StudyWalk?.offer(parent,()=>labRowTrace(id)?.steps||StudyWalk.explanation({
-      prompt:r[1],viz:r[9]?treeSVG(treeFromSlots(r[9])):r[7]?codeViz(r[7].split('\n')):'',
-      answer:r[2],instructions:[r[4]]
-    }),retry,options);
+    if(labRowWalks[id])window.StudyWalk?.offer(parent,()=>labRowTrace(id)?.steps,retry,options);
+    else window.StudyWalk?.offerExplanation(parent,rows[id][4]);
   }
   function choose(i) {
     const p=state(),s=p[currentSlot],id=s.ids[s.index];if(s.selected[id]!==undefined)return;
@@ -697,7 +696,10 @@ function installCs315ExamLab() {
       markQuestionForReview(row[6]||topics[row[0]],'cs315lab|'+id,row[1],row[2],row[4]);
     }
     save();drawQuestion();
-    if(correct&&s.mode!=='exam')window.playCorrectChime?.();
+    if(s.mode!=='exam'){
+      if(correct)window.playCorrectChime?.();
+      else if(i<0)window.playReviewChime?.();
+    }
   }
   function finish() {
     const p=state(),s=p[currentSlot],review=reviewAnswers(s);
@@ -1108,18 +1110,29 @@ function installCs315ExamLab() {
     const modes=element('div',card);modes.className='hash-modes';
     modes.setAttribute('role','group');modes.setAttribute('aria-label','Hash practice mode');
     let mode='double',correct=0,checked=0;
+    const rounds={};
     const controls=hashPracticeModes.map(([id,label])=>button(modes,label,()=>{mode=id;render();}));
     const exercise=element('section',card);exercise.className='hash-exercise';
     exercise.setAttribute('aria-labelledby','hashPracticeTitle');
     const exerciseHeader=element('div',exercise);exerciseHeader.className='hash-exercise-header';
     const title=element('h3',exerciseHeader);title.id='hashPracticeTitle';
-    button(exerciseHeader,'New problem',()=>render(false,true)).className='hash-new';
+    const navigation=element('div',exerciseHeader);navigation.className='row';
+    const previous=button(navigation,'Previous problem',()=>move(-1));
+    const next=button(navigation,'New problem',()=>move(1));next.className='hash-new';
+    function move(delta){
+      rounds[mode].index+=delta;
+      render(false,true);
+    }
     const area=element('div',exercise);
     function render(starter=false,focus=false){
       controls.forEach((control,i)=>control.setAttribute('aria-pressed',String(hashPracticeModes[i][0]===mode)));
       tally.textContent=`${correct} of ${checked}`;
       area.replaceChildren();
-      const problem=hashPracticeProblem(mode,starter);
+      const round=rounds[mode]??={index:0,items:[]};
+      const item=round.items[round.index]??={problem:hashPracticeProblem(mode,starter),values:[]};
+      const {problem}=item;
+      previous.disabled=round.index===0;
+      next.disabled=!item.review;
       title.textContent=problem.title;
       element('p',area,problem.prompt).className='hash-task';
       const rules=element('div',area);rules.className='hash-rules';
@@ -1130,14 +1143,23 @@ function installCs315ExamLab() {
       diagram.querySelector('table').setAttribute('aria-label','Empty hash table slots 0 to 9');
       const form=element('form',area);form.className='hash-response';
       const grid=element('div',form);grid.className='hash-fields';
-      const inputs=problem.fields.map(({label})=>{
+      const inputs=problem.fields.map(({label},i)=>{
         const input=element('input',element('label',grid,label));
         input.inputMode='numeric';input.autocomplete='off';
-        input.oninput=()=>input.removeAttribute('aria-invalid');
+        input.value=item.values[i]??'';
+        input.oninput=()=>{item.values[i]=input.value;input.removeAttribute('aria-invalid');};
         return input;
       });
       const check=element('button',form,'Check');check.type='submit';
       check.className='primary';
+      const unknown=button(form,"🤷 I don't know",()=>{
+        if(item.review)return;
+        const answer=problem.fields.map(({label,answer})=>label+': '+answer).join('. ');
+        markQuestionForReview('hash','hashPractice|'+problem.title+'|'+answer,problem.prompt,answer,problem.rules.join(' '));
+        item.values=inputs.map(input=>input.value);
+        item.review={unknown:true};
+        checked++;window.playReviewChime?.();render();
+      });
       const feedback=element('p',area);feedback.className='hash-feedback';feedback.setAttribute('role','status');
       form.onsubmit=event=>{
         event.preventDefault();
@@ -1152,25 +1174,30 @@ function installCs315ExamLab() {
           feedback.textContent=`${label}: enter a number from ${min} to ${max}.`;
           return;
         }
-        const results=problem.fields.map(({label,answer},i)=>{
-          const right=Number(values[i])===answer;
-          inputs[i].setAttribute('aria-invalid',String(!right));inputs[i].readOnly=true;
-          return {right,detail:right?`${label}: ${answer} ✓`:`${label}: you entered ${values[i]}, answer ${answer}`};
+        const allRight=problem.fields.every(({answer},i)=>Number(values[i])===answer);
+        item.values=values;item.review={allRight};
+        checked++;if(allRight){correct++;window.playCorrectChime?.();}
+        render();
+      };
+      if(item.review){
+        const {unknown:skipped,allRight}=item.review;
+        const results=problem.fields.map(({label,answer})=>label+': '+answer);
+        inputs.forEach((input,i)=>{
+          const right=Number(input.value)===problem.fields[i].answer&&input.value.trim()!=='';
+          input.setAttribute('aria-invalid',String(!skipped&&!right));input.readOnly=true;
         });
-        const allRight=results.every(({right})=>right);
-        checked++;if(allRight)correct++;
-        check.disabled=true;
-        tally.textContent=`${correct} of ${checked}`;
+        check.disabled=true;unknown.disabled=true;
         feedback.className='hash-feedback '+(allRight?'answer-correct':'bad');
-        feedback.textContent=(allRight?'All correct. ':'Not quite. ')+results.map(({detail})=>detail).join('. ');
+        feedback.textContent=(allRight?'All correct. ':skipped?"I don't know. Answers: ":'Not quite. Answers: ')+results.join('. ');
         diagram.innerHTML=htViz(problem.table);
         diagram.querySelector('table').setAttribute('aria-label','Solved hash table slots 0 to 9');
         const worked=element('section',area);worked.className='hash-worked';
+        StudyWalk.readExplanation(worked,results.join('. '),problem.rules.join(' '));
         StudyWalk.offer(worked,()=>[
           ...problem.walk(),
           step(StudyWalk.hashPicture(problem.table),problem.fields.map(({label,answer})=>esc(label)+': '+answer).join(' · '))
-        ],()=>render(false,true));
-      };
+        ],()=>move(1));
+      }
       if(focus)inputs[0].focus();
     }
     render(true);
@@ -1434,6 +1461,8 @@ function installCs315ExamLab() {
   function renderAssessment(session){
     if(expired(session)){finishAssessment(session);return;}
     const question=assessmentQuestion(session.items[session.index]);
+    const checkedItems=session.checkedItems??=(session.checked?{[session.index]:true}:{});
+    const checked=!!checkedItems[session.index];
     shell();
     const card=element('div',view);card.className='card cs315-draw';
     button(card,'Back to practice',homeLab);
@@ -1454,7 +1483,7 @@ function installCs315ExamLab() {
     if(question.kind!=='draw'&&question.tree)drawTreePrompt(card,question.tree);
     questionCode(card,question.code);
     const guided=['avl','shortFacts','remaining'].includes(session.mode);
-    if(guided&&!session.checked){
+    if(guided&&!checked){
       const hint=element('details',card);
       element('summary',hint,'Show hint');
       element('p',hint,question.hint);
@@ -1465,7 +1494,7 @@ function installCs315ExamLab() {
       session.answers[session.index]=value;save();
     };
     if(question.kind==='draw'){
-      drawFields(question,card,answer,saveAnswer,session.checked);
+      drawFields(question,card,answer,saveAnswer,checked);
       const worksheet=element('section',view);worksheet.className='cs315-worksheet';
       drawWorksheet(question,worksheet);
       button(card,'Print worksheet',()=>window.print());
@@ -1474,35 +1503,48 @@ function installCs315ExamLab() {
       const inputs=question.options.map((option,i)=>{
         const label=element('label',choices);
         const input=element('input',label);input.type=question.kind==='multi'?'checkbox':'radio';
-        input.name='assessment-answer';input.checked=answer?.includes(i)||false;input.disabled=session.checked;
+        input.name='assessment-answer';input.checked=answer?.includes(i)||false;input.disabled=checked;
         label.append(' '+option);return input;
       });
       inputs.forEach(input=>{input.onchange=()=>saveAnswer(inputs.flatMap((choice,i)=>choice.checked?[i]:[]));});
     }
     window.studyUpgrades?.addReadAloud?.(card,()=>[question.prompt,question.tree?treeDescription(treeFromSlots(question.tree)):question.graph?graphDescription(question.graph):'',...(question.options||[])].filter(Boolean).join('. '),'Read question');
     const actions=element('div',card);actions.className='row';
-    if(session.mode==='paperExam'&&session.index>0){
-      button(actions,'Previous',()=>{session.index--;save();renderAssessment(session);});
-    }
+    button(actions,'Previous',()=>{session.index--;save();renderAssessment(session);}).disabled=session.index===0;
     if(session.mode!=='paperExam'){
       const check=button(actions,'Check answer',()=>{
         if(expired(session)){finishAssessment(session);return;}
         const correct=assessmentCorrect(question,session.answers[session.index]);
-        session.checked=true;save();renderAssessment(session);
+        checkedItems[session.index]=true;save();renderAssessment(session);
         if(correct)window.playCorrectChime?.();
       });
-      check.disabled=session.checked;
-      if(session.checked){
-        const ok=assessmentCorrect(question,answer),status=element('p',card,ok?'Correct.':'Review again after the round.');
+      check.disabled=checked;
+      if(guided&&!checked)button(actions,"🤷 I don't know",()=>{
+        if(expired(session)){finishAssessment(session);return;}
+        session.answers[session.index]=null;
+        (session.unknown??={})[session.index]=true;checkedItems[session.index]=true;
+        save();renderAssessment(session);window.playReviewChime?.();
+      });
+      if(checked){
+        const ok=assessmentCorrect(question,answer),unknown=session.unknown?.[session.index];
+        const status=element('p',card,ok?'Correct.':unknown?"I don't know.":'Review again after the round.');
         status.setAttribute('role','status');status.className=ok?'answer-correct':'';
-        if(guided)element('p',card,question.why);
+        if(guided){
+          const solution=question.kind==='draw'?question.answers.join('; '):question.correct.map(i=>question.options[i]).join('; ');
+          if(!ok)element('p',card,'Answer: '+solution);
+          element('p',card,question.why);
+          window.StudyWalk?.readExplanation(card,solution,question.why);
+          const ref=session.items[session.index];
+          if(!ok&&ref.kind==='mc')offerLabWalk(card,ref.id);
+        }
       }
     }
     const last=session.index===session.items.length-1;
-    button(actions,last?'Finish':'Next',()=>{
+    const next=button(actions,last?'Finish':'Next',()=>{
       if(last||expired(session)){finishAssessment(session);return;}
-      session.index++;session.checked=false;save();renderAssessment(session);
+      session.index++;save();renderAssessment(session);
     });
+    next.disabled=guided&&!checked;
   }
 
   function assessmentKey(ref){return ref.kind+'|'+ref.id;}

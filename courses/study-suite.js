@@ -125,48 +125,87 @@ function installStudySuite() {
   }
   function normalized(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
   function startTraversal(kind){active={kind,number:0,correct:0,seed:Date.now()>>>0,course:CC};rememberGame();nextTraversal();}
-  function resumeGame(){const saved=S.studyGameSession;if(!saved||saved.course!==CC)return;active=saved;if(active.kind==='sorting')drawSorting();else nextTraversal();}
+  function resumeGame(){const saved=S.studyGameSession;if(!saved||saved.course!==CC)return;active=saved;if(active.index===active.number-1&&active.items?.[active.index]?.result)active.index=active.number;if(active.kind==='sorting')drawSorting();else nextTraversal();}
+  function gameItem(){
+    active.index??=active.number;
+    return (active.items??={})[active.index]??={};
+  }
+  function gradeGame(item,ok,unknown){
+    item.result={ok,unknown};
+    record(ok);
+    if(ok){active.correct++;window.playCorrectChime?.();}
+    else if(unknown)window.playReviewChime?.();
+    active.number++;
+    rememberGame();
+  }
+  function gameNavigation(parent,draw,item,nextLabel){
+    const move=delta=>{active.index+=delta;rememberGame();draw();};
+    button(parent,'Previous',()=>move(-1)).disabled=!active.items[active.index-1]?.result;
+    button(parent,nextLabel,()=>move(1)).disabled=!item.result;
+  }
+  function gameFeedback(parent,item,answer,why,label='Answer'){
+    if(!item.result)return;
+    const {ok,unknown}=item.result;
+    const message=ok?'Correct. ':(unknown?"I don't know. ":'')+label+': '+answer+'. ';
+    const p=one('p',parent,message+why);
+    p.className=ok?'suite-feedback answer-correct':'suite-feedback';
+    p.setAttribute('role','status');window.StudyWalk?.readExplanation(parent,answer,why);
+  }
   function nextTraversal(){
     prepare('algorithmgame');const c=card();button(c,'← Back to games',playHub);
-    if(active.number>=5){completedGame();one('h2',c,'Round complete · '+active.correct+' / 5');button(c,'Play again',()=>startTraversal(active.kind));return;}
-    const gen=window.STUDYGOAT_ALGORITHMS,seed=(active.seed+active.number*7919)>>>0;
-    const q=active.kind==='tree'?gen.tree(seed,['inorder','preorder','postorder'][active.number%3]):gen.graph(seed,active.number%2?'dfs':'bfs');
+    const item=gameItem(),index=active.index;
+    if(index>=5){completedGame();one('h2',c,'Round complete · '+active.correct+' / 5');button(c,'Play again',()=>startTraversal(active.kind));return;}
+    const gen=window.STUDYGOAT_ALGORITHMS,seed=(active.seed+index*7919)>>>0;
+    const q=active.kind==='tree'?gen.tree(seed,['inorder','preorder','postorder'][index%3]):gen.graph(seed,index%2?'dfs':'bfs');
     one('h2',c,active.kind==='tree'?'🌳 Tree Traversal':'🕸️ Graph Explorer');
-    one('p',c,'Challenge '+(active.number+1)+' of 5 · '+q.title).className='hint';
+    one('p',c,'Challenge '+(index+1)+' of 5 · '+q.title).className='hint';
     one('p',c,q.prompt).className='suite-challenge';
     renderChallenge(q,c);
     const input=one('input',c);input.className='suite-input';input.placeholder='Example: A, B, C';input.setAttribute('aria-label','Visit order');
-    const feedback=one('p',c);feedback.className='suite-feedback';feedback.hidden=true;feedback.setAttribute('role','status');
-    const check=button(c,'Check my order',()=>{if(!input.value.trim())return;const ok=normalized(input.value)===normalized(q.answer);
-      record(ok);if(ok)active.correct++;active.number++;rememberGame();input.disabled=true;check.disabled=true;
-      feedback.hidden=false;if(ok){feedback.className='suite-feedback answer-correct';window.playCorrectChime?.();}
-      feedback.textContent=(ok?'Correct. ':'Review: '+q.answer+'. ')+q.why;
-      button(c,'Next challenge',nextTraversal);
-    });input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check.click();}};
-    const unknown=button(c,"🤷 I don't know",()=>{if(!feedback.hidden)return;record(false);markQuestionForReview(active.kind==='tree'?'avl':'graph','suite|'+active.kind+'|'+active.seed+'|'+active.number,q.prompt,q.answer,q.why);active.number++;rememberGame();input.disabled=true;check.disabled=true;unknown.disabled=true;feedback.hidden=false;feedback.textContent="I don't know. Answer: "+q.answer+'. '+q.why;button(c,'Next challenge',nextTraversal);});
+    input.value=item.draft||'';input.disabled=!!item.result;input.oninput=()=>{item.draft=input.value;};
+    const check=button(c,'Check my order',()=>{
+      if(!input.value.trim()||item.result)return;
+      item.draft=input.value;gradeGame(item,normalized(input.value)===normalized(q.answer),false);nextTraversal();
+    });
+    check.disabled=!!item.result;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check.click();}};
+    button(c,"🤷 I don't know",()=>{
+      if(item.result)return;
+      markQuestionForReview(active.kind==='tree'?'avl':'graph','suite|'+active.kind+'|'+active.seed+'|'+index,q.prompt,q.answer,q.why);
+      gradeGame(item,false,true);nextTraversal();
+    }).disabled=!!item.result;
+    gameFeedback(c,item,q.answer,q.why);
+    gameNavigation(c,nextTraversal,item,'Next challenge');
   }
   function startSorting(){active={kind:'sorting',number:0,correct:0,seed:Date.now()>>>0,course:CC};rememberGame();drawSorting();}
   function drawSorting(){
     prepare('algorithmgame');const c=card();button(c,'← Back to games',playHub);
     const sorting=window.STUDYGOAT_ALGORITHMS.insertion(active.seed).stages;
-    if(active.number>=sorting.length){completedGame();one('h2',c,'Sorting complete · '+active.correct+' / '+sorting.length);button(c,'Try again',startSorting);return;}
-    const step=sorting[active.number],format=a=>'['+a.join(', ')+']';
-    one('h2',c,'🔢 Sorting Steps');one('p',c,'Insertion sort · Step '+(active.number+1)+' of '+sorting.length).className='hint';
+    const item=gameItem(),index=active.index;
+    if(index>=sorting.length){completedGame();one('h2',c,'Sorting complete · '+active.correct+' / '+sorting.length);button(c,'Try again',startSorting);return;}
+    const step=sorting[index],format=a=>'['+a.join(', ')+']',answer=format(step.correct);
+    one('h2',c,'🔢 Sorting Steps');one('p',c,'Insertion sort · Step '+(index+1)+' of '+sorting.length).className='hint';
     one('p',c,'Current array: '+format(step.from)).className='suite-challenge';
     one('p',c,'Which complete state follows after inserting '+step.inserted+' into the sorted prefix?');
-    const choiceBox=one('div',c);choiceBox.className='suite-choices';
-    const options=shuffle([step.correct,...step.options]);
-    const fb=one('p',c);fb.className='suite-feedback';fb.hidden=true;fb.setAttribute('role','status');
-    options.forEach(value=>button(choiceBox,format(value),()=>{if(!fb.hidden)return;const ok=value.join(',')===step.correct.join(',');record(ok);if(ok)active.correct++;active.number++;rememberGame();fb.hidden=false;if(ok){fb.className='suite-feedback answer-correct';window.playCorrectChime?.();}fb.textContent=(ok?'Correct. ':'Next: '+format(step.correct)+'. ')+step.why;choiceBox.querySelectorAll('button').forEach(b=>b.disabled=true);
-      button(c,'Next step',drawSorting);
-    }));
-    button(c,"🤷 I don't know",()=>{if(!fb.hidden)return;record(false);markQuestionForReview('sort','suite|sorting|'+active.seed+'|'+active.number,'Which state follows '+format(step.from)+'?',format(step.correct),step.why);active.number++;rememberGame();fb.hidden=false;fb.textContent="I don't know. Next: "+format(step.correct)+'. '+step.why;choiceBox.querySelectorAll('button').forEach(b=>b.disabled=true);button(c,'Next step',drawSorting);});
+    const choices=one('div',c);choices.className='suite-choices';
+    const options=item.options??=shuffle([step.correct,...step.options]).map(format);
+    options.forEach(value=>{button(choices,value,()=>{
+      if(item.result)return;
+      gradeGame(item,value===answer,false);drawSorting();
+    }).disabled=!!item.result;});
+    button(c,"🤷 I don't know",()=>{
+      if(item.result)return;
+      markQuestionForReview('sort','suite|sorting|'+active.seed+'|'+index,'Which state follows '+format(step.from)+'?',answer,step.why);
+      gradeGame(item,false,true);drawSorting();
+    }).disabled=!!item.result;
+    gameFeedback(c,item,answer,step.why,'Next');
+    gameNavigation(c,drawSorting,item,'Next step');
   }
   let playlist=null;
   function startPlaylist(ids,resume=false){
     ids=gIds(ids);const deck=cardsFor(ids).filter(c=>plain(c.front).length<=140&&plain(c.back).length<=180).slice(0,30);
     const index=resume?Math.min(Math.max(0,Number(S.audioPlaylist?.index)||0),Math.max(0,deck.length-1)):0;
-    playlist={ids,deck,i:index};S.audioPlaylist={course:CC,index,ids,pauseSeconds:Number(S.audioPlaylist?.pauseSeconds)||0};save();drawPlaylist();
+    const revealed=resume&&Array.isArray(S.audioPlaylist?.revealed)?S.audioPlaylist.revealed:[];
+    playlist={ids,deck,i:index};S.audioPlaylist={course:CC,index,ids,revealed,pauseSeconds:Number(S.audioPlaylist?.pauseSeconds)||0};save();drawPlaylist();
   }
   function say(text,onDone){
     if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined')return false;
@@ -198,10 +237,26 @@ function installStudySuite() {
     button(controls,'Pause / Resume',()=>{if(typeof speechSynthesis==='undefined')return;if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause();});
     button(controls,'Stop',()=>{stopAudio();status.textContent='Stopped.';});
     const answer=one('div',c);answer.hidden=true;answer.className='suite-feedback';answer.textContent=plain(item.back);
-    const showAnswer=()=>{if(!answer.hidden)return;answer.hidden=false;reveal.disabled=true;button(controls,'🔊 Read answer',()=>{status.textContent=say(item.back)?'Reading answer.':'Speech is unavailable here.';});};
+    const showAnswer=()=>{
+      if(!answer.hidden)return;
+      answer.hidden=false;reveal.disabled=true;unknown.disabled=true;next.disabled=false;
+      if(!S.audioPlaylist.revealed.includes(item.id)){S.audioPlaylist.revealed.push(item.id);save();}
+      button(controls,'🔊 Read answer',()=>{status.textContent=say(item.back)?'Reading answer.':'Speech is unavailable here.';});
+      if(item.why){
+        one('p',answer,plain(item.why));
+        button(controls,'🔊 Read explanation',()=>{status.textContent=say([item.back,item.why].join('. '))?'Reading explanation.':'Speech is unavailable here.';});
+      }
+    };
     const reveal=button(controls,'Reveal answer',()=>{if(timer){clearTimeout(timer);timer=null;}showAnswer();});
-    button(controls,"🤷 I don't know",()=>{if(timer){clearTimeout(timer);timer=null;}stopAudio();markCardForReview(item);showAnswer();status.textContent='Saved to Flashcards review.';});
-    button(controls,'Next card',()=>{playlist.i=(playlist.i+1)%playlist.deck.length;S.audioPlaylist.index=playlist.i;save();drawPlaylist();});
+    const unknown=button(controls,"🤷 I don't know",()=>{
+      stopAudio();markCardForReview(item);window.playReviewChime?.();showAnswer();status.textContent='Saved to Flashcards review.';
+    });
+    const move=index=>{playlist.i=index;S.audioPlaylist.index=index;save();drawPlaylist();};
+    button(controls,'Previous card',()=>move(playlist.i-1)).disabled=playlist.i===0;
+    const last=playlist.i===playlist.deck.length-1;
+    const next=button(controls,last?'Restart playlist':'Next card',()=>move(last?0:playlist.i+1));
+    next.disabled=true;
+    if(S.audioPlaylist.revealed.includes(item.id))showAnswer();
   }
   const basePlay=playHub;
   playHub=function(){basePlay.apply(this,arguments);const box=view.querySelector('.games');if(!box)return;

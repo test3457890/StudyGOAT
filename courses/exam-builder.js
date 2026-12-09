@@ -86,7 +86,7 @@ function installExamBuilder(){
     const q=current();if(!q){el('p',c,'This question changed since your exam was saved. Start a new practice exam.');btn(c,'New exam',()=>{store().session=null;setup();});return;}
     el('p',c,'Question '+(s.index+1)+' of '+s.items.length+' · '+(TOPICS[q.topic]?.name||q.topic)+' · '+({mc:'Multiple choice',multi:'Select all that apply',typed:'Written answer'}[q.type]||q.type)).className='hint';
     el('h2',c,q.prompt);const diagram=renderDiagram(q,c);if(q.code){const pre=el('pre',c),code=el('code',pre,q.code);pre.style.cssText='white-space:pre-wrap;overflow:auto';}
-    const saved=s.answers[q.id],options=el('div',c);
+    const saved=s.drafts?.[q.id]??s.answers[q.id],options=el('div',c);
     let controls=[],input;
     if(q.type==='typed'){input=el('input',options);input.setAttribute('aria-label','Your written answer');input.autocomplete='off';input.style.cssText='display:block;width:100%;max-width:580px;min-height:44px';input.value=typeof saved==='string'?saved:'';}
     else {
@@ -100,13 +100,17 @@ function installExamBuilder(){
       ...(q.options||[]).map((choice,i)=>'Option '+(i+1)+': '+choice)
     ].filter(Boolean).join('. '),'Read question');
     const message=el('p',c);message.setAttribute('role','alert');
-    const saveAnswer=()=>{const value=q.type==='typed'?input.value.trim():controls.flatMap((box,i)=>box.checked?[i]:[]);
+    const selected=()=>q.type==='typed'?input.value:controls.flatMap((box,i)=>box.checked?[i]:[]);
+    const move=delta=>{s.index+=delta;store().session=s;save();drawQuestion();};
+    const clearDraft=()=>{if(s.drafts)delete s.drafts[q.id];};
+    const saveAnswer=()=>{const draft=selected(),value=typeof draft==='string'?draft.trim():draft;
       if(!value.length){message.textContent='Enter or select an answer to continue.';return;}
-      s.answers[q.id]=value;s.index++;store().session=s;save();drawQuestion();};
+      s.answers[q.id]=value;if(s.unknown)delete s.unknown[q.id];clearDraft();move(1);};
     const actions=el('div',c);actions.className='row exam-builder-actions';
+    btn(actions,'Previous question',()=>{(s.drafts??={})[q.id]=selected();move(-1);}).disabled=s.index===0;
     btn(actions,s.index===s.items.length-1?'Finish and review':'Save answer and continue',saveAnswer);
-    btn(c,"🤷 I don't know",()=>{s.unknown=s.unknown||{};s.unknown[q.id]=true;s.answers[q.id]=null;const answer=q.type==='typed'?q.answer:q.correct.map(i=>q.options[i]).join('; ');markQuestionForReview(q.topic,'blueprint|'+q.id,q.prompt,answer,q.why);s.index++;store().session=s;save();drawQuestion();});
-    btn(actions,'Skip this question',()=>{s.index++;store().session=s;save();drawQuestion();});
+    btn(c,"🤷 I don't know",()=>{s.unknown=s.unknown||{};s.unknown[q.id]=true;s.answers[q.id]=null;const answer=q.type==='typed'?q.answer:q.correct.map(i=>q.options[i]).join('; ');markQuestionForReview(q.topic,'blueprint|'+q.id,q.prompt,answer,q.why);clearDraft();move(1);});
+    btn(actions,'Skip this question',()=>{clearDraft();move(1);});
   }
   function isCorrect(q,answer,s){
     if(s?.overrides?.[q.id]?.accepted)return true;

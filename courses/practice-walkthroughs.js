@@ -36,13 +36,16 @@ function installPracticeWalkthroughs() {
       next.onclick = () => move(1);
       if (retry) retry.onclick = onDone;
       if (close) close.onclick = onClose;
-      container.querySelector('.stepbox')?.setAttribute('aria-live', 'polite');
+      const box = container.querySelector('.stepbox');
+      box?.setAttribute('aria-live', 'polite');
+      if (box) window.studyUpgrades?.addReadAloud?.(container, () => box.textContent, 'Read this step', {groupLabel:'Walkthrough step playback'});
       if (focus) (focus === 'back' && !back.disabled ? back : !next.disabled ? next : retry || back).focus();
     }
 
     function move(delta) {
       const target = index + delta;
       if (target < 0 || target >= steps.length) return;
+      window.studyUpgrades?.stop();
       index = target;
       draw(delta < 0 ? 'back' : 'next');
     }
@@ -68,6 +71,7 @@ function installPracticeWalkthroughs() {
     const panel = document.createElement('section');
     panel.hidden = true;
     const close = () => {
+      window.studyUpgrades?.stop();
       panel.hidden = true;
       trigger.setAttribute('aria-expanded', 'false');
       trigger.focus();
@@ -89,6 +93,15 @@ function installPracticeWalkthroughs() {
     return question;
   }
 
+  function capture(question) {
+    const trace = traces.get(question);
+    return trace?.make(question);
+  }
+
+  function restore(question, steps) {
+    if (question && Array.isArray(steps) && steps.length && !traces.has(question)) attach(question, () => steps);
+  }
+
   function explanation({prompt, viz, answer, why, instructions = []}) {
     const start = prompt ? esc(stripH(prompt)) : 'Start with the information in the question.';
     const middle = instructions.length ? instructions.map(text => step('', esc(text))) :
@@ -98,8 +111,30 @@ function installPracticeWalkthroughs() {
 
   function offerQuestion(parent, question, next) {
     const trace = traces.get(question);
-    const retry = trace?.retry && question.topic ? () => practice(question.topic, trace.retry) : next;
-    offer(parent, trace ? () => trace.make(question) : () => explanation(question), retry);
+    if (!trace) {
+      offerExplanation(parent, question.why);
+      return;
+    }
+    const retry = trace.retry && question.topic ? () => practice(question.topic, trace.retry) : next;
+    offer(parent, () => trace.make(question), retry);
+  }
+
+  function offerExplanation(parent, why) {
+    if (!parent || !why || parent.textContent.includes(stripH(why))) return;
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Review explanation';
+    const explanation = document.createElement('p');
+    explanation.innerHTML = safeH(why);
+    details.append(summary, explanation);
+    parent.append(details);
+  }
+
+  function readExplanation(parent, answer, why) {
+    if (!parent) return;
+    window.studyUpgrades?.addReadAloud(parent,
+      () => [stripH(answer), why && stripH(why)].filter(Boolean).join('. '),
+      'Read explanation', {groupLabel:'Explanation playback'});
   }
 
   function hashProbeFrom(table, key, method, action, options = {}) {
@@ -272,7 +307,7 @@ function installPracticeWalkthroughs() {
     return {visited, stop: value};
   }
 
-  window.StudyWalk = {frame, offer, attach, explanation, offerQuestion, hashProbeFrom, hashSteps, hashSequenceFrom,
+  window.StudyWalk = {frame, offer, attach, capture, restore, explanation, offerQuestion, offerExplanation, readExplanation, hashProbeFrom, hashSteps, hashSequenceFrom,
     hashPicture, stackFrom, traversalFrom, heapFrom, bstSuccessorFrom, loopFrom};
 }
 installPracticeWalkthroughs();
