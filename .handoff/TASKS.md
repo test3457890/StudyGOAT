@@ -17,7 +17,6 @@
 
 ## Pending
 
-- Confirm combined browser and CI results in [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) before a release decision.
 - Current AttackIQ Academy enrollment and any provider-only assessments remain provider-managed. The original track uses the public overview and issuer badge description.
 - Independent Network+ technical review, additional live device configuration and broader physical/wireless lab work remain future work.
 - Manual screen-reader and cross-browser reviews remain future work.
@@ -29,3 +28,14 @@
 ## Blocked
 
 - Current exact DHS/CISA course listing and enrollment remain unconfirmed. Keep the module identified by topic until a current official listing is available.
+
+## Practice walkthrough prototype
+
+- [x] Integrate main at `4967439` into PR #93, keeping both standalone export checks.
+- [x] Share the lesson step display with an on-demand practice walkthrough.
+- [x] Trace the exact inputs for probing, chaining, deletion markers, sorting passes and partition, BST successor selection, heap operations, traversals, stacks, circular queues, linked-list edits and selected loop questions.
+- [x] Wire question feedback in topic practice, mixed quiz, CS 315 lab review, Flashcards, Blitz and Match. Preserve delayed review during scored exams.
+- [x] Capture hash, partition and stack walkthrough screenshots.
+- [x] Cross-check the hash, quicksort and stack walkthroughs after the main sync.
+- [ ] Review broader prototype coverage before merging.
+- [ ] Expand question-specific visuals to remaining variants. Static questions and unsupported variants use explanation steps. Older saved attempts cannot recover all exact visual traces.

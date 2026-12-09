@@ -52,9 +52,22 @@
 
 - Combined expansion commit `facc35a63b1a4b4a8380e9cfd9e2a0939b2889fb` was pushed to PR #92. Incorporated main's mixed-quiz back navigation at `2dae31ac04fc354cb4883efe0b33ac658f60cc3e` and reran release checks against that base.
 
+## Practice walkthrough prototype
+
+- Started from main at `2dae31a`, on `feat/practice-walkthroughs`. Local code checkpoints are `de13acf` (shared stepper and traces) and `d218f37` (app wiring and tests).
+- Added a keyboard and touch accessible walkthrough after a missed or skipped practice question. Existing feedback still shows the answer. Step 1 starts from the exercise setup, and the final step reports its result. Timed exams keep explanations for review.
+- Added three synthetic app screenshots under `docs/screenshots/walkthroughs/`. The draft PR description records test status. See the prototype section of the task list for remaining coverage.
+
+## PR #93 main sync
+
+- Integrated main at `4967439` into the walkthrough branch at `2ff8a3c`. Resolved conflicts in the project state, session history and standalone export browser test.
+- Preserved main's catalog-derived course counts and Cisco entry check alongside the offline walkthrough check. The merged course catalog matches main.
+- On a phone-width Chromium viewport, checked the hash lab's collision and final placement, independently calculated the quicksort pivot index, and verified the stack's three printed values against its C operations.
+
 ## 2026-12-08 — Reviewed Training Expansion provider sources
 
 - Branched `docs/training-expansion-source-review` from the published PR #92 merge `4967439a36ddd0fa4a02666e2ae2f23839c824d6`. This is a draft follow-up to the catalog release.
 - Aligned the PS113.16 label with CDSE, distinguished the historical DHS/CISA supply-chain title from two related current NICCS listings, and recorded the remaining AttackIQ, Qualys, and SANS verification gaps.
 - Updated the catalog metadata, generated inventory, provider notes and title-search regression. Unit and content tests passed locally. Course IDs, lessons, question objects and the Technician pool match the published catalog.
-- Next action: verify the follow-up Chromium and Actions results, align the public Wiki notes and leave the repository changes in draft.
+- The public Wiki provider notes and supply-chain page were updated at `31ffa648a5f7d27c8e37d3f709ad141d06f9fb72`. Draft [PR #94](https://github.com/test3457890/StudyGOAT/pull/94) incorporates the walkthrough merge at `6dccabb` and keeps the independent module content unchanged.
+- Next action: check the unit and Chromium reruns for the combined version and review the remaining signed-in source checks.

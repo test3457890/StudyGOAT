@@ -85,3 +85,9 @@ The [step by step guide](../Download%20and%20Study%20Guide.md) uses these images
 | Backup and restore |  |
 | --- | --- |
 | [![Progress backup and restore](guide-progress-backup.png)](guide-progress-backup.png) |  |
+
+## Practice walkthrough prototype
+
+- [Hash table probing](walkthroughs/hash.png)
+- [Quick sort partition](walkthroughs/partition.png)
+- [Stack output trace](walkthroughs/stack.png)

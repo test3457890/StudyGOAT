@@ -1,5 +1,10 @@
 # Latest verified tests
 
+## Training Expansion source review, draft PR #94
+
+- Source-review checkpoint `54a1277` passed the catalog build, generated documentation check, all eight unit and content scripts, and all nine Chromium scripts. A direct comparison with the published catalog confirmed that course IDs, lessons, original questions and the separate Technician pool are unchanged.
+- The public Wiki provider notes and supply-chain page were verified after the Wiki push. See [draft PR #94](https://github.com/test3457890/StudyGOAT/pull/94) for the unit and browser reruns after syncing the walkthrough changes from main.
+
 ## Build 2026.12.08.4, combined training expansion
 
 - Catalog build, generated documentation validation, all eight unit/content scripts and the independent 409-question PDF comparison passed. The draft contains 92 catalog tracks with 691 lessons and 1,812 original questions.
@@ -35,3 +40,16 @@
 
 - Local `npm test` passed.
 - GitHub Actions passed [push](https://github.com/test3457890/StudyGOAT/actions/runs/48189835657) and [PR](https://github.com/test3457890/StudyGOAT/actions/runs/48189828538) verification, covering the pool, unit suite and Chromium browser suite.
+
+## Practice walkthrough prototype
+
+- `npm test` and `npm run catalog:check` passed. The generator tests compare example outputs for sorting, hash probing, heaps, traversal, BST successor selection, stacks and loop counters.
+- Chromium checked the first and final step in 240 generated practice questions. The unknown-control suite checked feedback, arrow keys, mobile width, touch target height, independent retry and grading.
+- The primary browser suite passed, including standalone HTML export. The hash workflow test now checks the progression and final slots. Its main-branch baseline passed before the updated assertion was verified.
+- Three app screenshots show hash probing, partition and a stack trace. A separate technical review and cross-browser testing remain open.
+
+## PR #93 after the main sync
+
+- Verified the merge of `2ff8a3c` and main at `4967439`. `npm test`, `npm run catalog:check`, and all nine scripts in `npm run test:browser` passed locally.
+- At 390 CSS pixels, keyboard navigation returned to step 1 and previewed the next frame for all three exercises. The double-hash example placed key 12 in slot 8, the quicksort pivot reached its independently calculated index, and the stack printed all three expected values in order.
+- The combined standalone export test verifies the updated course directory and Cisco entry alongside the offline stepper.
