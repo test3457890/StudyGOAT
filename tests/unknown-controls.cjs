@@ -94,6 +94,14 @@ const path=require('node:path');
     assert.equal(await page.evaluate(()=>BZ.res[0].pick),"I don't know");
     assert.match(await page.locator('#bzFb').innerText(),/Answer:/);
     await page.getByRole('button',{name:/Next question/}).click();
+    const blitzPrompt=await page.locator('#bzPlay .prompt').innerText();
+    await page.getByRole('button',{name:'Review previous questions'}).click();
+    const blitzReview=page.getByRole('dialog',{name:'Previous questions'});
+    assert.ok(await blitzReview.getByRole('button',{name:'Read explanation'}).isVisible());
+    assert.equal(await page.evaluate(()=>BZ.paused),true);
+    await blitzReview.getByRole('button',{name:'Return to current question'}).click();
+    assert.equal(await page.locator('#bzPlay .prompt').innerText(),blitzPrompt);
+    assert.equal(await page.evaluate(()=>BZ.res.length),1);
 
     await page.evaluate(()=>startMatch(['sort','avl','sets']));
     await page.locator('#mtUnknown').click();
@@ -106,6 +114,11 @@ const path=require('node:path');
     assert.ok(await page.evaluate(()=>LT.unknownAt>0));
     assert.match(await page.locator('#ltFeedback').innerText(),/means/);
     await page.getByRole('button',{name:'Continue'}).click();
+    await page.getByRole('button',{name:'Review previous questions'}).click();
+    const lightningReview=page.getByRole('dialog',{name:'Previous questions'});
+    assert.match(await lightningReview.innerText(),/Answer: (Match|No match)/);
+    await lightningReview.getByRole('button',{name:'Return to current question'}).click();
+    assert.equal(await page.evaluate(()=>LT.history.length),1);
 
     await page.evaluate(()=>{examSetup();document.querySelectorAll('#exTy .chip').forEach(c=>c.classList.toggle('sel',c.dataset.k==='mc'));document.getElementById('exN').value='10';document.getElementById('exM').value='0';startExam();});
     await page.getByRole('button',{name:/I don't know/}).click();
