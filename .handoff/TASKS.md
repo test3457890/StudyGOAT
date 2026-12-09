@@ -13,11 +13,12 @@
 
 - Published and verified build `2026.12.08.3` through PR #90, including the live catalog, Pages deployment and public Wiki.
 - Built the first next-segment draft with Cisco's six public path areas, original defensive scenarios and a Network+ overlap check.
+- Added the 30 remaining study modules and reconciled the course list. The two retired FEMA entries are CISA-based topic refreshers. The Microsoft entry uses the active Defender XDR assessment and SANS is recorded as an external opportunity.
 
 ## Pending
 
-- Review [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) and its current checks. Use the [Cisco course guide](../docs/wiki/Cisco-Junior-Cybersecurity-Analyst.md) to check scope and overlap.
-- Confirm the current AttackIQ Academy enrollment route and syllabus before creating the next course. See the source pointers and the Qualys comparison in the next build notes.
+- Confirm combined browser and CI results in [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) before a release decision.
+- Current AttackIQ Academy enrollment and any provider-only assessments remain provider-managed. The original track uses the public overview and issuer badge description.
 - Independent Network+ technical review, additional live device configuration and broader physical/wireless lab work remain future work.
 - Manual screen-reader and cross-browser reviews remain future work.
 

@@ -79,6 +79,32 @@ for(const lesson of ciscoCases){
  assert.deepEqual(lesson.steps.filter(step=>step.ask).map(step=>[step.ask.q,step.ask.a]),
   topic.bank.map(question=>[question.q,question.c[0]]));
 }
+const expansionGroups={
+ 'Federal and DoD security':['dcsa_ci','dcsa_insider','dod_opsec','dcsa_industrial','dcsa_infosec','dcsa_physical','dcsa_personnel','dcsa_disclosure','dod_pii','dcsa_rmf'],
+ 'Technical cybersecurity':['cisco_netbasics','cisco_endpoint','cisco_defense','cisco_threat','ibm_cyberfund','attackiq_attck','opswat_icip','centri_btja','qualys_vmdr','ms_defenderxdr'],
+ 'Emergency management':['fema_is100','fema_is200','fema_is700','fema_is800','fema_is230','fema_is120','fema_is130','fema_is907','fema_is906','fema_is915']
+};
+for(const [collection,ids] of Object.entries(expansionGroups)){
+ const tracks=data.tracks.filter(track=>track.collection===collection);
+ assert.deepEqual(tracks.map(track=>track.id),ids);
+ for(const track of tracks){
+  assert.equal(track.status,'partial');
+  assert.equal(track.exam.count,4);
+  assert.equal(track.topics.length,2);
+  assert.equal(track.kind==='government',collection!=='Technical cybersecurity');
+  if(['fema_is906','fema_is915'].includes(track.id)){
+   assert(track.retiredSource&&track.notice.includes('retired')&&track.notice.includes('no FEMA credit'));
+   assert.match(data.sources[track.retiredSource].url,/training\.fema\.gov/);
+  }else assert.equal(track.retiredSource,undefined);
+  for(const topic of track.topics){
+   assert.equal(topic.lessons.length,1);
+   assert.equal(topic.bank.length,2);
+   assert(topic.lessons[0].steps[0].code);
+   assert.deepEqual(topic.lessons[0].steps.filter(step=>step.ask).map(step=>[step.ask.q,step.ask.a]),
+    topic.bank.map(question=>[question.q,question.c[0]]));
+  }
+ }
+}
 const expectedNetworkObjectives=[8,4,5,3,5].flatMap((size,index)=>Array.from({length:size},(_,sub)=>`${index+1}.${sub+1}`));
 assert.equal(network.status,'partial');
 assert.deepEqual(network.objectives,expectedNetworkObjectives);

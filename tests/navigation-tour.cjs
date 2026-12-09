@@ -38,6 +38,7 @@ const path = require('node:path');
     await page.getByRole('button', { name: 'Go to main menu' }).click();
     await openTour();
     const certificationCount = await page.evaluate(() => window.STUDYGOAT_CATALOG.tracks.filter(track => !track.jurisdiction && track.kind !== 'government').length);
+    const governmentCount = await page.evaluate(() => window.STUDYGOAT_CATALOG.tracks.filter(track => track.kind === 'government').length);
     const certifications = page.getByRole('button', { name: new RegExp(`^Certifications ${certificationCount} study programs`) });
     await certifications.click();
     await tour.getByRole('heading', { name: 'Find your course' }).waitFor();
@@ -54,7 +55,7 @@ const path = require('node:path');
 
     await page.getByRole('button', { name: /Upload & build/ }).click();
     const groups = page.locator('.builder-group');
-    assert.deepEqual(await groups.locator('summary').allInnerTexts(), ['Classes (3)', `Certifications (${certificationCount})`, 'Government training prep (3)', 'Driving prep (52)']);
+    assert.deepEqual(await groups.locator('summary').allInnerTexts(), ['Classes (3)', `Certifications (${certificationCount})`, `Government training prep (${governmentCount})`, 'Driving prep (52)']);
     assert.equal(await groups.locator('[data-course-id="ciscoccst"]').count(),1);
     assert.equal(await groups.nth(0).getAttribute('open'), '');
     assert.equal(await groups.nth(1).getAttribute('open'), null);

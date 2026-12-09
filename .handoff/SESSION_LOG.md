@@ -42,3 +42,10 @@
 - [Draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) contains application commit `578c6850c3448c4400697f5441651a29d47c872e`. The first Chromium scripts verified the new course entry, keyboard cases, practice, progress and standalone export. Corrected the guided tour's stale hard-coded certification tally and verified the tour.
 - Recorded the AttackIQ public overview and v19 badge, and added links distinguishing Qualys Foundation from product-focused VMDR training.
 - Next action: inspect the draft's current head checks, then confirm the AttackIQ Academy enrollment route and syllabus. Keep the live build at `2026.12.08.3` until a new release is explicitly authorized.
+
+## 2026-12-08 — Added the remaining modules to draft PR #92
+
+- Continued `feature/cisco-cybersecurity-path` from `f706f5f7fceb9b05e8fdb3fcd9fd2a74fd572001`. Added 10 federal, 10 technical cybersecurity and 10 emergency management modules, plus public provider and SANS references.
+- FEMA IS-906 and IS-915 are retired without replacements, so the draft uses independent CISA-based awareness refreshers. Microsoft Defender XDR is the active Applied Skills selection. Provider listings and fallback references are in the training inventory.
+- Local catalog generation, documentation check, unit/content scripts and the independent 409-item pool comparison passed. Verified that the previous 62 tracks and their source records are preserved.
+- Next action: finish Chromium and GitHub Actions and confirm the draft is ready for a release decision.

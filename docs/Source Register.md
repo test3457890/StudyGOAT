@@ -182,3 +182,7 @@ All four StudyGOAT additions contain original lessons and questions. DoD course 
 Cisco's [official training outline](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccst-cybersecurity.html) identifies the six NetAcad areas and relates them to the separate [CCST Cybersecurity 100-160 exam](https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html). The [StudyGOAT coverage table](wiki/Cisco-Junior-Cybersecurity-Analyst.md#coverage-and-overlap) records the material reused as background from Network+ and the analyst skills practiced in this track. Links checked December 8, 2026.
 
 Vulnerability decisions reference the [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog). Response and recovery reference [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final). Lessons, practice questions and case logs are original, with synthetic entities and observations.
+
+## Federal, technical cybersecurity and FEMA expansion
+
+The [training expansion inventory](wiki/Training-Expansion.md) records the verified provider pages, selected skills, current FEMA titles, two FEMA retirement notices, and the active Microsoft credential selected for the draft. The original scenarios are independent study material. The SANS Cyber Academy link describes the provider's application opportunity.

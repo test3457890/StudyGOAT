@@ -1,7 +1,7 @@
 # Coverage checklist
 
 <!-- STUDYGOAT TABLE START -->
-Catalog updated 2026-12-08. 65 built-in courses: 3 academic selectors plus 62 catalog tracks. The catalog tracks have 631 guided lessons and 1,692 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
+Catalog updated 2026-12-08. 95 built-in courses: 3 academic selectors plus 92 catalog tracks. The catalog tracks have 691 guided lessons and 1,812 original questions. These two totals exclude academic modules and the separate NCVEC pool. Partial driving tracks cover 50 states and DC, with shared national foundations counted once. Full-manual reading checklists are listed in the driving directory. Technician includes 409 public-domain NCVEC questions in a separate pool. Certification, government and driving materials have partial instructional coverage. Official credit or licensing comes from the issuing provider.
 
 ### Academic courses
 
@@ -22,6 +22,16 @@ Catalog updated 2026-12-08. 65 built-in courses: 3 academic selectors plus 62 ca
 | Wilderness First Aid | 12 | 36 | Provider-neutral scene safety, heat/cold, lightning and altitude recognition |
 | Amateur Radio Technician | 78 | 106 | All 35 groups have guided lessons; all 409 pool items have explanations, with diagrams and 35-group practice exams |
 | Cisco Junior Cybersecurity Analyst prep | 12 | 36 | All six Cisco path areas mapped to selected defensive skills; three interactive cases with synthetic evidence |
+| Cisco Networking Basics prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Cisco Endpoint Security prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Cisco Network Defense prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Cisco Cyber Threat Management prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| IBM Cybersecurity Fundamentals prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| AttackIQ MITRE ATT&CK Foundations prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| OPSWAT Introduction to Critical Infrastructure Protection prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Blue Team Junior Analyst Pathway prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Qualys Vulnerability Management and VMDR prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Microsoft Applied Skills Defender XDR prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
 
 ### Government training prep (supplemental)
 
@@ -30,6 +40,26 @@ Catalog updated 2026-12-08. 65 built-in courses: 3 academic selectors plus 62 ca
 | DoD Mandatory CUI Training prep | 7 | 14 | Seven topic lessons and original scenarios; supplemental study |
 | DoD Cyber Awareness Challenge prep | 7 | 14 | Seven topic lessons and original scenarios; supplemental study |
 | Cyber Supply Chain Risk Management prep | 7 | 14 | Seven topic lessons and original scenarios; supplemental study |
+| Counterintelligence Awareness and Reporting prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Insider Threat Awareness prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| DoD OPSEC Awareness prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Introduction to Industrial Security prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Introduction to Information Security prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Introduction to Physical Security prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Personnel Security Foundations prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Unauthorized Disclosure and CUI prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| DoD PII Safeguarding prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Introduction to Risk Management Framework prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| FEMA IS-100.c Incident Command System prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| FEMA IS-200.c Initial Response ICS prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| FEMA IS-700.b NIMS prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| FEMA IS-800.d National Response Framework prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| FEMA IS-230.e Emergency Management Fundamentals prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| FEMA IS-120.c Introduction to Exercises prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| FEMA IS-130.a Exercise Evaluation prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| FEMA IS-907.a Active Shooter Awareness prep | 2 | 4 | Independent supplemental practice for the listed provider course. |
+| Workplace Security Awareness | 2 | 4 | Retired FEMA course. Independent CISA-based topic refresher. |
+| Critical Infrastructure Insider Threat Awareness | 2 | 4 | Retired FEMA course. Independent CISA-based topic refresher. |
 
 ### Driving programs
 
