@@ -71,3 +71,10 @@
 - Updated the catalog metadata, generated inventory, provider notes and title-search regression. Unit and content tests passed locally. Course IDs, lessons, question objects and the Technician pool match the published catalog.
 - The public Wiki provider notes and supply-chain page were updated at `31ffa648a5f7d27c8e37d3f709ad141d06f9fb72`. Draft [PR #94](https://github.com/test3457890/StudyGOAT/pull/94) incorporates the walkthrough merge at `6dccabb` and keeps the independent module content unchanged.
 - Next action: check the unit and Chromium reruns for the combined version and review the remaining signed-in source checks.
+
+## 2026-12-08 — Verified provider listings and access policies
+
+- Started the metadata follow-up from published PR #94 at `7245ef7`. Verified CISA’s course title on its public page, AttackIQ’s v19 sign-in route and badge requirements, Qualys Academy’s current access rules, and SANS eligibility.
+- Updated catalog provider notes, source register, Training Expansion and supply-chain pages. The lessons, original questions and external question pool are preserved.
+- The Training Expansion and supply-chain Wiki pages were synchronized at `45eaebef57db0796fc0e31a8c8ef69b907a41a80`. Catalog and unit checks and focused browser checks passed.
+- Next action: review the full browser rerun on the provider-access draft. The provider-side launch and access limits and the outstanding SANS dates are documented on the Wiki.
