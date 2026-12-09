@@ -3,8 +3,25 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 page.on('dialog',dialog=>dialog.message()==='Replace this course’s unfinished practice test?'?dialog.accept():dialog.dismiss());
 const tracks=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.map(t=>t.id));
 for(const id of ['network009','dodcui','dodcyber','supplychain']){
- const topic=await page.evaluate(id=>{enterCourse(id);return CT()[0]},id);
- assert(await page.locator('.topic').count()>0,`${id} course opens`);
+ const {kind,topic}=await page.evaluate(id=>{
+  const track=window.STUDYGOAT_CATALOG.tracks.find(track=>track.id===id);
+  return {kind:track.kind,topic:track.topics[0].id};
+ },id);
+ const category=kind==='government'?'Government training prep':'Certifications';
+ await page.locator('#courseCategories button').filter({hasText:category}).click();
+ await page.locator(`#categoryCourses [data-library-course="${id}"]`).press('Enter');
+ assert.equal(await page.evaluate(()=>CC),id,`${id} opens from the course directory`);
+ await page.locator('#nav').getByRole('button',{name:'📘 Learn',exact:true}).click();
+ await page.locator(`.pathrow[data-topic-id="${topic}"] button`).first().press('Enter');
+ const walkthrough=page.locator('#lc');
+ assert.match(await walkthrough.innerText(),/Step 1 of 3/);
+ await walkthrough.getByRole('button',{name:'Next →'}).press('Enter');
+ await page.keyboard.press('ArrowRight');
+ assert.match(await walkthrough.innerText(),/Walkthrough complete!/);
+ assert((await walkthrough.locator('.stepbox').innerText()).length>35);
+ await page.getByRole('button',{name:'Sources & coverage'}).first().click();
+ assert.match(await page.locator('#view h2').innerText(),/partial coverage/);
+ assert.match(await page.locator('#coverageTopics a').first().getAttribute('href'),/^https:\/\//);
  const before=await page.evaluate(topic=>S.stats[topic]?.t||0,topic);
  await page.evaluate(topic=>{practice(topic);answer(cur.choices.indexOf(cur.answer));},topic);
  assert.match(await page.locator('#fb').innerText(),/Correct/);

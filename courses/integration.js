@@ -437,7 +437,7 @@ const legacyMenu=menu;
 let courseCategory='classes';
 function openCourseCategory(category,search=''){
   if(category==='driving')return drivingDirectory();
-  courseCategory=category==='certifications'?'certifications':'classes';
+  courseCategory=category==='certifications'||category==='government'?category:'classes';
   const current=courseCategory;
   rememberBrowsePage('category:'+current,openCourseCategory,current,search);
   legacyMenu();
