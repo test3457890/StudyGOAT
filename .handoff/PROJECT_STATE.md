@@ -16,6 +16,6 @@
 
 ## CS 315 walkthrough coverage
 
-- Branch `feat/cs315-walkthrough-coverage` starts from `main` at `6dccabb`. Run `git rev-parse HEAD` for the latest checkpoint.
+- Branch `feat/cs315-walkthrough-coverage` starts from `main` at `6dccabb`. See [draft PR #96](https://github.com/test3457890/StudyGOAT/pull/96). Run `git rev-parse HEAD` for the latest checkpoint.
 - The [inventory](../docs/CS315-Walkthrough-Inventory.md) records the original and current topic generator coverage, every fixed topic prompt, and the exam lab question IDs.
 - Before merge, review the new visual traces and use the inventory to plan the remaining fixed prompts. No course catalog or saved progress format changes are included.
