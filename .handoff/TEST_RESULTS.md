@@ -1,5 +1,10 @@
 # Latest verified tests
 
+## Training provider access follow-up
+
+- Catalog generation and consistency, all eight unit and content scripts, and a Chromium smoke check for the provider links and coverage limits passed. Compared all 92 track IDs and complete lesson and question objects with the published commit. The Technician pool files match.
+- See [the provider-access draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Adocs%2Fverify-training-provider-access) for the full browser rerun and GitHub Actions.
+
 ## Training Expansion source review, draft PR #94
 
 - Source-review checkpoint `54a1277` passed the catalog build, generated documentation check, all eight unit and content scripts, and all nine Chromium scripts. A direct comparison with the published catalog confirmed that course IDs, lessons, original questions and the separate Technician pool are unchanged.

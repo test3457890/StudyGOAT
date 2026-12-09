@@ -15,9 +15,11 @@
 - Built the first next-segment draft with Cisco's six public path areas, original defensive scenarios and a Network+ overlap check.
 - Added the 30 remaining study modules and reconciled the course list. The two retired FEMA entries are CISA-based topic refreshers. The Microsoft entry uses the active Defender XDR assessment and SANS is recorded as an external opportunity.
 
+- Verified public provider titles and routes for CISA, AttackIQ and Qualys, and published SANS eligibility rules.
+
 ## Pending
 
-- Current AttackIQ Academy enrollment and any provider-only assessments remain provider-managed. The original track uses the public overview and issuer badge description.
+- Check the signed-in AttackIQ module list and simulators, Qualys VMDR account access and current exam score threshold, and SANS application deadlines when announced.
 - Independent Network+ technical review, additional live device configuration and broader physical/wireless lab work remain future work.
 - Manual screen-reader and cross-browser reviews remain future work.
 
@@ -27,7 +29,7 @@
 
 ## Blocked
 
-- Current exact DHS/CISA course listing and enrollment remain unconfirmed. Keep the module identified by topic until a current official listing is available.
+- The CISA Learning launch endpoint blocked this browser session. Playback, guest access and provider completion records remain unverified.
 
 ## Practice walkthrough prototype
 
