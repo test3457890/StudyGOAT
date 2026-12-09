@@ -546,8 +546,9 @@ function installCs315ExamLab() {
     if(feedback&&s.mode!=='exam'){
       window.studyUpgrades?.addReadAloud?.(card,()=>feedback,'Read explanation',{groupLabel:'Explanation playback'});
     }
-    if(feedback&&!correct&&s.mode!=='exam')offerLabWalk(card,id);
-    const next=button(card,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
+    const actions=element('div',card);actions.className='row';
+    if(feedback&&!correct&&s.mode!=='exam')offerLabWalk(card,id,undefined,{actionRow:actions});
+    const next=button(actions,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
   }
   function relatedRows(id) {
     const group=topicRows.get(rows[id][0])||[];
@@ -675,12 +676,12 @@ function installCs315ExamLab() {
     return window.CS315Walk?.compute(family,family==='fixedLoop'?{...data,code:rows[id][7]}:data);
   }
 
-  function offerLabWalk(parent,id,retry){
+  function offerLabWalk(parent,id,retry,options){
     const r=rows[id];
     window.StudyWalk?.offer(parent,()=>labRowTrace(id)?.steps||StudyWalk.explanation({
       prompt:r[1],viz:r[9]?treeSVG(treeFromSlots(r[9])):r[7]?codeViz(r[7].split('\n')):'',
       answer:r[2],instructions:[r[4]]
-    }),retry);
+    }),retry,options);
   }
   function choose(i) {
     const p=state(),s=p[currentSlot],id=s.ids[s.index];if(s.selected[id]!==undefined)return;

@@ -58,7 +58,7 @@ function installPracticeWalkthroughs() {
     draw('next');
   }
 
-  function offer(parent, make, onDone) {
+  function offer(parent, make, onDone, {actionRow = parent} = {}) {
     if (!parent) return;
     const trigger = document.createElement('button');
     trigger.type = 'button';
@@ -80,7 +80,8 @@ function installPracticeWalkthroughs() {
       trigger.setAttribute('aria-expanded', 'true');
       renderStepper(panel, steps, {onDone, onClose: close});
     };
-    parent.append(trigger, panel);
+    actionRow.append(trigger);
+    parent.append(panel);
   }
 
   function attach(question, make, retry) {

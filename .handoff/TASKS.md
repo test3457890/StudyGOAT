@@ -17,6 +17,8 @@
 
 - Verified public provider titles and routes for CISA, AttackIQ and Qualys, and published SANS eligibility rules.
 
+- Fixed the CS 315 mixed practice action spacing and expanded the shared browser layout regression. See [Lessons Learned](LESSONS_LEARNED.md) and [PR #97](https://github.com/test3457890/StudyGOAT/pull/97).
+
 ## Pending
 
 - Check the signed-in AttackIQ module list and simulators, Qualys VMDR account access and current exam score threshold, and SANS application deadlines when announced.
