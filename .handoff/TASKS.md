@@ -16,8 +16,8 @@
 
 ## Pending
 
-- Confirm the Cisco draft browser suite and GitHub Actions. Use the [Cisco course guide](../docs/wiki/Cisco-Junior-Cybersecurity-Analyst.md) to check scope and overlap.
-- Independently verify the AttackIQ offering title, official syllabus, source links and overlap before creating the next course. Qualys follows in the ranked backlog.
+- Review [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) and its current checks. Use the [Cisco course guide](../docs/wiki/Cisco-Junior-Cybersecurity-Analyst.md) to check scope and overlap.
+- Confirm the current AttackIQ Academy enrollment route and syllabus before creating the next course. See the source pointers and the Qualys comparison in the next build notes.
 - Independent Network+ technical review, additional live device configuration and broader physical/wireless lab work remain future work.
 - Manual screen-reader and cross-browser reviews remain future work.
 

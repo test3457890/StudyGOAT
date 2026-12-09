@@ -37,11 +37,13 @@ const path = require('node:path');
 
     await page.getByRole('button', { name: 'Go to main menu' }).click();
     await openTour();
-    await page.getByRole('button', { name: /^Certifications \d+ study programs/ }).click();
+    const certificationCount = await page.evaluate(() => window.STUDYGOAT_CATALOG.tracks.filter(track => !track.jurisdiction && track.kind !== 'government').length);
+    const certifications = page.getByRole('button', { name: new RegExp(`^Certifications ${certificationCount} study programs`) });
+    await certifications.click();
     await tour.getByRole('heading', { name: 'Find your course' }).waitFor();
     await page.getByRole('button', { name: 'Back to categories' }).click();
     await tour.getByRole('heading', { name: 'Choose what to study' }).waitFor();
-    await page.getByRole('button', { name: /^Certifications \d+ study programs/ }).click();
+    await certifications.click();
     await page.getByRole('button', { name: /^Open FAA Part 107/ }).click();
     await tour.getByRole('heading', { name: 'Find the lessons' }).waitFor();
     assert.equal(await page.evaluate(() => CC), 'faa107');
@@ -52,7 +54,8 @@ const path = require('node:path');
 
     await page.getByRole('button', { name: /Upload & build/ }).click();
     const groups = page.locator('.builder-group');
-    assert.deepEqual(await groups.locator('summary').allInnerTexts(), ['Classes (3)', 'Certifications (6)', 'Government training prep (3)', 'Driving prep (52)']);
+    assert.deepEqual(await groups.locator('summary').allInnerTexts(), ['Classes (3)', `Certifications (${certificationCount})`, 'Government training prep (3)', 'Driving prep (52)']);
+    assert.equal(await groups.locator('[data-course-id="ciscoccst"]').count(),1);
     assert.equal(await groups.nth(0).getAttribute('open'), '');
     assert.equal(await groups.nth(1).getAttribute('open'), null);
     await page.screenshot({ path: '../studygoat-builder-grouped.png' });

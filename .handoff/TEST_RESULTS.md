@@ -1,5 +1,11 @@
 # Latest verified tests
 
+## Build 2026.12.08.4, application commit `578c6850c3448c4400697f5441651a29d47c872e`
+
+- The local catalog build, repeat build, generated documentation check, eight unit and content scripts, and independent 409-question pool/PDF comparison passed. Comparing catalog objects confirms all 61 published tracks and the original pool match `main`.
+- The primary Chromium script passed directory entry, lesson navigation, all three Cisco Predict-mode cases, question grading, the 18-question practice test, reload persistence and offline export. The study workflow script passed. The guided tour exposed an old hard-coded certification tally, which was corrected and rerun successfully using the source count.
+- [Draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) shows the GitHub Actions results for the current head. Manual screen-reader and additional browser checks remain open.
+
 ## Build 2026.12.08.3, application commit `ea12bd0b387f932b1ec138de22358cf4ce3661bf`
 
 - Local catalog build, documentation check, unit/content scripts and the independent 409-item PDF comparison passed. Existing 57 course track objects, the NCVEC pool and all 73 earlier draft questions were compared directly with their previous revisions.

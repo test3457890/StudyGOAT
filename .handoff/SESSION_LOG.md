@@ -36,3 +36,9 @@
 - Created branch `feature/cisco-cybersecurity-path` from published merge `2b6b03547667c5bf26e5ee7b30b0356aa5a8bcc4`. Verified Cisco’s public six-course outline and checked transfer of Network+ concepts before developing the new material.
 - Added 12 lessons, three interactive cases and 36 original questions. Build, source-derived docs, unit scripts and the 409-item independent PDF comparison passed. No production release was requested for this build.
 - Next action: verify Chromium and draft Actions. For the next segment, verify the AttackIQ syllabus and assess overlap with Cisco and Security+.
+
+## 2026-12-08 — Opened Cisco draft and verified its study paths
+
+- [Draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) contains application commit `578c6850c3448c4400697f5441651a29d47c872e`. The first Chromium scripts verified the new course entry, keyboard cases, practice, progress and standalone export. Corrected the guided tour's stale hard-coded certification tally and verified the tour.
+- Recorded the AttackIQ public overview and v19 badge, and added links distinguishing Qualys Foundation from product-focused VMDR training.
+- Next action: inspect the draft's current head checks, then confirm the AttackIQ Academy enrollment route and syllabus. Keep the live build at `2026.12.08.3` until a new release is explicitly authorized.

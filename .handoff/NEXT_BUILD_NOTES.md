@@ -68,4 +68,7 @@ Track this as an external application opportunity. The lead describes a competit
 
 ## Where to start
 
-The Cisco prep draft is linked from [project state](PROJECT_STATE.md). Take up AttackIQ’s Foundations of Operationalizing MITRE ATT&CK next. Verify its current title and syllabus, and compare it against the new Cisco threat-intelligence material and the current Security+ track. Qualys follows in the ranked list.
+The Cisco prep is in [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92). Use its scope and evidence from [project state](PROJECT_STATE.md).
+
+1. For AttackIQ, the public course overview and provider-issued v19 badge are available. Confirm the Academy enrollment route and current syllabus before creating a StudyGOAT track. Compare Cisco’s indicator and correlation practice and Security+ monitoring. Focus the new material on classifying observed behavior, mapping defensive evidence and assessing detection coverage. [AttackIQ course overview](https://www.attackiq.com/resources/webinars/foundations-of-operationalizing-mitre-attck/) · [AttackIQ v19 badge](https://www.credly.com/org/attackiq/badge/foundations-of-operationalizing-mitre-att-ck-v19) · [MITRE defensive mitigations](https://attack.mitre.org/mitigations/)
+2. For Qualys, review the Foundation course and the separate product-focused VMDR training. Compare Cisco vulnerability triage before selecting a scope. Use the Foundation course for core terms, and reserve product-specific study for asset inventory, prioritization, exceptions, and remediation verification. [Qualys Foundation](https://www.qualys.com/training/course/vulnerability-management-foundation) · [Qualys VMDR](https://www.qualys.com/training/course/vmdr)
