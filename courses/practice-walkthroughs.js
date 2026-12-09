@@ -10,8 +10,8 @@ function installPracticeWalkthroughs() {
       <div class="row step-controls">${controls}</div>${end}`;
   }
 
-  function renderStepper(container, steps, {onDone, onClose} = {}) {
-    let index = 0;
+  function renderStepper(container, steps, {onDone, onClose, onStep, startIndex = 0, focusOnShow = true} = {}) {
+    let index = startIndex;
     container.classList.add('practice-walkthrough');
     container.setAttribute('role', 'region');
     container.setAttribute('aria-label', 'Question walkthrough');
@@ -47,6 +47,7 @@ function installPracticeWalkthroughs() {
       if (target < 0 || target >= steps.length) return;
       window.studyUpgrades?.stop();
       index = target;
+      onStep?.(index);
       draw(delta < 0 ? 'back' : 'next');
     }
 
@@ -58,7 +59,7 @@ function installPracticeWalkthroughs() {
         move(event.key === 'ArrowRight' ? 1 : -1);
       }
     };
-    draw('next');
+    draw(focusOnShow ? 'next' : null);
   }
 
   function offer(parent, make, onDone, {actionRow = parent} = {}) {
@@ -307,7 +308,7 @@ function installPracticeWalkthroughs() {
     return {visited, stop: value};
   }
 
-  window.StudyWalk = {frame, offer, attach, capture, restore, explanation, offerQuestion, offerExplanation, readExplanation, hashProbeFrom, hashSteps, hashSequenceFrom,
+  window.StudyWalk = {frame, renderStepper, offer, attach, capture, restore, explanation, offerQuestion, offerExplanation, readExplanation, hashProbeFrom, hashSteps, hashSequenceFrom,
     hashPicture, stackFrom, traversalFrom, heapFrom, bstSuccessorFrom, loopFrom};
 }
 installPracticeWalkthroughs();

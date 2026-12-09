@@ -1,5 +1,10 @@
 # Latest verified tests
 
+## CS 315 offline prototype
+
+- The Windows Edge test passed with a cold, persistent browser profile and HTTP blocked. It verified old quiz resume, exact versioned inputs, hash and quicksort replay, a draft answer after reopening, grading, JSON import and export, and responsive feedback at 320, 390 and 1366 pixels.
+- The catalog build, catalog consistency check, unit suite and Windows updater fixture passed. The independent radio PDF comparison requires Poppler's `pdftotext`, which is unavailable on this Windows test host. The Linux workflow provisions it.
+
 ## Windows launcher revision lookup
 
 - Windows PowerShell passed the Git reference parser and the installer rollback and preservation fixtures.

@@ -1,5 +1,11 @@
 # Project state
 
+## CS 315 Windows offline prototype
+
+- Branch `feat/cs315-offline-practice` starts from `main` at `3baa085`. Use `git rev-parse HEAD` for its current checkpoint and find the [prototype draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Fcs315-offline-practice).
+- The exam practice screen opens a separate local six-question quiz for hash insertion and quicksort partitioning. The quiz stores exact inputs, generator version, responses and the open walkthrough step. Existing quiz and exam saves retain their storage keys. The local editor exports only an exercise record.
+- Changes are in `courses/cs315-offline.js`, the lab and stepper adapters, local app styles, the browser suite, and the download guide. Next action: verify the draft's checks against its exact head. Editor sync and AI engines are deferred.
+
 ## Windows updater
 
 - Branch `feat/studygoat-windows-updates` starts from `28fb7e7`. Review the [Windows updater PR](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Fstudygoat-windows-updates) and use `git rev-parse HEAD` for its checkpoint.

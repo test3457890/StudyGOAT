@@ -1,5 +1,8 @@
 # Known issues and limitations
 
+- The Windows offline prototype covers hash table insertion and quicksort partitioning. It stores the offline quiz and one editor exercise in its own browser keys. The exercise JSON transfers its template and inputs. GitHub sync, shared progress backup, other templates and optional AI engines remain future work.
+- Keep version 1 probing and partition conventions and their visible walkthroughs compatible with saved version 1 inputs. Register a new generator version before changing that contract.
+
 - The DoD modules provide supplemental study. Learners use the assigned official training for credit.
 - Network+ maps all 25 N10-009 objective headings and includes five synthetic interactive cases. The [matrix](../docs/wiki/Network-Plus.md#objective-coverage-matrix) shows remaining practical work. Live equipment practice and independently audited bullet-by-bullet coverage remain open.
 - CISA lists **Cyber Supply Chain Risk Management for the Public**. Direct launch, guest access and any provider completion record remain unverified. See the [provider verification notes](../docs/wiki/Training-Expansion.md#provider-verification-and-open-items).
