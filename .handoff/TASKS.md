@@ -39,3 +39,9 @@
 - [x] Cross-check the hash, quicksort and stack walkthroughs after the main sync.
 - [ ] Review broader prototype coverage before merging.
 - [ ] Expand question-specific visuals to remaining variants. Static questions and unsupported variants use explanation steps. Older saved attempts cannot recover all exact visual traces.
+
+## CS 315 walkthrough coverage
+
+- [x] Inventory the CS 315 topic generators, fixed topic banks, and exam lab entries in [the coverage inventory](../docs/CS315-Walkthrough-Inventory.md).
+- [x] Implement and independently test the previously text-only topic generators. Add exact visuals to 140 fixed exam lab entries and 48 fixed topic registrations.
+- [ ] Author diagrams for the fixed entries still marked Text in the inventory. Review the separately scored Study Suite activities.

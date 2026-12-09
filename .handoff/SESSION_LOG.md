@@ -63,3 +63,9 @@
 - Integrated main at `4967439` into the walkthrough branch at `2ff8a3c`. Resolved conflicts in the project state, session history and standalone export browser test.
 - Preserved main's catalog-derived course counts and Cisco entry check alongside the offline walkthrough check. The merged course catalog matches main.
 - On a phone-width Chromium viewport, checked the hash lab's collision and final placement, independently calculated the quicksort pivot index, and verified the stack's three printed values against its C operations.
+
+## CS 315 walkthrough expansion
+
+- Inventoried the built-in topic and exam lab questions, added data-driven traces only to CS 315, and preserved the separate assessment feedback timing.
+- The new browser suite compares 240 samples per newly traced generator or graph mode with independent reference answers. It also checks earlier trace rendering, fixed lab answers, and keyboard navigation at 390 pixels.
+- Fixed-entry coverage remains partial. See the inventory for the remaining prompts and their source IDs.
