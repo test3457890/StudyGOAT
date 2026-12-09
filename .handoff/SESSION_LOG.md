@@ -31,8 +31,35 @@
 - The catalog build, documentation validation, unit checks and 409-item PDF comparison passed locally. Verified preservation of all 57 prior course tracks, the NCVEC pool, and the 73 earlier questions in the draft.
 - Files changed include the app and catalog, generated study status and course pages, source and release notes, and the browser and content tests. Next action: complete Chromium and Actions verification, merge the authorized PR, and verify the deployed Pages bundle before moving to Cisco intake.
 
+## 2026-12-08 — Started build 2026.12.08.4 with Cisco analyst prep
+
+- Created branch `feature/cisco-cybersecurity-path` from published merge `2b6b03547667c5bf26e5ee7b30b0356aa5a8bcc4`. Verified Cisco’s public six-course outline and checked transfer of Network+ concepts before developing the new material.
+- Added 12 lessons, three interactive cases and 36 original questions. Build, source-derived docs, unit scripts and the 409-item independent PDF comparison passed. No production release was requested for this build.
+- Next action: verify Chromium and draft Actions. For the next segment, verify the AttackIQ syllabus and assess overlap with Cisco and Security+.
+
+## 2026-12-08 — Opened Cisco draft and verified its study paths
+
+- [Draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) contains application commit `578c6850c3448c4400697f5441651a29d47c872e`. The first Chromium scripts verified the new course entry, keyboard cases, practice, progress and standalone export. Corrected the guided tour's stale hard-coded certification tally and verified the tour.
+- Recorded the AttackIQ public overview and v19 badge, and added links distinguishing Qualys Foundation from product-focused VMDR training.
+- Next action: inspect the draft's current head checks, then confirm the AttackIQ Academy enrollment route and syllabus. Keep the live build at `2026.12.08.3` until a new release is explicitly authorized.
+
+## 2026-12-08 — Added the remaining modules to draft PR #92
+
+- Continued `feature/cisco-cybersecurity-path` from `f706f5f7fceb9b05e8fdb3fcd9fd2a74fd572001`. Added 10 federal, 10 technical cybersecurity and 10 emergency management modules, plus public provider and SANS references.
+- FEMA IS-906 and IS-915 are retired without replacements, so the draft uses independent CISA-based awareness refreshers. Microsoft Defender XDR is the active Applied Skills selection. Provider listings and fallback references are in the training inventory.
+- Local catalog generation, documentation check, unit/content scripts and the independent 409-item pool comparison passed. Verified that the previous 62 tracks and their source records are preserved.
+- Next action: finish Chromium and GitHub Actions and confirm the draft is ready for a release decision.
+
+- Combined expansion commit `facc35a63b1a4b4a8380e9cfd9e2a0939b2889fb` was pushed to PR #92. Incorporated main's mixed-quiz back navigation at `2dae31ac04fc354cb4883efe0b33ac658f60cc3e` and reran release checks against that base.
+
 ## Practice walkthrough prototype
 
 - Started from main at `2dae31a`, on `feat/practice-walkthroughs`. Local code checkpoints are `de13acf` (shared stepper and traces) and `d218f37` (app wiring and tests).
 - Added a keyboard and touch accessible walkthrough after a missed or skipped practice question. Existing feedback still shows the answer. Step 1 starts from the exercise setup, and the final step reports its result. Timed exams keep explanations for review.
 - Added three synthetic app screenshots under `docs/screenshots/walkthroughs/`. The draft PR description records test status. See the prototype section of the task list for remaining coverage.
+
+## PR #93 main sync
+
+- Integrated main at `4967439` into the walkthrough branch at `2ff8a3c`. Resolved conflicts in the project state, session history and standalone export browser test.
+- Preserved main's catalog-derived course counts and Cisco entry check alongside the offline walkthrough check. The merged course catalog matches main.
+- On a phone-width Chromium viewport, checked the hash lab's collision and final placement, independently calculated the quicksort pivot index, and verified the stack's three printed values against its C operations.

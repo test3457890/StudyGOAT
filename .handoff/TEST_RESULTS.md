@@ -1,5 +1,19 @@
 # Latest verified tests
 
+## Build 2026.12.08.4, combined training expansion
+
+- Catalog build, generated documentation validation, all eight unit/content scripts and the independent 409-question PDF comparison passed. The draft contains 92 catalog tracks with 691 lessons and 1,812 original questions.
+- Verified that all 62 earlier tracks and their source records match the prior draft. The NCVEC pool is unchanged.
+- Resolved 26 of the initial 32 direct source links with HTTP 200. Six provider pages blocked automated requests. Provider portals or issuer/program pages provide alternate reference links, and the FEMA retirement notices are directly reachable.
+- Merged main's mixed-quiz navigation update, reran the unit and catalog checks, and verified the interactive Previous and Next controls on a new FEMA module. The check confirmed that both scored answers and feedback are restored without double grading or extra XP.
+- See [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) for the checked head, Chromium result and current GitHub Actions.
+
+## Build 2026.12.08.4, application commit `578c6850c3448c4400697f5441651a29d47c872e`
+
+- The local catalog build, repeat build, generated documentation check, eight unit and content scripts, and independent 409-question pool/PDF comparison passed. Comparing catalog objects confirms all 61 published tracks and the original pool match `main`.
+- The primary Chromium script passed directory entry, lesson navigation, all three Cisco Predict-mode cases, question grading, the 18-question practice test, reload persistence and offline export. The study workflow script passed. The guided tour exposed an old hard-coded certification tally, which was corrected and rerun successfully using the source count.
+- [Draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) shows the GitHub Actions results for the current head. Manual screen-reader and additional browser checks remain open.
+
 ## Build 2026.12.08.3, application commit `ea12bd0b387f932b1ec138de22358cf4ce3661bf`
 
 - Local catalog build, documentation check, unit/content scripts and the independent 409-item PDF comparison passed. Existing 57 course track objects, the NCVEC pool and all 73 earlier draft questions were compared directly with their previous revisions.
@@ -28,3 +42,9 @@
 - Chromium checked the first and final step in 240 generated practice questions. The unknown-control suite checked feedback, arrow keys, mobile width, touch target height, independent retry and grading.
 - The primary browser suite passed, including standalone HTML export. The hash workflow test now checks the progression and final slots. Its main-branch baseline passed before the updated assertion was verified.
 - Three app screenshots show hash probing, partition and a stack trace. A separate technical review and cross-browser testing remain open.
+
+## PR #93 after the main sync
+
+- Verified the merge of `2ff8a3c` and main at `4967439`. `npm test`, `npm run catalog:check`, and all nine scripts in `npm run test:browser` passed locally.
+- At 390 CSS pixels, keyboard navigation returned to step 1 and previewed the next frame for all three exercises. The double-hash example placed key 12 in slot 8, the quicksort pivot reached its independently calculated index, and the stack printed all three expected values in order.
+- The combined standalone export test verifies the updated course directory and Cisco entry alongside the offline stepper.

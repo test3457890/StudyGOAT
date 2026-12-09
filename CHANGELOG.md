@@ -2,6 +2,13 @@
 
 ## December 8, 2026
 
+Build `2026.12.08.4`.
+
+- Added Cisco Junior Cybersecurity Analyst prep with 12 guided lessons, 36 original questions, and three interactive defensive cases.
+- Added 30 federal, technical cybersecurity, and emergency management study modules with 60 lessons and 120 original questions.
+
+## December 8, 2026
+
 Build `2026.12.08.3`.
 
 - Added Network+ N10-009 preparation with 30 guided lessons, including five interactive cases, and 80 original questions with a 50-question weighted practice option.

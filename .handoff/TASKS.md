@@ -11,9 +11,13 @@
 - Passed the local build, catalog and unit checks, all nine Chromium scripts and the official pool comparison. Verified every existing catalog track and pool item against main.
 - Expanded all 25 Network+ objective lessons, authored 25 more questions, added five interactive cases and a weighted practice option, and added four lessons and eight questions to each of the three supplemental tracks.
 
+- Published and verified build `2026.12.08.3` through PR #90, including the live catalog, Pages deployment and public Wiki.
+- Built the first next-segment draft with Cisco's six public path areas, original defensive scenarios and a Network+ overlap check.
+- Added the 30 remaining study modules and reconciled the course list. The two retired FEMA entries are CISA-based topic refreshers. The Microsoft entry uses the active Defender XDR assessment and SANS is recorded as an external opportunity.
+
 ## Pending
 
-- Verify and merge the authorized PR, then check the live application catalog and update the public Wiki course pages.
+- Current AttackIQ Academy enrollment and any provider-only assessments remain provider-managed. The original track uses the public overview and issuer badge description.
 - Independent Network+ technical review, additional live device configuration and broader physical/wireless lab work remain future work.
 - Manual screen-reader and cross-browser reviews remain future work.
 
@@ -27,9 +31,11 @@
 
 ## Practice walkthrough prototype
 
+- [x] Integrate main at `4967439` into PR #93, keeping both standalone export checks.
 - [x] Share the lesson step display with an on-demand practice walkthrough.
 - [x] Trace the exact inputs for probing, chaining, deletion markers, sorting passes and partition, BST successor selection, heap operations, traversals, stacks, circular queues, linked-list edits and selected loop questions.
 - [x] Wire question feedback in topic practice, mixed quiz, CS 315 lab review, Flashcards, Blitz and Match. Preserve delayed review during scored exams.
 - [x] Capture hash, partition and stack walkthrough screenshots.
-- [ ] Review the prototype and cross-check its traces before merging.
+- [x] Cross-check the hash, quicksort and stack walkthroughs after the main sync.
+- [ ] Review broader prototype coverage before merging.
 - [ ] Expand question-specific visuals to remaining variants. Static questions and unsupported variants use explanation steps. Older saved attempts cannot recover all exact visual traces.
