@@ -2221,9 +2221,7 @@ function drawQuiz(saved){
   const previous=quiz.history[quiz.i];
   quiz.question=quiz.question||previous?.question||genQ(quiz.order[quiz.i]);
   show(quiz.question,()=>{
-   if(quiz.returnTo!==undefined&&quiz.returnTo!==null){
-    quiz.i=quiz.returnTo;quiz.returnTo=null;
-   }else quiz.i++;
+   quiz.i++;
    quiz.question=null;quiz.feedback=null;go();
   });
   if(previous&&!quiz.feedback){
@@ -2242,7 +2240,6 @@ function drawQuiz(saved){
 }
 function quizBack(){
  if(!quiz||!answered||quiz.i<=0||!quiz.history?.[quiz.i-1])return;
- quiz.returnTo=quiz.returnTo??quiz.i;
  quiz.i--;quiz.question=null;quiz.feedback=null;
  drawQuiz(quiz);
 }
