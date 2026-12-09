@@ -17,7 +17,7 @@ const screens=[
   ['Lesson',"learn('sort',0)"],
   ['Practice question',"practice('sort')"],
   ['Practice feedback',"answerUnknown()"],
-  ['Mixed Quiz prompt',"startQuiz(['sort','tree'])"],
+  ['Mixed Quiz prompt',"const question=genPart();question.topic='sort';drawQuiz({order:Array.from({length:10},(_,i)=>i%2?'tree':'sort'),i:0,res:[],ids:['sort','tree'],pid:null,question})"],
   ['Mixed Quiz unknown feedback',"answerUnknown()"],
   ['Mixed Quiz open walkthrough',"view.querySelector('.walk-trigger').click()"],
   ['Mixed Quiz restored feedback',"document.getElementById('nx').click();quizBack()"],
@@ -166,7 +166,11 @@ async function scan(page){
       for(const [name,setup] of screens){
         // Start each screen with prior dialogs closed, except the nested dropdown search.
         if(name!=='Course transfer search results')await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close()));
-        await page.evaluate(code=>{window.eval(code);},setup);
+        try {
+          await page.evaluate(code=>{window.eval(code);},setup);
+        } catch(error) {
+          throw new Error(width+'px '+name+' setup failed',{cause:error});
+        }
         if(name==='Main menu with saved lesson')await page.locator('.resume-lesson').waitFor();
         if(name==='Main menu with search results')await page.locator('#allCourseMatches button').first().waitFor();
         const result=await scan(page);

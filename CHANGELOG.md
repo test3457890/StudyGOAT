@@ -1,5 +1,11 @@
 # Changelog
 
+## December 9, 2026
+
+Build `2026.12.09.1`.
+
+- Added update checking and a Windows launcher for ZIP and Git copies.
+
 ## December 8, 2026
 
 Build `2026.12.08.5` includes builds `2026.12.08.1` through `2026.12.08.4`.

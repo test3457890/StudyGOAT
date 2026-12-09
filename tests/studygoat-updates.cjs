@@ -1,0 +1,60 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+
+(async()=>{
+  const browser=await chromium.launch({headless:true,
+    ...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844}});
+    const website='https://test3457890.github.io/StudyGOAT/';
+    let current;
+    let latest;
+    await page.route('**/*',async route=>{
+      const request=route.request();
+      if(!request.url().startsWith(website))return route.abort();
+      if(request.resourceType()==='fetch'){
+        assert.equal(request.url(),website+'StudyGOAT.html');
+        if(!latest)return route.abort();
+        return route.fulfill({contentType:'text/html',body:'<span id="appVersion">'+latest+'</span>'});
+      }
+      const asset=new URL(request.url()).pathname.slice('/StudyGOAT/'.length);
+      return route.fulfill({path:path.resolve(asset)});
+    });
+    await page.goto(website+'StudyGOAT.html');
+    await page.getByRole('button',{name:/What’s new/}).click();
+    current=await page.locator('#appVersion').innerText();
+    const parts=current.split('.').map(Number);
+    parts[3]+=1;
+    latest=parts.map((part,i)=>String(part).padStart(i===1||i===2?2:1,'0')).join('.');
+    const check=page.getByRole('button',{name:'Check for updates'});
+    const refresh=page.getByRole('button',{name:'Refresh StudyGOAT'});
+    const status=page.locator('#studyGoatUpdateStatus');
+    await check.click();
+    await status.getByText(latest+' is available',{exact:false}).waitFor();
+    assert.ok(await refresh.isVisible());
+    assert.equal(await page.locator('#appVersion').innerText(),current);
+    page.once('dialog',dialog=>dialog.dismiss());
+    await refresh.click();
+    assert.equal(await page.locator('#appVersion').innerText(),current);
+    latest=current;
+    await check.click();
+    await status.getByText('You’re on the current published version.').waitFor();
+    assert.equal(await refresh.isVisible(),false);
+    latest=null;
+    await check.click();
+    await status.getByText('Could not check for updates.',{exact:false}).waitFor();
+    assert.ok(await check.isEnabled());
+
+    const offline=await browser.newContext({offline:true,viewport:{width:390,height:844}});
+    try{
+      const file=await offline.newPage();
+      await file.goto(pathToFileURL(path.resolve('StudyGOAT.html')).href);
+      await file.getByRole('button',{name:/What’s new/}).click();
+      await file.getByRole('button',{name:'Check for updates'}).click();
+      assert.match(await file.locator('#studyGoatUpdateStatus').innerText(),/scripts\/open-studygoat\.cmd/);
+    }finally{await offline.close();}
+    console.log('PASS: hosted newer and current builds, cancelled refresh, network failure, and offline launcher guidance.');
+  }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,0 +1,204 @@
+param([switch]$Launch)
+
+$ErrorActionPreference = 'Stop'
+
+function Get-StudyGoatPath($Root, $Relative) {
+    $path = $Root
+    foreach ($part in ($Relative -split '/')) {
+        if ($part -notmatch '^[A-Za-z0-9_.][A-Za-z0-9_. -]*$' -or $part -match '[. ]$' -or
+            $part -match '^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)') {
+            throw "Invalid update path: $Relative"
+        }
+        $path = Join-Path $path $part
+        if ((Test-Path -LiteralPath $path) -and
+            ((Get-Item -Force -LiteralPath $path).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw "Update path points to another location: $Relative"
+        }
+    }
+    return $path
+}
+
+function Get-StudyGoatFileHash($File) {
+    $stream = [IO.File]::OpenRead($File)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '')
+    } finally {
+        $sha.Dispose()
+        $stream.Dispose()
+    }
+}
+
+function Expand-StudyGoatRuntime($Zip, $Revision, $Work) {
+    if ($Revision -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid GitHub revision.' }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::OpenRead($Zip)
+    $prefix = "StudyGOAT-$Revision/"
+    $files = @{}
+    try {
+        foreach ($entry in $archive.Entries) {
+            $name = $entry.FullName.Replace('\', '/')
+            if (-not $name.StartsWith($prefix, [StringComparison]::Ordinal)) {
+                throw 'The update archive does not match the requested revision.'
+            }
+            $relative = $name.Substring($prefix.Length)
+            if (-not $entry.Name -or $relative -cnotmatch '^(?:StudyGOAT\.html$|index\.html$|(?:assets|courses)/[^/]+(?:/[^/]+)*$)') { continue }
+            if ($files.ContainsKey($relative)) { throw "Duplicate update file: $relative" }
+            $file = Get-StudyGoatPath $Work $relative
+            [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($file)) | Out-Null
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $file)
+            $files[$relative] = (Get-StudyGoatFileHash $file)
+        }
+    } finally {
+        $archive.Dispose()
+    }
+    foreach ($required in 'StudyGOAT.html','index.html','courses/catalog.js','courses/integration.js','assets/studygoat-icon.png') {
+        if (-not $files.ContainsKey($required)) { throw "The update archive is missing $required." }
+    }
+    $html = Get-Content -LiteralPath (Join-Path $Work 'StudyGOAT.html') -Raw
+    foreach ($match in [regex]::Matches($html, '<script\s+src="((?:courses|assets)/[^"]+)"')) {
+        $dependency = ($match.Groups[1].Value -split '[?#]', 2)[0]
+        if (-not $files.ContainsKey($dependency)) {
+            throw "The update is missing an app dependency: $dependency"
+        }
+    }
+    return $files
+}
+
+function Set-StudyGoatFile($Source, $Destination) {
+    $directory = [IO.Path]::GetDirectoryName($Destination)
+    [IO.Directory]::CreateDirectory($directory) | Out-Null
+    $temporary = Join-Path $directory ('.sg-' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try {
+        [IO.File]::Copy($Source, $temporary)
+        if ([IO.File]::Exists($Destination)) {
+            [IO.File]::Replace($temporary, $Destination, [NullString]::Value)
+        } else {
+            [IO.File]::Move($temporary, $Destination)
+        }
+    } finally {
+        if ([IO.File]::Exists($temporary)) { [IO.File]::Delete($temporary) }
+    }
+}
+
+function Restore-StudyGoatUpdate($App, $State, $Pending) {
+    $backupName = (Get-Content -LiteralPath $Pending -Raw).Trim()
+    if ($backupName -cnotmatch '^backup-[0-9a-f]{32}$') { throw 'Invalid pending update record.' }
+    $backup = Get-StudyGoatPath $State $backupName
+    $journal = Get-Content -LiteralPath (Join-Path $backup 'changes.json') -Raw | ConvertFrom-Json
+    foreach ($entry in $journal) {
+        if ($entry.Path -cnotmatch '^(?:StudyGOAT\.html$|index\.html$|(?:assets|courses)/[^/]+(?:/[^/]+)*$)') {
+            throw 'Invalid file in the update recovery record.'
+        }
+        $destination = Get-StudyGoatPath $App $entry.Path
+        if ($entry.Existed) {
+            $previous = Get-StudyGoatPath $backup $entry.Path
+            if (-not [IO.File]::Exists($destination) -or
+                (Get-StudyGoatFileHash $destination) -ne (Get-StudyGoatFileHash $previous)) {
+                Set-StudyGoatFile $previous $destination
+            }
+        } elseif ([IO.File]::Exists($destination) -and (Get-StudyGoatFileHash $destination) -eq $entry.Hash) {
+            [IO.File]::Delete($destination)
+        }
+    }
+    [IO.File]::Delete($Pending)
+}
+
+function Install-StudyGoatRuntime($App, $State, $Pending, $Work, $Files) {
+    $backupName = 'backup-' + [guid]::NewGuid().ToString('N')
+    $backup = Get-StudyGoatPath $State $backupName
+    $journal = @(
+        foreach ($relative in ($Files.Keys | Sort-Object)) {
+            $destination = Get-StudyGoatPath $App $relative
+            if ([IO.Directory]::Exists($destination)) { throw "A local folder blocks $relative." }
+            $exists = [IO.File]::Exists($destination)
+            if ($exists -and (Get-StudyGoatFileHash $destination) -eq $Files[$relative]) { continue }
+            if ($exists) {
+                $previous = Get-StudyGoatPath $backup $relative
+                [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($previous)) | Out-Null
+                [IO.File]::Copy($destination, $previous)
+            }
+            [pscustomobject]@{ Path = $relative; Existed = $exists; Hash = $Files[$relative] }
+        }
+    )
+    if (-not $journal.Count) { return }
+    [IO.Directory]::CreateDirectory($backup) | Out-Null
+    [IO.File]::WriteAllText((Join-Path $backup 'changes.json'), (ConvertTo-Json -InputObject $journal))
+    [IO.File]::WriteAllText($Pending, $backupName)
+    try {
+        foreach ($entry in $journal) {
+            Set-StudyGoatFile (Get-StudyGoatPath $Work $entry.Path) (Get-StudyGoatPath $App $entry.Path)
+        }
+        [IO.File]::Delete($Pending)
+    } catch {
+        Restore-StudyGoatUpdate $App $State $Pending
+        throw
+    }
+    Write-Host "Updated app files. Previous files are in .studygoat-update\$backupName."
+}
+
+function Update-StudyGoatCopy($App) {
+    $state = Get-StudyGoatPath $App '.studygoat-update'
+    [IO.Directory]::CreateDirectory($state) | Out-Null
+    $pending = Get-StudyGoatPath $state 'pending.txt'
+    $revisionFile = Get-StudyGoatPath $state 'revision.txt'
+    $lock = [IO.File]::Open((Get-StudyGoatPath $state 'update.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+    try {
+        if (Test-Path -LiteralPath $pending) {
+            if ((Read-Host 'Close StudyGOAT before recovering an interrupted update. Recover now? [y/N]') -notin @('y','yes')) {
+                throw 'Recovery is required before launching this copy.'
+            }
+            Restore-StudyGoatUpdate $App $state $pending
+            Write-Host 'Recovered the previous app files.'
+        }
+        $headers = @{ 'User-Agent' = 'StudyGOAT-Windows-Updater'; Accept = 'application/vnd.github+json' }
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        $revision = (Invoke-RestMethod -Uri 'https://api.github.com/repos/test3457890/StudyGOAT/git/ref/heads/main' -Headers $headers -TimeoutSec 12).object.sha
+        if ($revision -cnotmatch '^[0-9a-f]{40}$') { throw 'GitHub returned an invalid revision.' }
+        if ((Test-Path -LiteralPath $revisionFile) -and (Get-Content -LiteralPath $revisionFile -Raw).Trim() -eq $revision) {
+            Write-Host 'StudyGOAT is up to date.'
+            return
+        }
+        Write-Host "Published StudyGOAT revision: $($revision.Substring(0,7))."
+        Write-Host 'Download a full backup in StudyGOAT Settings, then finish your quiz and close StudyGOAT before updating.'
+        if ((Read-Host 'Install update in this folder? [y/N]') -notin @('y','yes')) { return }
+        $scratch = Get-StudyGoatPath $state ('download-' + [guid]::NewGuid().ToString('N'))
+        [IO.Directory]::CreateDirectory($scratch) | Out-Null
+        try {
+            $zip = Join-Path $scratch 'app.zip'
+            $ProgressPreference = 'SilentlyContinue'
+            Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/test3457890/StudyGOAT/zip/$revision" -OutFile $zip -TimeoutSec 60
+            $incoming = Join-Path $scratch 'files'
+            [IO.Directory]::CreateDirectory($incoming) | Out-Null
+            $files = Expand-StudyGoatRuntime $zip $revision $incoming
+            Install-StudyGoatRuntime $App $state $pending $incoming $files
+            [IO.File]::WriteAllText($revisionFile, $revision)
+        } finally {
+            # The scratch directory was created here, beneath the verified update state directory.
+            if ([IO.Path]::GetDirectoryName($scratch) -eq $state -and (Split-Path $scratch -Leaf) -match '^download-[0-9a-f]{32}$') {
+                Remove-Item -LiteralPath $scratch -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+    } catch {
+        if (Test-Path -LiteralPath $pending) { throw }
+        Write-Warning "Update unavailable. Keeping the saved copy. $($_.Exception.Message)"
+    } finally {
+        $lock.Dispose()
+    }
+}
+
+if ($MyInvocation.InvocationName -ne '.') {
+    $directory = Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')
+    if ($directory.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Use the actual StudyGOAT folder to install updates.' }
+    $app = $directory.FullName
+    $appFile = Get-StudyGoatPath $app 'StudyGOAT.html'
+    if (-not [IO.File]::Exists($appFile)) { throw 'Put both launcher files in the scripts subfolder of your StudyGOAT folder.' }
+    if (Test-Path -LiteralPath (Join-Path $app '.git')) {
+        $env:STUDYGOAT_NO_PAUSE = '1'
+        & (Join-Path $PSScriptRoot 'update-studygoat.cmd')
+        if ($LASTEXITCODE -ne 0) { Write-Warning 'The Git update did not install. Keeping the saved copy.' }
+    } else {
+        Update-StudyGoatCopy $app
+    }
+    if ($Launch) { Start-Process -FilePath $appFile }
+}

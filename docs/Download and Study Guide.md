@@ -75,7 +75,15 @@ Edge uses the icon stored when you installed the app for its window title bar an
 
 For a Windows shortcut you created yourself, right-click the shortcut and choose **Properties → Shortcut → Change Icon**. Browse to StudyGOAT's `assets` folder and select `goat-classic.ico`, `goat-logo.ico`, `goat-gold.ico`, or `goat-alpine.ico`. Windows stores this shortcut icon separately. To match a new goat selection, change the shortcut icon again.
 
-## One-click updates for a Windows Git checkout
+## Update a downloaded Windows copy
+
+Keep your StudyGOAT folder in the same place. Finish your session, use **Settings → Download full backup**, and close the app. To switch to the updater, download and extract a fresh [official StudyGOAT ZIP](https://github.com/test3457890/StudyGOAT/archive/refs/heads/main.zip) and copy its `scripts` folder into your existing StudyGOAT folder. Open `scripts\open-studygoat.cmd` to check GitHub and launch StudyGOAT.
+
+- With a ZIP copy, the launcher checks GitHub before opening the app. Confirm an available update to replace app files in place. If GitHub is unreachable, it opens the saved copy. The launcher keeps the previous files it replaced under `.studygoat-update`.
+- With a Git clone, the launcher uses the existing confirmed, fast-forward-only updater. Updating in the existing folder keeps the same app address. The launcher opens your default browser. If you usually study in another browser or profile, reopen the updated file there to keep using its saved progress.
+- If you use the hosted app or installed it from Edge, open **What’s new → Check for updates**. Finish your session before refreshing. The hosted copy receives updates from GitHub Pages.
+
+### Set up a Git checkout (optional)
 
 If you want an update button, install [Git for Windows](https://git-scm.com/download/win) and clone the repository once into a permanent folder:
 
@@ -83,7 +91,7 @@ If you want an update button, install [Git for Windows](https://git-scm.com/down
 git clone https://github.com/test3457890/StudyGOAT.git
 ```
 
-Open `StudyGOAT/StudyGOAT.html` to study. Later, finish your session, close StudyGOAT, back up progress in Settings, then double-click `StudyGOAT/scripts/update-studygoat.cmd`. The script accepts updates only from the official StudyGOAT GitHub repository, checks for a fast-forward, and asks before installing. It keeps the same app file path. If you downloaded a ZIP, this updater will not work because the ZIP has no Git history: download a fresh ZIP and replace the files in the **same extracted folder** after making a progress backup. A new folder or browser may require restoring that backup. The Git updater is for Windows; on macOS or Linux, run `git pull --ff-only origin main` from a clean clone after closing the app.
+Open `StudyGOAT/scripts/open-studygoat.cmd` on Windows. The Git updater checks for changes and uses fast-forward-only updates from the official repo. On macOS or Linux, close StudyGOAT and run `git pull --ff-only origin main` from a clean clone.
 
 ## Moving or restoring progress
 
