@@ -71,3 +71,9 @@
 - Updated the catalog metadata, generated inventory, provider notes and title-search regression. Unit and content tests passed locally. Course IDs, lessons, question objects and the Technician pool match the published catalog.
 - The public Wiki provider notes and supply-chain page were updated at `31ffa648a5f7d27c8e37d3f709ad141d06f9fb72`. Draft [PR #94](https://github.com/test3457890/StudyGOAT/pull/94) incorporates the walkthrough merge at `6dccabb` and keeps the independent module content unchanged.
 - Next action: check the unit and Chromium reruns for the combined version and review the remaining signed-in source checks.
+
+## 2026-12-08 — Fixed CS 315 mixed practice control spacing
+
+- Started `fix/control-spacing` at published `7245ef7`. Reproduced the zero gap after skipping a question and after closing the walkthrough.
+- Put the actions in a shared row and kept the panel below it. Measured 54 rendered states at 320, 390, 768 and 1366 pixels. Added the diagnosis and regression workflow to [Lessons Learned](LESSONS_LEARNED.md).
+- Next action: confirm the full Chromium and GitHub Actions checks on the layout draft.

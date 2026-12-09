@@ -1,5 +1,9 @@
 # Latest verified tests
 
+## CS 315 mixed practice control spacing
+
+- The expanded audit reproduced a zero-pixel gap before the fix. After the fix, the spacing checks passed across 54 screen states at 320, 390, 768 and 1366 pixels, including enlarged quiz feedback and the open and closed walkthrough panel. Full test results are linked from the [layout draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afix%2Fcontrol-spacing).
+
 ## Training Expansion source review, draft PR #94
 
 - Source-review checkpoint `54a1277` passed the catalog build, generated documentation check, all eight unit and content scripts, and all nine Chromium scripts. A direct comparison with the published catalog confirmed that course IDs, lessons, original questions and the separate Technician pool are unchanged.

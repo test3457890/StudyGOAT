@@ -86,13 +86,13 @@ ctx.S.cs315Lab=snapshot;
 ctx.window.cs315Lab.home();
 find(view,'Resume saved questions').onclick();
 assert.equal(ctx.S.cs315Lab.session.index,0);
-assert.ok(view.children[0].children.some(x=>x.textContent==='Next question'));
+assert.ok(find(view,'Next question'));
 const labels=new Set();
 for(let i=0;i<25;i++){
   const round=view.children[0],session=ctx.S.cs315Lab.session;
   labels.add(round.children.find(node=>node.textContent.startsWith('Question ')).textContent.split(' · ').at(-1));
   if(session.selected[session.ids[session.index]]===undefined)round.children.find(node=>node.textContent.includes("I don't know")).onclick();
-  view.children[0].children.find(node=>['Next question','See results'].includes(node.textContent)).onclick();
+  find(view,i===24?'See results':'Next question').onclick();
 }
 for(const label of ['Big O','Linked lists','Stacks and queues','Recursion','Sorting','Hash tables','Trees','BST',
   'Heaps','Huffman','Graph traversal','Minimum spanning trees','Shortest paths','A*','AVL trees','Skip lists','B-trees',
@@ -130,7 +130,7 @@ for(let i=0;i<12;i++){
   if(cram.selected[id]===undefined){
     current.children.filter(x=>x.tag==='button')[1+cram.options[id].indexOf(0)].onclick();
   }
-  view.children[0].children.find(node=>['Next question','See results'].includes(node.textContent)).onclick();
+  find(view,i===11?'See results':'Next question').onclick();
 }
 assert.ok(cram.finished);
 assert.equal(ctx.S.cs315Lab.attempts.at(-1).score,11);
