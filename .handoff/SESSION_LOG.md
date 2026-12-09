@@ -90,3 +90,9 @@
 - PR #95 merged at `0e4fab2` after its unit, Chromium, catalog and pool checks passed. Integrated that merge into `fix/control-spacing` without changing either feature’s code. Combined the shared handoff records.
 
 - The pre-integration layout head `4edf6e3` passed the unit suite and all nine Chromium scripts. [PR #97](https://github.com/test3457890/StudyGOAT/pull/97) records the combined checks and live deployment verification.
+
+## CS 315 walkthrough expansion
+
+- Inventoried the built-in topic and exam lab questions, added data-driven traces only to CS 315, and preserved the separate assessment feedback timing.
+- The new browser suite compares 240 samples per newly traced generator or graph mode with independent reference answers. It also checks earlier trace rendering, fixed lab answers, and keyboard navigation at 390 pixels.
+- Fixed-entry coverage remains partial. See the inventory for the remaining prompts and their source IDs.

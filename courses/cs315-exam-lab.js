@@ -547,7 +547,7 @@ function installCs315ExamLab() {
       window.studyUpgrades?.addReadAloud?.(card,()=>feedback,'Read explanation',{groupLabel:'Explanation playback'});
     }
     const actions=element('div',card);actions.className='row';
-    if(feedback&&!correct&&s.mode!=='exam')offerLabWalk(card,r,undefined,{actionRow:actions});
+    if(feedback&&!correct&&s.mode!=='exam')offerLabWalk(card,id,undefined,{actionRow:actions});
     const next=button(actions,s.index===s.ids.length-1?'See results':'Next question',()=>{s.index++;save();drawQuestion();});next.disabled=choice===undefined;
   }
   function relatedRows(id) {
@@ -555,8 +555,130 @@ function installCs315ExamLab() {
     const related=group.filter(candidate=>candidate!==id);
     return shuffled(related.length?related:rows.map((_,i)=>i).filter(i=>i!==id)).slice(0,5);
   }
-  function offerLabWalk(parent,r,retry,options){
-    window.StudyWalk?.offer(parent,()=>StudyWalk.explanation({
+  // These row IDs are permanent because saved attempts use the same indices.
+  const labRowWalks={
+    36:["primNext",{"edges":[["B","C",4],["A","D",6]],"included":["A","B"]}],
+    39:["relax",{"from":"A","to":"B","fromDistance":3,"toDistance":9,"weight":2}],
+    87:["postfixValue",{"post":"8 3 - 2 *"}],
+    102:["graphTrace",{"mode":"bfs","graph":{"edges":[["A","B"],["A","C"],["B","D"],["C","E"]]}}],
+    104:["graphTrace",{"mode":"mst","graph":{"edges":[["A","B",1],["A","C",3],["B","C",2],["C","D",4],["B","D",6]]}}],
+    105:["primNext",{"edges":[["A","B",1],["A","C",3],["B","C",2],["C","D",4],["B","D",6]],"included":["A","B"]}],
+    108:["relax",{"from":"B","to":"A","fromDistance":2,"toDistance":7,"weight":1,"format":"predecessor"}],
+    113:["avlSequence",{"keys":[10,30,20]}],
+    134:["structureProgram",{"queue":["A","B","C"],"ops":[["dequeue"],["enqueue","D"],["dequeue",true],["dequeue",true]],"format":"comma"}],
+    136:["postfixValue",{"post":"12 4 2 * -"}],
+    157:["avlSequence",{"keys":[30,10,20]}],
+    179:["graphTrace",{"mode":"dfs","graph":{"edges":[["A","B"],["A","C"],["B","D"],["C","E"],["D","E"]]}}],
+    182:["graphTrace",{"mode":"mst","graph":{"edges":[["A","B",2],["A","C",5],["B","C",3],["B","D",6],["C","D",4]]}}],
+    183:["primNext",{"edges":[["A","B",1],["A","C",7],["B","D",4],["C","D",2]],"included":["A","B"]}],
+    186:["relax",{"from":"U","to":"V","fromDistance":7,"toDistance":9,"weight":4}],
+    244:["fixedLoop",{"start":6,"limit":6,"stride":1}],
+    245:["fixedLoop",{"start":6,"limit":6,"stride":1,"tight":"1"}],
+    246:["fixedLoop",{"start":0,"limit":0,"mode":"doOnce"}],
+    249:["fixedLoop",{"start":1,"limit":20,"mode":"double","output":"values"}],
+    250:["fixedLoop",{"start":1,"limit":9,"mode":"double","tight":"log n"}],
+    251:["fixedLoop",{"start":20,"limit":1,"mode":"halve","output":"values"}],
+    252:["fixedLoop",{"start":9,"limit":0,"stride":2,"mode":"subtract","tight":"n"}],
+    254:["fixedLoop",{"start":0,"limit":5,"mode":"triangle"}],
+    259:["structureProgram",{"ops":[["push",5],["push",8],["pop",true],["push",3],["push",6],["pop",true],["pop",true]]}],
+    260:["structureProgram",{"ops":[["push",4],["push",12],["peek"],["pop",true],["pop",true]]}],
+    261:["structureProgram",{"ops":[["push",4],["push",9],["pop",true],["push",12],["pop",true],["pop",true]]}],
+    262:["structureProgram",{"ops":[["push",3],["push",5],["pop"],["push",6],["push",7],["pop"]],"format":"stack"}],
+    264:["structureProgram",{"ops":[["enqueue",6],["enqueue",2],["dequeue",true],["enqueue",8],["dequeue",true],["dequeue",true]]}],
+    265:["structureProgram",{"ops":[["enqueue",31],["enqueue",46],["front"],["dequeue",true],["dequeue",true]]}],
+    267:["structureProgram",{"queue":[42,17],"ops":[["dequeue",true],["dequeue",true]]}],
+    269:["structureProgram",{"ops":[["push",10],["push",20],["push",30],["stackToQueue"],["stackToQueue"],["enqueue",40],["dequeue",true],["dequeue",true],["dequeue",true]]}],
+    270:["structureProgram",{"queue":[2,9],"ops":[["queueToStack"],["queueToStack"],["pop",true],["pop",true]]}],
+    283:["relax",{"from":"C","to":"B","fromDistance":2,"toDistance":6,"weight":1}],
+    285:["primNext",{"edges":[["A","C",7],["B","D",4],["C","D",1]],"included":["A","B"],"format":"words"}],
+    31:['hashRule',{kind:'linear',input:['Home h','Table size'],answer:'(h+1)%size'}],
+    93:['hashRule',{kind:'tombstone',input:['Search path','Deleted slot'],answer:'Continue probing'}],
+    205:['hashRule',{kind:'chaining',input:['10 → 17 → 24 → NULL','Delete 17'],answer:'10 → 24 → NULL'}],
+    206:['hashRule',{kind:'empty',input:['DEL','Different key','Never used'],answer:'At the never-used slot'}],
+    223:['hashRule',{kind:'collision',input:['(key × 3) % 10','Compare keys'],answer:'1 and 11'}],
+    228:['hashRule',{kind:'zero',input:['Key 20','Stride 0','Occupied home'],answer:'Every probe returns to its home'}],
+    232:['hashRule',{kind:'perfect',input:['Keys 1, 4, 6','Size 10'],answer:'key % 10'}],
+    233:['hashRule',{kind:'probes',input:['Four collisions','Then an empty slot'],answer:'5'}],
+    92:['hashTable',{size:7,keys:[12,19,26],output:'index'}],
+    168:['hashTable',{size:11,entries:{2:'occupied',3:'occupied'},keys:[13],method:'quadratic',output:'number'}],
+    169:['hashLoad',{size:8,keys:24}],
+    170:['hashPositions',{size:7,home:6,stride:3,count:3,output:'last'}],
+    171:['hashPositions',{size:10,home:1,stride:4,untilRepeat:true,output:'count'}],
+    172:['hashChain',{size:5,keys:[7,12,8],bucket:2}],
+    200:['hashTable',{size:7,keys:[6,13,20]}],
+    201:['hashTable',{size:7,entries:{6:'DEL',0:13,1:20},keys:[20],action:'search',output:'indices'}],
+    202:['hashTable',{size:7,entries:{6:'DEL',0:13},keys:[20],output:'reserved'}],
+    203:['hashPositions',{size:7,home:6,method:'quadratic',count:3}],
+    204:['hashPositions',{size:7,home:13%7,stride:5-(13%5),count:3,output:'slot'}],
+    207:['hashHome',{size:7,key:25}],
+    208:['hashHome',{size:7,key:14}],
+    209:['hashHome',{size:10,key:47}],
+    210:['hashTable',{size:10,keys:[23]}],
+    211:['hashTable',{size:10,entries:{3:23},keys:[43],output:'indices'}],
+    212:['hashTable',{size:10,keys:[23,43,13,33],output:'slice',slice:[3,7]}],
+    213:['hashPositions',{size:7,home:2,method:'quadratic',count:3}],
+    214:['hashTable',{size:7,keys:[6,13,20],method:'quadratic'}],
+    215:['hashParameters',{size:11,key:29,prime:7}],
+    216:['hashTable',{size:11,entries:{7:18,2:24},keys:[29],method:'double'}],
+    217:['hashTable',{size:10,entries:{3:23,4:43},keys:[43],action:'search',output:'search'}],
+    218:['hashTable',{size:10,entries:{3:23,4:43},keys:[13],action:'search',output:'search'}],
+    219:['hashTable',{size:10,entries:{4:43},keys:[43],action:'search',output:'stop'}],
+    220:['hashTable',{size:10,entries:{3:'DEL',4:43},keys:[43],action:'search',output:'keep'}],
+    221:['hashLoad',{size:10,keys:4,deleted:2}],
+    222:['hashHome',{size:10,key:11,factor:2,prefix:'Slot '}],
+    224:['hashTable',{size:10,keys:[1,11,21],options:{homeFactor:2}}],
+    225:['hashTable',{size:10,keys:[1,11,21,31],method:'quadratic',options:{homeFactor:3}}],
+    226:['hashParameters',{size:10,key:11,homeFactor:2,stepFactor:3,style:'labels'}],
+    227:['hashTable',{size:10,keys:[1,11,21,31],method:'double',options:{homeFactor:2,stepFactor:3}}],
+    229:['hashPositions',{size:10,home:4,stride:6,untilRepeat:true,output:'count'}],
+    230:['hashTable',{size:10,entries:{2:1,5:'DEL',8:21},keys:[21],method:'double',options:{homeFactor:2,stepFactor:3},action:'search',output:'search'}],
+    231:['hashTable',{size:10,entries:{2:'occupied',5:'DEL'},keys:[11],method:'double',options:{homeFactor:2,stepFactor:3},action:'search',output:'search'}],
+    73:['sortFixed',{kind:'merge',left:[2,7],right:[1,5],limit:2}],
+    90:['sortFixed',{kind:'insertion',input:[3,7,2,5],passes:2}],
+    126:['sortFixed',{kind:'bubble',input:[4,1,3,2]}],
+    127:['sortFixed',{kind:'mergeRemaining',left:[2,7,9],right:[1,5,8],limit:3}],
+    95:['treeFormula',{kind:'parent',n:8}],
+    143:['treeFormula',{kind:'leaves',n:5}],
+    98:['heapFixed',{heap:[3,7,5,11,9],insertKey:2}],
+    99:['heapFixed',{heap:[2,6,4,9,8,7]}],
+    173:['heapFixed',{heap:[3,6,5,9,8],insertKey:2}],
+    174:['heapFixed',{heap:[12,9,10,4,6,8],action:'max'}],
+    176:['heapFixed',{heap:[2,6,4,9,8,7],action:'decrease',index:4,value:1}],
+    177:['heapFixed',{heap:Array(9).fill(null),action:'lastParent'}],
+    296:['heapFixed',{heap:[16,7,4],action:'smallerChild'}],
+    69:['btreeFixed',{kind:'range',keys:[10,20],target:15,format:'interval'}],
+    70:['btreeFixed',{kind:'split',keys:[4,8,12]}],
+    117:['btreeFixed',{kind:'split',keys:[24,28,35],parents:[20]}],
+    165:['btreeFixed',{kind:'range',keys:[12,30,48],target:44}],
+    166:['btreeFixed',{kind:'split',keys:[10,20],target:15}],
+    167:['btreeFixed',{kind:'capacity',order:5}],
+    289:['btreeFixed',{kind:'capacity',order:6}],
+    291:['btreeFixed',{kind:'split',keys:[12,18,24,31]}],
+    40:['huffmanFixed',{kind:'first',weights:[2,4,7,9]}],
+    41:['huffmanFixed',{kind:'pair',weights:[6,7,9]}],
+    42:['huffmanFixed',{kind:'decode',table:{A:'0',B:'10',C:'110',D:'111'},word:'101100'}],
+    43:['huffmanFixed',{kind:'length',table:{A:'0',B:'10',C:'110',D:'111'},word:'ABDA'}],
+    45:['huffmanFixed',{kind:'weighted',weights:[[5,3]]}],
+    100:['huffmanFixed',{kind:'total',weights:[1,1,3,5]}],
+    101:['huffmanFixed',{kind:'decode',table:{A:'0',B:'10',C:'110',D:'111'},word:'0110',style:'sentence'}],
+    144:['huffmanFixed',{kind:'decode',table:{A:'0',B:'10',C:'110',D:'111'},word:'110010111'}],
+    145:['huffmanFixed',{kind:'pair',weights:[5,7,11]}],
+    146:['huffmanFixed',{kind:'weighted',weights:[[8,1],[4,2],[2,2]]}],
+    301:['huffmanFixed',{kind:'weights',weights:[6,8,12]}]
+  };
+  for(const [id,[family,data]] of Object.entries(labRowWalks)){
+    window.CS315Walk?.registerFixed(rows[id][1],rows[id][2],rows[id][7],[family,family==='fixedLoop'?{...data,code:rows[id][7]}:data]);
+  }
+  function labRowTrace(id){
+    const spec=labRowWalks[id];
+    if(!spec)return;
+    const [family,data]=spec;
+    return window.CS315Walk?.compute(family,family==='fixedLoop'?{...data,code:rows[id][7]}:data);
+  }
+
+  function offerLabWalk(parent,id,retry,options){
+    const r=rows[id];
+    window.StudyWalk?.offer(parent,()=>labRowTrace(id)?.steps||StudyWalk.explanation({
       prompt:r[1],viz:r[9]?treeSVG(treeFromSlots(r[9])):r[7]?codeViz(r[7].split('\n')):'',
       answer:r[2],instructions:[r[4]]
     }),retry,options);
@@ -649,7 +771,7 @@ function installCs315ExamLab() {
       const answers='Your answer: '+yours+'. Correct: '+r[2]+'.';
       element('p',d,answers);
       element('p',d,r[4]);
-      if(!correct)offerLabWalk(d,r,()=>begin(attempt.mode==='cram'?'cram':'quiz',relatedRows(id)));
+      if(!correct)offerLabWalk(d,id,()=>begin(attempt.mode==='cram'?'cram':'quiz',relatedRows(id)));
       window.studyUpgrades?.addReadAloud?.(d,()=>[r[1],answers,r[4]].join(' '),'Read review',{groupLabel:'Question review playback'});
     });
   }
@@ -658,9 +780,9 @@ function installCs315ExamLab() {
     {name:'Hash tables: Linear probing',method:'linear',size:10,keys:[23,43,13,33]},
     {name:'Hash tables: Quadratic probing',method:'quadratic',size:7,keys:[6,13,20]},
     {name:'Hash tables: Double hashing',method:'double',size:7,keys:[6,13,20,48]},
-    {name:'Linked lists: Insert a node',prompt:'Start with HEAD → 12 → 30 → NULL. Insert 21 after 12.',
+    {name:'Linked lists: Insert a node',listArgs:["insert",[12,30],21,1],prompt:'Start with HEAD → 12 → 30 → NULL. Insert 21 after 12.',
       order:[12,21,30],steps:['Set 21.next to 30 so the tail stays connected.','Set 12.next to 21. HEAD still points to 12. The last node points to NULL.']},
-    {name:'Linked lists: Delete a node',prompt:'Start with HEAD → 12 → 21 → 30 → NULL. Delete 21.',
+    {name:'Linked lists: Delete a node',listArgs:["delete",[12,21,30],21,1],prompt:'Start with HEAD → 12 → 21 → 30 → NULL. Delete 21.',
       order:[12,30],steps:['Set 12.next to 30 so the link skips 21.','Remove 21. HEAD still points to 12 and 30.next is NULL.']},
     {name:'Hash tables: Linear probing with key * 2',method:'linear',size:10,homeFactor:2,keys:[1,11,21]},
     {name:'Hash tables: Quadratic probing with key * 3',method:'quadratic',size:10,homeFactor:3,keys:[1,11,21,31]},
@@ -739,41 +861,41 @@ function installCs315ExamLab() {
   );
 
   drawExercises.push(
-    {title:'Sorting: Bubble pass',prompt:'Start with [7, 3, 8, 2, 5]. Run one bubble-sort pass from left to right.',
+    {title:'Sorting: Bubble pass',sortArgs:["bubble",[7,3,8,2,5],1],prompt:'Start with [7, 3, 8, 2, 5]. Run one bubble-sort pass from left to right.',
       answers:[3,7,2,5,8],directions:'Write the array after one full pass.',hint:'Compare neighbors and swap if the left value is larger.',
       steps:['Swap 7 and 3. Keep 7 and 8 in place when you compare them.', 'Swap 8 with 2, then 8 with 5.',
         'The largest value, 8, now sits at the end. Stop after this pass.']},
-    {title:'Sorting: Insertion step',prompt:'Start with [2, 6, 9, 4, 8]. The first three values are already sorted. Insert 4 into that sorted part.',
+    {title:'Sorting: Insertion step',sortArgs:["insertion",[2,6,9,4,8],3],prompt:'Start with [2, 6, 9, 4, 8]. The first three values are already sorted. Insert 4 into that sorted part.',
       answers:[2,4,6,9,8],directions:'Write the entire array after inserting 4. Leave the last value as it is.',
       hint:'Save 4 and shift larger values one spot right.',
       steps:['Save 4. Shift 9 right, then shift 6 right.', 'Stop at 2 because it is smaller than 4. Write 4 immediately after 2.',
         'The sorted part is now [2, 4, 6, 9]. Index 4 still holds 8.']},
-    {title:'Sorting: Merge two runs',prompt:'Merge [2, 7, 12] and [1, 7, 10]. For equal values, take the one from the left run first.',
+    {title:'Sorting: Merge two runs',sortArgs:["merge",[2,7,12],[1,7,10]],prompt:'Merge [2, 7, 12] and [1, 7, 10]. For equal values, take the one from the left run first.',
       answers:[1,2,7,7,10,12],directions:'Write the merged array from smallest to largest.',
       hint:'Compare only the first unmerged value from each run.',
       steps:['Take 1 from the right run, then 2 from the left.', 'Both runs now start with 7. Take the left 7 first, then the right 7.',
         'Take 10 from the right. The right run is empty, so copy the remaining 12.']},
-    {title:'Sorting: Quick sort partition',prompt:'Start with [8, 2, 6, 4, 5]. Use the last value, 5, as the pivot. Scan left to right and swap every value at most 5 into the next slot on the left. Then swap the pivot into the first slot after that group.',
+    {title:'Sorting: Quick sort partition',sortArgs:["partition",[8,2,6,4,5]],prompt:'Start with [8, 2, 6, 4, 5]. Use the last value, 5, as the pivot. Scan left to right and swap every value at most 5 into the next slot on the left. Then swap the pivot into the first slot after that group.',
       answers:[2,4,5,8,6],directions:'Write the array after this partition only.',
       hint:'Track the next free position in the group on the left.',
       steps:['Skip 8. Swap 2 into index 0, giving [2, 8, 6, 4, 5].', 'Skip 6. Swap 4 into index 1, giving [2, 4, 6, 8, 5].',
         'Swap the pivot 5 with the value 6 at index 2. The two sides have not been recursively sorted yet.']},
-    {title:'Linked lists: Insert at the front',prompt:'Start with HEAD → 14 → 26 → NULL. Insert 9 at the front.',
+    {title:'Linked lists: Insert at the front',listArgs:["insert",[14,26],9,0],prompt:'Start with HEAD → 14 → 26 → NULL. Insert 9 at the front.',
       answers:[9,14,26],linked:true,hint:'Keep the old first node reachable.',
       steps:['Set 9.next to the current HEAD, which points to 14.', 'Set HEAD to 9. The 26.next link remains NULL.']},
-    {title:'Linked lists: Insert at the back',prompt:'Start with HEAD → 15 → 23 → NULL. A tail pointer points to 23. Append 31.',
+    {title:'Linked lists: Insert at the back',listArgs:["insert",[15,23],31,2],prompt:'Start with HEAD → 15 → 23 → NULL. A tail pointer points to 23. Append 31.',
       answers:[15,23,31],linked:true,hint:'Update the old tail link and the tail pointer.',
       steps:['Set 31.next to NULL.', 'Set 23.next to 31. Update tail to point to 31. HEAD still points to 15.']},
-    {title:'Linked lists: Reverse a list',prompt:'Start with HEAD → 5 → 12 → 28 → NULL. Reverse the links in place.',
+    {title:'Linked lists: Reverse a list',listArgs:["reverse",[5,12,28]],prompt:'Start with HEAD → 5 → 12 → 28 → NULL. Reverse the links in place.',
       answers:[28,12,5],linked:true,hint:'Save the old next pointer before overwriting it.',
       steps:['Save 12, then point 5.next to NULL.', 'Save 28, then point 12.next to 5.',
         'Save the final NULL, then point 28.next to 12. Move HEAD to 28.']},
-    {title:'Linked lists: Append in a circular list',prompt:'HEAD points to 3, and the list goes 3 → 6 → 3. Append 8 after 6, keeping the list circular.',
+    {title:'Linked lists: Append in a circular list',listArgs:["circular",[3,6],8,2],prompt:'HEAD points to 3, and the list goes 3 → 6 → 3. Append 8 after 6, keeping the list circular.',
       answers:[3,6,8,3],labels:['Head','Second','Tail','Tail points to'],
       directions:'Write the three node values and the target of the tail link. On paper, draw the last arrow to its target.',
       hint:'The final link should complete the cycle back to the head.',
       steps:['Set 8.next to HEAD, which points to 3.', 'Set 6.next to 8. The new tail is 8, and the last arrow goes from 8 back to 3.']},
-    {title:'Huffman: Build a tree',prompt:'Build a Huffman tree for A = 3, B = 4, C = 5, D = 6. Each time, merge the two lightest nodes. Put the lighter node on the left.',
+    {title:'Huffman: Build a tree',weights:[["A",3],["B",4],["C",5],["D",6]],prompt:'Build a Huffman tree for A = 3, B = 4, C = 5, D = 6. Each time, merge the two lightest nodes. Put the lighter node on the left.',
       answers:[18,7,11,3,4,5,6],labels:['Root','Left child','Right child','Left-left leaf','Left-right leaf','Right-left leaf','Right-right leaf'],
       treeAnswers:true,directions:'Fill each node with its weight. On paper, also label each leaf with its letter.',
       hint:'Put each merged node back into the pool before choosing the next two.',
@@ -880,6 +1002,12 @@ function installCs315ExamLab() {
   }
 
   function drawingSetup(exercise){
+    const result=baseDrawing(exercise);
+    const labels=result.answers.map((_,i)=>drawPosition(result,i));
+    return {...result,walk:()=>window.CS315Walk?.drawing(exercise,labels)};
+  }
+
+  function baseDrawing(exercise){
     if(exercise.answers)return exercise;
     if(exercise.tree)return treeDrawing(exercise);
     if(exercise.heap)return heapDrawing(exercise);
@@ -1156,6 +1284,7 @@ function installCs315ExamLab() {
     const result=element('p',area);result.setAttribute('role','status');
     const solution=element('div',area);solution.hidden=true;
     element('h3',solution,'Worked answer');
+    StudyWalk.offer(solution,()=>exercise.walk()?.steps||StudyWalk.explanation({prompt:exercise.prompt,answer:exercise.answers.join(', '),instructions:exercise.steps}));
     const order=element('ol',solution);
     exercise.steps.forEach(text=>element('li',order,text));
     let wasCorrect=false;
@@ -1411,7 +1540,7 @@ function installCs315ExamLab() {
     if(q.steps){
       const steps=element('ol',detail);q.steps.forEach(text=>element('li',steps,text));
     }else element('p',detail,q.why);
-    if(!entry.correct)window.StudyWalk?.offer(detail,()=>StudyWalk.explanation({
+    if(!entry.correct)window.StudyWalk?.offer(detail,()=>q.walk?.()?.steps||labRowTrace(entry.ref.kind==='mc'?entry.ref.id:null)?.steps||StudyWalk.explanation({
       prompt:q.prompt,
       viz:q.tree?treeSVG(treeFromSlots(q.tree)):q.graph?graphSVG(q.graph):q.code?codeViz(q.code.split('\n')):'',
       answer:format(q.kind==='draw'?q.answers:q.correct),why:esc(q.why||''),instructions:q.steps

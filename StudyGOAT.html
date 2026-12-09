@@ -534,6 +534,7 @@ Aim for 1 to 3 lessons, 4 to 8 steps each, and 12 to 20 bank questions when the 
 </script>
 <script src="assets/opendyslexic.js"></script>
 <script src="courses/practice-walkthroughs.js"></script>
+<script src="courses/cs315-walkthroughs.js"></script>
 <script>const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 /*GEN-START*/
 const rnd=n=>Math.floor(Math.random()*n);
@@ -622,7 +623,7 @@ const BANK={
  ].map(([op,a])=>({q:`What is the Big O of: <b>${op}</b>?`,c:[a,...['O(1)','O(log n)','O(n)','O(n log n)'].filter(x=>x!==a)],why:{'O(1)':'Constant: one jump or one pointer change.','O(log n)':'You only walk one path down a balanced structure, about log n levels.','O(n)':'In the worst case you touch every element.','O(n log n)':'n operations, each costing O(log n).'}[a]}))
 };
 function fixedQuestion(b){return Q(b.q,b.code?codeViz(b.code.split('\n')):'',b.c[0],b.c.slice(1),b.why)}
-function bankQ(id){return fixedQuestion(pick(BANK[id]))}
+function bankQ(id){const row=pick(BANK[id]);const question=fixedQuestion(row);return TOPICS[id]?.course==='cs315'?window.CS315Walk?.attachFixed(question,row.code)??question:question}
 
 /* ---------- linked lists ---------- */
 function llViz(vals){return '<div class="ll"><span class="muted">head</span> → '+vals.map(v=>`<span class="n">${v}</span>`).join(' → ')+' → <span class="muted">NULL</span></div>'}
@@ -729,7 +730,7 @@ function genSets(){const A=sample(POOL,3+rnd(2));const share=sample(A,1+rnd(2));
  const o=s=>POOL.filter(x=>s.includes(x));const f=s=>s.length?'{'+o(s).join(', ')+'}':'{ } (empty)';
  const ops=[['A ∪ B (union)',o([...new Set([...A,...B])]),'everything in A or B, no duplicates'],['A ∩ B (intersection)',A.filter(x=>B.includes(x)),'only what is in both'],['A - B',A.filter(x=>!B.includes(x)),'in A but not in B'],['B - A',B.filter(x=>!A.includes(x)),'in B but not in A'],['A Δ B (symmetric difference)',[...A.filter(x=>!B.includes(x)),...B.filter(x=>!A.includes(x))],'in exactly one set']];
  const [name,res,desc]=pick(ops);
- return Q(`A = ${f(A)}<br>B = ${f(B)}<br>What is <b>${name}</b>?`,'',f(res),ops.map(x=>f(x[1])),`${name} means ${desc}. Shared: ${f(A.filter(x=>B.includes(x)))}.`,()=>f(sample(POOL,2+rnd(3))))}
+ return CS315Walk.attach(Q(`A = ${f(A)}<br>B = ${f(B)}<br>What is <b>${name}</b>?`,'',f(res),ops.map(x=>f(x[1])),`${name} means ${desc}. Shared: ${f(A.filter(x=>B.includes(x)))}.`,()=>f(sample(POOL,2+rnd(3)))), "setTrace", {A,B,pool:POOL,name}, genSets)}
 
 /* ---------- graphs ---------- */
 const GP={A:[50,150],B:[200,45],C:[200,255],D:[370,45],E:[370,255]};
@@ -746,33 +747,33 @@ function dfs(g){const seen=new Set(),o=[];(function go(u){seen.add(u);o.push(u);
 const ename=e=>`${e[0]}-${e[1]} (${e[2]})`;
 function genGraph(kind){const g=makeGraph();kind=kind||pick(['mst','notin','dij','bfs','dfs']);const K=kruskal(g);
  const kWhy=`Kruskal: sort edges by weight, add each one unless it makes a cycle. MST = ${K.mst.map(ename).join(', ')}, total ${K.total}.${K.skip.length?' Skipped (cycle): '+K.skip.map(ename).join(', ')+'.':''}<div class="viz">${graphSVG(g,K.mst.map(e=>e[0]+e[1]))}</div>`;
- if(kind==='mst'){const allW=g.edges.reduce((s,e)=>s+e[2],0);return Q('What is the total weight of the <b>minimum spanning tree</b>?',graphSVG(g),K.total,[K.total+1,K.total-1,K.total+2,allW],kWhy,()=>K.total+rnd(7)-3)}
- if(kind==='notin'){const out=g.edges.filter(e=>!K.mst.includes(e));const ans=pick(out);return Q('Which edge is <b>NOT</b> in the minimum spanning tree?',graphSVG(g),ename(ans),sample(K.mst,3).map(ename),kWhy)}
+ if(kind==='mst'){const allW=g.edges.reduce((s,e)=>s+e[2],0);return CS315Walk.attach(Q('What is the total weight of the <b>minimum spanning tree</b>?',graphSVG(g),K.total,[K.total+1,K.total-1,K.total+2,allW],kWhy,()=>K.total+rnd(7)-3), "graphTrace", {graph:g,mode:kind}, genGraph)}
+ if(kind==='notin'){const out=g.edges.filter(e=>!K.mst.includes(e));const ans=pick(out);return CS315Walk.attach(Q('Which edge is <b>NOT</b> in the minimum spanning tree?',graphSVG(g),ename(ans),sample(K.mst,3).map(ename),kWhy), "graphTrace", {graph:g,mode:kind,candidates:[ename(ans),...K.mst.map(ename)]}, genGraph)}
  if(kind==='dij'){const D=dijkstra(g);const t=pick(['C','D','E']);const path=[t];while(path[0]!=='A')path.unshift(D.prev[path[0]]);const direct=g.adj.A.find(x=>x[0]===t);
-  return Q(`Using <b>Dijkstra</b> from A, what is the shortest distance from <b>A to ${t}</b>?`,graphSVG(g),D.d[t],[direct?direct[1]:D.d[t]+2,D.d[t]+1,D.d[t]-1,K.total],
-  `Shortest path: ${path.join(' → ')} = ${D.d[t]}. Final table: ${Object.entries(D.d).map(([n,x])=>n+' '+x).join(', ')}.<div class="viz">${graphSVG(g,path.slice(1).map((n,i)=>path[i]+n))}</div>Remember: Dijkstra adds up the <b>total distance from A</b>, while Prim only looks at single edge weights.`,()=>D.d[t]+rnd(7)-3)}
+  return CS315Walk.attach(Q(`Using <b>Dijkstra</b> from A, what is the shortest distance from <b>A to ${t}</b>?`,graphSVG(g),D.d[t],[direct?direct[1]:D.d[t]+2,D.d[t]+1,D.d[t]-1,K.total],
+  `Shortest path: ${path.join(' → ')} = ${D.d[t]}. Final table: ${Object.entries(D.d).map(([n,x])=>n+' '+x).join(', ')}.<div class="viz">${graphSVG(g,path.slice(1).map((n,i)=>path[i]+n))}</div>Remember: Dijkstra adds up the <b>total distance from A</b>, while Prim only looks at single edge weights.`,()=>D.d[t]+rnd(7)-3), "graphTrace", {graph:g,mode:kind,target:t}, genGraph)}
  const B=bfs(g),Df=dfs(g),ord=kind==='bfs'?B:Df,other=kind==='bfs'?Df:B;
- return Q(`Start at A. When there is a choice, visit neighbors in <b>alphabetical order</b>. What is the <b>${kind.toUpperCase()}</b> visit order?`,graphSVG(g),ord.join(', '),[other.join(', '),'A, B, C, D, E'],
+ return CS315Walk.attach(Q(`Start at A. When there is a choice, visit neighbors in <b>alphabetical order</b>. What is the <b>${kind.toUpperCase()}</b> visit order?`,graphSVG(g),ord.join(', '),[other.join(', '),'A, B, C, D, E'],
   kind==='bfs'?`BFS uses a queue: visit all of A's neighbors first, then their neighbors. Order: ${B.join(', ')}. (DFS would give ${Df.join(', ')}.)`:`DFS goes as deep as possible before backing up (stack or recursion). Order: ${Df.join(', ')}. (BFS would give ${B.join(', ')}.)`,
-  ()=>['A',...shuffle(['B','C','D','E'])].join(', '))}
+  ()=>['A',...shuffle(['B','C','D','E'])].join(', ')), "graphTrace", {graph:g,mode:kind}, genGraph)}
 
 /* ---------- AVL ---------- */
 const WORDS=['Angel','Banshee','Casper','Demon','Ghost','Goblin','Mummy','Vampire','Werewolf','Witch','Zombie'];
 const FIX={LL:'Right rotation',RR:'Left rotation',LR:'Left rotation on the child, then right rotation',RL:'Right rotation on the child, then left rotation'};
 function genAVLCase(){const [a,b,c]=Math.random()<0.5?uniq(3,1,60).sort((x,y)=>x-y):sample(WORDS,3).sort(cmp);const cases={LL:[c,b,a],RR:[a,b,c],LR:[c,a,b],RL:[a,c,b]};const k=pick(Object.keys(cases));const ord=cases[k];
  const desc={LL:'left child\'s left side',RR:'right child\'s right side',LR:'left child\'s right side (zig-zag)',RL:'right child\'s left side (zig-zag)'};
- return Q(`Insert <b>${ord.join(', ')}</b> into a BST. The root is out of balance. What fixes it?`,treeSVG(build(ord),[ord[0]]),FIX[k],Object.values(FIX),
- `The newest node went on the ${desc[k]}, so this is <b>${k}</b>. ${FIX[k]}. ${b} becomes the root with ${a} on the left and ${c} on the right.<div class="viz">${treeSVG(build([b,a,c]))}</div>`)}
+ return CS315Walk.attach(Q(`Insert <b>${ord.join(', ')}</b> into a BST. The root is out of balance. What fixes it?`,treeSVG(build(ord),[ord[0]]),FIX[k],Object.values(FIX),
+ `The newest node went on the ${desc[k]}, so this is <b>${k}</b>. ${FIX[k]}. ${b} becomes the root with ${a} on the left and ${c} on the right.<div class="viz">${treeSVG(build([b,a,c]))}</div>`), "avlCase", {order:ord}, genAVLCase)}
 function genAVLSeq(){for(;;){const v=uniq(5+rnd(2),1,60);let r=null;const log=[];for(const x of v)r=avlIns(r,x,log);if(!log.length)continue;
- return Q(`Insert <b>${v.join(', ')}</b> into an <b>AVL tree</b>, rebalancing after each add. What is the <b>root</b> at the end?`,'',r.k,[v[0],...sample(v.filter(x=>x!==r.k&&x!==v[0]),3)],
- `${log.join('<br>')}<div class="viz">${treeSVG(r)}</div>${v[0]!==r.k?`A plain BST would keep ${v[0]} as the root.`:''}`)}}
+ return CS315Walk.attach(Q(`Insert <b>${v.join(', ')}</b> into an <b>AVL tree</b>, rebalancing after each add. What is the <b>root</b> at the end?`,'',r.k,[v[0],...sample(v.filter(x=>x!==r.k&&x!==v[0]),3)],
+ `${log.join('<br>')}<div class="viz">${treeSVG(r)}</div>${v[0]!==r.k?`A plain BST would keep ${v[0]} as the root.`:''}`), "avlSequence", {keys:v}, genAVLSeq)}}
 function genBF(){for(;;){const v=uniq(6+rnd(2),1,60);const r=build(v);const c=allNodes(r).filter(n=>n.l||n.r);const n=pick(c);const b=bf(n);
- return Q(`What is the <b>balance factor</b> of the highlighted node <b>${n.k}</b>? (height of left - height of right)`,treeSVG(r,[n.k]),b,[-2,-1,0,1,2].filter(x=>x!==b),
- `Left subtree height ${ht(n.l)}, right subtree height ${ht(n.r)}, so ${ht(n.l)} - ${ht(n.r)} = ${b}. ${Math.abs(b)>1?'That breaks HB(1).':'That is within HB(1).'}`,()=>rnd(7)-3)}}
+ return CS315Walk.attach(Q(`What is the <b>balance factor</b> of the highlighted node <b>${n.k}</b>? (height of left - height of right)`,treeSVG(r,[n.k]),b,[-2,-1,0,1,2].filter(x=>x!==b),
+ `Left subtree height ${ht(n.l)}, right subtree height ${ht(n.r)}, so ${ht(n.l)} - ${ht(n.r)} = ${b}. ${Math.abs(b)>1?'That breaks HB(1).':'That is within HB(1).'}`,()=>rnd(7)-3), "balanceFrom", {root:r,target:n.k,mode:'factor'}, genBF)}}
 function genHB(){const want=Math.random()<0.5;for(let t=0;t<500;t++){const v=uniq(5+rnd(3),1,60);const r=build(v);const bad=allNodes(r).filter(n=>Math.abs(bf(n))>1);if((bad.length===0)!==want)continue;
  const deepest=bad.sort((x,y)=>ht(x)-ht(y))[0];
- return Q('Is this BST a valid <b>AVL tree</b> (HB(1) at every node)?',treeSVG(r,deepest?[deepest.k]:[]),want?'Yes':'No',['Yes','No'],
- want?'Every node has a balance factor of -1, 0 or +1.':`${deepest.k} has left height ${ht(deepest.l)} and right height ${ht(deepest.r)}, a balance factor of ${bf(deepest)}. That breaks HB(1).`)}return bankQ('avl')}
+ return CS315Walk.attach(Q('Is this BST a valid <b>AVL tree</b> (HB(1) at every node)?',treeSVG(r,deepest?[deepest.k]:[]),want?'Yes':'No',['Yes','No'],
+ want?'Every node has a balance factor of -1, 0 or +1.':`${deepest.k} has left height ${ht(deepest.l)} and right height ${ht(deepest.r)}, a balance factor of ${bf(deepest)}. That breaks HB(1).`), "balanceFrom", {root:r,mode:'valid'}, genHB)}return bankQ('avl')}
 function genDel(){for(;;){const v=uniq(8,1,60);const r=build(v);const two=allNodes(r).filter(n=>n.l&&n.r);if(!two.length)continue;const n=pick(two);
  let s=n.r;while(s.l)s=s.l;let p=n.l;while(p.r)p=p.r;
  return StudyWalk.attach(Q(`Delete <b>${n.k}</b> (it has 2 children). Using the <b>smallest value in the right subtree</b>, which value replaces it?`,treeSVG(r,[n.k]),s.k,[p.k,n.l.k,n.r.k],
@@ -787,12 +788,12 @@ function genSkip(){for(;;){const S0=uniq(8,1,99).sort((a,b)=>a-b);const S1=S0.fi
  const L=[S0,S1,S2];const x=pick(S0.filter(v=>!S2.includes(v)));let cur=-Infinity;const path=[];const drops=[];
  for(let lv=2;lv>=0;lv--){for(const v of L[lv]){if(v>cur&&v<=x){cur=v;path.push(`S${lv}: move right to ${v}`)}}drops[lv]=cur;if(lv>0)path.push(`S${lv}: next is bigger than ${x} (or +∞), drop down from ${cur===-Infinity?'-∞':cur}`)}
  const show=v=>v===-Infinity?'-∞':String(v);const viz=`<table class="sk">${[2,1,0].map(lv=>`<tr><td class="lv">S${lv}</td><td class="n">-∞</td>${S0.map(v=>L[lv].includes(v)?`<td class="n">${v}</td>`:'<td class="dash">───</td>').join('')}<td class="n">+∞</td></tr>`).join('')}</table>`;
- return Q(`Search for <b>${x}</b>. Starting at the top-left, which node do you drop down from at level <b>S1</b>?`,viz,show(drops[1]),['-∞',...S1.map(String)],`Top, right, drop:<br>${path.join('<br>')}<br>Found ${x} at S0.`)}}
+ return CS315Walk.attach(Q(`Search for <b>${x}</b>. Starting at the top-left, which node do you drop down from at level <b>S1</b>?`,viz,show(drops[1]),['-∞',...S1.map(String)],`Top, right, drop:<br>${path.join('<br>')}<br>Found ${x} at S0.`), "skipSearch", {levels:L,target:x}, genSkip)}}
 
 /* ---------- B-tree bonus ---------- */
 function genBTree(){const n=pick([3,5]);const k=uniq(n,1,99).sort((a,b)=>a-b);const m=k[(n-1)/2];
- return Q(`This B-tree node can hold ${n-1} keys, and inserting made it overflow: <span class="mono">[ ${k.join(' | ')} ]</span>. Which key moves up?`,'',m,k.filter(x=>x!==m),
- `The middle key moves up and the node splits: [ ${k.filter(x=>x<m).join(' | ')} ] ← ${m} → [ ${k.filter(x=>x>m).join(' | ')} ].`)}
+ return CS315Walk.attach(Q(`This B-tree node can hold ${n-1} keys, and inserting made it overflow: <span class="mono">[ ${k.join(' | ')} ]</span>. Which key moves up?`,'',m,k.filter(x=>x!==m),
+ `The middle key moves up and the node splits: [ ${k.filter(x=>x<m).join(' | ')} ] ← ${m} → [ ${k.filter(x=>x>m).join(' | ')} ].`), "btreeSplit", {keys:k}, genBTree)}
 
 /* ---------- topics ---------- */
 const TOPICS={
@@ -1059,12 +1060,12 @@ const LOOPS=[
  [['for (i = 0; i < n; i++)','    for (j = 0; j < i; j++)','        sum++;'],'O(n²)','The inner loop runs 0 + 1 + 2 + ... + (n - 1) ≈ n²/2 times. Drop the ½.'],
  [['int i = 1;','while (i < n) {','    printf("%d", i);','    i = i * 2;','}'],'O(log n)','i doubles each time: log₂ n steps.']];
 const BIGS=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)'];
-function genLoopBigO(){const[c,a,w]=pick(LOOPS);return Q('What is the Big O time complexity of this code?',codeViz(c),a,BIGS.filter(x=>x!==a),w)}
+function genLoopBigO(){const index=rnd(LOOPS.length);const[c,a,w]=LOOPS[index];return CS315Walk.attach(Q('What is the Big O time complexity of this code?',codeViz(c),a,BIGS.filter(x=>x!==a),w), "loopGrowth", {code:c,index}, genLoopBigO)}
 const SIMP=[['3n + 2','O(n)'],['n² + 5n + 1','O(n²)'],['4n³ + 100n²','O(n³)'],['2ⁿ + n³','O(2ⁿ)'],['n log n + n','O(n log n)'],['500','O(1)'],['n/2 + 7','O(n)'],['10 log n + 3','O(log n)'],['0.1n³ + 1000n²','O(n³)'],['n! + 2ⁿ','O(n!)']];
-function genSimplify(){const[f,a]=pick(SIMP);return Q(`Find the Big O (upper bound) for <b>f(n) = ${f}</b>.`,'',a,[...BIGS,'O(2ⁿ)','O(n!)'].filter(x=>x!==a).sort(()=>Math.random()-.5),`Keep the fastest-growing term and drop its constant. The largest term in ${f} gives ${a}.`)}
-function genLog(){const k=3+rnd(10),v=2**k;return Math.random()<0.5?Q(`What is <b>log₂ ${v}</b>?`,'',k,[k-1,k+1,v/2,k*2],`2 to what power is ${v}? 2^${k} = ${v}, so log₂ ${v} = ${k}.`):Q(`Solve for p: <b>2^p = ${v}</b>`,'',k,[k-1,k+1,v/2],`Keep doubling from 1: after ${k} doublings you reach ${v}. That is why halving loops are O(log n).`)}
+function genSimplify(){const[f,a]=pick(SIMP);return CS315Walk.attach(Q(`Find the Big O (upper bound) for <b>f(n) = ${f}</b>.`,'',a,[...BIGS,'O(2ⁿ)','O(n!)'].filter(x=>x!==a).sort(()=>Math.random()-.5),`Keep the fastest-growing term and drop its constant. The largest term in ${f} gives ${a}.`), "simplifyGrowth", {formula:f}, genSimplify)}
+function genLog(){const k=3+rnd(10),v=2**k;return Math.random()<0.5?CS315Walk.attach(Q(`What is <b>log₂ ${v}</b>?`,'',k,[k-1,k+1,v/2,k*2],`2 to what power is ${v}? 2^${k} = ${v}, so log₂ ${v} = ${k}.`), "logarithm", {value:v}, genLog):CS315Walk.attach(Q(`Solve for p: <b>2^p = ${v}</b>`,'',k,[k-1,k+1,v/2],`Keep doubling from 1: after ${k} doublings you reach ${v}. That is why halving loops are O(log n).`), "logarithm", {value:v}, genLog)}
 function genGrowth(){const all=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)','O(n³)','O(2ⁿ)','O(n!)'];const s=sample(rng(0,8),4).sort((a,b)=>a-b).map(i=>all[i]);const fast=Math.random()<0.5;
- return Q(`Which of these is the <b>${fast?'fastest':'slowest'}</b> algorithm for large n?`,'',fast?s[0]:s[3],s.filter(x=>x!==(fast?s[0]:s[3])),`From fastest to slowest: ${all.join(' < ')}.`)}
+ return CS315Walk.attach(Q(`Which of these is the <b>${fast?'fastest':'slowest'}</b> algorithm for large n?`,'',fast?s[0]:s[3],s.filter(x=>x!==(fast?s[0]:s[3])),`From fastest to slowest: ${all.join(' < ')}.`), "growthCompare", {options:s,fast}, genGrowth)}
 function genLines(){const n=1+rnd(9),step=pick([1,2]);const it=Math.ceil(n/step);const L=3*it+2;
  return StudyWalk.attach(Q(`Using the slides' counting rule (every line that runs counts as 1, including each <b>while</b> check), how many lines run when <b>n = ${n}</b>?`,codeViz(['int x = 1;',`while (x <= n) {`,'    printf("%d ", x);',`    x += ${step};`,'}']),L,[L-1,L+1,3*n,2*it+2],
  `The loop body runs ${it} time${it>1?'s':''}. Lines: 1 (int x) + ${it+1} while checks (the last one fails) + 2 × ${it} body lines = ${L}. ${step===1?'In general 3n + 2, which is O(n).':'About 3(n/2) + 2, still O(n).'}`), q=>loopWalk(q,1,x=>x<=n,x=>x+step,`Add ${step}`), genLines)}
@@ -1093,14 +1094,14 @@ function mkExpr(){for(;;){let ops=0;const g=d=>{if(d===0||(d<3&&Math.random()<0.
  let wrong=null;const ws=n=>{if(n.leaf)return n.val;const a=ws(n.l),b=ws(n.r);return n.op==='+'?a+b:n.op==='-'?b-a:n.op==='*'?a*b:(a!==0&&b%a===0?b/a:a/b)};wrong=ws(t);
  const inf=t.inf.replace(/^\(|\)$/g,'');return{t,post:t.post.join(' '),inf,val:t.val,wrong}}}
 function evalSteps(post){const st=[];const S=[];for(const tok of post.split(' ')){if(/^\d+$/.test(tok)){st.push(+tok);S.push({tok,st:st.slice(),msg:`${tok} is a number: push it.`})}else{const b=st.pop(),a=st.pop();const r=tok==='+'?a+b:tok==='-'?a-b:tok==='*'?a*b:a/b;st.push(r);S.push({tok,st:st.slice(),msg:`${tok} is an operator: pop ${b}, then pop ${a}. Compute <b>${a} ${tok} ${b} = ${r}</b> and push it.`,a,b,r})}}return S}
-function genPostfix(){const E=mkExpr();if(Math.random()<0.7)return Q(`Evaluate this postfix expression: <span class="mono big">${E.post}</span>`,'',E.val,[E.wrong,E.val+1,E.val-2,E.val*2],
- `Read left to right. Numbers get pushed. An operator pops two values: the <b>second pop is the left side</b>. Infix: ${E.inf} = ${E.val}.`);
- const tw=E.post.split(' ');const bad1=[...tw].reverse().join(' ');return Q(`Which postfix matches the infix <span class="mono">${E.inf}</span>?`,'',E.post,[bad1,E.post.replace(/(\d+) (\d+)/,'$2 $1'),tw.filter(x=>/\d/.test(x)).join(' ')+' '+tw.filter(x=>!/\d/.test(x)).join(' ')],`Postfix writes the operands first, then the operator: ${E.post}.`)}
+function genPostfix(){const E=mkExpr();if(Math.random()<0.7)return CS315Walk.attach(Q(`Evaluate this postfix expression: <span class="mono big">${E.post}</span>`,'',E.val,[E.wrong,E.val+1,E.val-2,E.val*2],
+ `Read left to right. Numbers get pushed. An operator pops two values: the <b>second pop is the left side</b>. Infix: ${E.inf} = ${E.val}.`), "postfixValue", {post:E.post}, genPostfix);
+ const tw=E.post.split(' ');const bad1=[...tw].reverse().join(' ');return CS315Walk.attach(Q(`Which postfix matches the infix <span class="mono">${E.inf}</span>?`,'',E.post,[bad1,E.post.replace(/(\d+) (\d+)/,'$2 $1'),tw.filter(x=>/\d/.test(x)).join(' ')+' '+tw.filter(x=>!/\d/.test(x)).join(' ')],`Postfix writes the operands first, then the operator: ${E.post}.`), "expressionOrder", {root:exprTree(E.t)}, genPostfix)}
 const TAGS=['body','h1','p','ol','li','center','div'];
 function mkTags(){const out=[];const g=d=>{const n=1+rnd(d>1?2:1);for(let i=0;i<n&&out.length<10;i++){const t=pick(TAGS);out.push('<'+t+'>');if(d>0&&Math.random()<0.6)g(d-1);out.push('</'+t+'>')}};g(2);
  const broken=Math.random()<0.5;if(broken){const cl=out.map((t,i)=>t.startsWith('</')?i:-1).filter(i=>i>=0);if(Math.random()<0.5&&cl.length>1){const[i,j]=sample(cl,2);if(out[i]!==out[j])[out[i],out[j]]=[out[j],out[i]];else out.splice(i,1)}else out.splice(pick(cl),1)}
  const st=[];let err=null;for(let i=0;i<out.length;i++){const t=out[i];if(!t.startsWith('</'))st.push(t.slice(1,-1));else{const top=st.pop();if(top!==t.slice(2,-1)){err=`${t} arrived, but the top of the stack is ${top?'&lt;'+top+'&gt;':'nothing'}.`;break}}}if(!err&&st.length)err=`The input ended but &lt;${st[st.length-1]}&gt; was never closed.`;return{out,err}}
-function genTags(){const{out,err}=mkTags();return Q('Using a stack, are these HTML tags properly matched?',`<div class="mono" style="text-align:center;font-size:17px">${out.map(t=>t.replace(/</g,'&lt;').replace(/>/g,'&gt;')).join(' ')}</div>`,err?'No':'Yes',['Yes','No'],err?'Push every opening tag. On a closing tag, pop and compare. '+err:'Every closing tag matched the tag on top of the stack, and the stack ended empty.')}
+function genTags(){const{out,err}=mkTags();return CS315Walk.attach(Q('Using a stack, are these HTML tags properly matched?',`<div class="mono" style="text-align:center;font-size:17px">${out.map(t=>t.replace(/</g,'&lt;').replace(/>/g,'&gt;')).join(' ')}</div>`,err?'No':'Yes',['Yes','No'],err?'Push every opening tag. On a closing tag, pop and compare. '+err:'Every closing tag matched the tag on top of the stack, and the stack ended empty.'), "tagMatch", {tokens:out}, genTags)}
 BANK.stack=[
  {q:'A stack behaves like:',c:['LIFO: Last In, First Out','FIFO: First In, First Out','Sorted order','Random order'],why:'Like a stack of dishes: the last bowl you put on is the first one you take off.'},
  {q:'In an array stack with <b>top = -1</b> meaning empty, how do you check if it is empty?',c:['top == -1','top == 0','num[0] == 0','top == 100'],why:'top is the index of the top item, so -1 means there are no items.'},
@@ -1126,7 +1127,7 @@ function genCircQ(){const pre=qOps(7+rnd(4));const s=qSim(pre);const more=[];let
  ],genCircQ)}
 function stackCan(target){const inp=target.slice().sort();const st=[];const log=[];let i=0;for(const t of target){while((!st.length||st[st.length-1]!==t)&&i<inp.length){st.push(inp[i]);log.push('push '+inp[i]);i++}if(st[st.length-1]===t){st.pop();log.push('pop '+t)}else return{ok:false,log,why:`To output ${t} next, it must be on top, but ${st[st.length-1]} is above it.`}}return{ok:true,log}}
 function genPerm(){const n=pick([3,3,4]);const inp=['A','B','C','D'].slice(0,n);const t=shuffle(inp);const r=stackCan(t);
- return Q(`You must push <b>${inp.join(', ')}</b> in that order, but you can pop any time. Can a <b>stack</b> output <b>${t.join(', ')}</b>?`,'',r.ok?'Yes':'No',['Yes','No'],r.ok?`Yes: ${r.log.join(', ')}.`:`No. ${r.log.length?'Try: '+r.log.join(', ')+'. ':''}${r.why} (A queue can only ever output ${inp.join(', ')}.)`)}
+ return CS315Walk.attach(Q(`You must push <b>${inp.join(', ')}</b> in that order, but you can pop any time. Can a <b>stack</b> output <b>${t.join(', ')}</b>?`,'',r.ok?'Yes':'No',['Yes','No'],r.ok?`Yes: ${r.log.join(', ')}.`:`No. ${r.log.length?'Try: '+r.log.join(', ')+'. ':''}${r.why} (A queue can only ever output ${inp.join(', ')}.)`), "stackPermutation", {input:inp,target:t}, genPerm)}
 BANK.queue=[
  {q:'A queue behaves like:',c:['FIFO: First In, First Out','LIFO: Last In, First Out','Sorted order','Random order'],why:'Like a line at a store: customers are served in the order they arrived.'},
  {q:'Where are items inserted and removed in a queue?',c:['Inserted at the back, removed from the front','Both at the top','Both at the front','Inserted at the front, removed from the back only when full'],why:'Opposite ends. A stack uses the same end for both.'},
@@ -1137,11 +1138,11 @@ BANK.queue=[
 
 /* --- pointers --- */
 function genPtr(){const a=1+rnd(20),b=1+rnd(9),k=20+rnd(60);const v=pick([0,1,2,3,4]);
- if(v===0)return Q('What prints?',codeViz([`int num = ${a};`,'int* ptr = &num;','(*ptr)++;',`num += ${b};`,'printf("%d", num);']),a+1+b,[a+b,a+1,a,a+2+b],`ptr holds the address of num, so (*ptr)++ adds 1 to num itself. ${a} + 1 + ${b} = ${a+1+b}.`);
- if(v===1)return Q('What prints?',codeViz(['void modify(int* p) {',`    *p = ${k};`,'}','int main() {',`    int x = ${a};`,'    modify(&x);','    printf("%d", x);','}']),k,[a,0,k+a],`modify gets the <b>address</b> of x, so *p = ${k} changes x in main.`);
- if(v===2)return Q('What prints?',codeViz(['void change(int v) {',`    v = ${k};`,'}','int main() {',`    int x = ${a};`,'    change(x);','    printf("%d", x);','}']),a,[k,0,k+a],`C passes a <b>copy</b> (pass by value). change edits its own v, so x is still ${a}.`);
- if(v===3)return Q('What prints?',codeViz([`int a = ${a}, b = ${b};`,'int* p = &a;','p = &b;',`*p = ${k};`,'printf("%d %d", a, b);']),`${a} ${k}`,[`${k} ${b}`,`${k} ${k}`,`${a} ${b}`],`p was moved to point at b, so *p = ${k} changes b, not a.`);
- return Q('After this runs, is <b>list</b> in main still NULL?',codeViz(['void add(Student* head) {','    if (head == NULL)','        head = malloc(sizeof(Student));','}','int main() {','    Student* list = NULL;','    add(list);','}']),'Yes, still NULL',['No, it points to the new node','It crashes','It depends on malloc'],'head is a copy of list. Changing head does not change list. Fix it with Student** head (pass &list) or by returning the new pointer.')}
+ if(v===0)return CS315Walk.attach(Q('What prints?',codeViz([`int num = ${a};`,'int* ptr = &num;','(*ptr)++;',`num += ${b};`,'printf("%d", num);']),a+1+b,[a+b,a+1,a,a+2+b],`ptr holds the address of num, so (*ptr)++ adds 1 to num itself. ${a} + 1 + ${b} = ${a+1+b}.`), "pointerTrace", {kind:v,a,b,k}, genPtr);
+ if(v===1)return CS315Walk.attach(Q('What prints?',codeViz(['void modify(int* p) {',`    *p = ${k};`,'}','int main() {',`    int x = ${a};`,'    modify(&x);','    printf("%d", x);','}']),k,[a,0,k+a],`modify gets the <b>address</b> of x, so *p = ${k} changes x in main.`), "pointerTrace", {kind:v,a,b,k}, genPtr);
+ if(v===2)return CS315Walk.attach(Q('What prints?',codeViz(['void change(int v) {',`    v = ${k};`,'}','int main() {',`    int x = ${a};`,'    change(x);','    printf("%d", x);','}']),a,[k,0,k+a],`C passes a <b>copy</b> (pass by value). change edits its own v, so x is still ${a}.`), "pointerTrace", {kind:v,a,b,k}, genPtr);
+ if(v===3)return CS315Walk.attach(Q('What prints?',codeViz([`int a = ${a}, b = ${b};`,'int* p = &a;','p = &b;',`*p = ${k};`,'printf("%d %d", a, b);']),`${a} ${k}`,[`${k} ${b}`,`${k} ${k}`,`${a} ${b}`],`p was moved to point at b, so *p = ${k} changes b, not a.`), "pointerTrace", {kind:v,a,b,k}, genPtr);
+ return CS315Walk.attach(Q('After this runs, is <b>list</b> in main still NULL?',codeViz(['void add(Student* head) {','    if (head == NULL)','        head = malloc(sizeof(Student));','}','int main() {','    Student* list = NULL;','    add(list);','}']),'Yes, still NULL',['No, it points to the new node','It crashes','It depends on malloc'],'head is a copy of list. Changing head does not change list. Fix it with Student** head (pass &list) or by returning the new pointer.'), "pointerTrace", {kind:v,a,b,k}, genPtr)}
 BANK.ll.push(
  {q:'What does <b>&amp;num</b> give you?',c:['The memory address of num','The value of num','A copy of num','A pointer to a pointer'],why:'& is the "address of" operator. printf("%p", &num) prints something like 0x7ffc07b899e4.'},
  {q:'If <span class="mono">int* ptr = &amp;num;</span> what is <b>*ptr</b>?',c:['The value stored in num','The address of num','The address of ptr','NULL'],why:'* dereferences: it goes to the address and reads what is there.'},
@@ -1152,15 +1153,15 @@ BANK.ll.push(
  {q:'Course AI policy: if you used AI on an assignment, you must:',c:['Cite it, and be ready for a verbal defense','Delete the code','Use it only for comments','Nothing, it is always allowed'],why:'From the slides: cite your source, and credit depends on a verbal defense of your solution.'});
 
 /* --- recursion --- */
-function genFact(){const n=2+rnd(5);const f=[1,1,2,6,24,120,720][n];return Math.random()<0.6?Q(`Using <span class="mono">fact(num)</span> from the slides, what does <b>fact(${n})</b> return?`,codeViz(['int fact(int num) {','    if (num <= 1)','        return 1;','    return num * fact(num - 1);','}']),f,[f/n,f*(n+1),n*n,f+1],`fact(${n}) = ${rng(1,n+1).reverse().join(' × ')} = ${f}. The base case fact(1) returns 1, then each call multiplies on the way back up.`)
- :Q(`How many times is <b>fact</b> called in total for fact(${n})?`,codeViz(['int fact(int num) {','    if (num <= 1)','        return 1;','    return num * fact(num - 1);','}']),n,[n-1,n+1,f],`fact(${n}), ${n>2?'fact('+(n-1)+'), ..., ':''}fact(1): ${n} calls. fact(1) is the base case, so it does not call again.`)}
-function genS(){const n=2+rnd(6);const v=n*(n+1);return Q(`S(n) = S(n - 1) + 2n, with S(1) = 2. What is <b>S(${n})</b>?`,'',v,[v-2*n,v+2*(n+1),2*n,n*n],`S(1) = 2, ${rng(2,n+1).map(k=>`S(${k}) = ${(k-1)*k} + ${2*k} = ${k*(k+1)}`).join(', ')}. (It is 2 + 4 + ... + 2n.)`)}
+function genFact(){const n=2+rnd(5);const f=[1,1,2,6,24,120,720][n];return Math.random()<0.6?CS315Walk.attach(Q(`Using <span class="mono">fact(num)</span> from the slides, what does <b>fact(${n})</b> return?`,codeViz(['int fact(int num) {','    if (num <= 1)','        return 1;','    return num * fact(num - 1);','}']),f,[f/n,f*(n+1),n*n,f+1],`fact(${n}) = ${rng(1,n+1).reverse().join(' × ')} = ${f}. The base case fact(1) returns 1, then each call multiplies on the way back up.`), "recursion", {kind:'factorial',n}, genFact)
+ :CS315Walk.attach(Q(`How many times is <b>fact</b> called in total for fact(${n})?`,codeViz(['int fact(int num) {','    if (num <= 1)','        return 1;','    return num * fact(num - 1);','}']),n,[n-1,n+1,f],`fact(${n}), ${n>2?'fact('+(n-1)+'), ..., ':''}fact(1): ${n} calls. fact(1) is the base case, so it does not call again.`), "recursion", {kind:'calls',n}, genFact)}
+function genS(){const n=2+rnd(6);const v=n*(n+1);return CS315Walk.attach(Q(`S(n) = S(n - 1) + 2n, with S(1) = 2. What is <b>S(${n})</b>?`,'',v,[v-2*n,v+2*(n+1),2*n,n*n],`S(1) = 2, ${rng(2,n+1).map(k=>`S(${k}) = ${(k-1)*k} + ${2*k} = ${k*(k+1)}`).join(', ')}. (It is 2 + 4 + ... + 2n.)`), "recursion", {kind:'evenSum',n}, genS)}
 function genRecTrace(){const v=rnd(5);const n=3+rnd(4);
- if(v===0){const o=rng(1,n+1).reverse();return Q(`What does <b>p(${n})</b> print?`,codeViz(['void p(int n) {','    if (n == 0) return;','    printf("%d ", n);','    p(n - 1);','}']),o.join(' '),[o.slice().reverse().join(' '),[...o,0].join(' ')],'It prints <b>before</b> the recursive call, so it prints on the way down: big to small.')}
- if(v===1){const o=rng(1,n+1);return Q(`What does <b>q(${n})</b> print?`,codeViz(['void q(int n) {','    if (n == 0) return;','    q(n - 1);','    printf("%d ", n);','}']),o.join(' '),[o.slice().reverse().join(' '),[0,...o].join(' ')],'It prints <b>after</b> the recursive call returns, so the deepest call (n = 1) prints first: small to big.')}
- if(v===2){const s=n*(n+1)/2;return Q(`What does <b>f(${n})</b> return?`,codeViz(['int f(int n) {','    if (n <= 0) return 0;','    return n + f(n - 1);','}']),s,[s-n,s+n+1,n*n],`f(${n}) = ${rng(1,n+1).reverse().join(' + ')} = ${s}.`)}
- if(v===3){const s=2**n;return Q(`What does <b>g(${n})</b> return?`,codeViz(['int g(int n) {','    if (n == 0) return 1;','    return 2 * g(n - 1);','}']),s,[s/2,s*2,2*n],`Each call doubles: g(0) = 1, so g(${n}) = 2^${n} = ${s}.`)}
- const m=5+rnd(6);let s=0;const t=[];for(let k=m;k>0;k-=2){s+=k;t.push(k)}return Q(`What does <b>h(${m})</b> return?`,codeViz(['int h(int n) {','    if (n <= 0) return 0;','    return n + h(n - 2);','}']),s,[s+1,s-t[t.length-1],m*(m+1)/2],`h(${m}) = ${t.join(' + ')} = ${s}. It steps down by 2 until n ≤ 0.`)}
+ if(v===0){const o=rng(1,n+1).reverse();return CS315Walk.attach(Q(`What does <b>p(${n})</b> print?`,codeViz(['void p(int n) {','    if (n == 0) return;','    printf("%d ", n);','    p(n - 1);','}']),o.join(' '),[o.slice().reverse().join(' '),[...o,0].join(' ')],'It prints <b>before</b> the recursive call, so it prints on the way down: big to small.'), "recursion", {kind:'before',n}, genRecTrace)}
+ if(v===1){const o=rng(1,n+1);return CS315Walk.attach(Q(`What does <b>q(${n})</b> print?`,codeViz(['void q(int n) {','    if (n == 0) return;','    q(n - 1);','    printf("%d ", n);','}']),o.join(' '),[o.slice().reverse().join(' '),[0,...o].join(' ')],'It prints <b>after</b> the recursive call returns, so the deepest call (n = 1) prints first: small to big.'), "recursion", {kind:'after',n}, genRecTrace)}
+ if(v===2){const s=n*(n+1)/2;return CS315Walk.attach(Q(`What does <b>f(${n})</b> return?`,codeViz(['int f(int n) {','    if (n <= 0) return 0;','    return n + f(n - 1);','}']),s,[s-n,s+n+1,n*n],`f(${n}) = ${rng(1,n+1).reverse().join(' + ')} = ${s}.`), "recursion", {kind:'sum',n}, genRecTrace)}
+ if(v===3){const s=2**n;return CS315Walk.attach(Q(`What does <b>g(${n})</b> return?`,codeViz(['int g(int n) {','    if (n == 0) return 1;','    return 2 * g(n - 1);','}']),s,[s/2,s*2,2*n],`Each call doubles: g(0) = 1, so g(${n}) = 2^${n} = ${s}.`), "recursion", {kind:'powers',n}, genRecTrace)}
+ const m=5+rnd(6);let s=0;const t=[];for(let k=m;k>0;k-=2){s+=k;t.push(k)}return CS315Walk.attach(Q(`What does <b>h(${m})</b> return?`,codeViz(['int h(int n) {','    if (n <= 0) return 0;','    return n + h(n - 2);','}']),s,[s+1,s-t[t.length-1],m*(m+1)/2],`h(${m}) = ${t.join(' + ')} = ${s}. It steps down by 2 until n ≤ 0.`), "recursion", {kind:'strideSum',n:m}, genRecTrace)}
 BANK.recur=[
  {q:'Every good recursive function needs a:',c:['Base case where the recursion stops','Global variable','Loop','Return type of void'],why:'Without a base case it calls itself forever until the stack overflows.'},
  {q:'What happens if a recursive function has <b>no base case</b>?',c:['Stack overflow (infinite recursion)','It returns 0','The compiler fixes it','It runs once'],why:'Each call uses stack memory. Eventually the stack runs out.'},
@@ -1191,17 +1192,17 @@ function genTrav(){const r=randTree(5+rnd(4));const kind=pick(['pre','in','post'
  `${kind==='pre'?'Preorder: visit the node, then its left subtree, then its right subtree.':kind==='in'?'Inorder: left subtree, then the node, then the right subtree.':'Postorder: left subtree, then right subtree, then the node.'} Answer: ${o.join(', ')}.`,()=>['A',...shuffle(o.filter(x=>x!=='A'))].join(', ')), q=>traversalWalk(q,r,kind), genTrav)}
 function depthOf(r,k,d=0){if(!r)return -1;if(r.k===k)return d;const a=depthOf(r.l,k,d+1);return a>=0?a:depthOf(r.r,k,d+1)}
 function genTerms(){const r=randTree(6+rnd(4));const ns=allNodes(r);const leaves=ns.filter(n=>!n.l&&!n.r);const v=pick(['leaf','int','h','d','full']);const H=ht(r)-1;
- if(v==='leaf')return Q('How many <b>leaves</b> (external nodes) does this tree have?',treeSVG(r),leaves.length,[leaves.length+1,leaves.length-1,ns.length-leaves.length],`Leaves have no children: ${leaves.map(n=>n.k).join(', ')}.`);
- if(v==='int')return Q('How many <b>internal</b> nodes (at least one child) does this tree have?',treeSVG(r),ns.length-leaves.length,[leaves.length,ns.length,ns.length-leaves.length+1],`Internal nodes: ${ns.filter(n=>n.l||n.r).map(n=>n.k).join(', ')}. The root counts as internal when it has a child.`);
- if(v==='h')return Q('What is the <b>height</b> of this tree? (Slides: height = maximum depth of any node)',treeSVG(r),H,[H+1,H-1,ns.length],`The deepest node has ${H} ancestors, so the height is ${H}. (The AVL code counts a leaf as height 1, which adds 1 to everything. Differences are the same.)`);
- if(v==='d'){const x=pick(ns.filter(n=>n!==r));const d=depthOf(r,x.k);return Q(`What is the <b>depth</b> of node ${x.k}? (Slides: depth = number of ancestors)`,treeSVG(r,[x.k]),d,[d+1,d-1,H].filter(z=>z>=0),`Ancestors of ${x.k}: walk up to the root. That is ${d}.`)}
- const full=ns.every(n=>(!n.l)===(!n.r));const bad=ns.find(n=>(!n.l)!==(!n.r));return Q('Is this a <b>full</b> (proper) binary tree?',treeSVG(r,bad?[bad.k]:[]),full?'Yes':'No',['Yes','No'],full?'Every node has 0 or 2 children.':`${bad.k} has exactly one child. A full binary tree needs 0 or 2 children at every node.`)}
-function genFullBT(){const i=2+rnd(10);const v=rnd(3);if(v===0)return Q(`A <b>full</b> binary tree has ${i} internal nodes. How many leaves (external nodes) does it have?`,'',i+1,[i,i-1,2*i],`Property: e = i + 1, so ${i} + 1 = ${i+1}.`);
- if(v===1)return Q(`A <b>full</b> binary tree has ${i+1} leaves. How many nodes in total?`,'',2*(i+1)-1,[2*(i+1),i+1,2*i],`Property: n = 2e - 1 = 2(${i+1}) - 1 = ${2*(i+1)-1}.`);
- const k=1+rnd(14);const p=Math.floor((k-1)/2);return Math.random()<0.5?Q(`A binary tree is stored in an array with the root at index 0. What is the index of the <b>parent</b> of index ${k}?`,'',p,[p+1,Math.floor(k/2)===p?p-1:Math.floor(k/2),2*k+1].filter(x=>x>=0),`Parent = (child - 1) / 2, rounded down: (${k} - 1) / 2 = ${p}.`)
- :Q(`Root at index 0. What are the <b>children</b> of index ${k}?`,'',`${2*k+1}, ${2*k+2}`,[`${2*k}, ${2*k+1}`,`${k+1}, ${k+2}`,`${2*k-1}, ${2*k}`],`Children = 2 × parent + 1 and 2 × parent + 2.`)}
+ if(v==='leaf')return CS315Walk.attach(Q('How many <b>leaves</b> (external nodes) does this tree have?',treeSVG(r),leaves.length,[leaves.length+1,leaves.length-1,ns.length-leaves.length],`Leaves have no children: ${leaves.map(n=>n.k).join(', ')}.`), "treeFacts", {root:r,kind:'leaves'}, genTerms);
+ if(v==='int')return CS315Walk.attach(Q('How many <b>internal</b> nodes (at least one child) does this tree have?',treeSVG(r),ns.length-leaves.length,[leaves.length,ns.length,ns.length-leaves.length+1],`Internal nodes: ${ns.filter(n=>n.l||n.r).map(n=>n.k).join(', ')}. The root counts as internal when it has a child.`), "treeFacts", {root:r,kind:'internal'}, genTerms);
+ if(v==='h')return CS315Walk.attach(Q('What is the <b>height</b> of this tree? (Slides: height = maximum depth of any node)',treeSVG(r),H,[H+1,H-1,ns.length],`The deepest node has ${H} ancestors, so the height is ${H}. (The AVL code counts a leaf as height 1, which adds 1 to everything. Differences are the same.)`), "treeFacts", {root:r,kind:'height'}, genTerms);
+ if(v==='d'){const x=pick(ns.filter(n=>n!==r));const d=depthOf(r,x.k);return CS315Walk.attach(Q(`What is the <b>depth</b> of node ${x.k}? (Slides: depth = number of ancestors)`,treeSVG(r,[x.k]),d,[d+1,d-1,H].filter(z=>z>=0),`Ancestors of ${x.k}: walk up to the root. That is ${d}.`), "treeFacts", {root:r,kind:'depth',target:x.k}, genTerms)}
+ const full=ns.every(n=>(!n.l)===(!n.r));const bad=ns.find(n=>(!n.l)!==(!n.r));return CS315Walk.attach(Q('Is this a <b>full</b> (proper) binary tree?',treeSVG(r,bad?[bad.k]:[]),full?'Yes':'No',['Yes','No'],full?'Every node has 0 or 2 children.':`${bad.k} has exactly one child. A full binary tree needs 0 or 2 children at every node.`), "treeFacts", {root:r,kind:'full'}, genTerms)}
+function genFullBT(){const i=2+rnd(10);const v=rnd(3);if(v===0)return CS315Walk.attach(Q(`A <b>full</b> binary tree has ${i} internal nodes. How many leaves (external nodes) does it have?`,'',i+1,[i,i-1,2*i],`Property: e = i + 1, so ${i} + 1 = ${i+1}.`), "treeFormula", {kind:'leaves',n:i}, genFullBT);
+ if(v===1)return CS315Walk.attach(Q(`A <b>full</b> binary tree has ${i+1} leaves. How many nodes in total?`,'',2*(i+1)-1,[2*(i+1),i+1,2*i],`Property: n = 2e - 1 = 2(${i+1}) - 1 = ${2*(i+1)-1}.`), "treeFormula", {kind:'nodes',n:i+1}, genFullBT);
+ const k=1+rnd(14);const p=Math.floor((k-1)/2);return Math.random()<0.5?CS315Walk.attach(Q(`A binary tree is stored in an array with the root at index 0. What is the index of the <b>parent</b> of index ${k}?`,'',p,[p+1,Math.floor(k/2)===p?p-1:Math.floor(k/2),2*k+1].filter(x=>x>=0),`Parent = (child - 1) / 2, rounded down: (${k} - 1) / 2 = ${p}.`), "treeFormula", {kind:'parent',n:k}, genFullBT)
+ :CS315Walk.attach(Q(`Root at index 0. What are the <b>children</b> of index ${k}?`,'',`${2*k+1}, ${2*k+2}`,[`${2*k}, ${2*k+1}`,`${k+1}, ${k+2}`,`${2*k-1}, ${2*k}`],`Children = 2 × parent + 1 and 2 × parent + 2.`), "treeFormula", {kind:'children',n:k}, genFullBT)}
 function exprTree(n){if(n.leaf)return{k:String(n.val),l:null,r:null};return{k:n.op,l:exprTree(n.l),r:exprTree(n.r)}}
-function genExprTree(){const E=mkExpr();const t=exprTree(E.t);const post=trav(t,'post').join(' ');return Q('This is an arithmetic expression tree. Its <b>postorder</b> traversal is the postfix expression. What is it?',treeSVG(t),post,[trav(t,'pre').join(' '),trav(t,'in').join(' ')],`Postorder visits both children before the operator: ${post}. That is exactly postfix, and it evaluates to ${E.val}.`,()=>shuffle(post.split(' ')).join(' '))}
+function genExprTree(){const E=mkExpr();const t=exprTree(E.t);const post=trav(t,'post').join(' ');return CS315Walk.attach(Q('This is an arithmetic expression tree. Its <b>postorder</b> traversal is the postfix expression. What is it?',treeSVG(t),post,[trav(t,'pre').join(' '),trav(t,'in').join(' ')],`Postorder visits both children before the operator: ${post}. That is exactly postfix, and it evaluates to ${E.val}.`,()=>shuffle(post.split(' ')).join(' ')), "expressionOrder", {root:t}, genExprTree)}
 BANK.tree=[
  {q:'A node with no parent is the:',c:['Root','Leaf','Internal node','Subtree'],why:'Every tree has exactly one root.'},
  {q:'A node with no children is a:',c:['Leaf (external node)','Root','Internal node','Ancestor'],why:'Internal nodes have at least one child.'},
@@ -1213,7 +1214,7 @@ BANK.tree=[
 /* --- code tracing (mix) --- */
 function genStackCode(){const a=uniq(4,1,30);const lines=[`push(&s, ${a[0]});`,`push(&s, ${a[1]});`,'printf("%d ", pop(&s));',`push(&s, ${a[2]});`,`push(&s, ${a[3]});`,'printf("%d ", pop(&s));','printf("%d ", pop(&s));'];const o=[a[1],a[3],a[2]];
  return StudyWalk.attach(Q('What prints?',codeViz(lines),o.join(' '),[[a[0],a[2],a[3]].join(' '),[a[1],a[2],a[3]].join(' '),[a[0],a[1],a[2]].join(' ')],`LIFO: each pop takes the most recent push still on the stack. Output: ${o.join(' ')}.`), q=>stackWalk(q,[`push ${a[0]}`,`push ${a[1]}`,'pop',`push ${a[2]}`,`push ${a[3]}`,'pop','pop']), genStackCode)}
-function genQueueMod(){const S=pick([5,8,10]);const b=rnd(S);const n=(b+1)%S;return Q(`<span class="mono">QUEUE_SIZE = ${S}</span> and <b>back = ${b}</b>. Where does the next insert go?`,codeViz(['back = (back + 1) % QUEUE_SIZE;','num[back] = x;']),n,[b+1,b,0].filter(x=>x!==n),`(${b} + 1) % ${S} = ${n}.${b===S-1?' It wraps around to 0.':''}`,()=>rnd(S+1))}
+function genQueueMod(){const S=pick([5,8,10]);const b=rnd(S);const n=(b+1)%S;return CS315Walk.attach(Q(`<span class="mono">QUEUE_SIZE = ${S}</span> and <b>back = ${b}</b>. Where does the next insert go?`,codeViz(['back = (back + 1) % QUEUE_SIZE;','num[back] = x;']),n,[b+1,b,0].filter(x=>x!==n),`(${b} + 1) % ${S} = ${n}.${b===S-1?' It wraps around to 0.':''}`,()=>rnd(S+1)), "queueIndex", {size:S,back:b}, genQueueMod)}
 
 function loopWalk(question, start, continues, advance, update){
  const {visited,stop}=StudyWalk.loopFrom(start,continues,advance);
