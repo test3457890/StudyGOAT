@@ -5,6 +5,7 @@
 - Catalog build, generated documentation validation, all eight unit/content scripts and the independent 409-question PDF comparison passed. The draft contains 92 catalog tracks with 691 lessons and 1,812 original questions.
 - Verified that all 62 earlier tracks and their source records match the prior draft. The NCVEC pool is unchanged.
 - Resolved 26 of the initial 32 direct source links with HTTP 200. Six provider pages blocked automated requests. Provider portals or issuer/program pages provide alternate reference links, and the FEMA retirement notices are directly reachable.
+- Merged main's mixed-quiz navigation update, reran the unit and catalog checks, and verified the interactive Previous and Next controls on a new FEMA module. The check confirmed that both scored answers and feedback are restored without double grading or extra XP.
 - See [draft PR #92](https://github.com/test3457890/StudyGOAT/pull/92) for the checked head, Chromium result and current GitHub Actions.
 
 ## Build 2026.12.08.4, application commit `578c6850c3448c4400697f5441651a29d47c872e`

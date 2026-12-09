@@ -49,3 +49,5 @@
 - FEMA IS-906 and IS-915 are retired without replacements, so the draft uses independent CISA-based awareness refreshers. Microsoft Defender XDR is the active Applied Skills selection. Provider listings and fallback references are in the training inventory.
 - Local catalog generation, documentation check, unit/content scripts and the independent 409-item pool comparison passed. Verified that the previous 62 tracks and their source records are preserved.
 - Next action: finish Chromium and GitHub Actions and confirm the draft is ready for a release decision.
+
+- Combined expansion commit `facc35a63b1a4b4a8380e9cfd9e2a0939b2889fb` was pushed to PR #92. Incorporated main's mixed-quiz back navigation at `2dae31ac04fc354cb4883efe0b33ac658f60cc3e` and reran release checks against that base.
