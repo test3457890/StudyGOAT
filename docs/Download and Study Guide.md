@@ -67,6 +67,14 @@ Open **Classes → CS 315 → CPSC 315 exam practice**.
 
 The hosted URL, the local `file:` page and `localhost` are separate browser storage locations. Moving between them requires the backup and restore steps below.
 
+### Try the Windows CS 315 offline practice prototype
+
+Open the extracted `StudyGOAT.html` in Edge, then choose **CS 315 → CPSC 315 exam practice → Offline hash tables and quicksort**. Use **Resume offline quiz** after closing the browser. Keep the extracted folder and browser profile at the same location.
+
+The six-question quiz alternates hash table insertion and quicksort partitioning. It saves each question's exact inputs, generator version, answers and open walkthrough step in your browser. **I don't know** opens the walkthrough. Answers, grading and steps run locally without AI. Downloaded copies use system fonts and the bundled OpenDyslexic option when offline.
+
+Open **Exercise editor** to change the numbers, preview the walkthrough, or practice the exercise. **Save exercise locally** stores one editable exercise in this browser. **Export exercise JSON** saves the current exercise inputs and generator version. An imported exercise stays in the editor until you save it locally. The exercise file contains no quiz answers, scores or study progress. Editor storage is separate from progress codes and GitHub.
+
 ## Choose a goat icon
 
 Open **Settings → Goat icon** and select a goat. The choice updates StudyGOAT’s mascot and the browser tab icon. Open StudyGOAT windows at the same address in the same browser profile share the choice.

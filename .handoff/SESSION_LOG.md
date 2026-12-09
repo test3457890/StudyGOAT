@@ -125,3 +125,9 @@
 
 - [PR #100](https://github.com/test3457890/StudyGOAT/pull/100) merged at `ef0811c`. The hosted update control was live. A disposable Windows copy kept the saved app when GitHub's anonymous REST API returned a rate-limit error.
 - Reused the public Git reference endpoint without requiring Git on Windows. Added regression coverage for selecting the exact `main` reference and rejecting invalid or duplicate references.
+
+## 2026-12-09 — CS 315 Windows offline prototype
+
+- Started branch `feat/cs315-offline-practice` from `3baa085`. Added the exam practice entry point, two versioned templates, a resumable local quiz and an exercise editor. The editor keeps imports and exports independent of progress.
+- Reused the existing probing and partition routines and stepper. Cold loading exposed a remote font request from the app shell. The extracted local file now uses bundled and system fonts.
+- Next action: run the offline, browser, catalog and updater checks and open the unmerged draft.

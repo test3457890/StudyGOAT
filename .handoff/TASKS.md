@@ -1,5 +1,10 @@
 # Tasks
 
+## CS 315 Windows offline prototype
+
+- Implemented versioned hash insertion and quicksort partition templates, local resume, code grading and local JSON exercise editing. Existing quiz storage remains available.
+- Verify the draft head with a cold offline Windows browser, older quiz resume, editor round trip and responsive controls. Keep the draft unmerged. Editor sync and AI engines are deferred.
+
 ## Windows updater rollout
 
 - Merged the hosted update check and Windows launcher in [PR #100](https://github.com/test3457890/StudyGOAT/pull/100).
