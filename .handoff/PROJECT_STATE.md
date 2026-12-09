@@ -1,13 +1,14 @@
 # Project state
 
-- Current branch `fix/control-spacing` starts at published `7245ef7`. Find the [layout draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afix%2Fcontrol-spacing) and run `git rev-parse HEAD` for the current checkpoint.
+- `fix/control-spacing` includes the provider-source merge [PR #95](https://github.com/test3457890/StudyGOAT/pull/95) at `0e4fab2`. [PR #97](https://github.com/test3457890/StudyGOAT/pull/97) carries the combined layout fix. Run `git rev-parse HEAD` to resolve the current checkpoint.
 - The CS 315 mixed practice walkthrough and advance controls use a shared wrapping row. The expanded audit covers 54 rendered states at four widths. See [lessons learned](LESSONS_LEARNED.md).
+- The [provider verification notes](../docs/wiki/Training-Expansion.md#provider-verification-and-open-items) record CISA’s exact public title, AttackIQ Academy enrollment and badge criteria, Qualys Academy access rules, and the SANS program eligibility policy.
 - The published Cisco track includes 12 guided lessons, three interactive cases and 36 original questions mapped to six public NetAcad areas. The source and [Network+ overlap](../docs/wiki/Cisco-Junior-Cybersecurity-Analyst.md#coverage-and-overlap) are documented. Cisco awards the official path completion and any CCST 100-160 credential.
 - The [training expansion](../docs/wiki/Training-Expansion.md) adds 30 provider-linked or topic-based modules, 60 lessons and 120 original questions across federal security, technical cybersecurity, and emergency management. It also records the SANS application opportunity.
 - The catalog has 95 built-in courses (3 academic selectors and 92 catalog tracks), 691 catalog lessons, 1,812 original catalog questions and 409 separate NCVEC items. The lesson and original question totals exclude academic modules. All 62 previous draft tracks, their source records and the NCVEC pool match the prior checkpoint.
 - Changes are in the walkthrough and CS 315 renderers, shared page styles, the browser spacing test and these handoff files. Use `git diff --name-only origin/main...HEAD` for the exact list.
 - See [test results](TEST_RESULTS.md) for local results and the linked GitHub Actions checks.
-- Next action: review the full Chromium and GitHub Actions results on the draft. The provider metadata review continues in [draft PR #95](https://github.com/test3457890/StudyGOAT/pull/95).
+- Next action: use PR #97 and its GitHub Actions to verify the merged layout and Pages deployment. Provider-side launch, account-specific access and day-level SANS dates remain open.
 
 ## Practice walkthrough prototype
 

@@ -72,8 +72,21 @@
 - The public Wiki provider notes and supply-chain page were updated at `31ffa648a5f7d27c8e37d3f709ad141d06f9fb72`. Draft [PR #94](https://github.com/test3457890/StudyGOAT/pull/94) incorporates the walkthrough merge at `6dccabb` and keeps the independent module content unchanged.
 - Next action: check the unit and Chromium reruns for the combined version and review the remaining signed-in source checks.
 
+## 2026-12-08 — Verified provider listings and access policies
+
+- Started the metadata follow-up from published PR #94 at `7245ef7`. Verified CISA’s course title on its public page, AttackIQ’s v19 sign-in route and badge requirements, Qualys Academy’s current access rules, and SANS eligibility.
+- Updated catalog provider notes, source register, Training Expansion and supply-chain pages. The lessons, original questions and external question pool are preserved.
+- The Training Expansion and supply-chain Wiki pages were synchronized at `45eaebef57db0796fc0e31a8c8ef69b907a41a80`. Catalog and unit checks and focused browser checks passed.
+- Next action: review the full browser rerun on the provider-access draft. The provider-side launch and access limits and the outstanding SANS dates are documented on the Wiki.
+
 ## 2026-12-08 — Fixed CS 315 mixed practice control spacing
 
 - Started `fix/control-spacing` at published `7245ef7`. Reproduced the zero gap after skipping a question and after closing the walkthrough.
 - Put the actions in a shared row and kept the panel below it. Measured 54 rendered states at 320, 390, 768 and 1366 pixels. Added the diagnosis and regression workflow to [Lessons Learned](LESSONS_LEARNED.md).
 - Next action: confirm the full Chromium and GitHub Actions checks on the layout draft.
+
+## 2026-12-08 — Integrated the provider and spacing releases
+
+- PR #95 merged at `0e4fab2` after its unit, Chromium, catalog and pool checks passed. Integrated that merge into `fix/control-spacing` without changing either feature’s code. Combined the shared handoff records.
+
+- The pre-integration layout head `4edf6e3` passed the unit suite and all nine Chromium scripts. [PR #97](https://github.com/test3457890/StudyGOAT/pull/97) records the combined checks and live deployment verification.

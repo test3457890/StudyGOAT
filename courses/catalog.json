@@ -3511,9 +3511,9 @@
     },
     "attackiq_attck_source": {
       "publisher": "AttackIQ",
-      "title": "Foundations of Operationalizing MITRE ATT&CK",
-      "url": "https://www.attackiq.com/resources/webinars/foundations-of-operationalizing-mitre-attck/",
-      "version": "Public overview and provider-issued v19 badge",
+      "title": "Foundations of Operationalizing MITRE ATT&CK v19",
+      "url": "https://www.academy.attackiq.com/courses/foundations-of-operationalizing-mitre-attack-v19",
+      "version": "AttackIQ Academy v19 course and issuer badge",
       "sections": [
         "Provider course information"
       ],
@@ -3788,6 +3788,34 @@
       "checked": "2026-12-08",
       "reviewBy": "2027-03-08",
       "rights": "Reference for provider information. StudyGOAT practice is original."
+    },
+    "cisa_scrm_public_course": {
+      "publisher": "CISA",
+      "title": "Cyber Supply Chain Risk Management for the Public",
+      "url": "https://www.cisa.gov/resources-tools/resources/cyber-supply-chain-risk-management-public",
+      "version": "Public course listing",
+      "sections": [
+        "Course overview"
+      ],
+      "status": "verified",
+      "effective": "Public provider listing checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Reference for provider information. StudyGOAT lessons and questions are original."
+    },
+    "qualys_vmdr_training": {
+      "publisher": "Qualys",
+      "title": "VMDR with TruRisk",
+      "url": "https://www.qualys.com/training/course/vmdr",
+      "version": "Public VMDR training listing",
+      "sections": [
+        "Course overview"
+      ],
+      "status": "verified",
+      "effective": "Public provider listing checked December 2026",
+      "checked": "2026-12-08",
+      "reviewBy": "2027-03-08",
+      "rights": "Reference for provider information. StudyGOAT lessons and questions are original."
     }
   },
   "tracks": [
@@ -19616,7 +19644,7 @@
       "notice": "Topic-based practice on supplier risk, procurement, assurance, continuity and incident coordination. StudyGOAT awards no credentials or official training credit.",
       "coverageSummary": "Seven topic lessons and original scenarios; supplemental study",
       "gaps": [
-        "CISA documented the former FedVTE course as Cyber Supply Chain Risk Management. The exact current title, listing and enrollment route for that course remain unverified.",
+        "CISA lists Cyber Supply Chain Risk Management for the Public. Its listing describes public access and links to the CISA Learning login route. Direct course launch and any provider completion record remain unverified.",
         "Organization-specific assessments, contract review and incident exercises require additional practice."
       ],
       "objectives": [
@@ -20535,7 +20563,15 @@
         "count": 12,
         "minutes": 15
       },
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "providerInfo": {
+        "name": "CISA Cyber Supply Chain Risk Management for the Public",
+        "summary": "CISA’s public listing describes a free three-part course. The supplied launch link points to CISA Learning.",
+        "ref": {
+          "source": "cisa_scrm_public_course",
+          "section": "Course overview"
+        }
+      }
     },
     {
       "id": "faa107",
@@ -105945,16 +105981,16 @@
       "id": "attackiq_attck",
       "code": "AttackIQ MITRE ATT&CK Foundations prep",
       "name": "Foundations of Operationalizing MITRE ATT&CK",
-      "version": "Public overview and provider-issued v19 badge",
+      "version": "AttackIQ Academy v19 course and issuer badge",
       "status": "partial",
       "checked": "2026-12-08",
       "collection": "Technical cybersecurity",
-      "providerTitle": "Foundations of Operationalizing MITRE ATT&CK",
+      "providerTitle": "Foundations of Operationalizing MITRE ATT&CK v19",
       "notice": "Independent study support for selected topics. Follow the issuing provider’s current requirements for official courses, assessments and credit.",
       "coverageSummary": "Independent supplemental practice for the listed provider course.",
       "gaps": [
         "The selected topics and four original review questions provide foundational practice. Provider labs, full syllabi, and official assessments remain with the issuing organization.",
-        "The issuer lists a v19 badge. The current Academy enrollment route, full syllabus and lab availability remain unverified."
+        "AttackIQ lists eight v19 modules with simulator activities and knowledge checks. Its badge requires 80% or higher on the final exam. The signed-in module list and simulator launch remain unverified."
       ],
       "objectives": [
         "Map observed behavior",
@@ -106913,7 +106949,7 @@
       "coverageSummary": "Independent supplemental practice for the listed provider course.",
       "gaps": [
         "The selected topics and four original review questions provide foundational practice. Provider labs, full syllabi, and official assessments remain with the issuing organization.",
-        "The public Foundation and VMDR listings were verified. Signed-in lab access, assessment availability and eligibility for a product credential remain unverified."
+        "Qualys Academy requires a work email from new users for product training and certification. Existing learners keep product training access. VMDR lab and exam availability for a given account and the current passing score remain unverified."
       ],
       "objectives": [
         "Inventory and confirm findings",
@@ -107197,6 +107233,14 @@
         "mode": "practice",
         "count": 4,
         "minutes": 10
+      },
+      "providerInfo": {
+        "name": "Qualys VMDR with TruRisk",
+        "summary": "The self-paced product course opens in Qualys Academy. Qualys requires a work email from new users for product training and certification.",
+        "ref": {
+          "source": "qualys_vmdr_training",
+          "section": "Course overview"
+        }
       }
     },
     {
