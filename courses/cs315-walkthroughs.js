@@ -265,7 +265,194 @@ function installCs315Walkthroughs() {
     if(raw.weights)return huffmanDrawing(raw,labels);
   }
 
-  const families = {hashHome, hashPositions, hashTable, hashChain, hashLoad, hashParameters};
+  function treeFacts({root, kind, target}) {
+    const view=(keys=[],rows=[])=>treeSVG(root,keys)+picture(rows.length?rows:[['Track','waiting']]);
+    const t=trace(view(),'Start with the given tree.');
+    const queue=[[root,0]];
+    let count=0,height=0,full=true;
+    for(const [node,depth] of queue){
+      const children=[node.l,node.r].filter(Boolean);
+      queue.push(...children.map(child=>[child,depth+1]));
+      height=Math.max(height,depth);
+      if(kind==='depth'&&node.k===target){
+        t.add(view([node.k],[['Depth',depth]]),'Count links from the root to the target.');
+        return t.finish(depth);
+      }
+      if(kind==='leaves'||kind==='internal'){
+        const included=kind==='leaves'?!children.length:!!children.length;
+        if(included)count++;
+        t.add(view([node.k],[['Children',children.length],['Count',count]]),kind==='leaves'?
+          'A leaf has no children.':'An internal node has at least one child.');
+      }else if(kind==='height'||kind==='depth'){
+        t.add(view([node.k],[['Depth',depth]]),'Each child is one edge deeper than its parent.');
+      }else{
+        t.add(view([node.k],[['Children',children.length]]),'A full tree allows zero or two children at each node.');
+        if(children.length===1){full=false;break;}
+      }
+    }
+    return t.finish(kind==='height'?height:kind==='full'?full?'Yes':'No':count);
+  }
+
+  function treeFormula({kind,n}) {
+    const t=trace(picture([['Given',n]]),'Start with the count or index shown.');
+    const formulas={
+      leaves:['Each extra internal node adds one leaf.', n+1, `${n} + 1`],
+      nodes:['A full tree with n leaves has n minus one internal nodes.', 2*n-1, `${n} + (${n} - 1)`],
+      parent:['Subtract one, divide by two, and round down.',Math.floor((n-1)/2),`floor((${n} - 1) / 2)`],
+      children:['Double the parent index, then add one for left and two for right.',`${2*n+1}, ${2*n+2}`,`2 × ${n} + 1; 2 × ${n} + 2`]
+    };
+    const [note,answer,expression]=formulas[kind];
+    t.add(picture([['Given',n],['Use',expression]]),note);
+    return t.finish(answer,picture([['Result',answer]]));
+  }
+
+  function expressionOrder({root,separator=' '}) {
+    const t=trace(treeSVG(root),'Start with the expression tree and an empty output.');
+    const output=[];
+    for(const node of StudyWalk.traversalFrom(root,'post')){
+      output.push(node.k);
+      t.add(treeSVG(root,[node.k],{[node.k]:'visit'})+picture([['Output',...output]]),
+        !node.l&&!node.r?'Output this operand when you reach its leaf.':'Output the operator after both operands.');
+    }
+    return t.finish(output.join(separator));
+  }
+
+  function postfixValue({post}) {
+    const tokens=post.split(' ');
+    const t=trace(picture([['To read',...tokens],['Stack','empty']]),'Start with an empty stack and read left to right.');
+    const stack=[];
+    for(const [i,token] of tokens.entries()){
+      let note;
+      if(/^\d+$/.test(token)){
+        stack.push(Number(token));
+        note=`Push ${token} because it is an operand.`;
+      }else{
+        const right=stack.pop(),left=stack.pop();
+        const value=token==='+'?left+right:token==='-'?left-right:token==='*'?left*right:left/right;
+        stack.push(value);
+        note=`Use ${left} ${token} ${right}; the first pop is the right operand.`;
+      }
+      t.add(picture([['To read',...display(tokens.slice(i+1))],['Stack bottom to top',...stack]]),note);
+    }
+    return t.finish(stack[0]);
+  }
+
+  function tagMatch({tokens}) {
+    const stack=[];
+    const view=i=>picture([['Next',tokens[i]??'end'],['Open tags',...display(stack)]]);
+    const t=trace(view(0),'Start with an empty stack.');
+    for(const [i,token] of tokens.entries()){
+      if(!token.startsWith('</')){
+        stack.push(token.slice(1,-1));
+        t.add(view(i+1),`Push the opening tag ${token}.`);
+      }else{
+        const expected=stack.pop();
+        if(expected!==token.slice(2,-1)){
+          t.add(view(i),`${token} does not match the most recent opening tag.`);
+          return t.finish('No');
+        }
+        t.add(view(i+1),`Pop ${expected} because it matches the closing tag.`);
+      }
+    }
+    t.add(view(tokens.length),'At the end, a matched sequence leaves the stack empty.');
+    return t.finish(stack.length?'No':'Yes');
+  }
+
+  function stackPermutation({input,target}) {
+    const stack=[],out=[];
+    let i=0;
+    const view=()=>picture([['Input',...display(input.slice(i))],['Stack',...display(stack)],['Output',...display(out)]]);
+    const t=trace(view(),'Start with the given input order and an empty stack.');
+    for(const value of target){
+      while(stack.at(-1)!==value&&i<input.length){
+        stack.push(input[i++]);
+        t.add(view(),'Push the next input to reach the requested value.');
+      }
+      if(stack.at(-1)!==value){
+        t.add(view(),`The input is empty and ${value} is not on top.`);
+        return t.finish('No');
+      }
+      out.push(stack.pop());
+      t.add(view(),`Pop ${value} because it is the next requested value.`);
+    }
+    return t.finish('Yes');
+  }
+
+  function queueIndex({size,back}) {
+    const view=(slot,label)=>arrViz(Array(size).fill(null),{lab:{[slot]:label}});
+    const t=trace(view(back,'back'),'Start with the current back index.');
+    const next=(back+1)%size;
+    t.add(view(next,'next'),next===0?'The remainder wraps the index from the last slot to zero.':'Advance one slot because the end was not reached.');
+    return t.finish(next);
+  }
+
+  function balanceFrom({root,target,mode}) {
+    const t=trace(treeSVG(root),'Start with the given tree.');
+    let result=0, valid=true;
+    for(const node of StudyWalk.traversalFrom(root,'post')){
+      const left=ht(node.l),right=ht(node.r);
+      if(mode==='factor'&&node.k!==target)continue;
+      t.add(treeSVG(root,[node.k],{[node.k]:'check'})+picture([['Left height',left],['Right height',right]]),
+        'Subtract right height from left; a balanced node differs by at most one.');
+      if(mode==='factor'){ result=left-right; break; }
+      if(Math.abs(left-right)>1){valid=false;break;}
+    }
+    return t.finish(mode==='factor'?result:valid?'Yes':'No');
+  }
+
+  function avlCase({order}) {
+    const root=build(order);
+    const t=trace(treeSVG(root),'Start with the unbalanced tree after insertion.');
+    const first=order[1]===root.l?.k?'L':'R';
+    const child=first==='L'?root.l:root.r;
+    const second=order[2]===child.l?.k?'L':'R';
+    t.add(treeSVG(root,[root.k,child.k,order[2]],{[root.k]:'unbalanced',[child.k]:'child',[order[2]]:'new'}),
+      first===second?'The heavy path is straight, so use one rotation.':'The heavy path bends, so rotate the child first.');
+    const [small,middle,large]=order.slice().sort(cmp);
+    return t.finish(FIX[first+second],treeSVG(build([middle,small,large])));
+  }
+
+  function avlSequence({keys}) {
+    let root=null;
+    const t=trace(treeSVG(root),'Start with an empty AVL tree.');
+    for(const key of keys){
+      const unbalanced=bstIns(clone(root),key);
+      t.add(treeSVG(unbalanced,[key],{[key]:'inserted'}),`Insert ${key} using the ordinary BST rule.`);
+      const events=[];
+      root=avlIns(root,key,events);
+      if(events.length){
+        t.add(treeSVG(root,[root.k],{[root.k]:'root'}),'Rotate at the first unbalanced ancestor to restore the height rule.');
+      }
+    }
+    return t.finish(root.k);
+  }
+
+  function btreeSplit({keys}) {
+    const t=trace(picture([['Overflowing node',...keys]]),'Start with the sorted keys in the overflowing node.');
+    const middle=Math.floor(keys.length/2);
+    t.add(picture([['Left node',...keys.slice(0,middle)],['Separator',keys[middle]],['Right node',...keys.slice(middle+1)]]),
+      'Promote the middle key and keep the smaller and larger keys in separate nodes.');
+    return t.finish(keys[middle]);
+  }
+
+  function skipSearch({levels,target}) {
+    let current=-Infinity;
+    const view=level=>picture(levels.map((values,i)=>['S'+i,...values.map(v=>i===level&&v===current?`[${v}]`:v)]).reverse());
+    const t=trace(view(2),'Start at the left edge of the highest level.');
+    for(let level=levels.length-1;level>=1;level--){
+      for(const value of levels[level]){
+        if(value<=current||value>target)continue;
+        current=value;
+        t.add(view(level),`Move right to ${value} because it does not pass ${target}.`);
+      }
+      t.add(view(level),'Drop down when the next key would pass the target.');
+    }
+    return t.finish(current===-Infinity?'-∞':current);
+  }
+
+  const families = {hashHome, hashPositions, hashTable, hashChain, hashLoad, hashParameters,
+    treeFacts, treeFormula, expressionOrder, postfixValue, tagMatch, stackPermutation, queueIndex,
+    balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch};
   function compute(family, data) { return families[family](data); }
   window.CS315Walk = {picture, trace, attach, compute, drawing};
 }
