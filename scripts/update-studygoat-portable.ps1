@@ -137,6 +137,12 @@ function Install-StudyGoatRuntime($App, $State, $Pending, $Work, $Files) {
     Write-Host "Updated app files. Previous files are in .studygoat-update\$backupName."
 }
 
+function Read-StudyGoatMainRevision([string]$Advertisement) {
+    $refs = [regex]::Matches($Advertisement, '(?m)^[0-9a-f]{4}([0-9a-f]{40}) refs/heads/main\n')
+    if ($refs.Count -ne 1) { throw 'GitHub did not advertise one valid main revision.' }
+    return $refs[0].Groups[1].Value
+}
+
 function Update-StudyGoatCopy($App) {
     $state = Get-StudyGoatPath $App '.studygoat-update'
     [IO.Directory]::CreateDirectory($state) | Out-Null
@@ -151,10 +157,11 @@ function Update-StudyGoatCopy($App) {
             Restore-StudyGoatUpdate $App $state $pending
             Write-Host 'Recovered the previous app files.'
         }
-        $headers = @{ 'User-Agent' = 'StudyGOAT-Windows-Updater'; Accept = 'application/vnd.github+json' }
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-        $revision = (Invoke-RestMethod -Uri 'https://api.github.com/repos/test3457890/StudyGOAT/git/ref/heads/main' -Headers $headers -TimeoutSec 12).object.sha
-        if ($revision -cnotmatch '^[0-9a-f]{40}$') { throw 'GitHub returned an invalid revision.' }
+        $refUrl = 'https://github.com/test3457890/StudyGOAT.git/info/refs?service=git-upload-pack'
+        $reply = Invoke-WebRequest -UseBasicParsing -Uri $refUrl -TimeoutSec 12
+        $advertisement = [Text.Encoding]::ASCII.GetString($reply.RawContentStream.ToArray())
+        $revision = Read-StudyGoatMainRevision $advertisement
         if ((Test-Path -LiteralPath $revisionFile) -and (Get-Content -LiteralPath $revisionFile -Raw).Trim() -eq $revision) {
             Write-Host 'StudyGOAT is up to date.'
             return

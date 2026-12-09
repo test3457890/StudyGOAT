@@ -6,6 +6,17 @@ function Assert-Equal($Expected, $Actual, $Label) {
     if ($Expected -cne $Actual) { throw "$Label expected $Expected, got $Actual." }
 }
 
+$mainRef = 'a' * 40
+$otherRef = 'b' * 40
+$advertisement = "001e# service=git-upload-pack`n0000003e$otherRef refs/heads/other`n003d$mainRef refs/heads/main`n0000"
+Assert-Equal $mainRef (Read-StudyGoatMainRevision $advertisement) 'Exact advertised main revision'
+foreach ($invalid in @("0042$mainRef refs/heads/main-copy`n", "003d$mainRef refs/heads/main`n003d$otherRef refs/heads/main`n", 'invalid response')) {
+    $rejected = $false
+    try { Read-StudyGoatMainRevision $invalid | Out-Null }
+    catch { $rejected = $true }
+    if (-not $rejected) { throw 'Expected an invalid Git advertisement to be rejected.' }
+}
+
 $root = Join-Path ([IO.Path]::GetTempPath()) ('studygoat-test-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($root) | Out-Null
 try {
@@ -58,7 +69,7 @@ try {
     try { Get-StudyGoatPath $app 'courses/../../unsafe.txt' | Out-Null }
     catch { $rejected = $true }
     if (-not $rejected) { throw 'Expected an out-of-folder path to be rejected.' }
-    Write-Host 'PASS: staged revision, runtime-only changes, preserved backup, locked-file rollback and path validation.'
+    Write-Host 'PASS: Git revision discovery, runtime-only changes, preserved backup, locked-file rollback and path validation.'
 } finally {
     if ([IO.Path]::GetDirectoryName($root).TrimEnd('\') -eq [IO.Path]::GetTempPath().TrimEnd('\') -and
         (Split-Path $root -Leaf) -match '^studygoat-test-[0-9a-f]{32}$') {
