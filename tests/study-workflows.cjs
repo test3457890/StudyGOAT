@@ -1737,7 +1737,15 @@ async function checkStudyAudio(browser){
   await page.getByRole('button',{name:'Submit practice exam now'}).click();
   await page.locator('#poolQuestion > .card > details > summary').first().click();
   await page.getByRole('button',{name:'Read review'}).first().click();
-  assert.match(await page.evaluate(()=>speechSynthesis.current.text),/Published answer:/);
+  const spokenReview=await page.evaluate(()=>{
+    const chunks=[];
+    while(speechSynthesis.current){
+      chunks.push(speechSynthesis.current.text);
+      speechSynthesis.finish();
+    }
+    return chunks.join(' ');
+  });
+  assert.match(spokenReview,/Published answer:/);
 
   await page.evaluate(()=>{enterCourse('cs315');window.studyUpgrades.startRecall(['sort']);});
   assert.equal(await page.getByRole('button',{name:'Read answer'}).count(),0);
