@@ -397,6 +397,7 @@ function installCs315ExamLab() {
     button(actions,p.assessments?.speed?'Resume speed round':'Kahoot-style speed round',()=>assessmentSetup('speed'));
     button(actions,'Review again',reviewAgain);
     button(actions,'Mixed five questions',()=>start('quiz'));
+    if (window.CS315Offline) button(actions,'Offline hash tables and quicksort',()=>window.CS315Offline.open(view,shell,homeLab));
     button(actions,'Write C code',codingHome);
     button(actions,'Draw it',drawIt);
     button(actions,'Cheat sheet',()=>cheatSheetPage());

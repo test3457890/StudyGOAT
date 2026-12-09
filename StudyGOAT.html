@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudyGOAT</title>
 <link id="studygoat-favicon" rel="icon" type="image/png" href="assets/studygoat-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;800&display=swap">
+<script>
+if (location.protocol === 'https:') {
+  const fonts = document.createElement('link');
+  fonts.rel = 'stylesheet';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;800&display=swap';
+  document.head.append(fonts);
+}
+</script>
 <style>
 :root{--bg:#101827;--panel:#18243a;--line:#385072;--text:#eef5ff;--muted:#a9bad4;--blue:#62b6ff;--green:#54d88b;--red:#ff7185;--gold:#ffd166;--control-gap:10px;--section-gap:18px}
 *{box-sizing:border-box}
@@ -293,6 +300,9 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .cs315-practice-topics .choice-search-field{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 12px}
 .cs315-practice-topics .choice-search-field-inline{align-items:flex-start;width:min(100%,620px)}
 .cs315-practice-progress{margin-top:var(--section-gap)}
+.cs315-offline .offline-field{display:grid;gap:6px;width:min(100%,560px);margin:12px 0}
+.cs315-offline .offline-field :is(input,select){width:100%;min-width:0}
+.cs315-offline .viz{max-width:100%;overflow:auto}
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .settings-head h2{margin:0}
 .goat-picker{margin:16px 0 0;padding:0;border:0;min-inline-size:0}
@@ -533,6 +543,7 @@ Aim for 1 to 3 lessons, 4 to 8 steps each, and 12 to 20 bank questions when the 
 <script src="assets/opendyslexic.js"></script>
 <script src="courses/practice-walkthroughs.js"></script>
 <script src="courses/cs315-walkthroughs.js"></script>
+<script src="courses/cs315-offline.js"></script>
 <script>const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 /*GEN-START*/
 const rnd=n=>Math.floor(Math.random()*n);
