@@ -583,7 +583,7 @@ The Hash Table Practice generator has visual traces for linear, quadratic, doubl
 | rows[240] | BST | Insert 30 into this BST. Which link do you fill? | 20's right link | Text |
 | rows[241] | BST | Delete leaf 10 from this BST. Which link changes? | 20's left link becomes NULL | Text |
 | rows[242] | BST | Delete 20 from this BST. What replaces it? | 10 | Text |
-| rows[243] | BST | Delete root 40. Use the inorder successor. Which key becomes the new root? | 50 | Text |
+| rows[243] | BST | Delete root 40. Use the inorder successor. Which key becomes the new root? | 50 | Visual |
 | rows[244] | Big O | How many times does work() run? | 0 | Visual |
 | rows[245] | Big O | For n &gt;= 0, what is the tight running time of this whole snippet? | Θ(1) | Visual |
 | rows[246] | Big O | How many times does work() run here? | 1 | Visual |
@@ -696,6 +696,6 @@ The Hash Table Practice generator has visual traces for linear, quadratic, doubl
 
 ## Remaining coverage
 
-All 43 concrete topic generators have an attached walkthrough. Of the fixed topic registrations, 48 are attached and 211 use the text fallback. The exam lab has 140 visual entries, 209 text entries, and four dedicated C drafting exercises. Counts are per surface and include overlapping prompts.
+All 43 concrete topic generators have an attached walkthrough. Of the fixed topic registrations, 48 are attached and 211 use the text fallback. The exam lab has 141 visual entries, 208 text entries, and four dedicated C drafting exercises. Counts are per surface and include overlapping prompts.
 
 The remaining fixed entries need question-specific models or authored conceptual diagrams. The Study Suite's separately scored activities still use their built-in feedback. Existing traces can fall back to explanations after a saved quiz is restored because the app keeps trace data in memory.

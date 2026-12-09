@@ -174,9 +174,9 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 /* Hide scrollbar tracks without disabling mouse, touch, or keyboard scrolling. */
 *{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none}
-#settingsDialog,#releaseNotes{width:min(900px,calc(100vw - 24px));max-width:900px;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--reading-card,#18243a);color:var(--text);box-shadow:0 20px 70px #000b;overflow:auto}
-#settingsDialog::backdrop,#releaseNotes::backdrop{background:#030915bb}
-#settingsDialog .card,#releaseNotes .card{margin:0;border:0;border-radius:0}
+#settingsDialog,#releaseNotes,#gameReviewDialog{width:min(900px,calc(100vw - 24px));max-width:900px;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--reading-card,#18243a);color:var(--text);box-shadow:0 20px 70px #000b;overflow:auto}
+#settingsDialog::backdrop,#releaseNotes::backdrop,#gameReviewDialog::backdrop{background:#030915bb}
+#settingsDialog .card,#releaseNotes .card,#gameReviewDialog .card{margin:0;border:0;border-radius:0}
 #releaseNotes{max-width:650px}
 #releaseNotes li+li{margin-top:8px}
 .release-footer{text-align:center;margin-top:10px}
@@ -386,30 +386,18 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.08.4</span></h3>
+      <h3>Version <span id="appVersion">2026.12.08.5</span></h3>
       <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
       <ul>
+        <li>Added visual walkthroughs for all 43 CS 315 question generators and selected fixed questions.</li>
+        <li>Review earlier flashcards and questions without losing the current item or counting answers twice in supported study modes.</li>
+        <li>I don’t know can play a short review chime and show a walkthrough or an explanation with read-aloud controls.</li>
         <li>Added Cisco Junior Cybersecurity Analyst prep with 12 guided lessons, 36 original questions, and three interactive defensive cases.</li>
         <li>Added 30 federal, technical cybersecurity, and emergency management study modules with 60 lessons and 120 original questions.</li>
-      </ul>
-    </section>
-    <section>
-      <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
-      <ul>
         <li>Added Network+ N10-009 preparation with 30 guided lessons, including five interactive cases, and 80 original questions with a 50-question weighted practice option.</li>
         <li>Added supplemental DoD CUI, DoD Cyber Awareness Challenge and cyber supply chain risk preparation with 21 lessons and 42 original questions.</li>
         <li>Generated a full 64-course inventory with separate academic and NCVEC scopes, category navigation, and a detailed state and DC directory.</li>
-      </ul>
-    </section>
-    <section>
-      <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
-      <ul>
         <li>CS 315 Hash table practice has a clearer layout for formulas, slots, and typed answers on desktop and mobile.</li>
-      </ul>
-    </section>
-    <section>
-      <h4><time datetime="2026-12-08">December 8, 2026</time></h4>
-      <ul>
         <li>CS 315 adds generated hash table practice with typed answers and worked steps for linear and quadratic probing, double hashing, chaining, and deletion and search.</li>
       </ul>
     </section>
@@ -2269,7 +2257,7 @@ function home(){screen='home';quiz=null;cur=null;LS=null;activePrep=null;drawNav
 `}
 function practice(id,gen){screen='topic';LS=null;quiz=null;drawNav();const t=TOPICS[id];
  view.innerHTML=prepBar()+`<div class="split"><div class="card notes"><span class="tag">Cheat sheet</span><h2>${esc(t.icon)} ${esc(t.name)}</h2><ul>${t.notes.map(n=>`<li>${n}</li>`).join('')}</ul>${resHTML(id,false)}</div><div class="card" id="qc"></div></div>`;
- const go=()=>{let q;if(gen){q=gen();q.topic=id}else q=genQ(id);show(q,go)};go()}
+ studyQuestionSequence(()=>{if(!gen)return genQ(id);const q=gen();q.topic=id;return q;})}
 function weakest(){activePrep=null;let best=null,bp=101;for(const id of CT()){if(id==='btree'||id==='code')continue;const p=pct(id);const v=p===null?-1:p;if(v<bp){bp=v;best=id}}practice(best)}
 const arrJS=ids=>'['+ids.map(i=>`'${i}'`).join(',')+']';
 const quizStorageKey=course=>'studygoat-quiz-v1:'+course;
@@ -2280,10 +2268,15 @@ function savedQuiz(course){
   if(!q||!Array.isArray(q.ids)||!q.ids.length||!q.ids.every(topic)||
      !Array.isArray(q.order)||q.order.length!==10||!q.order.every(id=>q.ids.includes(id))||
      !Number.isInteger(q.i)||q.i<0||q.i>=q.order.length||
-     !Array.isArray(q.res)||q.res.length!==q.i+(q.feedback?1:0)||
+     !Array.isArray(q.res)||q.res.length<q.i+(q.feedback?1:0)||q.res.length>q.order.length||
      !q.res.every((r,i)=>r?.t===q.order[i]&&typeof r.ok==='boolean')||
      q.question?.topic!==q.order[q.i]||typeof q.question.prompt!=='string'||
      !Array.isArray(q.question.choices)||q.pid&&!getPrep(q.pid))return null;
+  for(const [i,item] of (Array.isArray(q.history)?q.history:[]).entries()){
+   window.StudyWalk?.restore(item?.question,q.walks?.[i]);
+  }
+  window.StudyWalk?.restore(q.pending?.question,q.walks?.[q.pending?.i]);
+  window.StudyWalk?.restore(q.question,q.walks?.[q.i]);
   return q;
  }catch(e){return null;}
 }
@@ -2315,7 +2308,13 @@ function drawQuiz(saved){
  const go=()=>{
   if(quiz.i>=quiz.order.length)return endQuiz();
   const previous=quiz.history[quiz.i];
-  quiz.question=quiz.question||previous?.question||genQ(quiz.order[quiz.i]);
+  const pending=quiz.pending?.i===quiz.i?quiz.pending:null;
+  quiz.question=quiz.question||previous?.question||pending?.question||genQ(quiz.order[quiz.i]);
+  quiz.walks??={};
+  if(!previous&&!quiz.walks[quiz.i]){
+   const steps=window.StudyWalk?.capture(quiz.question);
+   if(steps)quiz.walks[quiz.i]=steps;
+  }
   show(quiz.question,()=>{
    quiz.i++;
    quiz.question=null;quiz.feedback=null;go();
@@ -2330,12 +2329,21 @@ function drawQuiz(saved){
    if(cur._typed)document.getElementById('tin').value=unknown?'':pick;
    finish(ok,pick,unknown,bonus);
   }
+  if(cur._typed&&!answered){
+   const input=document.getElementById('tin');
+   if(pending)input.value=pending.draft;
+   input.addEventListener('input',()=>{
+    quiz.pending={i:quiz.i,question:cur,draft:input.value};
+    saveQuiz();
+   });
+  }
   saveQuiz();
  };
  go();
 }
 function quizBack(){
- if(!quiz||!answered||quiz.i<=0||!quiz.history?.[quiz.i-1])return;
+ if(!quiz||quiz.i<=0||!quiz.history?.[quiz.i-1])return;
+ if(!answered)quiz.pending={i:quiz.i,question:cur,draft:document.getElementById('tin')?.value||''};
  quiz.i--;quiz.question=null;quiz.feedback=null;
  drawQuiz(quiz);
 }
@@ -2378,20 +2386,45 @@ function openPrep(pid){const p=getPrep(pid);if(!p)return prepHome();activePrep=p
  ${rows.map((r,i)=>`<div class="planrow"><div class="pl"><span style="font-size:24px">${esc(TOPICS[r.id].icon)}</span><div><b>${esc(TOPICS[r.id].name)}</b>${i===0?' <span class="tag" style="margin:0 0 0 6px">⭐ Start here</span>':''}<div class="hint">Accuracy ${r.a===null?'not started':r.a+'%'} · Lessons ${r.l}%</div><div class="bar" style="width:180px;margin-top:4px"><span style="width:${r.a||0}%"></span></div></div></div>
   <div class="row" style="margin-top:0">${LESSONS[r.id].map((l,li)=>`<span class="chip ${S.done[doneKey(r.id,li)]?'done':''}" onclick="learn('${r.id}',${li})">${S.done[doneKey(r.id,li)]?'✓ ':'📘 '}${l.t}</span>`).join('')}<button onclick="practice('${r.id}')">🎯 Practice</button></div></div>`).join('')}</div>`}
 function practiceGroup(pid){const p=getPrep(pid);activePrep=pid;screen='prep';LS=null;quiz=null;drawNav();view.innerHTML=prepBar()+'<div class="card" id="qc"></div>';
- const go=()=>{const w=p.topics.map(id=>{const a=pct(id);return 1+(a===null?3:(100-a)/25)});let x=Math.random()*w.reduce((a,b)=>a+b,0),id=p.topics[0];for(let i=0;i<w.length;i++){x-=w[i];if(x<=0){id=p.topics[i];break}}show(genQ(id),go)};go()}
+ studyQuestionSequence(()=>{const w=p.topics.map(id=>{const a=pct(id);return 1+(a===null?3:(100-a)/25)});let x=Math.random()*w.reduce((a,b)=>a+b,0),id=p.topics[0];for(let i=0;i<w.length;i++){x-=w[i];if(x<=0){id=p.topics[i];break}}return genQ(id)})}
 /* ---------- answering: multiple choice or typed ---------- */
 function normA(s){return String(s).toLowerCase().replace(/-\s*inf(inity)?/g,'-∞').replace(/inf(inity)?/g,'∞').replace(/\b(slot|index)\b/g,' ').replace(/set\(\)/g,' ').replace(/[\[\]{}()]/g,' ').split(/[\s,]+/).filter(Boolean).filter(t=>t!=='∅'&&t!=='empty').map(t=>t==='true'?'t':t==='false'?'f':t)}
 function sameA(t,a){const x=normA(t),y=normA(a);if(String(a).trim().startsWith('{')){x.sort();y.sort()}return x.join(',')===y.join(',')}
 function wantTyped(q){const m=(S.set||{}).ans||'mix';return !!q.typeable&&(m==='type'||(m==='mix'&&Math.random()<0.4))}
 function hintFor(a){a=String(a);return a.startsWith('[')?'[1, 2, 3]':a.startsWith('{')?'{Apple, Red}':/,/.test(a)?'A, B, C':/ /.test(a)?'1 2 3':'a number or value'}
 let rev=null;
-function show(q,next,head){cur=q;answered=false;nextFn=next;q._typed=q._typed??wantTyped(q);const qc=document.getElementById('qc');const t=TOPICS[q.topic];
+let questionReview=null;
+function studyQuestionSequence(make,head,end){
+ const items=[];
+ let index=0;
+ const draw=()=>{
+  if(!items[index]){
+   const question=make(index);
+   if(!question){end?.();return;}
+   items[index]={question};
+  }
+  const item=items[index];
+  const back=index>0?()=>{
+   if(!answered)item.draft=document.getElementById('tin')?.value||'';
+   index--;draw();
+  }:null;
+  show(item.question,()=>{index++;draw();},head?.(index),{back,item});
+  const input=document.getElementById('tin');
+  if(input)input.value=item.feedback?(item.feedback.unknown?'':item.feedback.pick):(item.draft||'');
+  if(item.feedback){
+   const {ok,pick,unknown,bonus}=item.feedback;
+   finish(ok,pick,unknown,bonus);
+  }
+ };
+ draw();
+}
+function show(q,next,head,review){cur=q;answered=false;nextFn=next;questionReview=review;q._typed=q._typed??wantTyped(q);const qc=document.getElementById('qc');const t=TOPICS[q.topic];
  const movingWithinQuiz=qc.contains(document.activeElement);
  const top=head||(quiz?`<div class="hint">Question ${quiz.i+1} of ${quiz.order.length}</div><div class="prog"><span style="width:${quiz.i*10}%"></span></div>`:'');
  qc.innerHTML=`${top}<span class="tag">${esc(t.icon)} ${esc(t.name)}</span><div class="prompt" id="quizPrompt" role="heading" aria-level="3" tabindex="-1">${q.prompt}</div>${q.diagramMissing?'<p class="hint">This question was transferred as text. Its original diagram is on the source device.</p>':''}${q.viz?`<div class="viz">${q.viz}</div>`:''}
  ${q._typed?`<div class="typed"><input id="tin" aria-label="Your answer" aria-describedby="quizPrompt" autocomplete="off" spellcheck="false" placeholder="Type your answer, like ${hintFor(q.answer)}"><button class="primary" onclick="answerTyped()">Check</button></div><div class="hint">Separate items with commas or spaces. Brackets are optional.</div>`
  :`<div class="choices" role="group" aria-labelledby="quizPrompt">${q.choices.map((c,i)=>`<button data-i="${i}" onclick="answer(${i})"><span class="k">${i+1}.</span> ${c}</button>`).join('')}</div>`}
-  <div id="quizAnnouncement" class="visually-hidden" role="status"></div><div class="fb" id="fb"></div><div class="row"><button id="prevQ" onclick="quizBack()" style="display:${quiz&&quiz.history?.[quiz.i-1]?'':'none'}" disabled>← Previous</button><button id="unknownBtn" onclick="answerUnknown()">🤷 I don't know</button><button class="primary" id="nx" style="display:none" onclick="nextFn()">Next →</button><button id="lessonBtn" style="display:none" onclick="learn('${q.topic}',0)">📘 Review the lesson</button><button onclick="askTutorQ()">🧑‍🏫 Ask the tutor</button></div>`;
+  <div id="quizAnnouncement" class="visually-hidden" role="status"></div><div class="fb" id="fb"></div><div class="row"><button id="prevQ" onclick="questionReview?.back ? questionReview.back() : quizBack()" style="display:${review?.back||quiz?.history?.[quiz.i-1]?'':'none'}">← Previous</button><button id="unknownBtn" onclick="answerUnknown()">🤷 I don't know</button><button class="primary" id="nx" style="display:none" onclick="nextFn()">Next →</button><button id="lessonBtn" style="display:none" onclick="learn('${q.topic}',0)">📘 Review the lesson</button><button onclick="askTutorQ()">🧑‍🏫 Ask the tutor</button></div>`;
  const ti=document.getElementById('tin');if(ti)ti.focus();else if(movingWithinQuiz)document.getElementById('quizPrompt').focus()}
 function answer(i){if(answered||!cur||cur._typed)return;const c=cur.choices[i];const bs=document.querySelectorAll('.choices button');
  bs.forEach(b=>{b.disabled=true;const v=cur.choices[+b.dataset.i];if(v===cur.answer)b.classList.add('right');else if(+b.dataset.i===i)b.classList.add('wrong')});finish(c===cur.answer,c)}
@@ -2420,7 +2453,9 @@ function recordAnswerAttempt(topic,correct){
  attempts[newStudyId()]=correct?1:0;
 }
 let answerAudio,answerChimeUntil=0;
-async function playCorrectChime(){
+function playCorrectChime(){return playFeedbackChime([[523.25,0],[783.99,0.09]],0.08)}
+function playReviewChime(){return playFeedbackChime([[440,0],[349.23,0.09]],0.045)}
+async function playFeedbackChime(tones,level){
   if(S.set?.answerChime===false)return;
   const Audio=window.AudioContext||window.webkitAudioContext;
   if(!Audio)return;
@@ -2432,12 +2467,12 @@ async function playCorrectChime(){
     if(answerChimeUntil-now>0.23)return;
     const start=Math.max(now,answerChimeUntil);
     answerChimeUntil=start+0.23;
-    for(const [frequency,offset] of [[523.25,0],[783.99,0.09]]){
+    for(const [frequency,offset] of tones){
       const note=answerAudio.createOscillator(),volume=answerAudio.createGain();
       const at=start+offset;
       note.frequency.value=frequency;
       volume.gain.setValueAtTime(0.001,at);
-      volume.gain.exponentialRampToValueAtTime(0.08,at+0.015);
+      volume.gain.exponentialRampToValueAtTime(level,at+0.015);
       volume.gain.exponentialRampToValueAtTime(0.001,at+0.14);
       note.connect(volume);volume.connect(answerAudio.destination);
       note.onended=()=>{note.disconnect();volume.disconnect()};
@@ -2450,12 +2485,15 @@ function finish(ok,pick,unknown,restoredBonus){
  const bonus=restoredBonus??Math.min(S.streak+1,10);
  if(restoredBonus===undefined){
   recordAnswerAttempt(cur.topic,ok);
-  if(ok)playCorrectChime();
+  if(ok)playCorrectChime();else if(unknown)playReviewChime();
+  if(questionReview)questionReview.item.feedback={ok,pick,unknown,bonus};
   if(ok){S.streak++;S.best=Math.max(S.best,S.streak);S.xp+=10+bonus}else S.streak=0;
   bumpDay();
   if(rev){if(ok)S.missed=(S.missed||[]).filter(m=>m.id!==cur.id);rev.res.push(ok)}else if(!ok)recordMiss(cur,cur._typed?pick:stripH(pick));
   if(quiz){
    quiz.res.push({t:cur.topic,ok});
+   if(quiz.pending?.i===quiz.i)delete quiz.pending;
+   if(ok&&quiz.walks)delete quiz.walks[quiz.i];
    quiz.history=Array.isArray(quiz.history)?quiz.history:[];
    quiz.history[quiz.i]={question:cur,feedback:{ok,pick,unknown,bonus}};
    quiz.feedback={ok,pick,unknown,bonus};
@@ -2477,7 +2515,6 @@ function finish(ok,pick,unknown,restoredBonus){
   const announcement=document.getElementById('quizAnnouncement');
   if(announcement)announcement.textContent=fb.querySelector('.verdict').textContent;
   document.getElementById('unknownBtn').disabled=true;
- const prev=document.getElementById('prevQ');if(prev)prev.disabled=false;
  const nx=document.getElementById('nx');nx.style.display='';document.getElementById('lessonBtn').style.display=ok?'none':'';nx.focus()}
 document.addEventListener('keydown',e=>{if(!cur||screen==='learn'||screen==='exam'||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;const inInput=document.activeElement&&document.activeElement.tagName==='INPUT';
  if(document.activeElement?.closest('.study-audio,dialog,textarea,select,[contenteditable]'))return;
@@ -2488,8 +2525,11 @@ function toast(msg){const d=document.createElement('div');d.className='toast';d.
 /* ---------- mistakes deck ---------- */
 function reviewMistakes(){screen='review';LS=null;quiz=null;activePrep=null;drawNav();const list=shuffle((S.missed||[]).filter(m=>inCourse(m.topic)));
  if(!list.length){rev=null;view.innerHTML='<div class="card"><h2>🔁 Mistakes deck</h2><p>No saved mistakes. Every question you miss in practice, quizzes or exams lands here, and it leaves the deck once you get it right.</p><button class="primary" onclick="home()">Back to topics</button></div>';return}
- rev={list,i:0,res:[]};view.innerHTML='<div class="card" id="qc"></div>';const go=()=>{if(rev.i>=rev.list.length){const r=rev.res.filter(Boolean).length;const n=rev.list.length;rev=null;view.innerHTML=`<div class="card"><h2>🔁 Review done: ${r} / ${n}</h2><p>${(S.missed||[]).filter(m=>inCourse(m.topic)).length?`${S.missed.filter(m=>inCourse(m.topic)).length} still in your deck. Go again later, spacing it out helps it stick.`:'Your deck is empty. Nice work!'}</p><div class="row"><button class="primary" onclick="reviewMistakes()">Review again</button><button onclick="home()">Back to topics</button></div></div>`;drawNav();return}
-  const q={...rev.list[rev.i]};q.choices=shuffle(q.choices);show(q,()=>{rev.i++;go()},`<div class="hint">🔁 Mistake ${rev.i+1} of ${rev.list.length}</div><div class="prog"><span style="width:${100*rev.i/rev.list.length}%"></span></div>`)};go()}
+ rev={list,res:[]};view.innerHTML='<div class="card" id="qc"></div>';
+ const end=()=>{const r=rev.res.filter(Boolean).length;const n=rev.list.length;rev=null;view.innerHTML=`<div class="card"><h2>🔁 Review done: ${r} / ${n}</h2><p>${(S.missed||[]).filter(m=>inCourse(m.topic)).length?`${S.missed.filter(m=>inCourse(m.topic)).length} still in your deck. Go again later, spacing it out helps it stick.`:'Your deck is empty. Nice work!'}</p><div class="row"><button class="primary" onclick="reviewMistakes()">Review again</button><button onclick="home()">Back to topics</button></div></div>`;drawNav();};
+ studyQuestionSequence(i=>list[i]?{...list[i],choices:shuffle(list[i].choices)}:null,
+  i=>`<div class="hint">🔁 Mistake ${i+1} of ${list.length}</div><div class="prog"><span style="width:${100*i/list.length}%"></span></div>`,end);
+}
 
 /* ---------- exam simulator ---------- */
 let EX=null;
@@ -2599,7 +2639,7 @@ function settings(){const opening=!settingsDialog.open;if(opening){settingsRetur
  <div class="reading-preview" aria-labelledby="readingPreviewTitle"><strong id="readingPreviewTitle">Reading preview</strong><p>Visit the left branch first. Then visit the current node and the right branch.</p></div>
  <label class="toggle"><input type="checkbox" ${s.lessonFormats?'checked':''} onchange="setS('lessonFormats',this.checked)"> Show extra lesson formats for CS 315 tree traversals</label>
  <h3>✍️ Answer format</h3><div class="row" style="margin-top:0">${[['mc','Multiple choice only'],['mix','Mix (some typed)'],['type','Type the answer when possible']].map(([v,l])=>`<label class="toggle"><input type="radio" name="am" ${((s.ans||'mix')===v)?'checked':''} onchange="setS('ans','${v}')"> ${l}</label>`).join('')}</div><p class="hint">Typed answers are closer to paper quizzes: arrays, visit orders, slots and values.</p>
- <h3>🔔 Feedback sounds</h3><label class="toggle"><input type="checkbox" ${s.answerChime!==false?'checked':''} onchange="setS('answerChime',this.checked)"> Chime for correct answers</label>
+ <h3>🔔 Feedback sounds</h3><label class="toggle"><input type="checkbox" ${s.answerChime!==false?'checked':''} onchange="setS('answerChime',this.checked)"> Chimes for correct answers and review</label>
  <h3>🔥 Daily goal</h3><div class="formrow"><label>Questions per day<input id="sGoal" type="number" min="5" max="100" value="${s.goal||15}" onchange="setS('goal',Math.max(5,+this.value||15))"></label></div>
  <h3>💾 Move your progress to another device</h3><p class="hint" style="margin-top:0">Progress is saved in this browser only. Copy your code here, then paste it into Import on the other device.</p>
  <div class="row" style="margin-top:0"><button onclick="exportP()">📤 Show my progress code</button></div><textarea id="expBox" readonly style="display:none"></textarea><div class="row" id="expRow" style="display:none"><button class="primary" onclick="copyExp(this)">📋 Copy code</button></div>
@@ -2657,7 +2697,7 @@ function drawStep(){const st=LS.steps[LS.i],n=LS.steps.length,lc=document.getEle
  });
  if(complete&&!S.done[doneKey(LS.id,LS.li)]){S.done[doneKey(LS.id,LS.li)]=1;S.xp+=5;save();hud()}}
 function predictAns(i){const st=LS.steps[LS.i];const pick=st.ask.c[i];const ok=pick===st.ask.a;LS.ans[LS.i]={ok,pick};if(ok){S.xp+=2;save();hud();playCorrectChime()}drawStep()}
-function predictUnknown(){const st=LS?.steps[LS.i];if(!st?.ask||LS.ans[LS.i])return;LS.ans[LS.i]={ok:false,pick:"I don't know",unknown:true};recordMiss({topic:LS.id,prompt:st.ask.q,viz:st.viz||'',choices:st.ask.c,answer:st.ask.a,why:st.text||''});save();drawStep()}
+function predictUnknown(){const st=LS?.steps[LS.i];if(!st?.ask||LS.ans[LS.i])return;LS.ans[LS.i]={ok:false,pick:"I don't know",unknown:true};recordMiss({topic:LS.id,prompt:st.ask.q,viz:st.viz||'',choices:st.ask.c,answer:st.ask.a,why:st.text||''});save();playReviewChime();drawStep()}
 function stepGo(d){const st=LS.steps[LS.i];if(d>0&&LS.predict&&st.ask&&!LS.ans[LS.i])return;LS.i=Math.max(0,Math.min(LS.steps.length-1,LS.i+d));drawStep()}
 document.addEventListener('keydown',e=>{if(!LS||screen!=='learn'||!document.getElementById('lc'))return;const st=LS.steps[LS.i];
  if(e.key==='ArrowRight')stepGo(1);else if(e.key==='ArrowLeft')stepGo(-1);else if(LS.predict&&st.ask&&!LS.ans[LS.i]&&/^[1-4]$/.test(e.key)&&+e.key<=st.ask.c.length)predictAns(+e.key-1)});
@@ -2703,20 +2743,54 @@ const backBar=()=>`<div class="row" style="margin:0 0 12px"><button onclick="pla
 /* flashcards */
 function startFlash(ids,onlyLearning,onlyReview){stopGames();S.cards=S.cards||{};let deck=flashReviewDeck(ids);if(onlyLearning)deck=deck.filter(c=>(S.cards[c.id]||0)<3);if(onlyReview)deck=deck.filter(c=>c.missed||(S.reviewCards||{})[c.id]);deck=shuffle(deck).sort((a,b)=>Number(!!(b.missed||(S.reviewCards||{})[b.id]))-Number(!!(a.missed||(S.reviewCards||{})[a.id]))||(S.cards[a.id]||0)-(S.cards[b.id]||0)).slice(0,30);
  screen='play';drawNav();if(!deck.length){view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>${onlyReview?'Nothing marked for review':'🎉 Nothing left to learn here!'}</h2><p>${onlyReview?'Choose I don\'t know in a quiz, test, or game to build this review deck.':'Every card in these topics is mastered. Pick more topics or play a game.'}</p></div>`;return}
- FC={ids,deck,i:0,flip:false,unknown:false,know:0,learn:[]};MODE='fc';fcDraw()}
+ FC={ids,deck,i:0,flip:false,states:[],know:0,learn:[]};MODE='fc';fcDraw()}
 function fcDraw(){const c=FC.deck[FC.i];const box=S.cards[c.id]||0;const sw=!!(S.set&&S.set.fcSwap);const front=sw?c.back:c.front,back=sw?c.front:c.back;
+ const state=FC.states[FC.i]??={};const rated=state.rating!==undefined;
+ const revealed=state.unknown||rated||state.flipped;
  view.innerHTML=prepBar()+backBar()+`<div class="card fcwrap"><div class="row" style="justify-content:space-between;margin-top:0"><span class="hint">Card ${FC.i+1} of ${FC.deck.length} · ✅ ${FC.know} · 😕 ${FC.learn.length}</span><label class="toggle"><input type="checkbox" ${sw?'checked':''} onchange="setS('fcSwap',this.checked);fcDraw()"> Answer side first</label></div><div class="prog"><span style="width:${100*FC.i/FC.deck.length}%"></span></div>
-  <div class="fc ${FC.unknown?'flipped':''}" onclick="fcFlip()" role="button" tabindex="0" aria-label="Flashcard, press Space to flip"><div class="fc-in"><div class="fc-face fc-front"><span class="tag">${esc(TOPICS[c.topic].icon)} ${esc(TOPICS[c.topic].name)}</span><div class="fc-text">${esc(front)}</div><div class="hint">Click or press Space to flip</div></div><div class="fc-face fc-back"><div class="fc-text">${esc(back)}</div>${c.why?`<div class="fc-why">${safeH(c.why)}</div>`:''}<div class="mastery" title="Mastery">${'●'.repeat(box)}${'○'.repeat(5-box)}</div></div></div></div>
-  <div class="row" id="fcRates" style="justify-content:center;${FC.unknown?'display:none':''}"><button class="big learnb" onclick="fcRate(false)">😕 Still learning <span class="k">←</span></button><button onclick="fcUnknown()">🤷 I don't know</button><button class="big knowb" onclick="fcRate(true)">✅ Know it <span class="k">→</span></button></div><div class="row" id="fcUnknownNext" style="justify-content:center;${FC.unknown?'':'display:none'}"><span class="hint">Added to Flashcards review.</span><button class="primary" onclick="fcContinueUnknown()">Next card →</button></div></div>`;FC.flip=!!FC.unknown}
-function fcFlip(){if(FC.unknown)return;const e=document.querySelector('.fc');if(!e)return;FC.flip=!FC.flip;e.classList.toggle('flipped',FC.flip)}
-function fcUnknown(){if(!FC||FC.unknown)return;markCardForReview(FC.deck[FC.i]);FC.unknown=true;fcDraw();const card=FC.deck[FC.i];
- StudyWalk.offerQuestion(document.getElementById('fcUnknownNext'),{prompt:card.front,answer:card.back,why:card.why},fcContinueUnknown);
- document.querySelector('#fcUnknownNext button')?.focus()}
-function fcContinueUnknown(){if(!FC||!FC.unknown)return;FC.unknown=false;fcRate(false)}
-function fcRate(k){if(!FC||FC.unknown)return;const c=FC.deck[FC.i];const b=S.cards[c.id]||0;S.cards[c.id]=k?Math.min(5,b+1):0;if(k){FC.know++;S.xp+=2;if(S.reviewCards)delete S.reviewCards[c.id];if(c.missed)S.missed=(S.missed||[]).filter(m=>'m|'+m.id!==c.id)}else{FC.learn.push(c);markCardForReview(c)}bumpDay();save();hud();FC.i++;if(FC.i<FC.deck.length)return fcDraw();
- const all=FC.know===FC.deck.length;if(all)confetti();view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>${all?goatIconHTML()+' Perfect round!':'🃏 Round done'}</h2><p>✅ Knew ${FC.know} · 😕 Still learning ${FC.learn.length}</p><p class="hint">Cards you know move up a mastery level (●). Three or more dots counts as mastered. Cards you miss drop back to zero and show up first next time.</p>
- <div class="row">${FC.learn.length?'<button class="primary" onclick="fcAgain()">🔁 Study the 😕 cards again</button>':''}<button onclick="startFlash(PLAYIDS)">New round</button><button onclick="startMatch(PLAYIDS)">🧩 Try Match</button></div></div>`;MODE=null}
-function fcAgain(){const d=shuffle(FC.learn);FC={ids:FC.ids,deck:d,i:0,flip:false,unknown:false,know:0,learn:[]};MODE='fc';fcDraw()}
+  <div class="fc ${revealed?'flipped':''}" onclick="fcFlip()" role="button" tabindex="0" aria-label="Flashcard, press Space to flip"><div class="fc-in"><div class="fc-face fc-front"><span class="tag">${esc(TOPICS[c.topic].icon)} ${esc(TOPICS[c.topic].name)}</span><div class="fc-text">${esc(front)}</div><div class="hint">Click or press Space to flip</div></div><div class="fc-face fc-back"><div class="fc-text">${esc(back)}</div>${c.why?`<div class="fc-why">${safeH(c.why)}</div>`:''}<div class="mastery" title="Mastery">${'●'.repeat(box)}${'○'.repeat(5-box)}</div></div></div></div>
+  <div class="row" id="fcRates" style="justify-content:center;${state.unknown||rated?'display:none':''}"><button class="big learnb" onclick="fcRate(false)">😕 Still learning</button><button onclick="fcUnknown()">🤷 I don't know</button><button class="big knowb" onclick="fcRate(true)">✅ Know it</button></div>
+  <div class="row" style="justify-content:center"><button onclick="fcPrevious()" ${FC.i===0?'disabled':''}>← Previous card</button>${state.unknown||rated?'<button class="primary" onclick="fcNext()">Next card →</button>':''}</div><div id="fcUnknownNext"></div></div>`;FC.flip=!!revealed;
+ if(state.unknown){
+  const feedback=document.getElementById('fcUnknownNext');
+  feedback.innerHTML='<p class="hint">Added to Flashcards review.</p>';
+  const q={prompt:c.front,answer:c.back,why:c.why};
+  StudyWalk.offerQuestion(feedback,window.CS315Walk?.attachFixed(q)||q);
+  StudyWalk.readExplanation(feedback,c.back,c.why);
+ }
+}
+function fcFlip(){
+ const e=document.querySelector('.fc');if(!e||FC.states[FC.i].unknown)return;
+ FC.flip=!FC.flip;FC.states[FC.i].flipped=FC.flip;e.classList.toggle('flipped',FC.flip);
+}
+function fcPrevious(){if(!FC||FC.i<=0)return;FC.i--;fcDraw()}
+function fcUnknown(){
+ const state=FC?.states[FC.i];if(!state||state.unknown||state.rating!==undefined)return;
+ markCardForReview(FC.deck[FC.i]);state.unknown=true;playReviewChime();fcDraw();
+ document.querySelector('.fcwrap .primary')?.focus();
+}
+function fcNext(){
+ const state=FC?.states[FC.i];if(!state)return;
+ if(state.rating===undefined){if(state.unknown)fcRate(false);return;}
+ fcAdvance();
+}
+function fcRate(k){
+ const state=FC?.states[FC.i];if(!state||state.rating!==undefined||state.unknown&&k)return;
+ state.rating=k;
+ const c=FC.deck[FC.i];const b=S.cards[c.id]||0;S.cards[c.id]=k?Math.min(5,b+1):0;
+ if(k){FC.know++;S.xp+=2;if(S.reviewCards)delete S.reviewCards[c.id];if(c.missed)S.missed=(S.missed||[]).filter(m=>'m|'+m.id!==c.id)}
+ else{FC.learn.push(c);markCardForReview(c)}
+ bumpDay();save();hud();fcAdvance();
+}
+function fcAdvance(){
+ FC.i++;if(FC.i<FC.deck.length)return fcDraw();
+ if(FC.complete){fcResults();return;}
+ FC.complete=true;if(FC.know===FC.deck.length)confetti();fcResults();
+}
+function fcResults(){
+ const all=FC.know===FC.deck.length;view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>${all?goatIconHTML()+' Perfect round!':'🃏 Round done'}</h2><p>✅ Knew ${FC.know} · 😕 Still learning ${FC.learn.length}</p><p class="hint">Cards you know move up a mastery level (●). Three or more dots counts as mastered. Cards you miss drop back to zero and show up first next time.</p>
+ <div class="row">${FC.learn.length?'<button class="primary" onclick="fcAgain()">🔁 Study the 😕 cards again</button>':''}<button onclick="FC.i--;MODE='fc';fcDraw()">Review last card</button><button onclick="startFlash(PLAYIDS)">New round</button><button onclick="startMatch(PLAYIDS)">🧩 Try Match</button></div></div>`;MODE=null}
+function fcAgain(){const d=shuffle(FC.learn);FC={ids:FC.ids,deck:d,i:0,flip:false,states:[],know:0,learn:[]};MODE='fc';fcDraw()}
 
 /* match */
 function startMatch(ids){stopGames();screen='play';drawNav();const pool=shuffle(cardsFor(ids).filter(c=>c.front.length<=60&&c.back.length<=90));const six=[];for(const c of pool){if(six.length>=6)break;if(!six.some(p=>p.front===c.front||p.back===c.back))six.push(c)}
@@ -2730,10 +2804,33 @@ function mtClick(i){if(!MT||MT.unknownAt||MT.gone.has(i))return;const el=k=>docu
   else{document.getElementById('mtFeedback').textContent='';MT.pen+=1000;[s,i].forEach(k=>{el(k).classList.add('wrong');setTimeout(()=>{const e=el(k);if(e)e.classList.remove('wrong')},450)})}}
 function mtUnknown(){if(!MT||MT.unknownAt)return;const first=MT.sel!==null?MT.sel:MT.tiles.findIndex((_,i)=>!MT.gone.has(i));if(first<0)return;const key=MT.tiles[first].k,indices=MT.tiles.map((t,i)=>t.k===key?i:-1).filter(i=>i>=0);MT.unknownAt=Date.now();MT.unknownPair=indices;MT.sel=null;MT.pen+=5000;MT.unknownCount++;markCardForReview(MT.cards[key]);indices.forEach(i=>document.querySelector(`.mtile[data-i="${i}"]`)?.classList.add('sel'));document.getElementById('mtUnknown').disabled=true;document.getElementById('mtFeedback').innerHTML=`<div class="fb show"><b>I don't know — this pair is saved to Flashcards review.</b><p><b>${esc(MT.cards[key].front)}</b> means ${esc(MT.cards[key].back)}</p><button class="primary" onclick="mtContinueUnknown()">Continue →</button></div>`;
  const card=MT.cards[key];
+ playReviewChime();StudyWalk.readExplanation(document.getElementById('mtFeedback'),card.back,card.why);
  StudyWalk.offerQuestion(document.getElementById('mtFeedback'),{prompt:card.front,answer:card.back,why:card.why},mtContinueUnknown)}
 function mtContinueUnknown(){if(!MT||!MT.unknownAt)return;MT.t0+=Date.now()-MT.unknownAt;MT.unknownAt=null;for(const i of MT.unknownPair){MT.gone.add(i);document.querySelector(`.mtile[data-i="${i}"]`)?.classList.add('gone')}MT.done++;if(MT.done===MT.n)return mtEnd();document.getElementById('mtUnknown').disabled=false;document.getElementById('mtFeedback').innerHTML=''}
 function mtEnd(){clearInterval(MT.timer);const t=(Date.now()-MT.t0+MT.pen)/1000;const B=bests();const nb=MT.unknownCount===0&&(!B.match||t<B.match);if(nb)B.match=t;const earned=Math.round(20*(MT.n-MT.unknownCount)/MT.n);S.xp+=earned;for(let k=0;k<MT.n;k++)bumpDay();save();hud();if(!MT.unknownCount)confetti();
   view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>🧩 Matched in ${t.toFixed(1)} s ${nb?'🏆 New best!':''}</h2><p>Penalties: +${MT.pen/1000} s · I don't know: ${MT.unknownCount} pair${MT.unknownCount===1?'':'s'} saved for Flashcards review · Best: ${B.match?B.match.toFixed(1):'-'} s · +${earned} XP</p><div class="row"><button class="primary" onclick="startMatch(PLAYIDS)">Play again</button><button onclick="startBlitz(PLAYIDS)">⚡ Try Blitz</button></div></div>`;MODE=null;MT=null}
+
+function openGameReview(questions,onClose){
+ if(!questions.length||document.getElementById('gameReviewDialog'))return;
+ const dialog=document.createElement('dialog');
+ dialog.id='gameReviewDialog';dialog.setAttribute('aria-label','Previous questions');
+ dialog.onclick=closeOnBackdrop;dialog.onkeydown=event=>event.stopPropagation();
+ dialog.onclose=()=>{window.studyUpgrades?.stop();dialog.remove();onClose();};
+ let index=questions.length-1;
+ const draw=()=>{
+  window.studyUpgrades?.stop();
+  const q=questions[index];
+  dialog.innerHTML=`<div class="card"><div class="settings-head"><h2>Previous question ${index+1} of ${questions.length}</h2><form method="dialog"><button>Return to current question</button></form></div><div class="prompt">${q.prompt}</div>${q.viz?`<div class="viz">${q.viz}</div>`:''}<p>Answer: ${safeH(q.answer)}</p><p>${safeH(q.why||'')}</p><div class="row"><button data-review="-1">Previous</button><button data-review="1">Next reviewed question</button></div><section></section></div>`;
+  const previous=dialog.querySelector('[data-review="-1"]'),next=dialog.querySelector('[data-review="1"]');
+  previous.disabled=index===0;next.disabled=index===questions.length-1;
+  previous.onclick=()=>{index--;draw();dialog.querySelector('[data-review="1"]').focus();};
+  next.onclick=()=>{index++;draw();dialog.querySelector('[data-review="-1"]').focus();};
+  const explanation=dialog.querySelector('section');
+  StudyWalk.readExplanation(explanation,q.answer,q.why);
+  StudyWalk.offerQuestion(explanation,q);
+ };
+ document.body.append(dialog);draw();dialog.showModal();
+}
 
 /* blitz */
 const BZC=['#e2445c','#3a7bd5','#e6a23c','#2bb673'];
@@ -2743,18 +2840,25 @@ function bzNext(){if(!BZ)return;if(BZ.i>=BZ.n)return bzEnd();let q;for(let k=0;k
 function bzPause(){if(!BZ||BZ.locked||BZ.paused)return;BZ.paused=true;clearInterval(BZ.t);BZ.t=null;document.getElementById('bzPlay').hidden=true;document.getElementById('bzPaused').hidden=false;const b=document.getElementById('bzPauseBtn');b.textContent='▶ Resume';b.setAttribute('aria-label','Resume Blitz')}
 function bzResume(){if(!BZ||BZ.locked||!BZ.paused)return;BZ.paused=false;document.getElementById('bzPlay').hidden=false;document.getElementById('bzPaused').hidden=true;const b=document.getElementById('bzPauseBtn');b.textContent='⏸ Pause';b.setAttribute('aria-label','Pause Blitz');b.focus();bzStartTimer()}
 function bzTogglePause(){if(BZ?.paused)bzResume();else bzPause()}
+function bzReviewPrevious(){
+ const round=BZ;
+ if(!round?.res.length||round.locked)return;
+ const resume=!round.paused;
+ if(resume)bzPause();
+ openGameReview(round.res.map(entry=>entry.q),()=>{if(BZ===round&&resume)bzResume();});
+}
 function bzDraw(){const q=BZ.q,t=TOPICS[q.topic];view.innerHTML=prepBar()+backBar()+`<div class="card bz"><div class="row" style="justify-content:space-between;margin-top:0"><span class="hint">Question ${BZ.i+1} of ${BZ.n}</span><div class="row" style="margin-top:0"><button id="bzPauseBtn" aria-label="Pause Blitz" onclick="bzTogglePause()">⏸ Pause</button><span class="bzscore">⭐ ${BZ.score}${BZ.streak>1?` <span class="streak">🔥×${BZ.streak}</span>`:''}${BZ.dbl?' <span class="streak">2× armed</span>':''}</span></div></div>
  <div class="prog"><span id="bzBar" style="width:${Math.max(0,100*BZ.left/BZ.max)}%;background:#ffd166;transition:none"></span></div><div id="bzPlay"><span class="tag">${esc(t.icon)} ${esc(t.name)}</span><div class="prompt">${q.prompt}</div>${q.viz?`<div class="viz">${q.viz}</div>`:''}
  <div class="bzgrid">${q.choices.map((c,i)=>`<button class="bzc" data-i="${i}" style="background:${BZC[i%4]}" onclick="bzAnswer(${i})" ${BZ.hidden.has(i)?'disabled':''}><span class="k">${i+1}</span> ${c}</button>`).join('')}</div>
  <div class="row"><button id="bzUnknown" onclick="bzAnswer(-2)">🤷 I don't know</button><span class="hint">Show the answer and save it for review.</span></div>
- <div class="row pw"><span class="hint">Power-ups:</span><button onclick="bzPow('half')" ${!BZ.pw.half||q.choices.length<3?'disabled':''}>✂️ 50/50</button><button onclick="bzPow('time')" ${!BZ.pw.time?'disabled':''}>⏱ +10 s</button><button onclick="bzPow('dbl')" ${!BZ.pw.dbl?'disabled':''}>✖️2 Double points</button></div></div><div id="bzPaused" class="bzpaused" hidden><h3>⏸ Blitz paused</h3><p>The timer is stopped. Resume when you are ready.</p><button class="primary" onclick="bzResume()">▶ Resume Blitz</button></div><div id="bzFb"></div></div>`}
+ <div class="row pw"><span class="hint">Power-ups:</span><button onclick="bzPow('half')" ${!BZ.pw.half||q.choices.length<3?'disabled':''}>✂️ 50/50</button><button onclick="bzPow('time')" ${!BZ.pw.time?'disabled':''}>⏱ +10 s</button><button onclick="bzPow('dbl')" ${!BZ.pw.dbl?'disabled':''}>✖️2 Double points</button></div></div><div id="bzPaused" class="bzpaused" hidden><h3>⏸ Blitz paused</h3><p>The timer is stopped. Resume when you are ready.</p><button class="primary" onclick="bzResume()">▶ Resume Blitz</button></div><div class="row"><button onclick="bzReviewPrevious()" ${BZ.res.length?'':'disabled'}>Review previous questions</button></div><div id="bzFb"></div></div>`}
 function bzPow(k){if(!BZ||BZ.locked||BZ.paused||!BZ.pw[k])return;BZ.pw[k]=0;if(k==='time'){BZ.left+=10;BZ.max+=10}if(k==='dbl')BZ.dbl=true;if(k==='half'){const wr=BZ.q.choices.map((c,i)=>i).filter(i=>BZ.q.choices[i]!==BZ.q.answer);shuffle(wr).slice(0,Math.min(2,BZ.q.choices.length-2)).forEach(i=>BZ.hidden.add(i))}const l=BZ.left,m=BZ.max;bzDraw();BZ.left=l;BZ.max=m}
 function bzAnswer(i){if(!BZ||BZ.locked||BZ.paused)return;if(i>=0&&BZ.hidden.has(i))return;BZ.locked=true;clearInterval(BZ.t);BZ.t=null;document.getElementById('bzPauseBtn').disabled=true;document.getElementById('bzUnknown').disabled=true;const q=BZ.q;const pickC=i===-2?"I don't know":i>=0?q.choices[i]:'(time ran out)';const ok=i>=0&&pickC===q.answer;
  const pts=ok?Math.round((500+500*Math.max(0,BZ.left)/BZ.max)*(1+0.1*Math.min(BZ.streak,5))*(BZ.dbl?2:1)):0;BZ.dbl=false;if(ok){BZ.streak++;BZ.score+=pts;playCorrectChime()}else BZ.streak=0;
  recordAnswerAttempt(q.topic,ok);if(!ok)recordMiss(q,stripH(pickC));bumpDay();save();hud();BZ.res.push({q,pick:pickC,ok,pts});
  document.querySelectorAll('.bzc').forEach(b=>{const v=q.choices[+b.dataset.i];b.disabled=true;if(v===q.answer)b.classList.add('right');else if(+b.dataset.i===i)b.classList.add('wrong');else b.classList.add('dim')});
  const review=!ok&&i!==-1;
- document.getElementById('bzFb').innerHTML=review?`<div class="fb show"><b>${i===-2?"I don't know":'Not quite'}. Saved to Mistakes and Flashcards review.</b><p><b>Answer:</b> ${esc(q.answer)}</p><div>${safeH(q.why||'')}</div><button class="primary" onclick="bzNext()">${BZ.i+1>=BZ.n?'See results':'Next question'} →</button></div>`:`<div class="bzfb ${ok?'answer-correct':'bad'}" role="status">${ok?`Correct! +${pts}${BZ.streak>1?` 🔥 streak ×${BZ.streak}`:''}`:i<0?'⏰ Time\'s up!':'✗ Not quite'}</div>`;BZ.i++;if(review)StudyWalk.offerQuestion(document.getElementById('bzFb'),q,bzNext);else BZ.nx=setTimeout(bzNext,ok?1100:2000)}
+ document.getElementById('bzFb').innerHTML=review?`<div class="fb show"><b>${i===-2?"I don't know":'Not quite'}. Saved to Mistakes and Flashcards review.</b><p><b>Answer:</b> ${esc(q.answer)}</p><div>${safeH(q.why||'')}</div><button class="primary" onclick="bzNext()">${BZ.i+1>=BZ.n?'See results':'Next question'} →</button></div>`:`<div class="bzfb ${ok?'answer-correct':'bad'}" role="status">${ok?`Correct! +${pts}${BZ.streak>1?` 🔥 streak ×${BZ.streak}`:''}`:i<0?'⏰ Time\'s up!':'✗ Not quite'}</div>`;BZ.i++;if(review){const feedback=document.getElementById('bzFb');if(i===-2)playReviewChime();StudyWalk.offerQuestion(feedback,q,bzNext);StudyWalk.readExplanation(feedback,q.answer,q.why);}else BZ.nx=setTimeout(bzNext,ok?1100:2000)}
 function bzEnd(){clearInterval(BZ.t);const r=BZ.res.filter(x=>x.ok).length;const B=bests();const nb=BZ.score>(B.blitz||0);if(nb)B.blitz=BZ.score;S.xp+=Math.round(BZ.score/100);save();hud();if(nb||r===BZ.n)confetti();
  view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>⚡ Blitz: ${BZ.score} points ${nb?'🏆 New best!':''}</h2><p>${r} / ${BZ.n} correct · Best: ${B.blitz||0} · +${Math.round(BZ.score/100)} XP</p>
  <h3>Review</h3>${BZ.res.map((x,k)=>`<details class="exq"><summary${x.ok?' class="answer-correct"':''}>${x.ok?'✓ Correct ·':'<span class="bad">✗</span>'} Q${k+1} · ${esc(TOPICS[x.q.topic].icon)} ${esc(TOPICS[x.q.topic].name)} · ${x.ok?'+'+x.pts:'your answer: '+x.pick}</summary><div class="prompt">${x.q.prompt}</div>${x.q.viz?`<div class="viz">${x.q.viz}</div>`:''}<p><b>Answer:</b> ${x.q.answer}</p><div>${x.q.why}</div></details>`).join('')}
@@ -2762,20 +2866,41 @@ function bzEnd(){clearInterval(BZ.t);const r=BZ.res.filter(x=>x.ok).length;const
 
 /* lightning */
 function startLightning(ids){stopGames();screen='play';drawNav();let cards=cardsFor(ids).filter(c=>c.term);if(cards.length<8)cards=cardsFor(ids).filter(c=>c.back.length<=90);if(cards.length<4){view.innerHTML=prepBar()+backBar()+'<div class="card"><h2>Not enough cards</h2><p>Pick a few more topics.</p></div>';return}
-  LT={cards,score:0,streak:0,top:0,miss:[],end:Date.now()+60000,unknownAt:null,locked:false};MODE='light';LT.t=setInterval(()=>{if(!LT||LT.unknownAt)return;const s=Math.max(0,(LT.end-Date.now())/1000);const e=document.getElementById('ltClock');if(e)e.textContent=s.toFixed(1);const b=document.getElementById('ltBar');if(b)b.style.width=(100*s/60)+'%';if(s<=0)ltEnd()},100);ltNext()}
+  LT={cards,score:0,streak:0,top:0,miss:[],history:[],end:Date.now()+60000,unknownAt:null,locked:false};MODE='light';LT.t=setInterval(()=>{if(!LT||LT.unknownAt||LT.reviewAt)return;const s=Math.max(0,(LT.end-Date.now())/1000);const e=document.getElementById('ltClock');if(e)e.textContent=s.toFixed(1);const b=document.getElementById('ltBar');if(b)b.style.width=(100*s/60)+'%';if(s<=0)ltEnd()},100);ltNext()}
+function ltReviewPrevious(){
+ const round=LT;
+ if(!round?.history.length||round.locked||round.reviewAt)return;
+ round.reviewAt=Date.now();
+ openGameReview(round.history,()=>{
+  if(LT!==round)return;
+  round.end+=Date.now()-round.reviewAt;round.reviewAt=null;
+ });
+}
+function ltRemember(){
+ const {c,shown,truth}=LT.cur;
+ LT.history.push({prompt:esc(c.front+' means '+shown),answer:(truth?'Match. ':'No match. ')+c.back,why:c.why});
+}
 function ltNext(){if(!LT)return;LT.locked=false;const c=pick(LT.cards);const truth=Math.random()<0.5;let shown=c.back;if(!truth){const others=LT.cards.filter(x=>x.back!==c.back);const same=others.filter(x=>x.topic===c.topic);shown=pick(same.length?same:others).back}LT.cur={c,truth,shown};
  view.innerHTML=prepBar()+backBar()+`<div class="card lt"><div class="row" style="justify-content:space-between;margin-top:0"><span class="clock">⏱ <b id="ltClock">60.0</b> s</span><span class="bzscore">⭐ ${LT.score}${LT.streak>2?` <span class="streak">🔥×${LT.streak}</span>`:''}</span></div><div class="prog"><span id="ltBar" style="width:${100*(LT.end-Date.now())/60000}%;background:#62b6ff;transition:none"></span></div>
  <div class="lt-term">${esc(c.front)}</div><div class="hint" style="text-align:center">means</div><div class="lt-def">${esc(shown)}</div>
-  <div class="row" style="justify-content:center"><button class="big learnb" onclick="ltAns(false)">✗ No match <span class="k">←</span></button><button class="big knowb" onclick="ltAns(true)">✓ Match <span class="k">→</span></button><button onclick="ltUnknown()">🤷 I don't know</button></div><div id="ltFeedback" role="status"></div></div>`}
-function ltAns(v){if(!LT||LT.locked||LT.unknownAt)return;LT.locked=true;const ok=v===LT.cur.truth;if(ok){LT.score+=1+(LT.streak>=5?1:0);LT.streak++;LT.top=Math.max(LT.top,LT.streak);playCorrectChime()}else{LT.streak=0;LT.miss.push(LT.cur.c);markCardForReview(LT.cur.c)}bumpDay();save();const card=document.querySelector('.lt');if(card){card.classList.add(ok?'flashg':'flashr');if(ok)card.querySelector('#ltFeedback').innerHTML='<p class="answer-correct">Correct!</p>'}setTimeout(()=>{if(LT)ltNext()},180)}
-function ltUnknown(){if(!LT||LT.locked||LT.unknownAt)return;LT.unknownAt=Date.now();LT.locked=true;LT.streak=0;LT.miss.push(LT.cur.c);markCardForReview(LT.cur.c);bumpDay();save();document.querySelectorAll('.lt button').forEach(b=>b.disabled=true);document.getElementById('ltFeedback').innerHTML=`<div class="fb show"><b>I don't know — saved to Flashcards review.</b><p>This was <b>${LT.cur.truth?'a match':'not a match'}</b>. <b>${esc(LT.cur.c.front)}</b> means ${esc(LT.cur.c.back)}.</p><button class="primary" onclick="ltContinueUnknown()">Continue →</button></div>`}
+  <div class="row" style="justify-content:center"><button class="big learnb" onclick="ltAns(false)">✗ No match <span class="k">←</span></button><button class="big knowb" onclick="ltAns(true)">✓ Match <span class="k">→</span></button><button onclick="ltUnknown()">🤷 I don't know</button><button onclick="ltReviewPrevious()" ${LT.history.length?'':'disabled'}>Review previous questions</button></div><div id="ltFeedback" role="status"></div></div>`}
+function ltAns(v){if(!LT||LT.locked||LT.unknownAt||LT.reviewAt)return;LT.locked=true;ltRemember();const ok=v===LT.cur.truth;if(ok){LT.score+=1+(LT.streak>=5?1:0);LT.streak++;LT.top=Math.max(LT.top,LT.streak);playCorrectChime()}else{LT.streak=0;LT.miss.push(LT.cur.c);markCardForReview(LT.cur.c)}bumpDay();save();const card=document.querySelector('.lt');if(card){card.classList.add(ok?'flashg':'flashr');if(ok)card.querySelector('#ltFeedback').innerHTML='<p class="answer-correct">Correct!</p>'}setTimeout(()=>{if(LT)ltNext()},180)}
+function ltUnknown(){if(!LT||LT.locked||LT.unknownAt||LT.reviewAt)return;ltRemember();LT.unknownAt=Date.now();LT.locked=true;LT.streak=0;LT.miss.push(LT.cur.c);markCardForReview(LT.cur.c);bumpDay();save();document.querySelectorAll('.lt button').forEach(b=>b.disabled=true);document.getElementById('ltFeedback').innerHTML=`<div class="fb show"><b>I don't know — saved to Flashcards review.</b><p>This was <b>${LT.cur.truth?'a match':'not a match'}</b>. <b>${esc(LT.cur.c.front)}</b> means ${esc(LT.cur.c.back)}.</p><button class="primary" onclick="ltContinueUnknown()">Continue →</button></div>`;
+ const c=LT.cur.c,feedback=document.getElementById('ltFeedback');playReviewChime();StudyWalk.readExplanation(feedback,c.back,c.why);
+ StudyWalk.offerQuestion(feedback,{prompt:c.front,answer:c.back,why:c.why},ltContinueUnknown);
+}
 function ltContinueUnknown(){if(!LT||!LT.unknownAt)return;LT.end+=Date.now()-LT.unknownAt;LT.unknownAt=null;if(LT.end<=Date.now())return ltEnd();ltNext()}
 function ltEnd(){if(!LT)return;clearInterval(LT.t);const B=bests();const nb=LT.score>(B.light||0);if(nb)B.light=LT.score;S.xp+=LT.score*2;save();hud();if(nb)confetti();const miss=[...new Map(LT.miss.map(c=>[c.id,c])).values()];
  view.innerHTML=prepBar()+backBar()+`<div class="card"><h2>🌩️ Lightning: ${LT.score} points ${nb?'🏆 New best!':''}</h2><p>Longest streak: ${LT.top} · Best: ${B.light||0} · +${LT.score*2} XP <span class="hint">(5+ in a row scores double)</span></p>
  ${miss.length?`<h3>Review these</h3>${miss.map(c=>`<div class="ltmiss"><b>${esc(c.front)}</b><br>${esc(c.back)}</div>`).join('')}`:`<p>No mistakes! ${goatIconHTML()}</p>`}
  <div class="row"><button class="primary" onclick="startLightning(PLAYIDS)">Play again</button><button onclick="startFlash(PLAYIDS)">🃏 Flashcards</button></div></div>`;MODE=null;LT=null}
 document.addEventListener('keydown',e=>{if(screen!=='play'||!MODE)return;
- if(MODE==='fc'){if(FC?.unknown)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();fcFlip()}else if(e.key==='ArrowRight')fcRate(true);else if(e.key==='ArrowLeft')fcRate(false)}
+ if(MODE==='fc'){
+  if(e.defaultPrevented||e.target.closest?.('button,input,select,textarea,a,summary,.study-audio'))return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();fcFlip()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();fcPrevious()}
+  else if(e.key==='ArrowRight'){e.preventDefault();fcNext()}
+ }
  else if(MODE==='blitz'&&BZ&&!BZ.locked&&!BZ.paused&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(i<BZ.q.choices.length)bzAnswer(i)}
  else if(MODE==='light'&&LT&&!LT.locked&&!LT.unknownAt){if(e.key==='ArrowRight'||e.key==='t')ltAns(true);else if(e.key==='ArrowLeft'||e.key==='f')ltAns(false)}});
 
@@ -3137,7 +3262,7 @@ function exDraw(){const it=EX.items[EX.i],a=EX.ans[EX.i],unknown=!!EX.unknown?.[
 function exBar(){const b=document.getElementById('exbar');if(!b)return;b.innerHTML=EX.items.map((_,k)=>{const a=EX.ans[k];const done=a!==undefined&&a!==''&&!(typeof a==='object'&&a!==null&&!Object.keys(a).length);return `<button class="${k===EX.i?'cur':''} ${done?'done':''} ${EX.flag[k]?'flag':''}" onclick="EX.i=${k};exDraw()">${k+1}</button>`}).join('')}
 function exSet(v){if(EX.unknown?.[EX.i])return;EX.ans[EX.i]=v;exDraw()}
 function exMatch(k,v){if(EX.unknown?.[EX.i])return;const a=EX.ans[EX.i]||{};if(v==='')delete a[k];else a[k]=+v;EX.ans[EX.i]=a;savePracticeTest();exBar()}
-function exUnknown(){if(!EX||EX.unknown?.[EX.i])return;const it=EX.items[EX.i];EX.unknown=EX.unknown||{};EX.unknown[EX.i]=true;EX.ans[EX.i]='__unknown__';if(it.type==='match')it.pairs.forEach(p=>markCardForReview({id:'g|'+p[2]+'|'+p[0]}));else if(it.q?.choices?.length)recordMiss(Object.assign({},it.q,{topic:it.topic}));else if(it.term)markCardForReview({id:'g|'+it.topic+'|'+stripH(it.q.answer)});save();exDraw()}
+function exUnknown(){if(!EX||EX.unknown?.[EX.i])return;const it=EX.items[EX.i];EX.unknown=EX.unknown||{};EX.unknown[EX.i]=true;EX.ans[EX.i]='__unknown__';if(it.type==='match')it.pairs.forEach(p=>markCardForReview({id:'g|'+p[2]+'|'+p[0]}));else if(it.q?.choices?.length)recordMiss(Object.assign({},it.q,{topic:it.topic}));else if(it.term)markCardForReview({id:'g|'+it.topic+'|'+stripH(it.q.answer)});save();playReviewChime();exDraw()}
 function exGo(d){if(EX.i===EX.n-1&&d>0)return exConfirm();EX.i=Math.max(0,Math.min(EX.n-1,EX.i+d));exDraw()}
 function exConfirm(){const blank=EX.items.filter((_,k)=>EX.ans[k]===undefined||EX.ans[k]==='').length,fl=Object.values(EX.flag).filter(Boolean).length;
  document.getElementById('exConf').innerHTML=`<div class="fb show">${blank?`<b class="bad">${blank} unanswered.</b> `:''}${fl?`${fl} flagged. `:''}Ready to submit? <button class="primary" onclick="exSubmit(false)">Yes, grade it</button></div>`}
@@ -3240,22 +3365,71 @@ let LRN=null;
 function startLearn(ids){stopGames();ids=ids&&ids.length?ids:CT();const deck=cardsFor(ids).filter(c=>stripH(c.back).length<=160);if(deck.length<4){view.innerHTML='<div class="card">Not enough cards in these topics yet.</div>';return}
  S.lrn=S.lrn||{};screen='play';drawNav();LRN={deck,ids,round:[],i:0,res:[]};lrnRound()}
 const lvl=c=>S.lrn[c.id]||0;
-function lrnRound(){const left=LRN.deck.filter(c=>lvl(c)<2);if(!left.length)return lrnDone();LRN.round=shuffle(left.sort((a,b)=>lvl(b)-lvl(a)).slice(0,10)).slice(0,7);LRN.i=0;LRN.res=[];lrnShow()}
+function lrnRound(){const left=LRN.deck.filter(c=>lvl(c)<2);if(!left.length)return lrnDone();LRN.round=shuffle(left.sort((a,b)=>lvl(b)-lvl(a)).slice(0,10)).slice(0,7);LRN.i=0;LRN.res=[];LRN.items=[];lrnShow()}
 function lrnBar(){const n=LRN.deck.length,m=LRN.deck.filter(c=>lvl(c)>=2).length,f=LRN.deck.filter(c=>lvl(c)===1).length;return `<div class="lbar"><span class="lm" style="width:${100*m/n}%"></span><span class="lf" style="width:${100*f/n}%"></span></div><div class="hint">🟢 Mastered ${m} · 🟡 Familiar ${f} · ⚪ New ${n-m-f}</div>`}
-function lrnShow(){if(LRN.i>=LRN.round.length)return lrnRecap();const c=LRN.round[LRN.i];const L=lvl(c);const flip=c.term;// term cards: show definition, answer is the term
- const prompt=flip?c.back:c.front,ans=flip?c.front:c.back;LRN.cur={c,ans,L};
- let body;if(L===0){const others=shuffle(LRN.deck.filter(x=>x!==c&&(flip?x.front:x.back)!==ans&&!!x.term===!!c.term)).slice(0,3).map(x=>flip?x.front:x.back);const ch=shuffle([ans,...others]);LRN.cur.ch=ch;
-   body=`<div class="choices">${ch.map((x,k)=>`<button data-k="${k}" onclick="lrnPick(${k})"><span class="k">${k+1}.</span> ${x}</button>`).join('')}</div><div class="row"><button onclick="lrnUnknown()">🤷 I don't know</button></div>`}
- else body=`<div class="typed"><input id="tin" autocomplete="off" spellcheck="false" placeholder="Type the ${flip?'term':'answer'}"><button class="primary" onclick="lrnType()">Check</button></div><div class="row"><button onclick="lrnType(true)">I don't know</button></div>`;
- view.innerHTML=`<div class="card"><div class="row" style="margin-top:0;justify-content:space-between"><b>🧠 Learn</b><button onclick="playHub()">✕ Exit</button></div>${lrnBar()}<div class="hint" style="margin-top:12px">${L===0?'Choose the answer':'Now type it from memory'} · ${esc(TOPICS[c.topic].icon)} ${esc(TOPICS[c.topic].short||TOPICS[c.topic].name)}</div><div class="prompt">${prompt}</div>${body}<div class="fb" id="fb" role="status"></div><div class="row"><button class="primary" id="nx" style="display:none" onclick="LRN.i++;lrnShow()">Continue →</button></div></div>`;
- const ti=document.getElementById('tin');if(ti){ti.focus();ti.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(document.getElementById('nx').style.display==='none')lrnType();else{LRN.i++;lrnShow()}}}}}
-function lrnMark(ok,yours,unknown){const{c,ans}=LRN.cur;S.lrn[c.id]=ok?Math.min(2,lvl(c)+1):0;LRN.res.push(ok);if(ok)S.xp+=4;else markCardForReview(c);bumpDay();save();hud();
-  const fb=document.getElementById('fb');fb.className=ok?'fb show answer-correct':'fb show';if(ok)playCorrectChime();fb.innerHTML=`<div class="verdict ${ok?'good':'bad'}">${ok?(lvl(c)>=2?'Mastered! 🟢':'Correct! Next time you’ll type it from memory.'):(unknown?'I don\'t know. Answer: ':'Not yet. Answer: ')+esc(ans)}</div>${!ok&&yours?`<div class="hint">You wrote: ${esc(yours)}</div>`:''}${!ok?'<div class="hint">Added to Flashcards review.</div>':''}${c.why?`<div>${safeH(c.why)}</div>`:''}`;document.getElementById('nx').style.display='';document.getElementById('nx').focus()}
-function lrnPick(k){if(LRN.cur.done)return;LRN.cur.done=1;const ok=LRN.cur.ch[k]===LRN.cur.ans;document.querySelectorAll('.choices button').forEach(b=>{b.disabled=true;const v=LRN.cur.ch[+b.dataset.k];if(v===LRN.cur.ans)b.classList.add('right');else if(+b.dataset.k===k)b.classList.add('wrong')});lrnMark(ok)}
-function lrnType(skip){if(LRN.cur.done)return;const v=skip?'':(document.getElementById('tin').value||'').trim();if(!skip&&!v)return;LRN.cur.done=1;const a=stripH(LRN.cur.ans);lrnMark(!skip&&(sameA(v,a)||fuzzyEq(v,a)),v,skip)}
-function lrnUnknown(){if(!LRN||LRN.cur.done)return;if(LRN.cur.L!==0)return lrnType(true);LRN.cur.done=1;document.querySelectorAll('.choices button').forEach(b=>{b.disabled=true;if(LRN.cur.ch[+b.dataset.k]===LRN.cur.ans)b.classList.add('right')});lrnMark(false,'',true)}
-document.addEventListener('keydown',e=>{if(!LRN||screen!=='play'||!LRN.cur||LRN.cur.done||LRN.cur.L!==0||!/^[1-4]$/.test(e.key))return;if(document.activeElement&&document.activeElement.tagName==='INPUT')return;lrnPick(+e.key-1)});
-document.addEventListener('keydown',e=>{if(!LRN||screen!=='play'||!LRN.cur||!LRN.cur.done||e.key!=='Enter'||document.activeElement&&document.activeElement.tagName==='INPUT')return;const nx=document.getElementById('nx');if(nx&&nx.style.display!=='none'){e.preventDefault();LRN.i++;lrnShow()}});
+function lrnShow(){
+ if(LRN.i>=LRN.round.length)return lrnRecap();
+ window.studyUpgrades?.stop();
+ const c=LRN.round[LRN.i],flip=c.term,prompt=flip?c.back:c.front,ans=flip?c.front:c.back;
+ let item=LRN.items[LRN.i];
+ if(!item){
+  item={c,ans,L:lvl(c)};
+  if(item.L===0){
+   const others=shuffle(LRN.deck.filter(x=>x!==c&&(flip?x.front:x.back)!==ans&&!!x.term===!!c.term)).slice(0,3);
+   item.ch=shuffle([ans,...others.map(x=>flip?x.front:x.back)]);
+  }
+  LRN.items[LRN.i]=item;
+ }
+ LRN.cur=item;
+ const body=item.L===0?`<div class="choices">${item.ch.map((x,k)=>`<button data-k="${k}" onclick="lrnPick(${k})"><span class="k">${k+1}.</span> ${x}</button>`).join('')}</div>`:
+  `<div class="typed"><input id="tin" autocomplete="off" spellcheck="false" placeholder="Type the ${flip?'term':'answer'}"><button class="primary" onclick="lrnType()">Check</button></div>`;
+ view.innerHTML=`<div class="card"><div class="row" style="margin-top:0;justify-content:space-between"><b>🧠 Learn</b><button onclick="playHub()">✕ Exit</button></div>${lrnBar()}<div class="hint" style="margin-top:12px">${item.L===0?'Choose the answer':'Now type it from memory'} · ${esc(TOPICS[c.topic].icon)} ${esc(TOPICS[c.topic].short||TOPICS[c.topic].name)}</div><div class="prompt">${prompt}</div>${body}<div class="fb" id="fb" role="status"></div><div class="row"><button onclick="lrnMove(-1)" ${LRN.i===0?'disabled':''}>← Previous</button><button id="lrnUnknown" onclick="lrnUnknown()">🤷 I don't know</button><button class="primary" id="nx" hidden onclick="lrnMove(1)">Continue →</button></div></div>`;
+ const input=document.getElementById('tin');
+ if(input){
+  input.value=item.draft||'';
+  input.oninput=()=>{item.draft=input.value;};
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();lrnType();}};
+  if(!item.result)input.focus();
+ }
+ if(item.result)lrnFeedback();
+}
+function lrnMove(delta){
+ if(delta<0&&LRN.i===0||delta>0&&!LRN.cur.result)return;
+ LRN.i+=delta;lrnShow();
+}
+function lrnMark(ok,yours,unknown,index){
+ const {c}=LRN.cur;LRN.cur.result={ok,yours,unknown,index};
+ S.lrn[c.id]=ok?Math.min(2,lvl(c)+1):0;LRN.res.push(ok);
+ if(ok){S.xp+=4;playCorrectChime();}else{markCardForReview(c);if(unknown)playReviewChime();}
+ bumpDay();save();hud();lrnFeedback();
+}
+function lrnFeedback(){
+ const {c,ans,result:{ok,yours,unknown,index}}=LRN.cur;
+ const typed=document.querySelector('.typed');
+ if(typed)typed.querySelectorAll('input,button').forEach(control=>control.disabled=true);
+ document.querySelectorAll('.choices button').forEach(b=>{
+  b.disabled=true;const k=+b.dataset.k;
+  if(LRN.cur.ch[k]===ans)b.classList.add('right');else if(k===index)b.classList.add('wrong');
+ });
+ document.getElementById('lrnUnknown').disabled=true;
+ const fb=document.getElementById('fb');fb.className=ok?'fb show answer-correct':'fb show';
+ const verdict=ok?'Correct!':unknown?"I don't know. Answer: ":'Not yet. Answer: ';
+ fb.innerHTML=`<div class="verdict ${ok?'good':'bad'}">${verdict}${ok?'':esc(ans)}</div>${!ok&&yours?`<div class="hint">You wrote: ${esc(yours)}</div>`:''}${!ok?'<div class="hint">Added to Flashcards review.</div>':''}${c.why?`<div>${safeH(c.why)}</div>`:''}`;
+ StudyWalk.readExplanation(fb,ans,c.why);
+ const next=document.getElementById('nx');next.hidden=false;next.focus();
+}
+function lrnPick(k){const item=LRN.cur;if(item.result||item.ch[k]===undefined)return;lrnMark(item.ch[k]===item.ans,'',false,k)}
+function lrnType(){
+ const item=LRN.cur,v=document.getElementById('tin').value.trim();
+ if(item.result||!v)return;
+ const a=stripH(item.ans);lrnMark(sameA(v,a)||fuzzyEq(v,a),v,false);
+}
+function lrnUnknown(){if(LRN&&!LRN.cur.result)lrnMark(false,'',true)}
+document.addEventListener('keydown',e=>{
+ if(!LRN||screen!=='play'||!LRN.cur||!document.getElementById('lrnUnknown')||e.defaultPrevented||e.target.closest?.('input,button,select,textarea,summary,a'))return;
+ if(LRN.cur.result&&e.key==='Enter'){e.preventDefault();lrnMove(1);}
+ else if(LRN.cur.L===0&&/^[1-4]$/.test(e.key))lrnPick(+e.key-1);
+});
 function lrnRecap(){const r=LRN.res.filter(Boolean).length;view.innerHTML=`<div class="card"><h2>Round done: ${r} / ${LRN.res.length}</h2>${lrnBar()}<div class="row"><button class="primary" onclick="lrnRound()">Next round →</button><button onclick="playHub()">Back to Play</button></div></div>`}
 function lrnDone(){view.innerHTML=`<div class="card"><h2>🎉 You mastered every card in this set!</h2>${lrnBar()}<div class="row"><button class="primary" onclick="LRN.deck.forEach(c=>S.lrn[c.id]=0);save();lrnRound()">Start over</button><button onclick="examSetup()">📝 Take a practice test</button><button onclick="playHub()">Back to Play</button></div></div>`}
 /*V2-TEST-END*/

@@ -1509,15 +1509,16 @@ async function checkCorrectFeedback(browser){
     await correct.waitFor();
     assert.equal((await notes()).length,2,'Resuming shows the box silently');
     await page.getByRole('button',{name:'Next question'}).click();
+    await page.waitForFunction(()=>performance.now()/1000>=answerChimeUntil);
     await page.getByRole('button',{name:/I don\x27t know/}).click();
     assert.equal(await correct.count(),0);
-    assert.equal((await notes()).length,2,'Missed answers are silent');
+    assert.deepEqual(await notes(),[523.25,783.99,440,349.23],'An explicit reveal plays the distinct review chime');
     await page.getByRole('button',{name:'Back to practice',exact:true}).click();
     await page.getByRole('button',{name:'Cumulative final review (25)'}).click();
     await page.locator('#view .card > button').nth(await labAnswerIndex()).click();
     await page.getByText(/^Answer recorded\./).waitFor();
     assert.equal(await correct.count(),0);
-    assert.equal((await notes()).length,2,'A deferred exam answer never signals correctness');
+    assert.equal((await notes()).length,4,'A deferred exam answer never signals correctness');
     const waitForChime=()=>page.waitForFunction(()=>performance.now()/1000>=answerChimeUntil);
     for(const course of ['cpsc222','arizonadriving','faa107']){
       await waitForChime();
@@ -1547,7 +1548,7 @@ async function checkCorrectFeedback(browser){
     assert.match(await page.locator('#accessReviewResult.answer-correct').innerText(),/^16 of 16/);
     assert.equal((await notes()).length,beforeLab+4);
     await page.getByRole('button',{name:'Settings'}).click();
-    await page.getByRole('checkbox',{name:'Chime for correct answers'}).uncheck();
+    await page.getByRole('checkbox',{name:'Chimes for correct answers and review'}).uncheck();
     await page.getByRole('button',{name:'Close settings'}).click();
     await page.reload();
     await page.waitForFunction(()=>window.studyUpgrades);
@@ -1555,7 +1556,9 @@ async function checkCorrectFeedback(browser){
     const choice=await page.evaluate(()=>cur.choices.indexOf(cur.answer));
     await page.locator('#qc .choices button').nth(choice).click();
     assert.match(await page.locator('#fb.answer-correct').innerText(),/^Correct!/);
-    assert.deepEqual(await notes(),[],'Muted feedback persists after reload and keeps the green box');
+    await page.locator('#nx').click();
+    await page.locator('#unknownBtn').click();
+    assert.deepEqual(await notes(),[],'Muting persists after reload for both the correct and review chimes');
   }finally{await page.close();}
 }
 

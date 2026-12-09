@@ -208,6 +208,13 @@ function installStudyUpgrades() {
     const controls=document.createElement('div');
     question.after(controls);
     control(controls,()=>questionSpeech(question),'Read test question',{groupLabel:'Practice test playback'});
+    const reveal=view.querySelector('#qc .fb.show');
+    if(EX?.unknown?.[EX.i]&&reveal){
+      const item=EX.items[EX.i];
+      const explanation=document.createElement('div');reveal.after(explanation);
+      control(explanation,()=>speechText(reveal),'Read explanation',{groupLabel:'Explanation playback'});
+      if(item.q)StudyWalk.offerQuestion(explanation,item.q);
+    }
   };
   const baseReviewOpen=trOpen;
   trOpen=function(){
@@ -227,7 +234,7 @@ function installStudyUpgrades() {
     stopGames();stop();ids=gIds(ids);const now=Date.now(),seen=S.recall||{};
     const deck=selectedCards(ids).sort((a,b)=>(seen[a.id]?.due||0)-(seen[b.id]?.due||0));
     const due=deck.filter(c=>!seen[c.id]||(seen[c.id].due||0)<=now);
-    recall={ids,deck:(due.length?due:deck).slice(0,10),i:0,good:0,revealed:false};
+    recall={ids,deck:(due.length?due:deck).slice(0,10),i:0,good:0,cards:[]};
     screen='play';drawNav();drawRecall();
   }
   function drawRecall(){
@@ -236,27 +243,46 @@ function installStudyUpgrades() {
     const title=document.createElement('h2');title.textContent='🧠 Recall Sprint';card.appendChild(title);
     if(!recall?.deck.length){const p=document.createElement('p');p.textContent='Add a few flashcards in these topics to play.';card.appendChild(p);return;}
     if(recall.i>=recall.deck.length){const p=document.createElement('p');p.textContent='Round complete: '+recall.good+' remembered out of '+recall.deck.length+'. Cards will return on their due dates.';card.appendChild(p);const again=document.createElement('button');again.textContent='Another round';again.onclick=()=>startRecall(recall.ids);card.appendChild(again);return;}
-    const c=recall.deck[recall.i];recall.cardShownAt=Date.now();const status=document.createElement('p');status.className='study-due';status.textContent='Card '+(recall.i+1)+' / '+recall.deck.length+' · '+(TOPICS[c.topic]?.name||'Study card')+' · '+(S.recall?.[c.id]?'Review':'New');card.appendChild(status);
+    const c=recall.deck[recall.i],state=recall.cards[recall.i]??={shownAt:Date.now()};const status=document.createElement('p');status.className='study-due';status.textContent='Card '+(recall.i+1)+' / '+recall.deck.length+' · '+(TOPICS[c.topic]?.name||'Study card')+' · '+(S.recall?.[c.id]?'Review':'New');card.appendChild(status);
     const prompt=document.createElement('p');prompt.className='study-recall-prompt';prompt.textContent=plain(c.front);card.appendChild(prompt);
     const instruction=document.createElement('p');instruction.textContent='Say or type an answer from memory before revealing it. Self-grade honestly.';card.appendChild(instruction);
-    const draft=document.createElement('textarea');draft.setAttribute('aria-label','Your recall answer');draft.placeholder='Optional: type your answer here';draft.style.cssText='width:100%;min-height:88px';card.appendChild(draft);
+    const draft=document.createElement('textarea');draft.setAttribute('aria-label','Your recall answer');draft.placeholder='Optional: type your answer here';draft.style.cssText='width:100%;min-height:88px';draft.value=state.draft||'';
+    draft.oninput=()=>{state.draft=draft.value;};draft.disabled=state.rated!==undefined;card.appendChild(draft);
     control(card,()=>prompt.textContent,'Read prompt');
     const reveal=document.createElement('button');reveal.className='primary';reveal.textContent='Reveal answer';card.appendChild(reveal);
     const unknown=document.createElement('button');unknown.textContent="🤷 I don't know";card.appendChild(unknown);
     const answer=document.createElement('div');answer.className='study-recall-answer';answer.hidden=true;answer.textContent=plain(c.back);card.appendChild(answer);
     const playback=document.createElement('div');card.appendChild(playback);
+    const previous=document.createElement('button');previous.textContent='Previous card';previous.disabled=recall.i===0;
+    previous.onclick=()=>{recall.i--;drawRecall();};card.appendChild(previous);
     const result=document.createElement('div');result.className='row';card.appendChild(result);
-    reveal.onclick=()=>{recall.revealed=true;reveal.disabled=true;unknown.disabled=true;answer.hidden=false;
+    const next=()=>{
+      const b=document.createElement('button');b.textContent='Next card';b.className='primary';result.appendChild(b);
+      b.onclick=()=>{if(state.rated===undefined)rate(c,false);else{recall.i++;drawRecall();}};
+    };
+    const showAnswer=()=>{
+      state.revealed=true;reveal.disabled=true;unknown.disabled=true;answer.hidden=false;
       stop();
       control(playback,()=>answer.textContent,'Read answer',{groupLabel:'Answer playback'});
-      [['Try again',false],['I remembered it',true]].forEach(([label,ok])=>{const b=document.createElement('button');b.textContent=label;result.appendChild(b);b.onclick=()=>rate(c,ok);});
+      if(c.why){
+        const explanation=document.createElement('p');explanation.textContent=plain(c.why);answer.after(explanation);
+        StudyWalk.readExplanation(playback,c.back,c.why);
+      }
+      if(state.unknown||state.rated!==undefined){next();return;}
+      [['Try again',false],['I remembered it',true]].forEach(([label,ok])=>{
+        const b=document.createElement('button');b.textContent=label;result.appendChild(b);b.onclick=()=>rate(c,ok);
+      });
     };
-    unknown.onclick=()=>{if(recall.revealed)return;reveal.onclick();markCardForReview(c);result.replaceChildren();const next=document.createElement('button');next.textContent='Next card';next.className='primary';next.onclick=()=>rate(c,false);result.appendChild(next);};
+    reveal.onclick=showAnswer;
+    unknown.onclick=()=>{if(state.revealed)return;state.unknown=true;window.playReviewChime?.();markCardForReview(c);showAnswer();};
+    if(state.revealed)showAnswer();
   }
   function rate(c,ok){
-    if(!recall?.revealed)return;recall.revealed=false;S.recall=S.recall||{};
+    const state=recall?.cards[recall.i];
+    if(!state?.revealed||state.rated!==undefined)return;
+    state.rated=ok;S.recall=S.recall||{};
     const now=Date.now(),prior=S.recall[c.id]||{},previous=prior.level||0,level=ok?Math.min(previous+1,4):0;
-    const elapsedMs=Math.min(300000,Math.max(1000,now-(recall.cardShownAt||now)));
+    const elapsedMs=Math.min(300000,Math.max(1000,now-(state.shownAt||now)));
     const history=Array.isArray(prior.history)?prior.history.slice(-39):[];
     history.push({at:now,correct:!!ok,delayed:!!prior.seen&&now-prior.seen>=20*60*60*1000,elapsedMs});
     S.recall[c.id]={level,due:now+(ok?[0,1,3,7,14][level]*day:0),seen:now,history};

@@ -170,6 +170,18 @@ function installCs315Walkthroughs() {
     return drawResult(t,treeSlots(updated,labels.length),labels,treeSVG(updated));
   }
 
+  function bstRootSuccessor({slots}) {
+    const root=slotTree(slots);
+    const t=trace(treeSVG(root,[root.k],{[root.k]:'remove'}),
+      'The root has two children. Its inorder successor is the smallest key in its right subtree.');
+    const path=StudyWalk.bstSuccessorFrom(root);
+    path.forEach((node,i)=>t.add(treeSVG(root,[node.k],{[node.k]:'candidate'}),
+      i===0?'Follow the right link to reach the subtree with larger keys.':
+        'Follow the left link to find a smaller candidate in that subtree.'));
+    const updated=bstDel(root,root.k);
+    return t.finish(updated.k,treeSVG(updated,[updated.k],{[updated.k]:'new root'}));
+  }
+
   function heapDrawing({heap,insertKey},labels) {
     const remove=insertKey===undefined;
     const {frames,heap:result}=StudyWalk.heapFrom(remove?heap:[...heap,insertKey],remove);
@@ -887,7 +899,7 @@ function installCs315Walkthroughs() {
   }
 
   const families = {hashHome, hashPositions, hashTable, hashChain, hashLoad, hashParameters,
-    treeFacts, treeFormula, expressionOrder, postfixValue, tagMatch, stackPermutation, queueIndex,
+    treeFacts, treeFormula, bstRootSuccessor, expressionOrder, postfixValue, tagMatch, stackPermutation, queueIndex,
     balanceFrom, avlCase, avlSequence, btreeSplit, skipSearch, graphTrace, recursion, setTrace, pointerTrace, loopGrowth, simplifyGrowth, logarithm, growthCompare, sortFixed, heapFixed, btreeFixed, huffmanFixed, hashRule, structureProgram, fixedLoop, primNext, relax};
   function compute(family, data) { return families[family](data); }
   const fixedQuestions=new Map();

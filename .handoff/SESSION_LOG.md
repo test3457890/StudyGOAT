@@ -96,3 +96,15 @@
 - Inventoried the built-in topic and exam lab questions, added data-driven traces only to CS 315, and preserved the separate assessment feedback timing.
 - The new browser suite compares 240 samples per newly traced generator or graph mode with independent reference answers. It also checks earlier trace rendering, fixed lab answers, and keyboard navigation at 390 pixels.
 - Fixed-entry coverage remains partial. See the inventory for the remaining prompts and their source IDs.
+
+## 2026-12-08 Study navigation and answer feedback
+
+- Grouped December 8 release notes under one date in the app and GitHub changelog. Added the backward navigation, feedback, and release checks to [Lessons Learned](LESSONS_LEARNED.md).
+- Added backward navigation and answer replay to shared practice, mixed quizzes, Flashcards, Learn, Recall Sprint, Audio Recall, CS 315 labs, algorithm games, the Technician pool, and Build Exam. Blitz and Lightning can review completed items while the game clock is paused.
+- Added a muted-by-setting review tone, text explanations, and on-demand speech for immediate feedback. Scored exam feedback remains deferred.
+- Added the exact BST root-40 case as a visual trace. The final diagram uses 50 as the root and removes its old occurrence from the right subtree.
+
+## 2026-12-08 Study navigation regression checklist
+
+- Combined the school account and StudyGOAT review recommendations in [Lessons Learned](LESSONS_LEARNED.md). The checklist covers earlier save formats, malformed sessions, UI replay, timers, speech fallback, exact-question traces, and release verification. Changes in this checkpoint are limited to handoff documentation.
+- Both `Verify study programs` workflows passed on app commit `7d3f66d543401f38a0e2883eb3f67461bb89c643`. [PR #98](https://github.com/test3457890/StudyGOAT/pull/98) remains in draft for review of the final candidate.

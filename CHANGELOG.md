@@ -2,30 +2,17 @@
 
 ## December 8, 2026
 
-Build `2026.12.08.4`.
+Build `2026.12.08.5` includes builds `2026.12.08.1` through `2026.12.08.4`.
 
+- Added visual walkthroughs for all 43 CS 315 question generators and selected fixed questions.
+- Review earlier flashcards and questions without losing the current item or counting answers twice in supported study modes.
+- I don’t know can play a short review chime and show a walkthrough or an explanation with read-aloud controls.
 - Added Cisco Junior Cybersecurity Analyst prep with 12 guided lessons, 36 original questions, and three interactive defensive cases.
 - Added 30 federal, technical cybersecurity, and emergency management study modules with 60 lessons and 120 original questions.
-
-## December 8, 2026
-
-Build `2026.12.08.3`.
-
 - Added Network+ N10-009 preparation with 30 guided lessons, including five interactive cases, and 80 original questions with a 50-question weighted practice option.
 - Added supplemental DoD CUI, DoD Cyber Awareness Challenge and cyber supply chain risk preparation with 21 lessons and 42 original questions.
 - Generated a full 64-course inventory with separate academic and NCVEC scopes, category navigation, and a detailed state and DC directory.
-
-
-## December 8, 2026
-
-Build `2026.12.08.2`.
-
 - CS 315 Hash table practice has a clearer layout for formulas, slots, and typed answers on desktop and mobile.
-
-## December 8, 2026
-
-Build `2026.12.08.1`.
-
 - CS 315 adds generated hash table practice with typed answers and worked steps for linear and quadratic probing, double hashing, chaining, and deletion and search.
 
 ## December 7, 2026

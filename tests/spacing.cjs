@@ -35,7 +35,7 @@ const screens=[
   ['CS 315 exam practice',"enterCourse('cs315');cs315Lab.home()"],
   ['CS 315 topic search results',"document.querySelector('.choice-search-inline input').value='tree';document.querySelector('.choice-search-inline input').dispatchEvent(new Event('input'))"],
   ['Final Cram',"view.querySelector('.cs315-practice-actions button').click()"],
-  ['CS 315 mixed practice prompt',"cs315Lab.home();[...view.querySelectorAll('button')].find(b=>b.textContent==='Mixed five questions').click()"],
+  ['CS 315 mixed practice prompt',"cs315Lab.home();[...view.querySelectorAll('button')].find(b=>b.textContent==='Mixed five questions').click();Object.assign(S.cs315Lab.session,{ids:[243,244],options:{243:[0,1,2,3],244:[0,1,2,3]}});cs315Lab.home();[...view.querySelectorAll('button')].find(b=>b.textContent==='Resume saved questions').click()"],
   ['CS 315 mixed practice unknown feedback',"[...view.querySelectorAll('button')].find(b=>b.textContent.includes(\"I don't know\")).click()"],
   ['CS 315 mixed practice open walkthrough',"view.querySelector('.walk-trigger').click()"],
   ['CS 315 mixed practice closed walkthrough',"view.querySelector('[data-step=close]').click()"],
