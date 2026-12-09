@@ -54,3 +54,4 @@
 - `npm test` and `npm run catalog:check` passed. The nine existing Chromium scripts and the new CS 315 walkthrough script passed.
 - The new test validates 6,480 generated cases against independent answers across 23 newly covered generators and five graph variants. It checks start and final frames for 4,800 cases from the 20 prior generators, and checks visual frames and keyed answers for 140 fixed exam lab exercises.
 - The keyboard and diagram controls passed at 390 CSS pixels. Screenshots in `docs/screenshots/cs315-coverage/` show AVL, B-tree, and Dijkstra walkthroughs.
+- The dedicated hash lab also passed 1,440 questions against an independent slot simulator, with 240 cases for each mode including Mixed.

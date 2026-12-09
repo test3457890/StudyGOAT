@@ -247,6 +247,36 @@ function graphAnswer(d) {
   return d.candidates.find(edge=>!picked.includes(edge));
 }
 
+function hashLabReference({keys,homeFactor,method}){
+  const size=10;
+  const slots=Array(size).fill(null);
+  const checks=[];
+  const probe=(key,i)=>{
+    const home=(key*homeFactor)%size;
+    const offset=method==='double'?i*(key*3%size):method==='quadratic'?i*i:i;
+    return (home+offset)%size;
+  };
+  for(const key of keys){
+    if(method==='chaining'){
+      const home=probe(key,0);
+      slots[home]=slots[home]===null?String(key):slots[home]+' → '+key;
+      checks.push(home);
+      continue;
+    }
+    const open=Array.from({length:size},(_,i)=>probe(key,i)).find(i=>slots[i]===null);
+    assert.notEqual(open,undefined,'valid generated exercise');
+    slots[open]=key;
+    checks.push(open);
+  }
+  if(method==='deletion'){
+    slots[checks[1]]='DEL';
+    let probes=1;
+    while(slots[probe(keys[2],probes-1)]!==keys[2])probes++;
+    return {slots,checks:[checks[2],probes]};
+  }
+  return {slots,checks};
+}
+
 (async()=>{
   const browser=await chromium.launch({headless:true,
     ...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
@@ -315,7 +345,11 @@ function graphAnswer(d) {
     const source=fs.readFileSync('courses/cs315-exam-lab.js','utf8');
     const anchor='  window.cs315Lab={home:homeLab,cheatSheet:cheatSheetPage};';
     assert.ok(source.includes(anchor));
-    await page.addScriptTag({content:source.replace(anchor,'  window.walkTestLab={rows,drawExercises,drawingSetup,drawPosition,labRowTrace};')});
+    const makeAnchor='    const make=(keys,homeFactor)=>{';
+    assert.ok(source.includes(makeAnchor));
+    await page.addScriptTag({content:source
+      .replace(anchor,'  window.walkTestLab={rows,drawExercises,drawingSetup,drawPosition,labRowTrace,hashPracticeProblem};')
+      .replace(makeAnchor,makeAnchor+' window.hashWalkTestInput={keys,homeFactor,method};')});
     const fixed=await page.evaluate(()=>{
       const {rows,drawExercises,drawingSetup,drawPosition,labRowTrace}=walkTestLab;
       const items=[];
@@ -335,6 +369,26 @@ function graphAnswer(d) {
     assert.equal(fixed.length,140);
     for(const [id,answer,expected] of fixed)assert.equal(answer,expected,id);
 
+    const labHash=await page.evaluate(()=>{
+      let seed=73;
+      const oldRandom=Math.random;
+      Math.random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2**32;};
+      try{
+        return ['linear','quadratic','double','chaining','deletion','mixed'].flatMap(mode=>Array.from({length:240},()=>{
+          const q=walkTestLab.hashPracticeProblem(mode,false);
+          const steps=q.walk();
+          if(steps.some(s=>!s.viz)||steps.length<2)throw Error(mode+' has a missing visual');
+          return {input:window.hashWalkTestInput,answer:q.fields.map(f=>f.answer),table:q.table};
+        }));
+      }finally{Math.random=oldRandom;}
+    });
+    assert.equal(labHash.length,1440);
+    for(const q of labHash){
+      const expected=hashLabReference(q.input);
+      assert.deepEqual(q.answer,expected.checks,q.input.method+' hash fields');
+      assert.deepEqual(q.table,expected.slots,q.input.method+' hash table');
+    }
+
     await page.evaluate(()=>{enterCourse('cs315');practice('graph',()=>genGraph('dij'));});
     await page.locator('#unknownBtn').click();
     await page.getByRole('button',{name:'Walk me through it'}).click();
@@ -350,6 +404,6 @@ function graphAnswer(d) {
     while(await next.isEnabled())await next.click();
     assert.equal(await walker.locator('.stepbox').textContent(),'Answer: '+await page.evaluate(()=>cur.answer));
     assert.deepEqual(errors,[]);
-    console.log(`PASS: ${fixtures.length} generated traces (${names.length} generators, 240 per mode), ${priorCount} existing traces, ${fixed.length} fixed lab entries, and phone-width controls`);
+    console.log(`PASS: ${fixtures.length} generated traces (${names.length} generators, 240 per mode), ${priorCount} existing traces, ${fixed.length} fixed lab entries, ${labHash.length} generated hash lab cases, and phone-width controls`);
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
