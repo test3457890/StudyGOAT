@@ -1,5 +1,11 @@
 # Latest verified tests
 
+## Windows launcher revision lookup
+
+- Windows PowerShell passed the Git reference parser and the installer rollback and preservation fixtures.
+- The fixed launcher downloaded and installed `ef0811c` from GitHub in a disposable older Windows copy, kept the test backup and rollback files, and reported up to date on a second check.
+- Verified the new update control on the hosted page. [PR #100's final checks](https://github.com/test3457890/StudyGOAT/actions/runs/48359601682) passed the pool, catalog, unit, Chromium and Windows installer suites.
+
 ## Windows updater draft
 
 - Windows PowerShell passed the installer regression for path validation, nested runtime dependencies, preserving unrelated local files and rollback when a file is locked.

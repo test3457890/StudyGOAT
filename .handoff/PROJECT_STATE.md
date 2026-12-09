@@ -4,7 +4,8 @@
 
 - Branch `feat/studygoat-windows-updates` starts from `28fb7e7`. Review the [Windows updater PR](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Fstudygoat-windows-updates) and use `git rev-parse HEAD` for its checkpoint.
 - The ZIP launcher checks GitHub before opening the same app path. It asks before installation and saves previous app files for recovery. Git clones reuse the existing fast-forward updater. The hosted app checks its published build from What’s new.
-- Changed the launcher and ZIP update script, app update controls, user guide, test coverage and CI. Draft release verification is the next action. The offline study prototype remains separate.
+- [PR #100](https://github.com/test3457890/StudyGOAT/pull/100) merged at `ef0811c` after GitHub passed the catalog, unit, browser and Windows updater checks. Confirmed the update control on GitHub Pages.
+- The first live Windows check encountered GitHub REST's anonymous rate limit and preserved the saved app. Branch `fix/studygoat-launcher-discovery` switches to GitHub's public Git reference endpoint. Use `git rev-parse HEAD` for the checkpoint and verify the follow-up PR and a real ZIP update before marking the launcher ready.
 
 - `fix/control-spacing` includes the provider-source merge [PR #95](https://github.com/test3457890/StudyGOAT/pull/95) at `0e4fab2`. [PR #97](https://github.com/test3457890/StudyGOAT/pull/97) carries the combined layout fix. Run `git rev-parse HEAD` to resolve the current checkpoint.
 - The CS 315 mixed practice walkthrough and advance controls use a shared wrapping row. The expanded audit covers 54 rendered states at four widths. See [lessons learned](LESSONS_LEARNED.md).

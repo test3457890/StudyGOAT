@@ -1,5 +1,10 @@
 # Tasks
 
+## Windows updater rollout
+
+- Merged the hosted update check and Windows launcher in [PR #100](https://github.com/test3457890/StudyGOAT/pull/100).
+- The revision lookup fix passed the Windows installer regression and updated a disposable older copy from GitHub while preserving a local backup and rollback files. Next action: pass GitHub verification, merge the follow-up, and recheck the official ZIP.
+
 ## Completed
 
 - Recovered draft PR #90 and compared the prior Work snapshot with the draft branch.
