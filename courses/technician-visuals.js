@@ -615,6 +615,15 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
         <button type="button" id="cram-drill" ${poolIsCurrent() ? '' : 'disabled'}>Start ${topic} drill</button>
       </div>
       ${poolIsCurrent() ? '' : '<p>The drill is outside the pool validity period.</p>'}
+      <details class="radio-formula"><summary>Write-along math videos &amp; full 409 Q&amp;A cram</summary>
+        <ul>
+          <li><a href="https://youtu.be/3XLhYSIFsKU" target="_blank" rel="noopener noreferrer">Full 409 Q&amp;A Exam Cram (2x Repeat + 10 Quizzes)</a></li>
+          <li><a href="https://youtu.be/akkN8_uP7BU" target="_blank" rel="noopener noreferrer">Math Part 1: Ohm&#39;s Law Triangle (Write-Along)</a></li>
+          <li><a href="https://youtu.be/YAzxeKsXo2U" target="_blank" rel="noopener noreferrer">Math Part 2: Power Triangle PIE (Write-Along)</a></li>
+          <li><a href="https://youtu.be/DFdNlyjpiYM" target="_blank" rel="noopener noreferrer">Math Part 3: Decibels 3-6-10 Shortcut (Write-Along)</a></li>
+          <li><a href="https://youtu.be/kXGTI-q4j3I" target="_blank" rel="noopener noreferrer">Math Part 4: Metric Jumps &amp; Wavelength 300/MHz (Write-Along)</a></li>
+        </ul>
+      </details>
     </section>`;
     document.getElementById('cram-topic').onchange = event => {
       openCram(event.target.value);
