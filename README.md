@@ -2,6 +2,14 @@
 
 StudyGOAT is an independent browser-based learning platform with lessons, quizzes, flashcards, games, mistake review, and saved progress. Its learning library includes data structures and algorithms, discrete mathematics, ethical hacking, certification preparation, and selected driving topics for all 50 states and DC. Built-in lessons and practice work without an AI key.
 
+## Lightweight and space-saving by design
+
+StudyGOAT keeps your device storage free by running as a compact browser app instead of a heavy desktop installer:
+
+- **No gigabytes of bundled video:** Video lessons stream on demand from YouTube links instead of downloading large MP4 files onto your computer.
+- **Fast, lightweight updates:** The hosted app stays current when refreshed and includes built-in update checking in **What's new**, so new lessons and video libraries arrive without reinstalling anything.
+- **Tiny local footprint:** Only your study progress and notes are saved locally in your browser, with an optional lightweight JSON backup export.
+
 ## Independence and responsible use
 
 StudyGOAT is not an official university course or an endorsed institutional resource. It supports independent learning and does not award academic credit or credentials. Some original academic modules were developed with reference to university course materials, including supplied lecture material and quiz examples; see the content notes and changelog for provenance. Redistribution permissions for those inputs have not been independently verified. Use only materials you are authorized to share or upload, and follow applicable academic integrity and intellectual property policies. Do not use the application to obtain unauthorized assistance on graded work.
