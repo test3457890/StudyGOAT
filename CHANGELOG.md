@@ -1,5 +1,12 @@
 # Changelog
 
+## December 16, 2026
+
+Build `2026.12.16.1`.
+
+- Added Auto-Play Cram (409 official 2026-2030 NCVEC Technician Q&A with adjustable speed, think pauses, 2x/3x answer repeat, section filter, and flagged review deck).
+- Added the complete 13-video Ham Cram library inside Amateur Radio Technician covering T1 through T0 (Full 409 Cram, 15:00 Fade-to-Black Sleep Study, 4-part Math series, 4-part Electronics & Safety series, and 3-part Rules, Operating & Antennas series).
+
 ## December 9, 2026
 
 Build `2026.12.09.1`.
