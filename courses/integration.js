@@ -100,19 +100,26 @@ function technicianPoolStart(){
 }
 function technicianPoolDrill(topic,ids){
   if(CC!=='technician'||!technicianPoolIsCurrent())return;
-  const deck=CERT.technicianPool.questions.filter(q=>q.group.startsWith(topic)&&ids.includes(q.id));
-  if(deck.length!==ids.length){technicianPoolOpen();return;}
+  const pool=CERT.technicianPool;
+  const answers=technicianPoolProgress();
+  const deck=ids ? pool.questions.filter(q=>q.group.startsWith(topic)&&ids.includes(q.id))
+    : pool.groups.filter(group=>group.startsWith(topic)).map(group=>{
+      const candidates=pool.questions.filter(q=>q.group===group);
+      const missed=candidates.filter(q=>answers[q.id]?.correct===false);
+      return pick(missed.length ? missed : candidates);
+    });
+  if(!deck.length||(ids&&deck.length!==ids.length)){technicianPoolOpen();return;}
   technicianPoolOpen();
   const question=document.getElementById('poolQuestion');
   document.getElementById('poolSetup').hidden=true;
   const bar=document.createElement('section');
   bar.className='card';
   bar.innerHTML=`<h2>${esc(topic)} NCVEC drill</h2><div class="row radio-drill-actions">
-    <button type="button">Back to picture guide</button>
+    <button type="button">${ids?'Back to picture guide':'Back to Ham Cram'}</button>
     <button type="button">Open full question pool</button>
   </div>`;
   const [back,fullPool]=bar.querySelectorAll('button');
-  back.onclick=()=>window.technicianVisuals.open(topic);
+  back.onclick=()=>ids ? window.technicianVisuals.open(topic) : window.technicianVisuals.openCram(topic);
   fullPool.onclick=technicianPoolOpen;
   question.before(bar);
   poolSession={deck:shuffle(deck),index:0,answered:false,correct:0,answers:{},drillTopic:topic,drafts:{}};
@@ -331,6 +338,7 @@ home = function() {
     <div class="row">
       <button class="primary" onclick="technicianVisuals.open('T1')">T1 FCC rules picture guide</button>
       <button class="primary" onclick="technicianVisuals.open('T5')">T5 Electrical principles picture guide</button>
+      <button onclick="technicianVisuals.openCram()">Ham Cram</button>
       <button onclick="technicianPoolOpen()">Study all 409 NCVEC questions</button>
     </div>
   </section>`);

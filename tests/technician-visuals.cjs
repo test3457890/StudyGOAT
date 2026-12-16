@@ -35,6 +35,38 @@ async function openTechnician(page) {
     assert.equal(earlierProgress.T6C02.correct, false);
     await page.getByRole('button', {name: 'Back to Technician lessons'}).click();
 
+    await page.getByRole('button', {name: 'Ham Cram', exact: true}).click();
+    const topicPicker = page.getByLabel('Choose a topic', {exact: true});
+    const videoUrls = new Set();
+    for (const topic of ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T0']) {
+      await topicPicker.selectOption(topic);
+      const url = await page.getByRole('link', {name: /on YouTube/}).getAttribute('href');
+      assert.match(url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
+      videoUrls.add(url);
+    }
+    assert.equal(videoUrls.size, 10);
+    await topicPicker.selectOption('T6');
+    await page.getByText('Reveal answer', {exact: true}).click();
+    assert(await page.getByText(/A capacitor stores energy/).isVisible());
+    await page.getByRole('button', {name: 'Start T6 drill'}).click();
+    const groups = new Set();
+    const seen = [];
+    for (let i = 0; i < 4; i++) {
+      const question = await page.locator('#poolQuestion').innerText();
+      const id = question.match(/T6[A-D][0-9]{2}/)[0];
+      groups.add(id.slice(0, 3));
+      seen.push(id);
+      await page.getByRole('button', {name: "I don't know"}).click();
+      await page.getByRole('button', {name: 'Check answer'}).click();
+      await page.getByRole('button', {name: 'Next question'}).click();
+    }
+    assert.equal(groups.size, 4);
+    assert(seen.includes('T6C02'));
+    assert.match(await page.locator('#poolQuestion').innerText(), /0 correct out of 4/);
+    await page.getByRole('button', {name: 'Back to Ham Cram'}).click();
+    assert.equal(await topicPicker.inputValue(), 'T6');
+    await page.getByRole('button', {name: 'Back to Technician topics'}).click();
+    const postCramProgress = await page.evaluate(() => S.technicianPool.answers);
     const block = page.locator('#radio-guide-walkthrough');
     await page.getByRole('button', {name: 'T1 FCC rules picture guide'}).click();
     assert.match(await block.innerText(), /Step 1 of 8/);
@@ -58,7 +90,7 @@ async function openTechnician(page) {
     assert.equal(await page.locator('#poolQuestion .choices button').first().getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#poolFeedback').innerText(), '');
     assert(await page.getByRole('button', {name: 'Next question'}).isDisabled());
-    assert.deepEqual(await page.evaluate(() => S.technicianPool.answers), earlierProgress);
+    assert.deepEqual(await page.evaluate(() => S.technicianPool.answers), postCramProgress);
 
     const id = (await page.locator('#poolQuestion .card > p').first().innerText()).match(/T1[A-F][0-9]{2}/)[0];
     const wrong = await page.evaluate(id => (window.STUDYGOAT_CATALOG.technicianPool.questions
@@ -84,7 +116,7 @@ async function openTechnician(page) {
     assert(await page.locator('#poolMissed').isChecked());
     assert.match(await page.locator('#poolMatch').innerText(), /^6 questions/);
     assert.equal(await page.locator('#poolExam').isEnabled(), true);
-    assert.deepEqual(await page.evaluate(() => S.technicianPool.answers.T6C02), earlierProgress.T6C02);
+    assert.deepEqual(await page.evaluate(() => S.technicianPool.answers.T6C02), postCramProgress.T6C02);
 
     await page.getByRole('button', {name: 'Back to Technician lessons'}).click();
     await page.getByRole('button', {name: 'T5 Electrical principles picture guide'}).click();
@@ -96,6 +128,10 @@ async function openTechnician(page) {
     await page.getByRole('button', {name: 'T5 Electrical principles picture guide'}).click();
     assert(await page.getByRole('button', {name: 'Practice 6 NCVEC questions'}).isDisabled());
 
+    await page.getByRole('button', {name: 'Back to Technician topics'}).click();
+    await page.getByRole('button', {name: 'Ham Cram', exact: true}).click();
+    assert(await page.getByRole('button', {name: 'Start T1 drill'}).isDisabled());
+
     const exportPath = path.join(dir, 'StudyGOAT.html');
     await fs.writeFile(exportPath, await page.evaluate(() => getPristine()), 'utf8');
     const offline = await browser.newContext({offline: true, viewport: {width: 320, height: 844}});
@@ -104,6 +140,12 @@ async function openTechnician(page) {
     await exported.clock.setFixedTime(currentPoolDate);
     await exported.goto(pathToFileURL(exportPath).href);
     await openTechnician(exported);
+    await exported.getByRole('button', {name: 'Ham Cram', exact: true}).click();
+    await exported.getByLabel('Choose a topic', {exact: true}).selectOption('T9');
+    await exported.getByRole('button', {name: 'Start T9 drill'}).click();
+    assert.match(await exported.locator('#poolQuestion').innerText(), /Question 1 of 2 · T9/);
+    await exported.getByRole('button', {name: 'Back to Ham Cram'}).click();
+    await exported.getByRole('button', {name: 'Back to Technician topics'}).click();
     await exported.getByRole('button', {name: 'T5 Electrical principles picture guide'}).click();
     assert.match(await exported.locator('#radio-guide-walkthrough').innerText(), /Step 1 of 7/);
     await exported.getByLabel('Jump to a step', {exact: true}).selectOption('2');

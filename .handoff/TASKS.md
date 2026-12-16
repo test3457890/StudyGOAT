@@ -1,5 +1,10 @@
 # Tasks
 
+## Technician Ham Cram
+
+- [x] Connect all ten subelements to videos, recall prompts and the existing pool grading workflow.
+- [ ] Review the draft and browser checks before publishing.
+
 ## Technician picture guides
 
 - [x] Adapt the FCC rules and electrical principles guides and connect each one to six official questions.

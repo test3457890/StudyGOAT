@@ -1,5 +1,9 @@
 # Amateur Radio Technician
 
+## Technician Ham Cram
+
+Open **Certifications → Amateur Radio Technician → Ham Cram**. Choose one of the ten subelements, watch its optional YouTube lesson, answer the recall prompt aloud, then reveal the explanation. The short drill picks one official question per group in that topic and prioritizes saved misses. Use **Back to Ham Cram** to choose another topic. T1 and T5 also link to their videos from their picture guides. Videos open in a separate tab and require an internet connection. Recall and drills are included in the standalone export. The T9 video teaches antenna fundamentals from an earlier series. Use StudyGOAT’s 2026–2030 pool for exam questions.
+
 Updated November 13, 2026. The course now has 78 guided lessons and 106 original concept questions, including two lessons for each of the 35 published groups. Separate pool study now contains all 409 public-domain NCVEC questions, all three published diagrams and original StudyGOAT explanations for every answer. All 409 pool items are included once across the group walkthroughs. Independent review and practical instruction remain pending.
 
 ## Study and practice exams
