@@ -36,7 +36,7 @@ async function openTechnician(page) {
     await page.getByRole('button', {name: 'Back to Technician lessons'}).click();
 
     await page.getByRole('button', {name: 'Ham Cram', exact: true}).click();
-    const topicPicker = page.getByLabel('Choose a topic');
+    const topicPicker = page.getByLabel('Choose a topic', {exact: true});
     const videoUrls = new Set();
     for (const topic of ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T0']) {
       await topicPicker.selectOption(topic);
@@ -141,7 +141,7 @@ async function openTechnician(page) {
     await exported.goto(pathToFileURL(exportPath).href);
     await openTechnician(exported);
     await exported.getByRole('button', {name: 'Ham Cram', exact: true}).click();
-    await exported.getByLabel('Choose a topic').selectOption('T9');
+    await exported.getByLabel('Choose a topic', {exact: true}).selectOption('T9');
     await exported.getByRole('button', {name: 'Start T9 drill'}).click();
     assert.match(await exported.locator('#poolQuestion').innerText(), /Question 1 of 2 · T9/);
     await exported.getByRole('button', {name: 'Back to Ham Cram'}).click();
