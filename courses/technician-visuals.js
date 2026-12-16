@@ -615,13 +615,18 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
         <button type="button" id="cram-drill" ${poolIsCurrent() ? '' : 'disabled'}>Start ${topic} drill</button>
       </div>
       ${poolIsCurrent() ? '' : '<p>The drill is outside the pool validity period.</p>'}
-      <details class="radio-formula"><summary>Write-along math videos &amp; full 409 Q&amp;A cram</summary>
+      <details class="radio-formula"><summary>Video library: 409 Q&amp;A cram, sleep study, math &amp; electronics series</summary>
         <ul>
           <li><a href="https://youtu.be/3XLhYSIFsKU" target="_blank" rel="noopener noreferrer">Full 409 Q&amp;A Exam Cram (2x Repeat + 10 Quizzes)</a></li>
+          <li><a href="https://youtu.be/maiWXiGe--o" target="_blank" rel="noopener noreferrer">Sleep Study: All 409 Q&amp;A with Calm Rain &amp; 15:00 Fade to Black</a></li>
           <li><a href="https://youtu.be/akkN8_uP7BU" target="_blank" rel="noopener noreferrer">Math Part 1: Ohm&#39;s Law Triangle (Write-Along)</a></li>
           <li><a href="https://youtu.be/YAzxeKsXo2U" target="_blank" rel="noopener noreferrer">Math Part 2: Power Triangle PIE (Write-Along)</a></li>
           <li><a href="https://youtu.be/DFdNlyjpiYM" target="_blank" rel="noopener noreferrer">Math Part 3: Decibels 3-6-10 Shortcut (Write-Along)</a></li>
           <li><a href="https://youtu.be/kXGTI-q4j3I" target="_blank" rel="noopener noreferrer">Math Part 4: Metric Jumps &amp; Wavelength 300/MHz (Write-Along)</a></li>
+          <li><a href="https://youtu.be/PbL08D6fMOI" target="_blank" rel="noopener noreferrer">Electronics Part 1: Core Components (Sketch-Along)</a></li>
+          <li><a href="https://youtu.be/gyFykjoeU1g" target="_blank" rel="noopener noreferrer">Electronics Part 2: Reading Exam Schematics T-1, T-2, T-3</a></li>
+          <li><a href="https://youtu.be/RvQMAeb1FYA" target="_blank" rel="noopener noreferrer">Electronics Part 3: Station Chain, Dummy Load &amp; Multimeters</a></li>
+          <li><a href="https://youtu.be/bkOrtEoFIeY" target="_blank" rel="noopener noreferrer">Electronics Part 4: Electrical, Tower &amp; RF Safety Rules</a></li>
         </ul>
       </details>
     </section>`;
