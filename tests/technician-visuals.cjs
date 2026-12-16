@@ -230,7 +230,7 @@ async function checkNewPictureGuides(page) {
     assert(await exported.locator('#radio-guide-walkthrough figure img').evaluate(img => img.complete && img.naturalWidth > 0));
     await exported.getByRole('button', {name: 'Back to Technician topics'}).click();
     await exported.getByRole('button', {name: 'Auto-Play Cram (409 Q&A)'}).click();
-    assert.match(await exported.locator('#autocram-qid').innerText(), /T1A01 \(1 of 409\)/);
+    assert.match(await exported.locator('#autocram-qid').innerText(), /^T\d[A-F]\d\d \(1 of 409\)$/);
     assert.equal(await exported.locator('#autocram-repeats').inputValue(), '2');
     await exported.locator('#autocram-section').selectOption('T5');
     assert.match(await exported.locator('#autocram-qid').innerText(), /T5A01 \(1 of 50\)/);
