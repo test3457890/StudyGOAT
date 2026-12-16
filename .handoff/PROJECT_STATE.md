@@ -1,5 +1,9 @@
 # Project state
 
+## Technician Ham Cram
+
+Branch `feature/technician-ham-cram` adds ten topic videos, recall prompts and group-balanced short drills to Technician Topics. The existing T1 and T5 guides link to the same videos.
+
 ## Technician picture guides
 
 - Branch `feat/technician-visual-study` starts from `main` at `4808d69`. The locally verified app commit is `e10f470`. Use `git rev-parse HEAD` for the current checkpoint and check the [Technician draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-visual-study) for GitHub verification.

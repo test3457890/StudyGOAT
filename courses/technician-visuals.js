@@ -137,6 +137,53 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
     }
   };
 
+  const cramTopics = {
+    T1: ['FCC rules', 'hr-s8DpkMBM', 'When must you give your call sign?', 'At least every ten minutes during a communication and at its end.'],
+    T2: ['Operating procedures', 'wYgdqLnnq8w', 'What is the difference between simplex and repeater operation?', 'Simplex uses the same frequency in both directions. A conventional repeater listens on one frequency and retransmits on another.'],
+    T3: ['Radio waves', 'vNJJcWyqA5c', 'What happens to wavelength when frequency doubles?', 'Wavelength halves. In free space, wavelength in meters is approximately 300 divided by frequency in MHz.'],
+    T4: ['Station setup', '3Lmu86tkzhk', 'A receiver hisses between signals. Which control can quiet it?', 'Squelch mutes the receiver until a signal reaches the selected threshold.'],
+    T5: ['Electrical principles', 'btN7RYJT9LU', 'What current flows through 6 ohms with 12 volts across it?', 'Ohm’s law gives I = V ÷ R, so 12 ÷ 6 = 2 amperes.'],
+    T6: ['Electronic components', 'gq_fRvK2wrg', 'How do capacitors and inductors store energy?', 'A capacitor stores energy in an electric field. An inductor stores energy in a magnetic field.'],
+    T7: ['Station equipment and measurements', 'acTYUn7QdL4', 'What does an SWR meter help you check?', 'How well the antenna system impedance matches the feed line. A 1:1 standing wave ratio indicates a match at the measurement point.'],
+    T8: ['Signals and operating modes', 'IT_1hT1UnQk', 'In FM, what changes with the information being sent?', 'The instantaneous frequency of the carrier varies with the modulating signal.'],
+    T9: ['Antennas and feed lines', 'tG4O0DhHXeg', 'How does a beam antenna provide gain?', 'It concentrates radiation in particular directions. The antenna itself adds no transmitter power.'],
+    T0: ['Safety', '44KrF6ZZyK4', 'Which factors affect RF exposure near an antenna?', 'Consider frequency, power, antenna pattern, distance and the fraction of time the station transmits.']
+  };
+
+  function videoLink(topic) {
+    const [title, id] = cramTopics[topic];
+    return `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Watch ${esc(title)} on YouTube</a>`;
+  }
+
+  function openCram(topic = 'T1') {
+    if (CC !== 'technician' || !Object.hasOwn(cramTopics, topic)) return;
+    stopPoolTimer();
+    window.studyUpgrades?.stop();
+    screen = 'techniciancram';
+    LS = cur = quiz = activePrep = null;
+    drawNav();
+    const [title, , prompt, answer] = cramTopics[topic];
+    view.innerHTML = `<section class="card radio-guide">
+      <button type="button" onclick="home()">Back to Technician topics</button>
+      <h2 tabindex="-1" id="cram-heading">Ham Cram</h2>
+      <label for="cram-topic">Choose a topic</label>
+      <select id="cram-topic">${Object.entries(cramTopics).map(([key, [name]]) =>
+        `<option value="${key}" ${key === topic ? 'selected' : ''}>${key} · ${esc(name)}</option>`).join('')}</select>
+      <h3>${esc(title)}</h3>
+      <p>${videoLink(topic)} <span class="hint">(opens a new tab, requires internet)</span></p>
+      <p>${esc(prompt)}</p><details><summary>Reveal answer</summary><p>${esc(answer)}</p></details>
+      <p>Try one question from each group in ${topic}. Previously missed questions come first within each group.</p>
+      <button type="button" id="cram-drill" class="primary" ${poolIsCurrent() ? '' : 'disabled'}>Start ${topic} drill</button>
+      ${poolIsCurrent() ? '' : '<p>The drill is outside the pool validity period.</p>'}
+    </section>`;
+    document.getElementById('cram-topic').onchange = event => {
+      openCram(event.target.value);
+      document.getElementById('cram-topic').focus();
+    };
+    document.getElementById('cram-drill').onclick = () => startDrill(topic);
+    document.getElementById('cram-heading').focus();
+  }
+
   function formatStep(step) {
     const viz = step.triangle
       ? `<div class="radio-formula-cue" role="img" aria-label="${esc(step.triangle[0])} above ${esc(step.triangle[1])} and ${esc(step.triangle[2])}"><strong>${esc(step.triangle[0])}</strong><span>${esc(step.triangle[1])}</span><span>${esc(step.triangle[2])}</span></div>`
@@ -170,6 +217,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
     view.innerHTML = `<section class="card radio-guide" aria-labelledby="radio-guide-title">
       <div class="row"><button type="button" onclick="home()">Back to Technician topics</button></div>
       <h2 id="radio-guide-title" tabindex="-1">${esc(heading)}</h2>
+      <p>${videoLink(topic)} <span class="hint">(opens a new tab, requires internet)</span></p>
       <label for="radio-guide-step">Jump to a step</label>
       <select id="radio-guide-step">
         ${guide.steps.map((step, index) => `<option value="${index}">${index + 1}. ${esc(step.title)}</option>`).join('')}
@@ -210,5 +258,5 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
     document.getElementById('radio-guide-title').focus();
   }
 
-  window.technicianVisuals = {open};
+  window.technicianVisuals = {open, openCram};
 }

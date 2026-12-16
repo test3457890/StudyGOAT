@@ -1,5 +1,9 @@
 # Latest verified tests
 
+## Technician Ham Cram
+
+JavaScript syntax checks passed for the two edited course scripts and the extended Technician browser test. A local Node harness rendered all ten topics and exercised selection from all 35 groups, including priority for a saved miss. The workspace Chromium wrapper lacks its browser executable. Check GitHub Actions for the browser suite.
+
 ## Technician picture guides
 
 - Edge 159.0.4402.55 on Windows passed the browser suite and the 59-state control-spacing audit at 320, 390, 768 and 1366 pixels. Guide formula disclosures, selected answers, graded feedback and navigation were checked at the largest built-in text size. The standalone HTML opened in an offline browser context and rendered lessons, formulas, official questions and explanations.
