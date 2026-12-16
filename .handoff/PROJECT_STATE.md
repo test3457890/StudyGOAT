@@ -2,7 +2,7 @@
 
 ## Technician picture guides
 
-- Branch `feat/technician-visual-study` starts from `main` at `4808d69`. Resolve the local checkpoint with `git rev-parse HEAD`.
+- Branch `feat/technician-visual-study` starts from `main` at `4808d69`. The locally verified app commit is `e10f470`. Use `git rev-parse HEAD` for the current checkpoint and check the [Technician draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-visual-study) for GitHub verification.
 - Technician Topics opens the T1 and T5 guides adapted from Ham Cram. The guides use the shared stepper and save one position per topic. Each guide opens a six-question drill from the existing NCVEC bank. Grades use the existing pool progress, and saved misses can be filtered to the topic.
 - The hosted and exported app use the same guide code. The current picture-guide coverage is FCC rules and electrical principles. The regular course continues to cover all 35 groups. See [local tests](TEST_RESULTS.md).
 

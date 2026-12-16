@@ -4,7 +4,7 @@
 
 - [x] Adapt the FCC rules and electrical principles guides and connect each one to six official questions.
 - [x] Check step restore, answer reveal, topic-specific missed review, responsive controls and the standalone export.
-- [ ] Open a draft PR after publication authorization and verify the checks on its exact head.
+- [ ] Check GitHub Actions on the exact head of the [Technician draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-visual-study) before release review.
 
 ## CS 315 Windows offline prototype
 
