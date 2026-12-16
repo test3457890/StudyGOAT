@@ -338,6 +338,7 @@ home = function() {
     <div class="row">
       <button class="primary" onclick="technicianVisuals.open('T1')">T1 FCC rules picture guide</button>
       <button class="primary" onclick="technicianVisuals.open('T5')">T5 Electrical principles picture guide</button>
+      <button class="primary" onclick="technicianVisuals.openAutoCram()">Auto-Play Cram (409 Q&amp;A)</button>
       <button onclick="technicianVisuals.openCram()">Ham Cram</button>
       <button onclick="technicianPoolOpen()">Study all 409 NCVEC questions</button>
     </div>

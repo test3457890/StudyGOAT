@@ -593,6 +593,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
   function openCram(topic = 'T1') {
     if (CC !== 'technician' || !Object.hasOwn(cramTopics, topic)) return;
     stopPoolTimer();
+    stopAutoCram();
     window.studyUpgrades?.stop();
     screen = 'techniciancram';
     LS = cur = quiz = activePrep = null;
@@ -610,6 +611,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
       <p>Try one question from each group in ${topic}. Previously missed questions come first within each group.</p>
       <div class="row radio-drill-actions">
         <button type="button" id="cram-picture-guide" class="primary">Open ${topic} picture guide</button>
+        <button type="button" id="cram-auto-play">Auto-Play ${topic} Q&amp;A</button>
         <button type="button" id="cram-drill" ${poolIsCurrent() ? '' : 'disabled'}>Start ${topic} drill</button>
       </div>
       ${poolIsCurrent() ? '' : '<p>The drill is outside the pool validity period.</p>'}
@@ -620,6 +622,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
     };
     document.getElementById('cram-drill').onclick = () => startDrill(topic);
     document.getElementById('cram-picture-guide').onclick = () => open(topic);
+    document.getElementById('cram-auto-play').onclick = () => openAutoCram(topic);
     document.getElementById('cram-heading').focus();
   }
 
@@ -663,6 +666,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
     const guide = guides[topic];
     const steps = guide.steps.map(formatStep);
     stopPoolTimer();
+    stopAutoCram();
     window.studyUpgrades?.stop();
     screen = 'technicianvisual';
     LS = null;
@@ -719,5 +723,317 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
     document.getElementById('radio-guide-title').focus();
   }
 
-  window.technicianVisuals = {open, openCram};
+  let autoCramToken = 0;
+  let autoCramPlaying = false;
+
+  function stopAutoCram() {
+    autoCramPlaying = false;
+    autoCramToken++;
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+  }
+
+  function openAutoCram(initialTopic = 'ALL') {
+    if (CC !== 'technician') return;
+    const allPool = window.STUDYGOAT_CATALOG?.technicianPool?.questions || [];
+    if (!allPool.length) return;
+    stopPoolTimer();
+    stopAutoCram();
+    window.studyUpgrades?.stop();
+    screen = 'technicianautocram';
+    LS = null;
+    cur = null;
+    quiz = null;
+    activePrep = null;
+    drawNav();
+
+    const topicKeys = ['T1','T2','T3','T5','T6','T7','T8','T9','T4','T0'];
+    const selectedStart = topicKeys.includes(initialTopic) ? initialTopic : 'ALL';
+    const flagged = new Set(Array.isArray(S.technicianCramFlags) ? S.technicianCramFlags : []);
+
+    view.innerHTML = `<section class="card radio-guide radio-autocram" aria-labelledby="autocram-heading">
+      <div class="row">
+        <button type="button" id="autocram-back">Back to Technician topics</button>
+        <button type="button" id="autocram-cram">Ham Cram topics</button>
+      </div>
+      <div class="row radio-autocram-head">
+        <h2 id="autocram-heading" tabindex="-1">Auto-Play Cram (409 Official Q&amp;A)</h2>
+        <span class="pill" id="autocram-phase" aria-live="polite">Ready</span>
+      </div>
+      <p class="hint">Reads each official 2026-2030 NCVEC question, pauses so you can think, then reads and repeats the keyed answer.</p>
+      <div class="radio-cram-controls">
+        <label>Section
+          <select id="autocram-section">
+            <option value="ALL">All ${allPool.length} questions</option>
+            ${topicKeys.map(k => `<option value="${k}" ${k === selectedStart ? 'selected' : ''}>${k} · ${esc(cramTopics[k][0])}</option>`).join('')}
+            <option value="FLAGGED">Flagged for review</option>
+          </select>
+        </label>
+        <label>Repeat answer
+          <select id="autocram-repeats">
+            <option value="1">1 time</option>
+            <option value="2" selected>2 times (Recommended)</option>
+            <option value="3">3 times</option>
+          </select>
+        </label>
+        <label>Voice speed (<span id="autocram-rate-val">0.95x</span>)
+          <input id="autocram-rate" type="range" min="0.65" max="1.5" step="0.05" value="0.95">
+        </label>
+        <label>Pause before answer (<span id="autocram-think-val">2.0s</span>)
+          <input id="autocram-think" type="range" min="0" max="8" step="0.5" value="2.0">
+        </label>
+        <label>Pause after answer (<span id="autocram-between-val">2.5s</span>)
+          <input id="autocram-between" type="range" min="0.5" max="8" step="0.5" value="2.5">
+        </label>
+        <label>Voice
+          <select id="autocram-voice"><option value="">Default system voice</option></select>
+        </label>
+      </div>
+      <div class="row radio-cram-toggles">
+        <label><input type="checkbox" id="autocram-hide"> Hide answer until spoken</label>
+        <label><input type="checkbox" id="autocram-choices"> Show all 4 choices</label>
+        <label><input type="checkbox" id="autocram-shuffle"> Shuffle order</label>
+      </div>
+      <div class="radio-cram-card" id="autocram-card">
+        <div class="row radio-autocram-head">
+          <strong id="autocram-qid"></strong>
+          <button type="button" id="autocram-flag">Flag for review</button>
+        </div>
+        <h3 id="autocram-question"></h3>
+        <div class="radio-cram-answer" id="autocram-answer-box">
+          <div class="hint" id="autocram-answer-label">Correct answer</div>
+          <p id="autocram-answer-text"></p>
+        </div>
+        <ul class="radio-cram-choices" id="autocram-choices-list" hidden></ul>
+      </div>
+      <div class="row radio-drill-actions">
+        <button type="button" id="autocram-prev">Previous</button>
+        <button type="button" id="autocram-play" class="primary">Play Auto-Cram</button>
+        <button type="button" id="autocram-repeat">Repeat answer</button>
+        <button type="button" id="autocram-next">Next</button>
+      </div>
+    </section>`;
+
+    const byId = id => document.getElementById(id);
+    const phaseEl = byId('autocram-phase');
+    const secEl = byId('autocram-section');
+    const repEl = byId('autocram-repeats');
+    const rateEl = byId('autocram-rate');
+    const thinkEl = byId('autocram-think');
+    const betweenEl = byId('autocram-between');
+    const voiceEl = byId('autocram-voice');
+    const hideEl = byId('autocram-hide');
+    const choicesToggleEl = byId('autocram-choices');
+    const shuffleEl = byId('autocram-shuffle');
+    const qidEl = byId('autocram-qid');
+    const flagBtn = byId('autocram-flag');
+    const qEl = byId('autocram-question');
+    const ansBoxEl = byId('autocram-answer-box');
+    const ansLabelEl = byId('autocram-answer-label');
+    const ansTextEl = byId('autocram-answer-text');
+    const choicesListEl = byId('autocram-choices-list');
+    const playBtn = byId('autocram-play');
+
+    let deck = [];
+    let index = 0;
+    let revealed = true;
+
+    function populateVoices() {
+      if (typeof speechSynthesis === 'undefined') return;
+      const voices = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      if (!voices.length) return;
+      const prev = voiceEl.value;
+      voiceEl.innerHTML = voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+      if (prev && voices.some(v => v.name === prev)) {
+        voiceEl.value = prev;
+      } else {
+        const natural = voices.find(v => /Natural|Andrew|Aria|Guy|Jenny|Zira|David/i.test(v.name));
+        if (natural) voiceEl.value = natural.name;
+      }
+    }
+    if (typeof speechSynthesis !== 'undefined') {
+      speechSynthesis.onvoiceschanged = populateVoices;
+      populateVoices();
+    }
+
+    function speakText(text, token) {
+      return new Promise(resolve => {
+        if (token !== autoCramToken || typeof speechSynthesis === 'undefined') { resolve(false); return; }
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = Number(rateEl.value);
+        const chosen = speechSynthesis.getVoices().find(v => v.name === voiceEl.value);
+        if (chosen) u.voice = chosen;
+        u.onend = () => resolve(token === autoCramToken);
+        u.onerror = () => resolve(token === autoCramToken);
+        speechSynthesis.speak(u);
+      });
+    }
+
+    function pauseMs(ms, token) {
+      return new Promise(resolve => setTimeout(() => resolve(token === autoCramToken), ms));
+    }
+
+    function renderCard() {
+      const item = deck[index];
+      if (!item) return;
+      const letter = 'ABCD'[item.answer];
+      const correctText = item.choices[item.answer];
+      qidEl.textContent = `${item.id} (${index + 1} of ${deck.length})`;
+      qEl.textContent = item.q;
+      const isFlagged = flagged.has(item.id);
+      flagBtn.textContent = isFlagged ? 'Flagged' : 'Flag for review';
+      flagBtn.setAttribute('aria-pressed', String(isFlagged));
+      if (revealed) {
+        ansBoxEl.classList.remove('is-hidden');
+        ansLabelEl.textContent = `Correct answer (${letter})`;
+        ansTextEl.textContent = correctText;
+      } else {
+        ansBoxEl.classList.add('is-hidden');
+        ansLabelEl.textContent = 'Answer hidden';
+        ansTextEl.textContent = 'Think of the answer, or click here to reveal.';
+      }
+      if (choicesToggleEl.checked) {
+        choicesListEl.hidden = false;
+        choicesListEl.innerHTML = item.choices.map((choice, ci) =>
+          `<li class="${revealed && ci === item.answer ? 'is-correct' : ''}">${'ABCD'[ci]}. ${esc(choice)}</li>`).join('');
+      } else {
+        choicesListEl.hidden = true;
+      }
+    }
+
+    function buildDeck() {
+      stopAutoCram();
+      playBtn.textContent = 'Play Auto-Cram';
+      phaseEl.textContent = 'Ready';
+      const sec = secEl.value;
+      if (sec === 'ALL') {
+        deck = [...allPool];
+      } else if (sec === 'FLAGGED') {
+        deck = allPool.filter(q => flagged.has(q.id));
+        if (!deck.length) {
+          deck = [allPool[0]];
+          phaseEl.textContent = 'No flagged items yet';
+        }
+      } else {
+        deck = allPool.filter(q => q.id.startsWith(sec));
+      }
+      if (shuffleEl.checked) {
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+      }
+      index = 0;
+      revealed = !hideEl.checked;
+      renderCard();
+    }
+
+    async function runPlayback() {
+      autoCramPlaying = true;
+      const token = ++autoCramToken;
+      playBtn.textContent = 'Pause';
+      while (autoCramPlaying && token === autoCramToken && index < deck.length) {
+        const item = deck[index];
+        revealed = !hideEl.checked;
+        renderCard();
+        phaseEl.textContent = 'Reading question';
+        if (!await speakText(item.q, token)) break;
+        const thinkMs = Number(thinkEl.value) * 1000;
+        if (thinkMs > 0) {
+          phaseEl.textContent = `Pause (${thinkEl.value}s)`;
+          if (!await pauseMs(thinkMs, token)) break;
+        }
+        revealed = true;
+        renderCard();
+        const reps = Number(repEl.value);
+        const ans = item.choices[item.answer];
+        for (let r = 1; r <= reps; r++) {
+          if (token !== autoCramToken) break;
+          phaseEl.textContent = `Speaking answer (${r} of ${reps})`;
+          const prefix = r === 1 ? 'Answer: ' : 'Again, the answer is: ';
+          if (!await speakText(prefix + ans, token)) break;
+          if (r < reps && !await pauseMs(1200, token)) break;
+        }
+        if (token !== autoCramToken) break;
+        phaseEl.textContent = `Next in ${betweenEl.value}s`;
+        if (!await pauseMs(Number(betweenEl.value) * 1000, token)) break;
+        if (index < deck.length - 1) {
+          index++;
+        } else {
+          stopAutoCram();
+          playBtn.textContent = 'Play Auto-Cram';
+          phaseEl.textContent = 'Finished deck';
+          break;
+        }
+      }
+    }
+
+    async function repeatOnce() {
+      const wasPlaying = autoCramPlaying;
+      stopAutoCram();
+      const token = ++autoCramToken;
+      const item = deck[index];
+      revealed = true;
+      renderCard();
+      const reps = Number(repEl.value);
+      const ans = item.choices[item.answer];
+      for (let r = 1; r <= reps; r++) {
+        if (token !== autoCramToken) break;
+        phaseEl.textContent = `Repeating (${r} of ${reps})`;
+        if (!await speakText((r === 1 ? 'Answer: ' : 'Again: ') + ans, token)) break;
+        if (r < reps) await pauseMs(1100, token);
+      }
+      phaseEl.textContent = 'Ready';
+      if (wasPlaying) runPlayback();
+    }
+
+    byId('autocram-back').onclick = () => { stopAutoCram(); home(); };
+    byId('autocram-cram').onclick = () => { stopAutoCram(); openCram(topicKeys.includes(secEl.value) ? secEl.value : 'T1'); };
+    playBtn.onclick = () => {
+      if (autoCramPlaying) {
+        stopAutoCram();
+        playBtn.textContent = 'Play Auto-Cram';
+        phaseEl.textContent = 'Paused';
+      } else {
+        runPlayback();
+      }
+    };
+    byId('autocram-prev').onclick = () => {
+      const was = autoCramPlaying;
+      stopAutoCram();
+      if (index > 0) index--;
+      revealed = !hideEl.checked;
+      renderCard();
+      if (was) runPlayback();
+    };
+    byId('autocram-next').onclick = () => {
+      const was = autoCramPlaying;
+      stopAutoCram();
+      if (index < deck.length - 1) index++;
+      revealed = !hideEl.checked;
+      renderCard();
+      if (was) runPlayback();
+    };
+    byId('autocram-repeat').onclick = repeatOnce;
+    ansBoxEl.onclick = () => { revealed = true; renderCard(); };
+    flagBtn.onclick = () => {
+      const id = deck[index].id;
+      if (flagged.has(id)) flagged.delete(id); else flagged.add(id);
+      S.technicianCramFlags = [...flagged];
+      save();
+      renderCard();
+    };
+    secEl.onchange = buildDeck;
+    shuffleEl.onchange = buildDeck;
+    hideEl.onchange = () => { revealed = !hideEl.checked; renderCard(); };
+    choicesToggleEl.onchange = renderCard;
+    rateEl.oninput = () => { byId('autocram-rate-val').textContent = Number(rateEl.value).toFixed(2) + 'x'; };
+    thinkEl.oninput = () => { byId('autocram-think-val').textContent = Number(thinkEl.value).toFixed(1) + 's'; };
+    betweenEl.oninput = () => { byId('autocram-between-val').textContent = Number(betweenEl.value).toFixed(1) + 's'; };
+
+    buildDeck();
+    byId('autocram-heading').focus();
+  }
+
+  window.technicianVisuals = {open, openCram, openAutoCram, stopAutoCram};
 }

@@ -397,6 +397,20 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .radio-dipole{display:grid;justify-items:center;color:var(--blue);font-size:1.5em;line-height:1.1;margin-block:0 .65em}
 .radio-dipole-wire{width:min(100%,8em);height:.35em;background:linear-gradient(90deg,var(--gold) 47%,transparent 47% 53%,var(--gold) 53%) center/100% 2px no-repeat}
 .radio-guide .step-visual figure{margin:0 auto .5em}
+.radio-autocram-head{justify-content:space-between;align-items:center}
+.radio-cram-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18ch),1fr));gap:var(--control-gap);margin-block:.75em}
+.radio-cram-controls label{display:grid;gap:.3em;font-size:.92em}
+.radio-cram-controls input[type="range"]{width:100%}
+.radio-cram-toggles{margin-block:.5em 1em;gap:var(--control-gap)}
+.radio-cram-toggles label{display:inline-flex;align-items:center;gap:.45em}
+.radio-cram-card{border:1px solid var(--line);border-radius:12px;padding:1em;background:var(--reading-inset,#0d1727);margin-block:.75em 1em}
+.radio-cram-card h3{margin:.5em 0 .75em;line-height:1.4}
+.radio-cram-answer{border:2px solid var(--green,#34d399);border-radius:10px;padding:.85em;background:rgba(16,185,129,.12);cursor:pointer}
+.radio-cram-answer.is-hidden{border-color:var(--line);background:transparent}
+.radio-cram-answer p{margin:.35em 0 0;font-size:1.1em;font-weight:700}
+.radio-cram-choices{list-style:none;padding:0;margin:.75em 0 0;display:grid;gap:.45em}
+.radio-cram-choices li{border:1px solid var(--line);border-radius:8px;padding:.55em .75em}
+.radio-cram-choices li.is-correct{border-color:var(--green,#34d399);font-weight:700}
 .radio-circuit{position:relative;margin:.7em .5em;height:2em;border:2px solid var(--blue);border-radius:4px}
 .radio-circuit::before,.radio-circuit::after{content:"";position:absolute;top:0;width:1.2em;height:.6em;border:2px solid var(--gold);background:var(--panel);transform:translate(-50%,-50%)}
 .radio-circuit.series{border:0;background:linear-gradient(var(--blue),var(--blue)) center/100% 2px no-repeat}
@@ -3976,7 +3990,7 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261208networkgov"></script>
-<script src="courses/technician-visuals.js?v=20261215alltechguides"></script>
-<script src="courses/integration.js?v=20261215alltechguides"></script>
+<script src="courses/technician-visuals.js?v=20261216autocram"></script>
+<script src="courses/integration.js?v=20261216autocram"></script>
 </body>
 </html>
