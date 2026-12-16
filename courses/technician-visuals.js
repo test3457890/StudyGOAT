@@ -1,5 +1,5 @@
 /* Technician picture guides adapted from the Ham Cram T1 and T5 prototypes. */
-function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
+function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poolFigure}) {
   const guides = {
     T1: {
       title: 'FCC rules',
@@ -71,6 +71,172 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
         }
       ]
     },
+    T2: {
+      title: 'Operating procedures',
+      drill: ['T2A07', 'T2A08', 'T2B01', 'T2B02', 'T2C02', 'T2C09'],
+      steps: [
+        {
+          title: 'Simplex and repeaters',
+          visual: [['Simplex', 'Station A ↔ Station B on one frequency'], ['Repeater', 'Station A → repeater input → repeater output → Station B']],
+          idea: 'A repeater listens on its input and retransmits on its output. The offset is the difference between those frequencies. With simplex, nearby stations can talk directly on one frequency.',
+          say: 'Which repeater frequency does your radio transmit on? What does offset mean?',
+          notes: ['Simplex uses one frequency directly.', 'Repeater offset = difference between input and output.'],
+          refs: 'T2A07, T2A11, T2B09'
+        },
+        {
+          title: 'Call anyone or call one station',
+          visual: [['CQ', 'Call any station'], ['Directed call', 'Their call sign, then yours']],
+          idea: 'For a general voice call, repeat CQ a few times, say “this is” and give your call sign. Then pause to listen. To call one station, give that station’s call sign followed by yours.',
+          say: 'How would your call change if you knew exactly which station you wanted?',
+          notes: ['CQ calls any station.', 'Target one station by using its call sign first.'],
+          refs: 'T2A04, T2A06, T2A08'
+        },
+        {
+          title: 'Repeater access and reverse',
+          visual: [['CTCSS', 'An access tone sent with the signal'], ['Reverse', 'Listen on the repeater input']],
+          idea: 'A repeater can use a low-frequency CTCSS tone to decide whether to open. The reverse setting lets you hear the other station directly on the repeater input. That can help you judge whether simplex would work.',
+          say: 'Which tool helps open a repeater? Which one helps you check direct range?',
+          notes: ['CTCSS is a tone for access.', 'Reverse listens to the input frequency.'],
+          refs: 'T2B01, T2B02, T2B09'
+        },
+        {
+          title: 'Digital repeater settings',
+          visual: [['Color code', 'Access setting for the repeater'], ['Talkgroup', 'Selects a conversation group']],
+          idea: 'With DMR, the repeater color code and the talkgroup serve different purposes. The color code helps the radio access the repeater. The talkgroup ID tells the system which conversation group you want.',
+          say: 'Which setting is for repeater access? Which setting picks the group?',
+          notes: ['DMR color code = repeater access.', 'DMR talkgroup ID = traffic for a group.'],
+          refs: 'T2B07, T2B12, T2B14'
+        },
+        {
+          title: 'Follow the net control station',
+          flow: true,
+          visual: [['Net control', 'Calls the net to order'], ['Stations', 'Check in when directed'], ['Messages', 'Pass traffic in order']],
+          idea: 'Net control coordinates who transmits. On a directed net, wait for net control unless reporting an emergency. Formal messages exchanged by stations are called traffic.',
+          say: 'What does net control do, and when can you speak without being called?',
+          notes: ['Net control directs communication.', 'On a directed net, wait for direction except when reporting an emergency.'],
+          refs: 'T2C02, T2C05, T2C07'
+        },
+        {
+          title: 'Emergency communications',
+          visual: [['Routine operation', 'FCC rules apply'], ['Immediate danger', 'Part 97 addresses urgent safety communications']],
+          idea: 'Part 97 permits essential communications for immediate safety of life or immediate protection of property when normal systems are unavailable. Work within the conditions for the emergency or distress exception.',
+          say: 'What makes the exam’s emergency exception different from routine operation?',
+          notes: ['FCC rules also apply during emergency operations.', 'Remember immediate danger and normal communications unavailable.'],
+          refs: 'T2C01, T2C09 · 47 CFR §§ 97.403–97.405'
+        }
+      ]
+    },
+    T3: {
+      title: 'Radio waves and propagation',
+      drill: ['T3A01', 'T3A04', 'T3B06', 'T3B08', 'T3C04', 'T3C06'],
+      steps: [
+        {
+          title: 'Multipath can strengthen or weaken a signal',
+          visual: [['Direct path', 'One copy of the signal arrives'], ['Reflected path', 'A second copy arrives by a different route'], ['At the receiver', 'The copies add or cancel']],
+          idea: 'Signals can reach the same receiver by more than one path. Small changes in position can change how these copies combine, which helps explain the rapid flutter heard in a moving vehicle.',
+          say: 'Why can a signal get stronger or weaker as a vehicle moves?',
+          notes: ['Multipath produces multiple versions of the same signal.', 'Those copies can reinforce or cancel each other.'],
+          refs: 'T3A01, T3A06, T3A08'
+        },
+        {
+          title: 'Polarization is the direction of the electric field',
+          visual: [['Vertical polarization', '↕ Electric field is vertical'], ['Horizontal polarization', '↔ Electric field is horizontal']],
+          idea: 'A vertical antenna and a horizontal antenna are cross-polarized. For a direct link, this mismatch normally weakens the received signal.',
+          say: 'What field defines polarization, and what happens when the two antennas are cross-polarized?',
+          notes: ['Polarization follows the electric field.', 'Cross-polarization reduces received signal strength.'],
+          refs: 'T3A03, T3A04, T3B02'
+        },
+        {
+          title: 'Frequency and wavelength',
+          visual: [['150 MHz', '300 ÷ 150 ≈ 2 meters'], ['300 MHz', '300 ÷ 300 ≈ 1 meter']],
+          idea: 'Wavelength is the distance between repeating points on a wave. In free space, divide 300 by frequency in MHz to find approximate wavelength in meters. Doubling frequency cuts wavelength in half.',
+          say: 'If you double the frequency, why does the wavelength get shorter?',
+          notes: ['Wavelength in meters ≈ 300 ÷ frequency in MHz.', 'Radio waves in free space travel at the speed of light.'],
+          refs: 'T3B04, T3B05, T3B06'
+        },
+        {
+          title: 'Recognize the frequency ranges',
+          visual: [['HF', '3 to 30 MHz'], ['VHF', '30 to 300 MHz'], ['UHF', '300 to 3,000 MHz']],
+          idea: 'Look for the boundary numbers 3, 30, 300, and 3,000 MHz. Each range spans a factor of ten. The 2-meter frequency of 146.52 MHz is in VHF.',
+          say: 'Which range contains 146.52 MHz? What is the lower edge of UHF?',
+          notes: ['HF covers 3–30 MHz and VHF covers 30–300 MHz.', 'UHF covers 300–3,000 MHz.'],
+          refs: 'T3B08, T3B09, T3B10'
+        },
+        {
+          title: 'Ionospheric paths',
+          flow: true,
+          visual: [['Transmitting station', 'Radio wave leaves the ground'], ['Ionosphere', 'Some signals bend back toward Earth'], ['Distant station', 'Receives beyond the horizon']],
+          idea: 'Long-distance ionospheric propagation is more common on HF. The F region can support long paths on 6 and 10 meters near a solar peak. Sporadic E can also open 6 meters.',
+          say: 'Which region enables these long paths? What opening is associated with 6 meters?',
+          notes: ['HF is commonly used for long ionospheric paths.', 'Think Sporadic E for 6-meter openings.'],
+          refs: 'T3A11, T3C02, T3C04, T3C10'
+        },
+        {
+          title: 'Terrain edges and atmospheric ducts',
+          visual: [['Ridge edge', 'Knife-edge diffraction bends the path around an obstacle'], ['Temperature inversion', 'Tropospheric ducting can extend a VHF/UHF path']],
+          idea: 'A sharp terrain edge and a layer of air can each help a signal reach beyond a direct path. Think of the first as bending at a ridge and the second as traveling along an atmospheric layer.',
+          say: 'What is the ridge mechanism called? Which weather feature can produce a duct?',
+          notes: ['Ridge or sharp edge = diffraction.', 'Temperature inversion can produce tropospheric ducting.'],
+          refs: 'T3C05, T3C06, T3C08'
+        }
+      ]
+    },
+    T4: {
+      title: 'Amateur radio practices',
+      drill: ['T4A03', 'T4A05', 'T4A09', 'T4B06', 'T4B08', 'T4B09'],
+      steps: [
+        {
+          title: 'Station power and voltage drop',
+          flow: true,
+          visual: [['DC supply', 'Provides the specified voltage'], ['Power leads', 'Resistance causes voltage drop'], ['Transceiver', 'Needs more current to transmit']],
+          idea: 'A radio typically draws more current when transmitting than when receiving. At higher current, resistance in the supply leads causes a larger voltage drop. This explains the pool’s emphasis on adequately sized power leads.',
+          say: 'Why is voltage drop more noticeable during transmission?',
+          notes: ['Transmission usually draws more current.', 'Lead resistance causes voltage drop.'],
+          refs: 'T4A01, T4A03'
+        },
+        {
+          title: 'The feed-line signal path',
+          flow: true,
+          visual: [['Transceiver', 'Sends RF'], ['SWR meter', 'Sits in line with the feed line'], ['Antenna', 'Radiates the RF signal']],
+          idea: 'Think of an in-line meter as a checkpoint along the RF path. The pool asks where an SWR meter goes when measuring an antenna system.',
+          say: 'Where does an in-line SWR meter sit in the signal path?',
+          notes: ['Transmitter → SWR meter → antenna.', 'The meter is in the feed line.'],
+          refs: 'T4A05'
+        },
+        {
+          title: 'Computer audio and transmit control',
+          visual: [['Radio → computer', 'Receive audio goes to the computer input'], ['Computer → radio', 'Transmit audio goes back to the radio'], ['Keying', 'Signals when the radio should transmit']],
+          idea: 'A sound-card mode such as FT8 needs audio paths in both directions. Keying is the separate control that tells the radio when to transmit.',
+          say: 'Which way does received audio flow, and what tells the station to transmit?',
+          notes: ['Receive audio goes from radio to computer.', 'Transmit audio goes the other way. Keying controls transmit.'],
+          refs: 'T4A04, T4A06, T4A07'
+        },
+        {
+          title: 'Estimate battery operating time',
+          visual: [['Battery rating', '12 ampere-hours'], ['Average current', '2 amperes'], ['Ideal estimate', '12 Ah ÷ 2 A = 6 hours']],
+          idea: 'Divide the ampere-hour rating by average current. Real runtime also depends on the battery and operating conditions, so this calculation gives an estimate.',
+          say: 'What goes in the denominator, and what unit does the result have?',
+          notes: ['Estimated hours = battery Ah ÷ average A.', 'Use average current for the operating pattern.'],
+          refs: 'T4A09'
+        },
+        {
+          title: 'Three receiver controls',
+          visual: [['Squelch', 'Mutes audio below a threshold'], ['RIT / Clarifier', 'Adjusts receive tuning'], ['Filter width', 'Limits the range of frequencies you hear']],
+          idea: 'Opening squelch lets you hear weak signals that were being muted. RIT fine-tunes the receiver while keeping the transmit frequency set. A filter that matches the mode can reduce nearby interference.',
+          say: 'Which control helps when received speech is slightly off pitch? Which helps reject nearby signals?',
+          notes: ['RIT changes receive tuning.', 'Filter width should suit the mode.'],
+          refs: 'T4B03, T4B06, T4B08'
+        },
+        {
+          title: 'Digital radio configuration',
+          visual: [['Code plug', 'A radio’s saved configuration data'], ['Group ID', 'Selects a DMR talkgroup'], ['Call sign', 'Required in a D-STAR radio before transmitting']],
+          idea: 'A code plug groups settings for channels, repeaters, and talkgroups. The DMR talkgroup ID selects the group whose traffic you want. D-STAR uses your call sign to identify you.',
+          say: 'What does a code plug store? What identifies a specific talkgroup?',
+          notes: ['Code plug = radio configuration data.', 'Select a DMR talkgroup using its group ID.'],
+          refs: 'T4B07, T4B09, T4B11'
+        }
+      ]
+    },
     T5: {
       title: 'Electrical principles',
       drill: ['T5A05', 'T5D04', 'T5C09', 'T5B10', 'T5B05', 'T5D14'],
@@ -134,6 +300,275 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
           refs: 'T5A06, T5C01–T5C05'
         }
       ]
+    },
+    T6: {
+      title: 'Electronic components',
+      drill: ['T6A04', 'T6B02', 'T6B06', 'T6C02', 'T6D02', 'T6D11'],
+      steps: [
+        {
+          title: 'Resistors, capacitors, and inductors',
+          visual: [['Resistor', 'Opposes current'], ['Capacitor', 'Stores energy in an electric field'], ['Inductor', 'Stores energy in a magnetic field']],
+          idea: 'Think resistance, electric field, and magnetic field. A potentiometer is a variable resistor. Two conductors separated by an insulator form a capacitor. A wire wound into a coil is a common inductor.',
+          say: 'Which part has plates? Which one is often a coil?',
+          notes: ['Capacitor → electric field.', 'Inductor → magnetic field.', 'Potentiometer → variable resistance.'],
+          refs: 'T6A01, T6A02, T6A04, T6A05, T6A06, T6A07'
+        },
+        {
+          title: 'Diodes and LEDs',
+          visual: [['Diode', 'Conducts readily in the forward direction'], ['Stripe', 'Often marks the cathode on a diode package'], ['LED', 'Produces light with forward current']],
+          idea: 'A diode has an anode and a cathode. It conducts much more easily in one direction. A light-emitting diode uses forward current to produce light.',
+          say: 'What do the stripe and the letters LED tell you?',
+          notes: ['Stripe usually marks the cathode.', 'LED = light-emitting diode. Forward current produces light.'],
+          refs: 'T6B02, T6B06, T6B07, T6B09'
+        },
+        {
+          title: 'Two transistor families',
+          visual: [['Bipolar transistor', 'Emitter · base · collector'], ['Field-effect transistor', 'Source · gate · drain']],
+          idea: 'A transistor can control a larger electrical signal using a smaller input. It can act as a switch or amplify a signal. The two families have different names for their terminals.',
+          say: 'Name the three bipolar transistor terminals. Which transistor family does FET stand for?',
+          notes: ['Bipolar terminal names are emitter, base, and collector.', 'FET means field-effect transistor.'],
+          refs: 'T6B03, T6B04, T6B05, T6B08, T6B12'
+        },
+        {
+          title: 'Read the official schematic',
+          figureQuestion: 'T6C02',
+          idea: 'In Figure T-1, find component 1. The zigzag symbol is a resistor. A schematic uses symbols and connections to show electrical relationships rather than the physical arrangement of parts.',
+          say: 'Locate component 1. What does the zigzag tell you?',
+          notes: ['Component 1 in Figure T-1 is a resistor.', 'A schematic shows how components connect.'],
+          refs: 'T6C01, T6C02, T6C12'
+        },
+        {
+          title: 'What the circuit blocks do',
+          visual: [['Rectifier', 'Converts AC to pulsating DC'], ['Regulator', 'Holds output voltage steady'], ['Relay', 'An electrically controlled switch']],
+          idea: 'Match each block to its job. A rectifier makes current flow in one direction. A regulator stabilizes voltage. A relay lets one circuit control switching in another.',
+          say: 'Which block changes AC into DC? Which one is a switch?',
+          notes: ['Rectifier → converts AC to DC.', 'Regulator → stabilizes voltage. Relay → switches electrically.'],
+          refs: 'T6D01, T6D02, T6D05'
+        },
+        {
+          title: 'The LC tuned circuit',
+          visual: [['L', 'Inductor'], ['C', 'Capacitor'], ['Resonance', 'A frequency selected by the combination']],
+          idea: 'An inductor and a capacitor can form a tuned circuit in series or parallel. Together their electric and magnetic fields exchange stored energy. At resonance, the circuit responds differently from nearby frequencies.',
+          say: 'Which two components make up an LC tuned circuit?',
+          notes: ['L stands for inductance. C stands for capacitance.', 'An LC circuit can be wired in series or parallel.'],
+          refs: 'T6D11'
+        }
+      ]
+    },
+    T7: {
+      title: 'Practical circuits and equipment',
+      drill: ['T7A03', 'T7A04', 'T7B06', 'T7C01', 'T7C06', 'T7D02'],
+      steps: [
+        {
+          title: 'Radio blocks and what they do',
+          flow: true,
+          visual: [['Oscillator', 'Generates a signal'], ['Mixer', 'Combines signals and produces new frequencies'], ['Filter', 'Passes the wanted frequency range']],
+          idea: 'A mixer can shift a signal into a frequency range that is easier for a receiver to process. An oscillator supplies a signal to the mixer. A transceiver combines a transmitter and receiver.',
+          say: 'Which block generates the signal used by a mixer? What does the mixer do with it?',
+          notes: ['Oscillator generates a signal.', 'Mixer makes sum and difference frequencies.'],
+          refs: 'T7A02, T7A03, T7A05'
+        },
+        {
+          title: 'Sensitivity and selectivity',
+          visual: [['Sensitivity', 'Hear a weak station'], ['Selectivity', 'Separate nearby frequencies']],
+          idea: 'Imagine a faint voice beside a loud one. Sensitivity helps the receiver detect weak signals. Selectivity helps separate signals that are close in frequency.',
+          say: 'You hear two neighboring stations at once. Which receiver property matters most?',
+          notes: ['Sensitivity is the ability to hear weak signals.', 'Selectivity is the ability to separate closely spaced signals.'],
+          refs: 'T7A01, T7A04'
+        },
+        {
+          title: 'Start with the station when interference is reported',
+          flow: true,
+          visual: [['Report', 'Someone hears an unwanted signal'], ['Own station', 'Confirm normal operation first'], ['Signal path', 'Consider where unwanted RF reaches equipment']],
+          idea: 'The exam’s first step is to check your station and see whether you can reproduce the interference on your own receiver. RF can enter equipment through connected cables or through an overloaded receiver input.',
+          say: 'Why check your own station before assuming what caused the interference?',
+          notes: ['Start with your station’s operation.', 'An overloaded receiver can respond to signals outside its intended band.'],
+          refs: 'T7B02, T7B06, T7B11'
+        },
+        {
+          title: 'Dummy load or antenna analyzer?',
+          visual: [['Dummy load', 'Absorbs test power without intentionally radiating'], ['Antenna analyzer', 'Checks the antenna system’s behavior at RF']],
+          idea: 'A dummy load stands in for an antenna when testing a transmitter. An antenna analyzer is for measuring the antenna system itself, including its SWR or resonant frequency.',
+          say: 'Which tool lets you test a transmitter without putting the test signal on the air?',
+          notes: ['Dummy load → transmitter test.', 'Antenna analyzer → antenna-system measurements.'],
+          refs: 'T7C01, T7C02, T7C03, T7C07'
+        },
+        {
+          title: 'Standing wave ratio',
+          visual: [['1:1 SWR', 'Impedance match at the measurement point'], ['Higher SWR', 'Reflection indicates a mismatch']],
+          idea: 'When an antenna system and feed line are mismatched, some energy is reflected. A transmitter can cut back its output to protect its output stage when SWR is high.',
+          say: 'What does 1:1 indicate, and why might a transmitter reduce power?',
+          notes: ['1:1 indicates a match at the measurement point.', 'High SWR points to an impedance mismatch.'],
+          refs: 'T7C04, T7C05, T7C06'
+        },
+        {
+          title: 'Voltage across, current through',
+          visual: [['Voltmeter', 'Parallel, across two points'], ['Ammeter', 'Series, in the current path'], ['Ohmmeter', 'Resistance of an unpowered circuit']],
+          idea: 'Read the connection from the quantity being measured. Voltage is the difference between two points. Current is the flow through a path. Treat this picture as a way to recognize exam terms.',
+          say: 'Which meter reads across two points, and which is shown in the current path?',
+          notes: ['Voltage → parallel. Current → series.', 'The resistance setting is for an unpowered circuit.'],
+          refs: 'T7D01, T7D02, T7D03, T7D04, T7D11'
+        }
+      ]
+    },
+    T8: {
+      title: 'Signals and operating modes',
+      drill: ['T8A05', 'T8A07', 'T8B07', 'T8C05', 'T8D02', 'T8D11'],
+      steps: [
+        {
+          title: 'Compare channel widths',
+          visual: [['CW', 'About 150 Hz for conventional Morse code', 1], ['SSB voice', 'About 3 kHz', 20], ['VHF FM voice', 'Typically 10 to 15 kHz', 100]],
+          idea: 'Bandwidth is how much frequency space a signal occupies. CW is the narrowest of these examples. SSB voice occupies less bandwidth than typical VHF FM voice.',
+          say: 'Order CW, SSB voice, and VHF FM voice from narrowest to widest.',
+          notes: ['CW ≈ 0.15 kHz. SSB voice ≈ 3 kHz.', 'Typical VHF FM voice ≈ 10–15 kHz.'],
+          refs: 'T8A05, T8A07, T8A08, T8A09, T8A11'
+        },
+        {
+          title: 'Modulation and sidebands',
+          visual: [['FM', 'Carrier frequency varies'], ['PM', 'Carrier phase varies'], ['SSB', 'One sideband carries the information']],
+          idea: 'Different modes vary different properties of an RF signal. A VHF repeater typically uses FM. For weak-signal voice on VHF and UHF, the usual SSB choice is upper sideband.',
+          say: 'What varies in FM, and which sideband is normally used for VHF/UHF SSB voice?',
+          notes: ['FM varies frequency. PM varies phase.', 'VHF/UHF SSB voice generally uses the upper sideband.'],
+          refs: 'T8A01, T8A02, T8A04, T8A06'
+        },
+        {
+          title: 'Satellite links and Doppler shift',
+          flow: true,
+          visual: [['Earth station', 'Transmits on the uplink'], ['Satellite', 'Relays or transmits signals'], ['Earth station', 'Receives on the downlink']],
+          idea: 'Motion between the satellite and the ground station changes the frequency you hear. This is Doppler shift. Telemetry carries information about the satellite’s health and status.',
+          say: 'Which direction is the uplink, and what causes the change in received frequency?',
+          notes: ['Uplink goes to the satellite. Downlink comes from it.', 'Doppler shift comes from relative motion.'],
+          refs: 'T8B01, T8B05, T8B07, T8B08'
+        },
+        {
+          title: 'Where is the station?',
+          visual: [['Direction finding', 'A directional antenna helps find a signal’s direction'], ['Grid square', 'A letter-number label for a location'], ['APRS', 'Can put station positions on a map']],
+          idea: 'Direction finding uses the received radio signal to estimate where it came from. A grid square describes the location itself. APRS can share position and other information in near real time.',
+          say: 'Which one helps locate a transmitter by its signal, and which one labels a map area?',
+          notes: ['Direction finding uses a directional antenna.', 'Grid squares label places. APRS can share positions.'],
+          refs: 'T8C01, T8C02, T8C05, T8D05'
+        },
+        {
+          title: 'How amateur systems can link over the internet',
+          flow: true,
+          visual: [['Radio station', 'Uses a local RF link'], ['Gateway', 'Connects radio and network systems'], ['Internet link', 'Can reach another station or repeater']],
+          idea: 'VoIP carries voice digitally over the internet. A gateway can connect an amateur radio system to another communication system. EchoLink is a service used for amateur voice connections through the internet.',
+          say: 'Which part joins the radio side to the network side?',
+          notes: ['VoIP = voice over internet protocol.', 'A gateway can connect radio and network systems.'],
+          refs: 'T8C07, T8C08, T8C09, T8C11'
+        },
+        {
+          title: 'Weak signals and retry requests',
+          visual: [['FT8', 'Can work at low signal-to-noise ratios'], ['ARQ', 'Requests that damaged data be sent again']],
+          idea: 'FT8 is a digital weak-signal mode. In a system that uses automatic repeat request, the receiver detects errors and asks the sender to retransmit the affected data.',
+          say: 'Which example is a mode for weak signals? Which describes how a system recovers data after an error?',
+          notes: ['FT8 can operate at low signal-to-noise ratios.', 'ARQ detects errors and requests retransmission.'],
+          refs: 'T8D02, T8D11'
+        }
+      ]
+    },
+    T9: {
+      title: 'Antennas and feed lines',
+      drill: ['T9A01', 'T9A05', 'T9A10', 'T9B02', 'T9B05', 'T9B12'],
+      steps: [
+        {
+          title: 'A beam concentrates the signal',
+          visual: [['Beam antenna', 'Stronger radiation in a chosen direction'], ['Yagi', 'An example of a directional antenna'], ['Gain', 'Signal strength in a direction compared with a reference']],
+          idea: 'Think of how a flashlight concentrates light in one direction. A beam antenna concentrates RF in a similar way. The pattern changes while the transmitter’s output power stays the same.',
+          say: 'Why can one station hear a beam better than another station off to the side?',
+          notes: ['Yagi is a common beam antenna.', 'Gain describes a direction and a comparison to a reference.'],
+          refs: 'T9A01, T9A06, T9A11'
+        },
+        {
+          title: 'A dipole radiates most strongly broadside',
+          visual: [['Dipole wire', 'Two arms extend from the center'], ['Broadside', 'Strong directions are across the wire'], ['Off the ends', 'Weaker directions along the wire']],
+          diagram: 'dipole',
+          idea: 'Imagine the wire laid left to right. In the plane of the drawing, radiation is strongest above and below the wire. Pointing an end at a station puts that station in a weaker direction.',
+          say: 'Draw the wire left to right. Which directions should the two strong arrows point?',
+          notes: ['Broadside means perpendicular to the wire.', 'The strongest directions are broadside to a half-wave dipole.'],
+          refs: 'T9A10'
+        },
+        {
+          title: 'Length and resonant frequency',
+          visual: [['Longer radiator', 'Lower resonant frequency'], ['Shorter radiator', 'Higher resonant frequency'], ['Loading coil', 'Makes a short element electrically longer']],
+          idea: 'For the same basic antenna design, higher frequencies need a shorter resonant length. A roughly 19-inch vertical is a quarter-wave example for the 2-meter band. A loading coil can electrically lengthen a short element.',
+          say: 'What happens to the resonant frequency when the antenna is shortened?',
+          notes: ['Shorter → higher frequency.', 'A loading inductor increases electrical length.'],
+          refs: 'T9A02, T9A05, T9A08'
+        },
+        {
+          title: 'The feed line carries RF',
+          flow: true,
+          visual: [['Transceiver', 'Produces the RF signal'], ['Coax', 'Common nominal impedance of 50 Ω'], ['Antenna', 'Receives the power left after line loss']],
+          idea: 'Feed-line loss is power lost along the cable. For a given length and type of line, loss generally grows as frequency increases. That is why cable choice matters more on higher bands.',
+          say: 'What is a common coax impedance, and what happens to loss at higher frequencies?',
+          notes: ['50 Ω coax is common in amateur stations.', 'Feed-line loss generally rises with frequency.'],
+          refs: 'T9B02, T9B03, T9B05, T9B10'
+        },
+        {
+          title: 'Connectors and loose connections',
+          visual: [['Type N', 'An exam example for frequencies above 400 MHz'], ['PL-259', 'Commonly used at HF and VHF'], ['Loose connection', 'Can make SWR readings jump']],
+          idea: 'The connector sits between parts of the RF path. Different types suit different frequency ranges. A poor connection can make the load seen by the transmitter change as the connection moves.',
+          say: 'Which connector does the pool associate with frequencies above 400 MHz? What might cause an erratic SWR reading?',
+          notes: ['Remember Type N for the above-400-MHz question.', 'A loose antenna or feed-line connection can make the reading erratic.'],
+          refs: 'T9B06, T9B07, T9B09'
+        },
+        {
+          title: 'SWR measures a match',
+          visual: [['Feed line', 'Has a characteristic impedance'], ['Load', 'Has an impedance at the measurement frequency'], ['SWR', 'Shows how well the two match']],
+          idea: 'SWR compares how the load and transmission line work together. A tuner can present a suitable impedance to the transceiver. The antenna’s radiation efficiency is a separate property.',
+          say: 'What relationship does SWR measure? What impedance does a tuner help the radio see?',
+          notes: ['SWR reflects the load-to-line match.', 'A tuner helps match the antenna system to the transmitter output.'],
+          refs: 'T9B04, T9B12'
+        }
+      ]
+    },
+    T0: {
+      title: 'Safety',
+      drill: ['T0A01', 'T0A04', 'T0B04', 'T0C01', 'T0C11', 'T0C13'],
+      steps: [
+        {
+          title: 'Electrical and battery hazards',
+          visual: [['Shorted battery', 'High current can cause burns or fire'], ['Fuse', 'Interrupts overload current'], ['Filter capacitor', 'Can retain charge after power is off']],
+          idea: 'A battery can deliver enough current to cause serious injury if shorted. A fuse opens during an overload. Some equipment holds a dangerous charge after it is switched off. Use qualified help for electrical service.',
+          say: 'What is a fuse for? Why can powered-off equipment still be dangerous?',
+          notes: ['A battery short can cause burns, fire, or an explosion.', 'A fuse opens on overload. Capacitors can retain charge.'],
+          refs: 'T0A01, T0A04, T0A05, T0A11'
+        },
+        {
+          title: 'Keep antennas clear of power lines',
+          visual: [['Overhead wires', 'A shock hazard'], ['Antenna or support', 'Can touch a line while moving or falling'], ['Qualified crew', 'Handles tower and antenna work']],
+          idea: 'Consider the entire area an antenna or support could reach if it shifted or fell. Keep clear of overhead lines. Tower work brings fall and electrical hazards and belongs with qualified professionals.',
+          say: 'Why must you think about where an antenna could fall as well as where it normally sits?',
+          notes: ['Look for overhead power lines and stay clear.', 'Use qualified help for antenna or tower work.'],
+          refs: 'T0B03, T0B04, T0B06, T0B09'
+        },
+        {
+          title: 'RF is non-ionizing and can still cause harm',
+          visual: [['RF energy', 'Non-ionizing radiation'], ['Tissue', 'Can absorb energy and heat up'], ['Antenna contact', 'Can cause an RF burn']],
+          idea: 'Non-ionizing describes how RF interacts with matter. At sufficient levels RF can heat body tissue, and contact with an energized antenna can cause an RF burn.',
+          say: 'How can RF cause injury even though it is non-ionizing?',
+          notes: ['RF is non-ionizing.', 'RF heating and RF burns are safety concerns.'],
+          refs: 'T0C01, T0C05, T0C07'
+        },
+        {
+          title: 'Transmit time affects average exposure',
+          visual: [['Equal peak power', 'Same level while transmitting'], ['More time transmitting', 'Larger transmit duty cycle'], ['Over the interval', 'Higher average exposure in otherwise equal conditions']],
+          idea: 'Transmit duty cycle is the fraction of the time that the station transmits. Frequency, power, antenna pattern, distance, and duration all matter when evaluating RF exposure.',
+          say: 'Two otherwise equal stations use the same power. Which has greater average exposure, the one sending briefly or the one transmitting longer?',
+          notes: ['Transmit duty cycle = percentage of time transmitting.', 'Average exposure depends in part on transmit time.'],
+          refs: 'T0C04, T0C10, T0C11'
+        },
+        {
+          title: 'Who is responsible for RF safety?',
+          flow: true,
+          visual: [['Station licensee', 'Responsible for exposure compliance'], ['Station changes', 'Can change exposure'], ['Evaluation', 'Reassess when equipment or antennas change']],
+          idea: 'The station licensee is responsible for compliance. A change in the transmitter or antenna system can alter exposure, so revisit the station evaluation. Study the factors here and use qualified help for a real station assessment.',
+          say: 'Who is responsible, and why can a different antenna require a fresh evaluation?',
+          notes: ['The station licensee is responsible.', 'Reevaluate after changes to the transmitter or antenna system.'],
+          refs: 'T0C06, T0C09, T0C13'
+        }
+      ]
     }
   };
 
@@ -173,7 +608,10 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
       <p>${videoLink(topic)} <span class="hint">(opens a new tab, requires internet)</span></p>
       <p>${esc(prompt)}</p><details><summary>Reveal answer</summary><p>${esc(answer)}</p></details>
       <p>Try one question from each group in ${topic}. Previously missed questions come first within each group.</p>
-      <button type="button" id="cram-drill" class="primary" ${poolIsCurrent() ? '' : 'disabled'}>Start ${topic} drill</button>
+      <div class="row radio-drill-actions">
+        <button type="button" id="cram-picture-guide" class="primary">Open ${topic} picture guide</button>
+        <button type="button" id="cram-drill" ${poolIsCurrent() ? '' : 'disabled'}>Start ${topic} drill</button>
+      </div>
       ${poolIsCurrent() ? '' : '<p>The drill is outside the pool validity period.</p>'}
     </section>`;
     document.getElementById('cram-topic').onchange = event => {
@@ -181,19 +619,38 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
       document.getElementById('cram-topic').focus();
     };
     document.getElementById('cram-drill').onclick = () => startDrill(topic);
+    document.getElementById('cram-picture-guide').onclick = () => open(topic);
     document.getElementById('cram-heading').focus();
   }
 
+  function visualMarkup(step) {
+    if (step.figureQuestion) return poolFigure(step.figureQuestion);
+    if (step.triangle) {
+      const [top, left, right] = step.triangle.map(esc);
+      return `<div class="radio-formula-cue" role="img" aria-label="${top} above ${left} and ${right}"><strong>${top}</strong><span>${left}</span><span>${right}</span></div>`;
+    }
+    const dipole = step.diagram === 'dipole'
+      ? '<div class="radio-dipole" role="img" aria-label="Horizontal dipole with two broadside arrows pointing up and down"><span>↑</span><span class="radio-dipole-wire"></span><span>↓</span></div>'
+      : '';
+    const list = step.flow ? 'ol' : 'ul';
+    const tiles = step.visual.map(([label, cue, marker]) => {
+      let shape = '';
+      if (typeof marker === 'number') {
+        shape = `<div class="radio-bandwidth" aria-hidden="true"><span style="width:${marker}%"></span></div>`;
+      } else if (marker) {
+        shape = `<div class="radio-circuit ${esc(marker)}" aria-hidden="true"></div>`;
+      }
+      return `<li><strong>${esc(label)}</strong>${shape}<span>${esc(cue)}</span></li>`;
+    }).join('');
+    return `${dipole}<${list} class="radio-visual-tiles${step.flow ? ' radio-flow' : ''}">${tiles}</${list}>`;
+  }
+
   function formatStep(step) {
-    const viz = step.triangle
-      ? `<div class="radio-formula-cue" role="img" aria-label="${esc(step.triangle[0])} above ${esc(step.triangle[1])} and ${esc(step.triangle[2])}"><strong>${esc(step.triangle[0])}</strong><span>${esc(step.triangle[1])}</span><span>${esc(step.triangle[2])}</span></div>`
-      : `<ul class="radio-visual-tiles">${step.visual.map(([label, cue, circuit]) =>
-        `<li><strong>${esc(label)}</strong>${circuit ? `<div class="radio-circuit ${esc(circuit)}" aria-hidden="true"></div>` : ''}<span>${esc(cue)}</span></li>`).join('')}</ul>`;
     const formulas = step.formulas?.map(([name, equation, example]) =>
       `<details class="radio-formula"><summary>Find ${esc(name)}</summary><p><strong>${esc(equation)}</strong>${example ? `<br>${esc(example)}` : ''}</p></details>`).join('') || '';
     return {
       title: step.title,
-      viz,
+      viz: visualMarkup(step),
       text: `<p>${esc(step.idea)}</p>${formulas}
         <p><strong>Say it back</strong><br>${esc(step.say)}</p>
         <div class="radio-notes"><strong>Copy these notes</strong><ul>${step.notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul></div>
@@ -215,7 +672,10 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
     drawNav();
     const heading = topic + ' · ' + guide.title;
     view.innerHTML = `<section class="card radio-guide" aria-labelledby="radio-guide-title">
-      <div class="row"><button type="button" onclick="home()">Back to Technician topics</button></div>
+      <div class="row">
+        <button type="button" onclick="home()">Back to Technician topics</button>
+        <button type="button" id="radio-guide-cram">Ham Cram topics</button>
+      </div>
       <h2 id="radio-guide-title" tabindex="-1">${esc(heading)}</h2>
       <p>${videoLink(topic)} <span class="hint">(opens a new tab, requires internet)</span></p>
       <label for="radio-guide-step">Jump to a step</label>
@@ -248,6 +708,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill}) {
     };
     const drillButton = document.querySelector('#radio-guide-drill button');
     drillButton.onclick = () => startDrill(topic, guide.drill);
+    document.getElementById('radio-guide-cram').onclick = () => openCram(topic);
     drillButton.disabled = !poolIsCurrent();
     if (drillButton.disabled) {
       const notice = document.createElement('p');

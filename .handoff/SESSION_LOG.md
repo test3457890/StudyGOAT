@@ -141,3 +141,9 @@ Developed on `feature/technician-ham-cram` from `19390b724`. Updated the Technic
 - Added T1 and T5 visual guides and six-question NCVEC drills on local branch `feat/technician-visual-study` from `4808d69`. The app saves the current guide step and sends checked answers to the existing pool progress.
 - Adapted the Ham Cram teaching material and checked its pool references against the revised NCVEC PDF. The ARRL withdrawals page listed no Technician withdrawals at the time of review.
 - Verified course entry, focused step navigation, answer replay, missed review, responsive controls, and standalone offline use on `e10f470`. See [test results](TEST_RESULTS.md). Use `git rev-parse HEAD` for the current checkpoint. Review the exact-head checks on the [Technician draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-visual-study).
+
+## 2026-12-15 Expanded Technician picture guides
+
+- Started `feat/technician-picture-guides` from `ec7e617`, which includes the initial T1 and T5 guides from PR #103 and all ten adaptive Ham Cram drills from PR #104.
+- Added 47 steps and 48 curated question selections for the eight remaining topics. Each guide is linked from the existing Ham Cram picker. The T6 guide uses the embedded official schematic. The T0 guide focuses on exam concepts and hazard recognition.
+- Verified the full topic set and standalone export on `1e7bdb2`. See [test results](TEST_RESULTS.md) and the [expansion draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-picture-guides) for the exact-head GitHub checks.

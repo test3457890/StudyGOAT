@@ -3,13 +3,15 @@
 ## Technician Ham Cram
 
 - [x] Connect all ten subelements to videos, recall prompts and the existing pool grading workflow.
-- [ ] Review the draft and browser checks before publishing.
+- [x] Verify PR #104 and merge the topic videos and adaptive drills.
 
 ## Technician picture guides
 
 - [x] Adapt the FCC rules and electrical principles guides and connect each one to six official questions.
 - [x] Check step restore, answer reveal, topic-specific missed review, responsive controls and the standalone export.
-- [ ] Check GitHub Actions on the exact head of the [Technician draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-visual-study) before release review.
+- [x] Verify PR #103 and merge the two initial picture guides.
+- [x] Add picture guides and six-question drills for the remaining eight subelements. Check every guide, official group coverage, saved steps and the offline export.
+- [ ] Verify GitHub checks on the exact head of the [expansion draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-picture-guides).
 
 ## CS 315 Windows offline prototype
 
