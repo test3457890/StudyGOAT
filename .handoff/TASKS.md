@@ -1,5 +1,11 @@
 # Tasks
 
+## Technician picture guides
+
+- [x] Adapt the FCC rules and electrical principles guides and connect each one to six official questions.
+- [x] Check step restore, answer reveal, topic-specific missed review, responsive controls and the standalone export.
+- [ ] Open a draft PR after publication authorization and verify the checks on its exact head.
+
 ## CS 315 Windows offline prototype
 
 - Implemented versioned hash insertion and quicksort partition templates, local resume, code grading and local JSON exercise editing. Existing quiz storage remains available.

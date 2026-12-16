@@ -1,5 +1,11 @@
 # Project state
 
+## Technician picture guides
+
+- Branch `feat/technician-visual-study` starts from `main` at `4808d69`. Resolve the local checkpoint with `git rev-parse HEAD`.
+- Technician Topics opens the T1 and T5 guides adapted from Ham Cram. The guides use the shared stepper and save one position per topic. Each guide opens a six-question drill from the existing NCVEC bank. Grades use the existing pool progress, and saved misses can be filtered to the topic.
+- The hosted and exported app use the same guide code. The current picture-guide coverage is FCC rules and electrical principles. The regular course continues to cover all 35 groups. See [local tests](TEST_RESULTS.md).
+
 ## CS 315 Windows offline prototype
 
 - Branch `feat/cs315-offline-practice` starts from `main` at `3baa085`. Use `git rev-parse HEAD` for its current checkpoint and find the [prototype draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Fcs315-offline-practice).

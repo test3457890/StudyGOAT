@@ -4,6 +4,8 @@ Updated November 13, 2026. The course now has 78 guided lessons and 106 original
 
 ## Study and practice exams
 
+Open **T1 FCC rules picture guide** or **T5 Electrical principles picture guide** from Technician Topics. Each guide uses short visual steps, a prompt to explain the idea aloud, and notes to copy. T5 includes worked Ohm's law and DC power examples. Your last step is saved for each guide. Each guide links to six selected official NCVEC questions with a separate **Check answer** action. Missed answers feed the same saved pool review used by other pool study. The guides and drills are available in the standalone export.
+
 The pool is valid July 1, 2026 through June 30, 2030. Official question IDs, answer letters and option order are preserved. Group selection, question-ID lookup, persistent progress and missed-only review are available. Group labels describe the subject matter. In study mode, the published answer and an original explanation stay visible until Next question. Explanations include worked unit conversions, Ohm's law and power calculations, diagram-symbol cues, operating concepts and regulatory boundaries.
 
 A separate practice exam randomly selects one question from each of the 35 official groups. Study filters do not restrict exam sampling. Answers and explanations are hidden until submission. After submission, every selected question has its explanation in the answer review. Unanswered questions count as incorrect. The practice threshold is 26 correct out of 35, per [47 CFR 97.503(a)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-F/section-97.503). This practice does not award credit, issue a license or predict an official exam result.

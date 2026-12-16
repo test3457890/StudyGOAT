@@ -69,13 +69,18 @@ function technicianPoolProgress(){
   if(!S.technicianPool.answers||typeof S.technicianPool.answers!=='object'||Array.isArray(S.technicianPool.answers))S.technicianPool.answers={};
   return S.technicianPool.answers;
 }
+function technicianPoolIsCurrent(){
+  const p=CERT.technicianPool,now=new Date().toISOString().slice(0,10);
+  return now>=p.validFrom&&now<=p.validThrough;
+}
 function technicianPoolOpen(){
   if(CC!=='technician')return;
+  window.studyUpgrades?.stop();
   technicianPoolStopTimer();screen='technicianpool';LS=null;cur=null;quiz=null;activePrep=null;poolSession=null;if(EX?.timer)clearInterval(EX.timer);EX=null;drawNav();
   const p=CERT.technicianPool,s=CERT.sources[p.source];
-  const now=new Date().toISOString().slice(0,10),valid=now>=p.validFrom&&now<=p.validThrough;
+  const now=new Date().toISOString().slice(0,10),valid=technicianPoolIsCurrent();
   const answers=technicianPoolProgress(),known=p.questions.filter(q=>answers[q.id]),missed=known.filter(q=>!answers[q.id].correct);
-  view.innerHTML=`<div class="card"><button onclick="home()">Back to Technician lessons</button><h2>NCVEC Technician pool study</h2><p>${esc(p.notice)}</p><p>Pool period: ${esc(p.validFrom)} to ${esc(p.validThrough)}. Source check: ${esc(p.checked)}. ${now>p.reviewBy?'Source review overdue; check official updates before studying.':''}</p>${valid?'':'<p role="alert">This pool is outside its validity period. Study is unavailable until the current pool is verified.</p>'}<p id="poolProgress">${known.length} distinct questions reviewed; ${missed.length} currently missed. Saved in your StudyGOAT progress.</p><label>Official group <select id="poolGroup" style="display:block;width:100%;max-width:100%;box-sizing:border-box" onchange="technicianPoolFilter()"><option value="all">All available groups</option>${p.groups.map(g=>`<option value="${g}">${g}: ${esc(p.groupTitles[g])} (${p.questions.filter(q=>q.group===g).length} available)</option>`).join('')}</select></label><label>Question ID <input id="poolQuery" type="search" placeholder="For example T5A05" oninput="technicianPoolFilter()"></label><label><input id="poolMissed" type="checkbox" onchange="technicianPoolFilter()"> Previously missed only</label><p id="poolMatch" role="status"></p><button id="poolStart" onclick="technicianPoolStart()" ${valid?'':'disabled'}>Start pool study</button><details><summary>Sources and pool completeness (${p.questions.length} questions)</summary><p><a href="${esc(s.url)}" target="_blank" rel="noopener">NCVEC release</a> · <a href="${esc(s.mirrorPage)}" target="_blank" rel="noopener">Revised PDF mirror and diagrams</a> · <a href="${esc(p.releaseUrl)}" target="_blank" rel="noopener">Release and corrections</a> · <a href="${esc(p.withdrawalsUrl)}" target="_blank" rel="noopener">Check withdrawals</a></p><p>Four February 19, 2026 prompt corrections are applied. ARRL lists no Technician withdrawals on the check date. Official answer letters and option order are preserved. The complete revised PDF and all three diagrams were checked through the KP4ARA Laurel VE Team mirror. Practice exams sample one question per group. No official credit is awarded.</p><ul>${p.excluded.map(q=>`<li>${esc(q.id)}: ${esc(q.reason)}</li>`).join('')}</ul></details><hr><h3>35-question practice exam</h3><p>One randomly selected question per official group, regardless of study filters. Answers are revealed after submission. The practice threshold is 26 correct out of 35, per <a href="${esc(p.exam.rulesUrl)}" target="_blank" rel="noopener">47 CFR 97.503(a)</a>.</p><label><input id="poolTimed" type="checkbox"> Optional 45-minute study timer</label><p>${esc(p.exam.timerNotice)}</p><button id="poolExam" onclick="technicianPoolExamStart()" ${valid?'':'disabled'}>Start 35-question practice exam</button></div><div id="poolQuestion"></div>`;
+  view.innerHTML=`<div class="card" id="poolSetup"><button onclick="home()">Back to Technician lessons</button><h2>NCVEC Technician pool study</h2><p>${esc(p.notice)}</p><p>Pool period: ${esc(p.validFrom)} to ${esc(p.validThrough)}. Source check: ${esc(p.checked)}. ${now>p.reviewBy?'Source review overdue; check official updates before studying.':''}</p>${valid?'':'<p role="alert">This pool is outside its validity period. Study is unavailable until the current pool is verified.</p>'}<p id="poolProgress">${known.length} distinct questions reviewed; ${missed.length} currently missed. Saved in your StudyGOAT progress.</p><label>Official group <select id="poolGroup" style="display:block;width:100%;max-width:100%;box-sizing:border-box" onchange="technicianPoolFilter()"><option value="all">All available groups</option>${p.groups.map(g=>`<option value="${g}">${g}: ${esc(p.groupTitles[g])} (${p.questions.filter(q=>q.group===g).length} available)</option>`).join('')}</select></label><label>Question ID <input id="poolQuery" type="search" placeholder="For example T5A05" oninput="technicianPoolFilter()"></label><label><input id="poolMissed" type="checkbox" onchange="technicianPoolFilter()"> Previously missed only</label><p id="poolMatch" role="status"></p><button id="poolStart" onclick="technicianPoolStart()" ${valid?'':'disabled'}>Start pool study</button><details><summary>Sources and pool completeness (${p.questions.length} questions)</summary><p><a href="${esc(s.url)}" target="_blank" rel="noopener">NCVEC release</a> · <a href="${esc(s.mirrorPage)}" target="_blank" rel="noopener">Revised PDF mirror and diagrams</a> · <a href="${esc(p.releaseUrl)}" target="_blank" rel="noopener">Release and corrections</a> · <a href="${esc(p.withdrawalsUrl)}" target="_blank" rel="noopener">Check withdrawals</a></p><p>Four February 19, 2026 prompt corrections are applied. ARRL lists no Technician withdrawals on the check date. Official answer letters and option order are preserved. The complete revised PDF and all three diagrams were checked through the KP4ARA Laurel VE Team mirror. Practice exams sample one question per group. No official credit is awarded.</p><ul>${p.excluded.map(q=>`<li>${esc(q.id)}: ${esc(q.reason)}</li>`).join('')}</ul></details><hr><h3>35-question practice exam</h3><p>One randomly selected question per official group, regardless of study filters. Answers are revealed after submission. The practice threshold is 26 correct out of 35, per <a href="${esc(p.exam.rulesUrl)}" target="_blank" rel="noopener">47 CFR 97.503(a)</a>.</p><label><input id="poolTimed" type="checkbox"> Optional 45-minute study timer</label><p>${esc(p.exam.timerNotice)}</p><button id="poolExam" onclick="technicianPoolExamStart()" ${valid?'':'disabled'}>Start 35-question practice exam</button></div><div id="poolQuestion"></div>`;
   technicianPoolFilter();
 }
 function technicianPoolMatches(){
@@ -84,22 +89,89 @@ function technicianPoolMatches(){
 }
 function technicianPoolFilter(){
   if(poolSession)window.studyUpgrades?.stop();
-  technicianPoolStopTimer();poolSession=null;document.getElementById('poolQuestion').textContent='';const matches=technicianPoolMatches(),p=CERT.technicianPool,now=new Date().toISOString().slice(0,10);
+  technicianPoolStopTimer();poolSession=null;document.getElementById('poolQuestion').textContent='';const matches=technicianPoolMatches();
   document.getElementById('poolMatch').textContent=matches.length?matches.length+' questions available in this selection.':'No available questions match. Excluded questions cannot be selected.';
-  document.getElementById('poolStart').disabled=!matches.length||now<p.validFrom||now>p.validThrough;
+  document.getElementById('poolStart').disabled=!matches.length||!technicianPoolIsCurrent();
 }
 function technicianPoolStart(){
-  const p=CERT.technicianPool,now=new Date().toISOString().slice(0,10);if(now<p.validFrom||now>p.validThrough)return;
+  if(!technicianPoolIsCurrent())return;
   const deck=shuffle(technicianPoolMatches());if(!deck.length)return;
   poolSession={deck,index:0,answered:false,correct:0,answers:{}};technicianPoolDraw();
+}
+function technicianPoolDrill(topic,ids){
+  if(CC!=='technician'||!technicianPoolIsCurrent())return;
+  const deck=CERT.technicianPool.questions.filter(q=>q.group.startsWith(topic)&&ids.includes(q.id));
+  if(deck.length!==ids.length){technicianPoolOpen();return;}
+  technicianPoolOpen();
+  const question=document.getElementById('poolQuestion');
+  document.getElementById('poolSetup').hidden=true;
+  const bar=document.createElement('section');
+  bar.className='card';
+  bar.innerHTML=`<h2>${esc(topic)} NCVEC drill</h2><div class="row radio-drill-actions">
+    <button type="button">Back to picture guide</button>
+    <button type="button">Open full question pool</button>
+  </div>`;
+  const [back,fullPool]=bar.querySelectorAll('button');
+  back.onclick=()=>window.technicianVisuals.open(topic);
+  fullPool.onclick=technicianPoolOpen;
+  question.before(bar);
+  poolSession={deck:shuffle(deck),index:0,answered:false,correct:0,answers:{},drillTopic:topic,drafts:{}};
+  technicianPoolDraw();
+}
+function technicianPoolDrillReview(){
+  const topic=poolSession?.drillTopic;
+  if(!topic)return;
+  technicianPoolOpen();
+  document.getElementById('poolQuery').value=topic;
+  document.getElementById('poolMissed').checked=true;
+  technicianPoolFilter();
+  document.getElementById('poolStart').focus();
+}
+function technicianPoolChoose(index){
+  const session=poolSession;
+  if(!session?.drillTopic){technicianPoolAnswer(index);return;}
+  if(session.answered||session.index>=session.deck.length)return;
+  session.drafts[session.deck[session.index].id]=index;
+  document.querySelectorAll('#poolQuestion .choices button').forEach((button,choice)=>
+    button.setAttribute('aria-pressed',String(index===choice)));
+  document.getElementById('poolUnknown').setAttribute('aria-pressed',String(index===-1));
+  document.getElementById('poolCheck').disabled=false;
 }
 function technicianPoolDraw(){
   const session=poolSession,out=document.getElementById('poolQuestion');if(!session||!out)return;
   window.studyUpgrades?.stop();
+  if(session.drillTopic&&session.index>=session.deck.length){
+    const missed=session.deck.length-session.correct;
+    out.innerHTML=`<div class="card"><h3 tabindex="-1">Drill complete</h3><p>${session.correct} correct out of ${session.deck.length}. ${missed?missed+' saved for missed-question review.':'You answered every question correctly.'}</p>
+      ${missed?'<div class="row radio-drill-actions"><button type="button" id="poolDrillReview">Review missed questions from this topic</button></div>':''}</div>`;
+    const review=document.getElementById('poolDrillReview');
+    if(review)review.onclick=technicianPoolDrillReview;
+    out.querySelector('h3').focus();
+    return;
+  }
   if(session.mode!=='exam'&&session.index>=session.deck.length){out.innerHTML=`<div class="card"><h3>Selection complete</h3><p>${session.correct} correct out of ${session.deck.length} in this study selection. This is not an exam result.</p><button onclick="technicianPoolOpen()">Choose another selection</button></div>`;return;}
   if(session.mode==='exam'&&session.index>=session.deck.length){technicianPoolExamFinish();return;}
   const q=session.deck[session.index];session.answered=false;
-  out.innerHTML=`<div class="card"><p>Question ${session.index+1} of ${session.deck.length} · ${esc(q.id)} · Group ${esc(q.group)}</p><h3>${esc(q.q)}</h3>${technicianPoolFigure(q)}${session.mode==='exam'?'<p id="poolClock" role="timer"></p>':''}<div class="choices">${q.choices.map((c,i)=>`<button onclick="technicianPoolAnswer(${i})">${'ABCD'[i]}. ${esc(c)}</button>`).join('')}</div><div class="row"><button id="poolUnknown" onclick="technicianPoolAnswer(-1)">🤷 I don't know</button></div><div id="poolFeedback" role="status" aria-live="polite"></div><button onclick="technicianPoolPrevious()" ${session.index===0?'disabled':''}>Previous question</button><button id="poolNext" onclick="technicianPoolNext()" disabled>Next question</button><p class="hint">Use 1–4 or A–D to answer. ${session.mode==='exam'?'Answers are revealed after submission.':'Answer feedback stays visible until you choose Next question.'}</p>${session.mode==='exam'?'<button onclick="technicianPoolExamFinish()">Submit practice exam now</button>':''}</div>`;
+  const choose=session.drillTopic?'technicianPoolChoose':'technicianPoolAnswer';
+  const unpressed=session.drillTopic?' aria-pressed="false"':'';
+  const reviewHint=session.mode==='exam'?'Answers are revealed after submission.':'Answer feedback stays visible until you choose Next question.';
+  out.innerHTML=`<div class="card">
+    <p>Question ${session.index+1} of ${session.deck.length} · ${esc(q.id)} · Group ${esc(q.group)}</p>
+    <h3 tabindex="-1">${esc(q.q)}</h3>${technicianPoolFigure(q)}
+    ${session.mode==='exam'?'<p id="poolClock" role="timer"></p>':''}
+    ${session.drillTopic?'<p class="hint">Say why you picked your answer, then select Check answer.</p>':''}
+    <div class="choices">${q.choices.map((c,i)=>`<button onclick="${choose}(${i})"${unpressed}>${'ABCD'[i]}. ${esc(c)}</button>`).join('')}</div>
+    <div class="row radio-drill-actions"><button id="poolUnknown" onclick="${choose}(-1)"${unpressed}>🤷 I don't know</button>
+      ${session.drillTopic?'<button id="poolCheck" class="primary" disabled>Check answer</button>':''}
+    </div>
+    <div id="poolFeedback" role="status" aria-live="polite" tabindex="-1"></div>
+    <div class="row radio-drill-actions">
+      <button onclick="technicianPoolPrevious()" ${session.index===0?'disabled':''}>Previous question</button>
+      <button id="poolNext" onclick="technicianPoolNext()" disabled>Next question</button>
+    </div>
+    <p class="hint">Use 1–4 or A–D to ${session.drillTopic?'select an answer.':'answer.'} ${reviewHint}</p>
+    ${session.mode==='exam'?'<button onclick="technicianPoolExamFinish()">Submit practice exam now</button>':''}
+  </div>`;
   const figure=q.figure&&CERT.technicianPool.figures[q.figure];
   const playback=document.createElement('div');
   out.querySelector('.choices').after(playback);
@@ -107,6 +179,12 @@ function technicianPoolDraw(){
     ...q.choices.map((choice,i)=>'Option '+'ABCD'[i]+': '+choice)
   ].filter(Boolean).join('. '),'Read question');
   const saved=session.answers[q.id];
+  if(session.drillTopic){
+    const picked=saved??session.drafts[q.id];
+    if(picked!==undefined)technicianPoolChoose(picked);
+    document.getElementById('poolCheck').onclick=()=>technicianPoolAnswer(session.drafts[q.id]);
+    out.querySelector('h3').focus();
+  }
   if(saved!==undefined)technicianPoolAnswer(saved,true);
   if(session.mode==='exam')technicianPoolExamTick();
 }
@@ -115,6 +193,7 @@ function technicianPoolAnswer(index,revisit=false){
   window.studyUpgrades?.stop();
   const q=session.deck[session.index];session.answered=true;
   document.getElementById('poolUnknown').disabled=true;
+  if(session.drillTopic)document.getElementById('poolCheck').disabled=true;
   if(session.mode==='exam'){
     session.answers[q.id]=index;
     document.querySelectorAll('#poolQuestion .choices button').forEach((b,i)=>{b.disabled=true;b.setAttribute('aria-pressed',String(i===index));});
@@ -137,6 +216,7 @@ function technicianPoolAnswer(index,revisit=false){
     feedback.firstElementChild.textContent,CERT.technicianExplanations.items[q.id].text
   ].join(' '),'Read explanation',{groupLabel:'Explanation playback'});
   document.getElementById('poolNext').disabled=false;
+  if(session.drillTopic&&!revisit)feedback.focus();
   const known=CERT.technicianPool.questions.filter(x=>technicianPoolProgress()[x.id]),missed=known.filter(x=>!technicianPoolProgress()[x.id].correct);
   document.getElementById('poolProgress').textContent=known.length+' distinct questions reviewed; '+missed.length+' currently missed. Saved in your StudyGOAT progress.';
 }
@@ -151,8 +231,8 @@ function technicianPoolFigure(q){
   return f?`<figure><img src="${f.dataUrl}" alt="${esc(f.alt)}" style="display:block;max-width:100%;height:auto;background:white"><figcaption>${esc(f.title)}. Published NCVEC diagram.</figcaption></figure><details><summary>Diagram text description</summary><p>${esc(f.description)}</p></details>`:'';
 }
 function technicianPoolExamStart(){
-  const p=CERT.technicianPool,now=new Date().toISOString().slice(0,10);
-  if(now<p.validFrom||now>p.validThrough||p.status!=='complete')return;
+  const p=CERT.technicianPool;
+  if(!technicianPoolIsCurrent()||p.status!=='complete')return;
   technicianPoolStopTimer();
   const deck=p.groups.map(group=>shuffle(p.questions.filter(q=>q.group===group))[0]);
   if(deck.some(q=>!q)||deck.length!==p.exam.questionCount)return;
@@ -190,8 +270,8 @@ function technicianPoolExamFinish(expired=false){
 }
 document.addEventListener('keydown',e=>{
   if(screen!=='technicianpool'||!poolSession||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(/^[1-4]$/.test(e.key)){e.preventDefault();technicianPoolAnswer(Number(e.key)-1);}
-  else if(/^[a-d]$/i.test(e.key)){e.preventDefault();technicianPoolAnswer(e.key.toUpperCase().charCodeAt(0)-65);}
+  if(/^[1-4]$/.test(e.key)){e.preventDefault();technicianPoolChoose(Number(e.key)-1);}
+  else if(/^[a-d]$/i.test(e.key)){e.preventDefault();technicianPoolChoose(e.key.toUpperCase().charCodeAt(0)-65);}
 });
 
 // Optional AI additions cannot silently enter the source-checked built-in banks.
@@ -245,7 +325,15 @@ home = function() {
   if(CC==='security701')view.insertAdjacentHTML('afterbegin','<div class="card"><h3>Applied security exercises</h3>'+CERT.securityLabs.map(l=>'<button onclick="securityLab(\''+l.id+'\')">'+esc(l.title)+'</button>').join('')+'</div>');
   if(CC==='faa107')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="chartLab()">Open synthetic chart lab</button></div>');
   if(CC==='faa107')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="faaAcsOpen()">Browse detailed ACS knowledge codes</button><button onclick="practice(\'faa107_chart59\')">Practice published Figure 59</button><p>Published test chart practice is historical and not for navigation.</p></div>');
-  if(CC==='technician')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="technicianPoolOpen()">Study all 409 NCVEC questions</button><p>All 35 groups now have guided lessons. Complete public-domain question pool, diagrams and 409 original explanations. Separate 35-question practice exams and saved missed-question review.</p></div>');
+  if(CC==='technician')view.insertAdjacentHTML('afterbegin',`<section class="card radio-study" aria-labelledby="radio-study-title">
+    <h2 id="radio-study-title">Technician exam prep</h2>
+    <p>Work through a picture guide, say the ideas back, then try six official pool questions.</p>
+    <div class="row">
+      <button class="primary" onclick="technicianVisuals.open('T1')">T1 FCC rules picture guide</button>
+      <button class="primary" onclick="technicianVisuals.open('T5')">T5 Electrical principles picture guide</button>
+      <button onclick="technicianPoolOpen()">Study all 409 NCVEC questions</button>
+    </div>
+  </section>`);
   view.insertAdjacentHTML('afterbegin', certNotice()+`<div class="row program-home-actions"><button onclick="certSources()">${certTrack().curriculum?'All 16 chapters & coverage':'Sources & coverage'}</button><button onclick="examSetup()">Practice test</button></div>`);
 };
 function certSourceIds(t) {
@@ -643,6 +731,9 @@ getPristine=function(){
   const catalog=d.createElement('script');
   catalog.textContent='window.STUDYGOAT_CATALOG = '+JSON.stringify(CERT).replace(/</g,'\\u003c')+';';
   d.body.append(catalog);
+  const technician=d.createElement('script');
+  technician.textContent=installTechnicianVisuals.toString()+';';
+  d.body.append(technician);
   const adapter=d.createElement('script');
   adapter.textContent=installStudyPrograms.toString()+';installStudyPrograms();';
   d.body.append(adapter);
@@ -789,7 +880,10 @@ window.addEventListener('wheel',event=>{
   }
 },{passive:true});
 
-Object.assign(window,{faaAcsOpen,faaAcsFilter,technicianPoolOpen,technicianPoolExamStart,technicianPoolExamFinish,technicianPoolFilter,technicianPoolStart,technicianPoolAnswer,technicianPoolPrevious,technicianPoolNext,securityLab,checkSecurityLab,chartLab,checkChartLab,studyRoute,toggleRoute,startRoutePractice,startPoolGroup,fsmLab,fsmEvent,fsmReset,fsmRecognize,keypadRecognize,certSources,startCertExam,startChapterPractice,startObjectivePractice,accessReviewLab,checkAccessReview,drivingDirectory,openDrivingState,openCourseCategory,filterDrivingStates});
+installTechnicianVisuals({
+  poolIsCurrent:technicianPoolIsCurrent,stopPoolTimer:technicianPoolStopTimer,startDrill:technicianPoolDrill
+});
+Object.assign(window,{faaAcsOpen,faaAcsFilter,technicianPoolOpen,technicianPoolExamStart,technicianPoolExamFinish,technicianPoolFilter,technicianPoolStart,technicianPoolChoose,technicianPoolAnswer,technicianPoolPrevious,technicianPoolNext,securityLab,checkSecurityLab,chartLab,checkChartLab,studyRoute,toggleRoute,startRoutePractice,startPoolGroup,fsmLab,fsmEvent,fsmReset,fsmRecognize,keypadRecognize,certSources,startCertExam,startChapterPractice,startObjectivePractice,accessReviewLab,checkAccessReview,drivingDirectory,openDrivingState,openCourseCategory,filterDrivingStates});
 menu();
 }
 installStudyPrograms();

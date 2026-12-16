@@ -1,5 +1,10 @@
 # Latest verified tests
 
+## Technician picture guides
+
+- Edge 159.0.4402.55 on Windows passed the browser suite and the 59-state control-spacing audit at 320, 390, 768 and 1366 pixels. Guide formula disclosures, selected answers, graded feedback and navigation were checked at the largest built-in text size. The standalone HTML opened in an offline browser context and rendered lessons, formulas, official questions and explanations.
+- `npm test`, `npm run catalog:check` and the Windows updater fixture passed. `python -X utf8 tools/verify-technician-pool.py` with Poppler 26.09.0 matched all 409 prompts, answer keys and option lists to the revised PDF, including the four errata.
+
 ## CS 315 offline prototype
 
 - The Windows Edge test passed with a cold, persistent browser profile and HTTP blocked. It verified old quiz resume, exact versioned inputs, hash and quicksort replay, a draft answer after reopening, grading, JSON import and export, and responsive feedback at 320, 390 and 1366 pixels.
