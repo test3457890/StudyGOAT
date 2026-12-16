@@ -146,4 +146,4 @@ Developed on `feature/technician-ham-cram` from `19390b724`. Updated the Technic
 
 - Started `feat/technician-picture-guides` from `ec7e617`, which includes the initial T1 and T5 guides from PR #103 and all ten adaptive Ham Cram drills from PR #104.
 - Added 47 steps and 48 curated question selections for the eight remaining topics. Each guide is linked from the existing Ham Cram picker. The T6 guide uses the embedded official schematic. The T0 guide focuses on exam concepts and hazard recognition.
-- Use `git rev-parse HEAD` for the local checkpoint and [test results](TEST_RESULTS.md) for verification of the whole topic set and standalone offline export.
+- Verified the full topic set and standalone export on `1e7bdb2`. See [test results](TEST_RESULTS.md) and the [expansion draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-picture-guides) for the exact-head GitHub checks.

@@ -6,7 +6,7 @@
 
 ## Technician picture guides
 
-- Branch `feat/technician-picture-guides` starts from `main` at `ec7e617`. It adds 47 steps across T2, T3, T4, T6, T7, T8, T9, and T0. Use `git rev-parse HEAD` for the checkpoint.
+- Branch `feat/technician-picture-guides` starts from `main` at `ec7e617`. It adds 47 steps across T2, T3, T4, T6, T7, T8, T9, and T0. The locally verified app commit is `1e7bdb2`. Check the [expansion draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-picture-guides) for GitHub verification.
 - Ham Cram opens a picture guide for any of the ten subelements. The guides use the shared stepper and save one position per topic. Each opens a six-question drill from the existing NCVEC bank. Checked answers use the existing pool progress and missed-question review. The standalone export includes the guides, drills, and official T6 schematic.
 
 ## CS 315 Windows offline prototype
