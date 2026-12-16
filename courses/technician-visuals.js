@@ -615,10 +615,13 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
         <button type="button" id="cram-drill" ${poolIsCurrent() ? '' : 'disabled'}>Start ${topic} drill</button>
       </div>
       ${poolIsCurrent() ? '' : '<p>The drill is outside the pool validity period.</p>'}
-      <details class="radio-formula"><summary>Video library: 409 Q&amp;A cram, sleep study, math &amp; electronics series</summary>
+      <details class="radio-formula"><summary>Video library: complete 13-video Ham Cram series (T1 through T0)</summary>
         <ul>
           <li><a href="https://youtu.be/3XLhYSIFsKU" target="_blank" rel="noopener noreferrer">Full 409 Q&amp;A Exam Cram (2x Repeat + 10 Quizzes)</a></li>
           <li><a href="https://youtu.be/maiWXiGe--o" target="_blank" rel="noopener noreferrer">Sleep Study: All 409 Q&amp;A with Calm Rain &amp; 15:00 Fade to Black</a></li>
+          <li><a href="https://youtu.be/gujRlGy2HB0" target="_blank" rel="noopener noreferrer">Rules &amp; Radio Part 1: FCC Rules &amp; Bands (T1)</a></li>
+          <li><a href="https://youtu.be/2ArJUpPfQlc" target="_blank" rel="noopener noreferrer">Rules &amp; Radio Part 2: Operating &amp; Repeaters (T2 &amp; T4)</a></li>
+          <li><a href="https://youtu.be/YwtiNxHUjyU" target="_blank" rel="noopener noreferrer">Rules &amp; Radio Part 3: Waves, Modes &amp; Antennas (T3, T8, T9)</a></li>
           <li><a href="https://youtu.be/akkN8_uP7BU" target="_blank" rel="noopener noreferrer">Math Part 1: Ohm&#39;s Law Triangle (Write-Along)</a></li>
           <li><a href="https://youtu.be/YAzxeKsXo2U" target="_blank" rel="noopener noreferrer">Math Part 2: Power Triangle PIE (Write-Along)</a></li>
           <li><a href="https://youtu.be/DFdNlyjpiYM" target="_blank" rel="noopener noreferrer">Math Part 3: Decibels 3-6-10 Shortcut (Write-Along)</a></li>
