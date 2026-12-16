@@ -131,3 +131,9 @@
 - Started branch `feat/cs315-offline-practice` from `3baa085`. Added the exam practice entry point, two versioned templates, a resumable local quiz and an exercise editor. The editor keeps imports and exports independent of progress.
 - Reused the existing probing and partition routines and stepper. Cold loading exposed a remote font request from the app shell. The extracted local file now uses bundled and system fonts.
 - Next action: run the offline, browser, catalog and updater checks and open the unmerged draft.
+
+## 2026-12-15 Technician picture guides
+
+- Added T1 and T5 visual guides and six-question NCVEC drills on local branch `feat/technician-visual-study` from `4808d69`. The app saves the current guide step and sends checked answers to the existing pool progress.
+- Adapted the Ham Cram teaching material and checked its pool references against the revised NCVEC PDF. The ARRL withdrawals page listed no Technician withdrawals at the time of review.
+- Verified course entry, focused step navigation, answer replay, missed review, responsive controls, and standalone offline use on `e10f470`. See [test results](TEST_RESULTS.md). Use `git rev-parse HEAD` for the current checkpoint. Review the exact-head checks on the [Technician draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-visual-study).

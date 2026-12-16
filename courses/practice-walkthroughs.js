@@ -10,17 +10,19 @@ function installPracticeWalkthroughs() {
       <div class="row step-controls">${controls}</div>${end}`;
   }
 
-  function renderStepper(container, steps, {onDone, onClose, onStep, startIndex = 0, focusOnShow = true} = {}) {
+  function renderStepper(container, steps, {onDone, onClose, onStep, startIndex = 0, focusOnShow = true, label = 'Question walkthrough', stepHeadings = false} = {}) {
     let index = startIndex;
     container.classList.add('practice-walkthrough');
     container.setAttribute('role', 'region');
-    container.setAttribute('aria-label', 'Question walkthrough');
+    container.setAttribute('aria-label', label);
 
     function draw(focus) {
       const last = index === steps.length - 1;
       const {viz, text} = steps[index];
+      const title = stepHeadings ? steps[index].title : '';
       container.innerHTML = frame({
         index, total: steps.length, viz, text,
+        header: title ? '<h3 class="step-title" tabindex="-1">' + esc(title) + '</h3>' : '',
         controls: '<button type="button" data-step="back">Back</button>' +
           '<button type="button" class="primary" data-step="next">Next</button>' +
           (last && onDone ? '<button type="button" data-step="retry">Try it yourself</button>' : '') +
@@ -38,8 +40,11 @@ function installPracticeWalkthroughs() {
       if (close) close.onclick = onClose;
       const box = container.querySelector('.stepbox');
       box?.setAttribute('aria-live', 'polite');
-      if (box) window.studyUpgrades?.addReadAloud?.(container, () => box.textContent, 'Read this step', {groupLabel:'Walkthrough step playback'});
-      if (focus) (focus === 'back' && !back.disabled ? back : !next.disabled ? next : retry || back).focus();
+      if (box) window.studyUpgrades?.addReadAloud?.(container, () => [title, box.textContent].filter(Boolean).join('. '), 'Read this step', {groupLabel:'Walkthrough step playback'});
+      if (focus) {
+        const heading = container.querySelector('.step-title');
+        (heading || (focus === 'back' && !back.disabled ? back : !next.disabled ? next : retry || back)).focus();
+      }
     }
 
     function move(delta) {

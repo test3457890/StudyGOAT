@@ -1,5 +1,11 @@
 # Tasks
 
+## Technician picture guides
+
+- [x] Adapt the FCC rules and electrical principles guides and connect each one to six official questions.
+- [x] Check step restore, answer reveal, topic-specific missed review, responsive controls and the standalone export.
+- [ ] Check GitHub Actions on the exact head of the [Technician draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-visual-study) before release review.
+
 ## CS 315 Windows offline prototype
 
 - Implemented versioned hash insertion and quicksort partition templates, local resume, code grading and local JSON exercise editing. Existing quiz storage remains available.

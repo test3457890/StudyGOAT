@@ -377,6 +377,34 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .practice-walkthrough .stepbox{overflow-wrap:anywhere}
 .walk-trigger:not(.row > .walk-trigger){margin-top:8px}
 @media(prefers-reduced-motion:reduce){.practice-walkthrough *{animation:none!important;transition:none!important}}
+.radio-study{border-block-start:3px solid var(--gold)}
+.radio-study .row button,.radio-guide .row button,.radio-drill-actions button{min-height:44px}
+.radio-guide select{display:block;max-width:100%;margin-block:.35em 1em}
+.radio-guide .step-header{align-items:baseline}
+.radio-guide .step-title{margin:0;scroll-margin-block:1rem}
+.radio-guide .stepbox{line-height:1.55}
+.radio-visual-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12ch),1fr));gap:var(--control-gap);padding:0;margin:0;list-style:none}
+.radio-visual-tiles li,.radio-formula-cue{border:1px solid var(--line);border-radius:10px;background:var(--reading-inset,#0d1727)}
+.radio-visual-tiles li{display:grid;gap:.35em;padding:.65em;align-content:start;overflow-wrap:anywhere}
+.radio-visual-tiles strong,.radio-formula-cue strong{color:var(--gold)}
+.radio-visual-tiles span{color:var(--text)}
+.radio-circuit{position:relative;margin:.7em .5em;height:2em;border:2px solid var(--blue);border-radius:4px}
+.radio-circuit::before,.radio-circuit::after{content:"";position:absolute;top:0;width:1.2em;height:.6em;border:2px solid var(--gold);background:var(--panel);transform:translate(-50%,-50%)}
+.radio-circuit.series{border:0;background:linear-gradient(var(--blue),var(--blue)) center/100% 2px no-repeat}
+.radio-circuit.series::before,.radio-circuit.series::after{top:50%}
+.radio-circuit.series::before{left:30%}
+.radio-circuit.series::after{left:70%}
+.radio-circuit.parallel::before,.radio-circuit.parallel::after{left:50%}
+.radio-circuit.parallel::after{top:100%}
+.radio-formula-cue{display:grid;grid-template-columns:1fr 1fr;max-width:8em;margin:auto;font-size:1.4em;text-align:center;overflow:hidden}
+.radio-formula-cue strong{grid-column:1 / -1;border-bottom:1px solid var(--line)}
+.radio-formula-cue>*{padding:.3em .9em}
+.radio-formula-cue span+span{border-left:1px solid var(--line)}
+.radio-formula{padding:.35em .6em;margin-block:.5em;border:1px solid var(--line);border-radius:8px}
+.radio-formula summary{cursor:pointer}
+.radio-notes{padding:.65em 1em;border-inline-start:3px solid var(--green);background:var(--reading-inset,#0d1727)}
+.radio-notes ul{margin:.3em 0;padding-inline-start:1.2em}
+#poolQuestion .choices button[aria-pressed="true"]:not(:disabled),#poolUnknown[aria-pressed="true"]:not(:disabled){outline:2px solid var(--blue);outline-offset:-2px;background:var(--reading-selected,#315a89)}
 </style>
 </head>
 <body>
@@ -541,7 +569,7 @@ Aim for 1 to 3 lessons, 4 to 8 steps each, and 12 to 20 bank questions when the 
 - After editing: run the generator tests, check for dashes (must be 0), then republish.
 </script>
 <script src="assets/opendyslexic.js"></script>
-<script src="courses/practice-walkthroughs.js"></script>
+<script src="courses/practice-walkthroughs.js?v=20261215technician"></script>
 <script src="courses/cs315-walkthroughs.js"></script>
 <script src="courses/cs315-offline.js"></script>
 <script>const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -3939,6 +3967,7 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261208networkgov"></script>
-<script src="courses/integration.js?v=20261208walkthrough"></script>
+<script src="courses/technician-visuals.js"></script>
+<script src="courses/integration.js?v=20261215technician"></script>
 </body>
 </html>
