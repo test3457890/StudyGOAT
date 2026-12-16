@@ -234,7 +234,7 @@ function technicianPoolExplanation(q){
   return `<div class="poolExplanation" data-question="${esc(q.id)}"><h4>Why this answer fits</h4><p>${esc(explanation.text)}</p><p class="hint">Original StudyGOAT explanation, checked ${esc(CERT.technicianExplanations.checked)}. ${certRefs(explanation.refs)}</p></div>`;
 }
 function technicianPoolFigure(q){
-  const f=q.figure&&CERT.technicianPool.figures[q.figure];
+  const f=q?.figure&&CERT.technicianPool.figures[q.figure];
   return f?`<figure><img src="${f.dataUrl}" alt="${esc(f.alt)}" style="display:block;max-width:100%;height:auto;background:white"><figcaption>${esc(f.title)}. Published NCVEC diagram.</figcaption></figure><details><summary>Diagram text description</summary><p>${esc(f.description)}</p></details>`:'';
 }
 function technicianPoolExamStart(){
@@ -334,7 +334,7 @@ home = function() {
   if(CC==='faa107')view.insertAdjacentHTML('afterbegin','<div class="card"><button onclick="faaAcsOpen()">Browse detailed ACS knowledge codes</button><button onclick="practice(\'faa107_chart59\')">Practice published Figure 59</button><p>Published test chart practice is historical and not for navigation.</p></div>');
   if(CC==='technician')view.insertAdjacentHTML('afterbegin',`<section class="card radio-study" aria-labelledby="radio-study-title">
     <h2 id="radio-study-title">Technician exam prep</h2>
-    <p>Work through a picture guide, say the ideas back, then try six official pool questions.</p>
+    <p>Open Ham Cram for picture guides on all ten topics. Each guide ends with six official pool questions.</p>
     <div class="row">
       <button class="primary" onclick="technicianVisuals.open('T1')">T1 FCC rules picture guide</button>
       <button class="primary" onclick="technicianVisuals.open('T5')">T5 Electrical principles picture guide</button>
@@ -889,7 +889,8 @@ window.addEventListener('wheel',event=>{
 },{passive:true});
 
 installTechnicianVisuals({
-  poolIsCurrent:technicianPoolIsCurrent,stopPoolTimer:technicianPoolStopTimer,startDrill:technicianPoolDrill
+  poolIsCurrent:technicianPoolIsCurrent,stopPoolTimer:technicianPoolStopTimer,startDrill:technicianPoolDrill,
+  poolFigure:id=>technicianPoolFigure(CERT.technicianPool.questions.find(q=>q.id===id))
 });
 Object.assign(window,{faaAcsOpen,faaAcsFilter,technicianPoolOpen,technicianPoolExamStart,technicianPoolExamFinish,technicianPoolFilter,technicianPoolStart,technicianPoolChoose,technicianPoolAnswer,technicianPoolPrevious,technicianPoolNext,securityLab,checkSecurityLab,chartLab,checkChartLab,studyRoute,toggleRoute,startRoutePractice,startPoolGroup,fsmLab,fsmEvent,fsmReset,fsmRecognize,keypadRecognize,certSources,startCertExam,startChapterPractice,startObjectivePractice,accessReviewLab,checkAccessReview,drivingDirectory,openDrivingState,openCourseCategory,filterDrivingStates});
 menu();

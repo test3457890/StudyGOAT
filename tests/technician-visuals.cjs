@@ -12,6 +12,75 @@ async function openTechnician(page) {
   await page.locator('#categoryCourses [data-library-course="technician"]').click();
 }
 
+async function checkNewPictureGuides(page) {
+  const topics = {
+    T2: 'Simplex and repeaters',
+    T3: 'Multipath can strengthen or weaken a signal',
+    T4: 'Station power and voltage drop',
+    T6: 'Resistors, capacitors, and inductors',
+    T7: 'Radio blocks and what they do',
+    T8: 'Compare channel widths',
+    T9: 'A beam concentrates the signal',
+    T0: 'Electrical and battery hazards'
+  };
+  const block = page.locator('#radio-guide-walkthrough');
+  const cramTopic = page.getByLabel('Choose a topic', {exact: true});
+  const stepPicker = page.getByLabel('Jump to a step', {exact: true});
+  await page.getByRole('button', {name: 'Back to Technician topics'}).click();
+  await page.getByRole('button', {name: 'Ham Cram', exact: true}).click();
+  for (const [topic, firstStep] of Object.entries(topics)) {
+    await cramTopic.selectOption(topic);
+    await page.getByRole('button', {name: 'Open '+topic+' picture guide'}).click();
+    assert(await block.getByRole('heading', {name: firstStep, exact: true}).isVisible());
+    assert.match(await block.innerText(), /Say it back/);
+    assert.match(await block.innerText(), /Copy these notes/);
+    assert(await page.getByRole('link', {name: /on YouTube$/}).isVisible());
+    if (topic === 'T6') {
+      await stepPicker.selectOption('3');
+      const image = block.locator('figure img');
+      assert(await image.evaluate(img => img.complete && img.naturalWidth > 0));
+      assert.match(await block.locator('figure figcaption').innerText(), /Figure T-1/);
+    } else {
+      await block.getByRole('button', {name: 'Next', exact: true}).click();
+    }
+    const savedStep = await stepPicker.inputValue();
+    await page.getByRole('button', {name: 'Practice 6 NCVEC questions'}).click();
+
+    const seen = new Set();
+    const groups = new Set();
+    for (let i = 1; i <= 6; i++) {
+      const status = await page.locator('#poolQuestion .card > p').first().innerText();
+      assert(status.startsWith('Question '+i+' of 6'));
+      const id = status.match(/T[0-9][A-Z][0-9]{2}/)[0];
+      assert(id.startsWith(topic), id+' belongs to '+topic);
+      assert(!seen.has(id), 'Duplicate official question '+id);
+      seen.add(id);
+      groups.add(id.slice(0, 3));
+      if (i === 1) {
+        const q = await page.evaluate(id => window.STUDYGOAT_CATALOG.technicianPool.questions.find(q => q.id === id), id);
+        assert.equal(await page.locator('#poolQuestion h3').innerText(), q.q);
+        const choice = page.locator('#poolQuestion .choices button').nth(q.answer);
+        assert.equal(await choice.innerText(), 'ABCD'[q.answer]+'. '+q.choices[q.answer]);
+        await choice.click();
+        assert.equal(await page.locator('#poolFeedback').innerText(), '');
+      } else {
+        await page.getByRole('button', {name: "I don't know"}).click();
+      }
+      await page.getByRole('button', {name: 'Check answer'}).click();
+      await page.getByRole('button', {name: 'Next question'}).click();
+    }
+    const officialGroups = await page.evaluate(topic => window.STUDYGOAT_CATALOG.technicianPool.groups
+      .filter(group => group.startsWith(topic)), topic);
+    assert.deepEqual([...groups].sort(), officialGroups, 'Drill covers every group for '+topic);
+    assert.match(await page.locator('#poolQuestion').innerText(), /1 correct out of 6/);
+    assert(await page.getByRole('button', {name: 'Review missed questions from this topic'}).isEnabled());
+    await page.getByRole('button', {name: 'Back to picture guide'}).click();
+    assert.equal(await stepPicker.inputValue(), savedStep, 'Returning restores '+topic+' step');
+    await page.getByRole('button', {name: 'Ham Cram topics', exact: true}).click();
+    assert.equal(await cramTopic.inputValue(), topic);
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({
     headless: true,
@@ -123,14 +192,17 @@ async function openTechnician(page) {
     await page.getByLabel('Jump to a step', {exact: true}).selectOption('1');
     await page.getByText('Find Resistance (R)', {exact: true}).click();
     assert.match(await block.innerText(), /90 V ÷ 3 A = 30 Ω/);
+    await checkNewPictureGuides(page);
     await page.clock.setFixedTime(new Date('2031-01-01T12:00:00Z'));
     await page.getByRole('button', {name: 'Back to Technician topics'}).click();
     await page.getByRole('button', {name: 'T5 Electrical principles picture guide'}).click();
     assert(await page.getByRole('button', {name: 'Practice 6 NCVEC questions'}).isDisabled());
 
-    await page.getByRole('button', {name: 'Back to Technician topics'}).click();
-    await page.getByRole('button', {name: 'Ham Cram', exact: true}).click();
-    assert(await page.getByRole('button', {name: 'Start T1 drill'}).isDisabled());
+    await page.getByRole('button', {name: 'Ham Cram topics', exact: true}).click();
+    await page.getByLabel('Choose a topic', {exact: true}).selectOption('T0');
+    assert(await page.getByRole('button', {name: 'Start T0 drill'}).isDisabled());
+    await page.getByRole('button', {name: 'Open T0 picture guide'}).click();
+    assert(await page.getByRole('button', {name: 'Practice 6 NCVEC questions'}).isDisabled());
 
     const exportPath = path.join(dir, 'StudyGOAT.html');
     await fs.writeFile(exportPath, await page.evaluate(() => getPristine()), 'utf8');
@@ -145,6 +217,17 @@ async function openTechnician(page) {
     await exported.getByRole('button', {name: 'Start T9 drill'}).click();
     assert.match(await exported.locator('#poolQuestion').innerText(), /Question 1 of 2 · T9/);
     await exported.getByRole('button', {name: 'Back to Ham Cram'}).click();
+    await exported.getByRole('button', {name: 'Open T9 picture guide'}).click();
+    await exported.getByLabel('Jump to a step', {exact: true}).selectOption('1');
+    assert(await exported.getByRole('img', {name: /dipole with two broadside arrows/}).isVisible());
+    await exported.getByRole('button', {name: 'Practice 6 NCVEC questions'}).click();
+    assert.match(await exported.locator('#poolQuestion').innerText(), /Question 1 of 6 · T9/);
+    await exported.getByRole('button', {name: 'Back to picture guide'}).click();
+    await exported.getByRole('button', {name: 'Ham Cram topics', exact: true}).click();
+    await exported.getByLabel('Choose a topic', {exact: true}).selectOption('T6');
+    await exported.getByRole('button', {name: 'Open T6 picture guide'}).click();
+    await exported.getByLabel('Jump to a step', {exact: true}).selectOption('3');
+    assert(await exported.locator('#radio-guide-walkthrough figure img').evaluate(img => img.complete && img.naturalWidth > 0));
     await exported.getByRole('button', {name: 'Back to Technician topics'}).click();
     await exported.getByRole('button', {name: 'T5 Electrical principles picture guide'}).click();
     assert.match(await exported.locator('#radio-guide-walkthrough').innerText(), /Step 1 of 7/);

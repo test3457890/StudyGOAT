@@ -1,5 +1,11 @@
 # Latest verified tests
 
+## All ten Technician picture guides
+
+- The full Edge 159.0.4402.55 browser suite passed on Windows. The Technician regression completed all eight new six-question drills through the visible Ham Cram entry point, checked unique official IDs and every group in each topic, and restored the previous guide step after each drill.
+- The spacing audit passed 5,024 measurements across 62 states at 320, 390, 768 and 1366 pixels. It covers the Ham Cram actions, a signal-flow guide and the schematic description at the largest text size. The standalone HTML rendered the original NCVEC schematic and graded a new topic drill with networking blocked.
+- Unit, catalog and Windows updater checks passed. Poppler 26.09.0 matched all 409 prompts, choices and answer keys to the revised NCVEC PDF.
+
 ## Technician Ham Cram
 
 JavaScript syntax checks passed for the two edited course scripts and the extended Technician browser test. A local Node harness rendered all ten topics and exercised selection from all 35 groups, including priority for a saved miss. The workspace Chromium wrapper lacks its browser executable. Check GitHub Actions for the browser suite.

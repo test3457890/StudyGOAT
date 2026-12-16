@@ -388,6 +388,15 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .radio-visual-tiles li{display:grid;gap:.35em;padding:.65em;align-content:start;overflow-wrap:anywhere}
 .radio-visual-tiles strong,.radio-formula-cue strong{color:var(--gold)}
 .radio-visual-tiles span{color:var(--text)}
+.radio-flow{display:flex;gap:1.6em}
+.radio-flow li{flex:1;min-width:0;position:relative}
+.radio-flow li:not(:last-child)::after{content:"";width:.5em;height:.5em;border:solid var(--blue);border-width:2px 2px 0 0;position:absolute;inset-block-start:50%;inset-inline-end:-1.1em;transform:translateY(-50%) rotate(45deg)}
+@media(max-width:560px){.radio-flow{flex-direction:column}.radio-flow li:not(:last-child)::after{inset-block-start:auto;inset-block-end:-1.05em;inset-inline-start:50%;transform:translateX(-50%) rotate(135deg)}}
+.radio-bandwidth{height:.5em;border-radius:4px;background:var(--line)}
+.radio-bandwidth span{display:block;min-width:2px;height:100%;border-radius:inherit;background:var(--blue)}
+.radio-dipole{display:grid;justify-items:center;color:var(--blue);font-size:1.5em;line-height:1.1;margin-block:0 .65em}
+.radio-dipole-wire{width:min(100%,8em);height:.35em;background:linear-gradient(90deg,var(--gold) 47%,transparent 47% 53%,var(--gold) 53%) center/100% 2px no-repeat}
+.radio-guide .step-visual figure{margin:0 auto .5em}
 .radio-circuit{position:relative;margin:.7em .5em;height:2em;border:2px solid var(--blue);border-radius:4px}
 .radio-circuit::before,.radio-circuit::after{content:"";position:absolute;top:0;width:1.2em;height:.6em;border:2px solid var(--gold);background:var(--panel);transform:translate(-50%,-50%)}
 .radio-circuit.series{border:0;background:linear-gradient(var(--blue),var(--blue)) center/100% 2px no-repeat}
@@ -3967,7 +3976,7 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(!IN_CLAUDE()){setCl
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261208networkgov"></script>
-<script src="courses/technician-visuals.js"></script>
-<script src="courses/integration.js?v=20261215technician"></script>
+<script src="courses/technician-visuals.js?v=20261215alltechguides"></script>
+<script src="courses/integration.js?v=20261215alltechguides"></script>
 </body>
 </html>

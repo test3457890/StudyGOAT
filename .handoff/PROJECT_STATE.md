@@ -2,13 +2,12 @@
 
 ## Technician Ham Cram
 
-Branch `feature/technician-ham-cram` adds ten topic videos, recall prompts and group-balanced short drills to Technician Topics. The existing T1 and T5 guides link to the same videos.
+[PR #104](https://github.com/test3457890/StudyGOAT/pull/104) added ten topic videos, recall prompts and group-balanced short drills to Technician Topics. It merged at `ec7e617`.
 
 ## Technician picture guides
 
-- Branch `feat/technician-visual-study` starts from `main` at `4808d69`. The locally verified app commit is `e10f470`. Use `git rev-parse HEAD` for the current checkpoint and check the [Technician draft](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afeat%2Ftechnician-visual-study) for GitHub verification.
-- Technician Topics opens the T1 and T5 guides adapted from Ham Cram. The guides use the shared stepper and save one position per topic. Each guide opens a six-question drill from the existing NCVEC bank. Grades use the existing pool progress, and saved misses can be filtered to the topic.
-- The hosted and exported app use the same guide code. The current picture-guide coverage is FCC rules and electrical principles. The regular course continues to cover all 35 groups. See [local tests](TEST_RESULTS.md).
+- Branch `feat/technician-picture-guides` starts from `main` at `ec7e617`. It adds 47 steps across T2, T3, T4, T6, T7, T8, T9, and T0. Use `git rev-parse HEAD` for the checkpoint.
+- Ham Cram opens a picture guide for any of the ten subelements. The guides use the shared stepper and save one position per topic. Each opens a six-question drill from the existing NCVEC bank. Checked answers use the existing pool progress and missed-question review. The standalone export includes the guides, drills, and official T6 schematic.
 
 ## CS 315 Windows offline prototype
 
