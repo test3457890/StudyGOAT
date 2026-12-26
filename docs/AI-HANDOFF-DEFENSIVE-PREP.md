@@ -29,11 +29,11 @@
 
 - Branch: `feat/defensive-preparedness-supplement`
 - Baseline `main` SHA: `6b3ae63e6d764a353292d9306e500ccedf17204a`
-- Feature commit SHA: recorded in the follow-up commit containing the Draft PR URL.
+- Feature commit SHA: `915e4870fa41d9dac326395a89556f6acb459d81`
 
 ## Pull request link
 
-- Pending creation immediately after push.
+- Draft PR #113: https://github.com/test3457890/StudyGOAT/pull/113
 
 ## Tests performed and actual results
 

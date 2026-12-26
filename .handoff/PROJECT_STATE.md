@@ -4,7 +4,7 @@
 
 - Branch `feat/defensive-preparedness-supplement` starts from `main` at `6b3ae63e6d764a353292d9306e500ccedf17204a`.
 - Adds `courses/defensive-preparedness.js` (loaded via `courses/integration.js`), registering supplemental course `COURSES.defprep` (`kind: 'other'`, no academic credit or credential claim) with 4 units (`defprep1`..`defprep4`), 12 glossary cards, 4 repeatable fictional tabletop drills, and 20 original 4-choice questions. Keeps `courses/catalog.json`, `courses/catalog.js`, existing course/question IDs, and the NCVEC pool untouched.
-- Detailed 8-section handoff: `docs/AI-HANDOFF-DEFENSIVE-PREP.md`. Draft PR link recorded on follow-up checkpoint commit.
+- Detailed 8-section handoff: `docs/AI-HANDOFF-DEFENSIVE-PREP.md`. Feature commit `915e4870fa41d9dac326395a89556f6acb459d81`, [draft PR #113](https://github.com/test3457890/StudyGOAT/pull/113).
 
 ## Technician Ham Cram
 
