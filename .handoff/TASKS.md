@@ -1,5 +1,11 @@
 # Tasks
 
+## Defensive Preparedness Supplement
+
+- [x] Add `courses/defensive-preparedness.js` (4 units, 20 original questions, 4 scenario drills, no-credit/no-credential framing) loaded via `courses/integration.js`.
+- [x] Add `tests/defensive-preparedness.cjs` (wired into `npm test`), `docs/Defensive Preparedness Supplement.md`, and `docs/AI-HANDOFF-DEFENSIVE-PREP.md` (`CHANGELOG.md` kept at released build `2026.12.16.1` for `tests/content.cjs` parity).
+- [ ] Verify GitHub Actions `verify.yml` (including Playwright Chromium browser suite) on the Draft PR head.
+
 ## Technician Ham Cram
 
 - [x] Connect all ten subelements to videos, recall prompts and the existing pool grading workflow.

@@ -1,5 +1,10 @@
 # Development sessions
 
+## 2026-12-26 — Defensive Preparedness Supplement
+
+- Branch `feat/defensive-preparedness-supplement` from `main` `6b3ae63e6d764a353292d9306e500ccedf17204a`. Added `courses/defensive-preparedness.js` via `courses/integration.js`, `tests/defensive-preparedness.cjs`, `docs/Defensive Preparedness Supplement.md`, `docs/AI-HANDOFF-DEFENSIVE-PREP.md`, and updated `.handoff/*` (`CHANGELOG.md` kept at released build `2026.12.16.1` to preserve `tests/content.cjs` parity).
+- Preserved `courses/catalog.json`, `courses/catalog.js`, existing course/question IDs, answer orderings, and the NCVEC pool untouched. Feature commit `915e4870fa41d9dac326395a89556f6acb459d81`, [draft PR #113](https://github.com/test3457890/StudyGOAT/pull/113). Next action: verify GitHub Actions `verify.yml` on the Draft PR.
+
 ## Technician Ham Cram
 
 Developed on `feature/technician-ham-cram` from `19390b724`. Updated the Technician visual module, integration adapter, browser regression, and course wiki. Verify the draft workflow before release review.

@@ -1,5 +1,14 @@
 # Latest verified tests
 
+## Defensive Preparedness Supplement
+
+- Branch `feat/defensive-preparedness-supplement` (from `main` `6b3ae63e6d764a353292d9306e500ccedf17204a`):
+  - `npm run test:pool`: PASS (`all 409 prompts, four choices, answer keys and four errata match the fingerprinted revised NCVEC PDF`).
+  - `npm run catalog:check`: PASS (`catalog documentation matches source`).
+  - `npm test`: PASS (all 8 baseline scripts plus `tests/defensive-preparedness.cjs`: `DEFENSIVE PREP: 4 units, 20 original keyed questions, 4 scenario drills, and separation guards passed`).
+  - Confirmed `courses/catalog.json` (`2a0b905145177eb1f7ee80e37a7d4fd1c50624d19279e3e41d4c6fe378aed2cb`) and `courses/catalog.js` (`4fd5611b0546127dfa206038a95ca002c7915bf7abbea7ba916d79ef4d058f2a`) match `main` byte-for-byte.
+  - `npm run test:browser` not run on this Linux VM (Playwright browser binary not installed); check GitHub Actions `verify.yml` on the Draft PR.
+
 ## All ten Technician picture guides
 
 - The full Edge 159.0.4402.55 browser suite passed on Windows. The Technician regression completed all eight new six-question drills through the visible Ham Cram entry point, checked unique official IDs and every group in each topic, and restored the previous guide step after each drill.
