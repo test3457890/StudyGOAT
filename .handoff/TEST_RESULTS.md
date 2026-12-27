@@ -1,5 +1,9 @@
 # Latest verified tests
 
+## 2026-12-27 portfolio updater draft
+
+Shared Python checker tests passed on Linux using generated fixture keys; Windows PowerShell changes have fixture assertions but cannot be executed in this Linux workspace. Verify exact draft head in GitHub Actions before use.
+
 ## 2026-12-27 Windows startup checks
 
 The preview regression covers newer and older releases, cancellation, offline startup and downloaded HTML checks. Run npm test on LF files for the ACS fingerprint.

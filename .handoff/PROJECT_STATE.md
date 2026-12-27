@@ -1,5 +1,9 @@
 # Project state
 
+## 2026-12-27 portfolio updater draft
+
+Branch `feat/portfolio-update-standard-2026-12-27` from main `f140d3f`: staged allowlisted launcher updates, limited archive extraction, and conservative documentation-only revision detection. The shared release verifier is maintenance tooling, not a new automatic installer.
+
 ## 2026-12-27 Windows startup checks
 
 Build `2026.12.27.1` includes update previews and a hosted startup check.

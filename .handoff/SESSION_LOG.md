@@ -1,5 +1,9 @@
 # Development sessions
 
+## 2026-12-27 portfolio updater draft
+
+Read-only baseline: main `f140d3f` (PR #114), prior CI passed. New draft scope: portable updater, regression fixture, portfolio checker and tests, and handoff. Local shared Python tests passed, no Windows runtime. Next action: review exact draft CI then test a disposable Windows ZIP and interrupted launcher upgrade. No merge/release.
+
 ## 2026-12-27 Windows startup checks
 
 Added version and release highlights to desktop, manual and hosted prompts. Verified GitHub metadata and local Edge checks.

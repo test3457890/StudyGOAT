@@ -35,6 +35,7 @@ function Expand-StudyGoatRuntime($Zip, $Revision, $Work) {
     $archive = [IO.Compression.ZipFile]::OpenRead($Zip)
     $prefix = "StudyGOAT-$Revision/"
     $files = @{}
+    $total = 0L
     try {
         foreach ($entry in $archive.Entries) {
             $name = $entry.FullName.Replace('\', '/')
@@ -42,7 +43,10 @@ function Expand-StudyGoatRuntime($Zip, $Revision, $Work) {
                 throw 'The update archive does not match the requested revision.'
             }
             $relative = $name.Substring($prefix.Length)
-            if (-not $entry.Name -or $relative -cnotmatch '^(?:StudyGOAT\.html$|index\.html$|(?:assets|courses)/[^/]+(?:/[^/]+)*$)') { continue }
+            if (-not $entry.Name -or $relative -cnotmatch '^(?:StudyGOAT\.html$|index\.html$|scripts/(?:open-studygoat\.cmd|update-studygoat\.cmd|update-studygoat-portable\.ps1|install-studygoat-shortcut\.ps1)$|(?:assets|courses)/[^/]+(?:/[^/]+)*$)') { continue }
+            if ($entry.Length -gt 134217728) { throw 'An update file exceeds the 128 MiB extraction limit.' }
+            $total += $entry.Length
+            if ($total -gt 536870912 -or $files.Count -ge 10000) { throw 'Update archive exceeds extraction limits.' }
             if ($files.ContainsKey($relative)) { throw "Duplicate update file: $relative" }
             $file = Get-StudyGoatPath $Work $relative
             [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($file)) | Out-Null
@@ -87,7 +91,7 @@ function Restore-StudyGoatUpdate($App, $State, $Pending) {
     $backup = Get-StudyGoatPath $State $backupName
     $journal = Get-Content -LiteralPath (Join-Path $backup 'changes.json') -Raw | ConvertFrom-Json
     foreach ($entry in $journal) {
-        if ($entry.Path -cnotmatch '^(?:StudyGOAT\.html$|index\.html$|(?:assets|courses)/[^/]+(?:/[^/]+)*$)') {
+        if ($entry.Path -cnotmatch '^(?:StudyGOAT\.html$|index\.html$|scripts/(?:open-studygoat\.cmd|update-studygoat\.cmd|update-studygoat-portable\.ps1|install-studygoat-shortcut\.ps1)$|(?:assets|courses)/[^/]+(?:/[^/]+)*$)') {
             throw 'Invalid file in the update recovery record.'
         }
         $destination = Get-StudyGoatPath $App $entry.Path
@@ -141,6 +145,24 @@ function Read-StudyGoatMainRevision([string]$Advertisement) {
     $refs = [regex]::Matches($Advertisement, '(?m)^[0-9a-f]{4}([0-9a-f]{40}) refs/heads/main\n')
     if ($refs.Count -ne 1) { throw 'GitHub did not advertise one valid main revision.' }
     return $refs[0].Groups[1].Value
+}
+
+
+function Test-StudyGoatDocumentationOnly($Previous, $Revision) {
+    if ($Previous -cnotmatch '^[0-9a-f]{40}$' -or $Revision -cnotmatch '^[0-9a-f]{40}$') { return $false }
+    try {
+        $compare = Invoke-RestMethod -Uri "https://api.github.com/repos/test3457890/StudyGOAT/compare/$Previous...$Revision" -TimeoutSec 5
+        $changed = @($compare.files)
+        # GitHub compare may cap the result at 300 files. Never skip a partial or unknown comparison.
+        if ($compare.status -ne 'ahead' -or $changed.Count -eq 0 -or $changed.Count -ge 300) { return $false }
+        foreach ($file in $changed) {
+            foreach ($name in @($file.filename, $file.previous_filename)) {
+                if ($name -and $name -notmatch '^(?:docs/|\.handoff/|README\.md$|CHANGELOG\.md$|AGENTS\.md$|CLAUDE\.md$|GEMINI\.md$)') { return $false }
+            }
+            if (-not $file.filename) { return $false }
+        }
+        return $true
+    } catch { return $false }
 }
 
 function Get-StudyGoatPreview($App, $Revision) {
@@ -201,9 +223,14 @@ function Update-StudyGoatCopy($App, [switch]$Desktop) {
         $reply = Invoke-WebRequest -UseBasicParsing -Uri $refUrl -TimeoutSec 5
         $advertisement = [Text.Encoding]::ASCII.GetString($reply.RawContentStream.ToArray())
         $revision = Read-StudyGoatMainRevision $advertisement
-        if ((Test-Path -LiteralPath $revisionFile) -and (Get-Content -LiteralPath $revisionFile -Raw).Trim() -eq $revision) {
-            Write-Host 'StudyGOAT is up to date.'
-            return
+        if (Test-Path -LiteralPath $revisionFile) {
+            $previousRevision = (Get-Content -LiteralPath $revisionFile -Raw).Trim()
+            if ($previousRevision -eq $revision) { Write-Host 'StudyGOAT is up to date.'; return }
+            if (Test-StudyGoatDocumentationOnly $previousRevision $revision) {
+                [IO.File]::WriteAllText($revisionFile, $revision)
+                Write-Host 'No app or launcher changes in this revision.'
+                return
+            }
         }
         Write-Host "Published StudyGOAT revision: $($revision.Substring(0,7))."
         $preview = Get-StudyGoatPreview $App $revision

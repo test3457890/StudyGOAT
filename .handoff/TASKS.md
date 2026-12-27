@@ -1,5 +1,10 @@
 # Tasks
 
+## 2026-12-27 portfolio updater draft
+
+- [x] Add updater/launcher allowlist, archive limits and docs-only comparison fallback.
+- [ ] Verify Windows PowerShell fixture, live ZIP upgrade, cutoff limits, and signed release provisioning before publishing.
+
 ## 2026-12-27 Windows startup checks
 
 - [x] Show update details before users decide to install or refresh.
