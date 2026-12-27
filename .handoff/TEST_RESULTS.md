@@ -1,5 +1,13 @@
 # Latest verified tests
 
+## 2026-12-27 portfolio updater release review
+
+Exact head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed [application and Windows updater checks](https://github.com/test3457890/StudyGOAT/actions/runs/52157997655) and [shared updater fixtures](https://github.com/test3457890/StudyGOAT/actions/runs/52157997658). New live archive and limit tests remain pending at this checkpoint. No production signing key or end-user machine used.
+
+## 2026-12-27 portfolio updater draft
+
+Shared Python checker tests passed on Linux using generated fixture keys; Windows PowerShell changes have fixture assertions but cannot be executed in this Linux workspace. Verify exact draft head in GitHub Actions before use.
+
 ## 2026-12-27 Windows startup checks
 
 The preview regression covers newer and older releases, cancellation, offline startup and downloaded HTML checks. Run npm test on LF files for the ACS fingerprint.

@@ -26,7 +26,7 @@ try {
     $zipRoot = Join-Path $root 'zip-source'
     $revision = 'a' * 40
     $source = Join-Path $zipRoot "StudyGOAT-$revision"
-    foreach ($directory in $state,(Join-Path $source 'courses/sources'),(Join-Path $source 'assets'),(Join-Path $app 'courses')) {
+    foreach ($directory in $state,(Join-Path $source 'courses/sources'),(Join-Path $source 'assets'),(Join-Path $source 'scripts'),(Join-Path $app 'courses')) {
         [IO.Directory]::CreateDirectory($directory) | Out-Null
     }
     Set-Content -LiteralPath (Join-Path $source 'StudyGOAT.html') -Value '<script src="courses/catalog.js?v=fixture"></script><script src="courses/integration.js"></script>'
@@ -35,6 +35,8 @@ try {
     Set-Content -LiteralPath (Join-Path $source 'courses/integration.js') -Value 'new integration'
     Set-Content -LiteralPath (Join-Path $source 'courses/catalog.js') -Value 'new catalog'
     Set-Content -LiteralPath (Join-Path $source 'courses/sources/sample.pdf') -Value 'reference'
+    Set-Content -LiteralPath (Join-Path $source 'scripts/update-studygoat-portable.ps1') -Value '# test launcher'
+    Set-Content -LiteralPath (Join-Path $source 'scripts/not-a-launcher.ps1') -Value '# skip'
     Set-Content -LiteralPath (Join-Path $source 'README.md') -Value 'ignore this file'
     Set-Content -LiteralPath (Join-Path $app 'StudyGOAT.html') -Value 'old app'
     Set-Content -LiteralPath (Join-Path $app 'courses/catalog.js') -Value 'old catalog'
@@ -44,7 +46,26 @@ try {
     [IO.Compression.ZipFile]::CreateFromDirectory($zipRoot, $zip)
     $work = Join-Path $root 'prepared'
     $files = Expand-StudyGoatRuntime $zip $revision $work
-    Assert-Equal 6 $files.Count 'Runtime paths only'
+    Assert-Equal 7 $files.Count 'Runtime paths only'
+
+    # An actual compressed oversized member must be rejected before extraction.
+    $overZip = Join-Path $root 'oversized.zip'
+    $overArchive = [IO.Compression.ZipFile]::Open($overZip, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $overEntry = $overArchive.CreateEntry("StudyGOAT-$revision/assets/oversized.bin")
+        $stream = $overEntry.Open()
+        try {
+            $buffer = New-Object byte[] (1MB)
+            for ($i=0; $i -lt 128; $i++) { $stream.Write($buffer,0,$buffer.Length) }
+            $stream.WriteByte(0)
+        } finally { $stream.Dispose() }
+    } finally { $overArchive.Dispose() }
+    $oversizedWork = Join-Path $root 'oversized-prepared'
+    $rejected = $false
+    try { Expand-StudyGoatRuntime $overZip $revision $oversizedWork | Out-Null }
+    catch { if ($_.Exception.Message -like '*128 MiB extraction limit*') { $rejected=$true } else { throw } }
+    Assert-Equal $true $rejected 'Oversized member rejected before extraction'
+    Assert-Equal $false (Test-Path -LiteralPath (Join-Path $oversizedWork 'assets/oversized.bin')) 'Oversized entry not extracted'
 
     # Deny delete/replace while allowing the updater to hash and back up the file.
     $blocked = [IO.File]::Open((Join-Path $app 'courses/catalog.js'), 'Open', 'Read', 'Read')
@@ -64,6 +85,21 @@ try {
     Assert-Equal 'reference' (Get-Content -LiteralPath (Join-Path $app 'courses/sources/sample.pdf')) 'Installed nested runtime file'
     Assert-Equal '{"private":true}' (Get-Content -LiteralPath (Join-Path $app 'my-study-backup.json')) 'Preserved local backup'
     Assert-Equal $false (Test-Path -LiteralPath (Join-Path $app 'README.md')) 'Ignored other repository files'
+
+    Assert-Equal '# test launcher' (Get-Content -LiteralPath (Join-Path $app 'scripts/update-studygoat-portable.ps1')) 'Updated allowlisted launcher'
+    Assert-Equal $false (Test-Path -LiteralPath (Join-Path $app 'scripts/not-a-launcher.ps1')) 'Ignored unlisted script'
+    function Invoke-RestMethod($Uri, $TimeoutSec) {
+        if ($Uri -notlike '*/compare/*') { throw 'Unexpected REST request' }
+        return $script:comparison
+    }
+    $script:comparison = @{status='ahead'; files=@(@{filename='docs/guide.md'},@{filename='README.md'})}
+    Assert-Equal $true (Test-StudyGoatDocumentationOnly $otherRef $mainRef) 'Documentation-only changes'
+    $script:comparison = @{status='ahead'; files=@(@{filename='docs/guide.md';previous_filename='courses/catalog.js'})}
+    Assert-Equal $false (Test-StudyGoatDocumentationOnly $otherRef $mainRef) 'Renamed runtime path'
+    $script:comparison = @{status='diverged'; files=@(@{filename='README.md'})}
+    Assert-Equal $false (Test-StudyGoatDocumentationOnly $otherRef $mainRef) 'Divergence cannot skip'
+    $script:comparison = @{status='ahead'; files=@(@{filename='README.md'}) * 300}
+    Assert-Equal $false (Test-StudyGoatDocumentationOnly $otherRef $mainRef) 'Possibly truncated comparison cannot skip'
 
     # Exercise the launch flow without contacting GitHub or displaying a dialog.
     $script:prompts = 0

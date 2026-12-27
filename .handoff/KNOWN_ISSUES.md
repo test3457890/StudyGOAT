@@ -1,5 +1,9 @@
 # Known issues and limitations
 
+## 2026-12-27 portfolio updater draft
+
+Existing downloaded launchers must be refreshed manually once to obtain the new self-update-capable launcher. Documentation-only skipping uses optional GitHub compare metadata; unavailable or potentially incomplete comparisons fall back to the existing confirmation. Portable main archive remains HTTPS/commit-pinned, not signed release verification. No signing key is provisioned.
+
 ## 2026-12-27 Windows startup checks
 
 The Windows prompt tracks main revisions, including documentation changes. Opening the HTML file directly skips the Windows launcher.
