@@ -1,5 +1,11 @@
 # Tasks
 
+## 2026-12-27 portfolio updater release review
+
+- [x] Prior exact-head Windows fixture and application checks passed.
+- [ ] Verify the new oversized-member test and actual revision archive installation on Windows Actions.
+- [ ] Merge after exact-head application checks and archive tests succeed; signed production package provisioning and real-user hardware acceptance are separate follow-up gates.
+
 ## 2026-12-27 portfolio updater draft
 
 - [x] Add updater/launcher allowlist, archive limits and docs-only comparison fallback.

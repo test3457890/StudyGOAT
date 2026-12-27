@@ -1,5 +1,9 @@
 # Development sessions
 
+## 2026-12-27 portfolio updater release review
+
+User authorized merging tested updater changes into main. PR #115 code head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed full app, Windows updater and shared fixtures. Added a compressed oversized archive member regression and a live, commit-pinned GitHub archive test using only synthetic local data; updated Windows workflow. Verify the new checkpoint in Actions before merge, then check main. Existing launcher delivery remains unsigned and manual bootstrap refresh is still required.
+
 ## 2026-12-27 portfolio updater draft
 
 Read-only baseline: main `f140d3f` (PR #114), prior CI passed. New draft scope: portable updater, regression fixture, portfolio checker and tests, and handoff. Local shared Python tests passed, no Windows runtime. Next action: review exact draft CI then test a disposable Windows ZIP and interrupted launcher upgrade. No merge/release.

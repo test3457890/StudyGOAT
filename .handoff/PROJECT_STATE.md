@@ -1,5 +1,9 @@
 # Project state
 
+## 2026-12-27 portfolio updater release review
+
+PR #115 is explicitly authorized for main after verification. Exact code head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed both StudyGOAT application and Windows updater jobs plus shared fixture CI. New tests cover the oversized-member extraction limit and a real immutable GitHub ZIP in a disposable installation, with no changes to existing course content or launcher trust model. Wait for exact-head CI before merging. Signed-package production provisioning remains separate and unresolved.
+
 ## 2026-12-27 portfolio updater draft
 
 Branch `feat/portfolio-update-standard-2026-12-27` from main `f140d3f`: staged allowlisted launcher updates, limited archive extraction, and conservative documentation-only revision detection. The shared release verifier is maintenance tooling, not a new automatic installer.

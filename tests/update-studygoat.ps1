@@ -48,6 +48,25 @@ try {
     $files = Expand-StudyGoatRuntime $zip $revision $work
     Assert-Equal 7 $files.Count 'Runtime paths only'
 
+    # An actual compressed oversized member must be rejected before extraction.
+    $overZip = Join-Path $root 'oversized.zip'
+    $overArchive = [IO.Compression.ZipFile]::Open($overZip, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $overEntry = $overArchive.CreateEntry("StudyGOAT-$revision/assets/oversized.bin")
+        $stream = $overEntry.Open()
+        try {
+            $buffer = New-Object byte[] (1MB)
+            for ($i=0; $i -lt 128; $i++) { $stream.Write($buffer,0,$buffer.Length) }
+            $stream.WriteByte(0)
+        } finally { $stream.Dispose() }
+    } finally { $overArchive.Dispose() }
+    $oversizedWork = Join-Path $root 'oversized-prepared'
+    $rejected = $false
+    try { Expand-StudyGoatRuntime $overZip $revision $oversizedWork | Out-Null }
+    catch { if ($_.Exception.Message -like '*128 MiB extraction limit*') { $rejected=$true } else { throw } }
+    Assert-Equal $true $rejected 'Oversized member rejected before extraction'
+    Assert-Equal $false (Test-Path -LiteralPath (Join-Path $oversizedWork 'assets/oversized.bin')) 'Oversized entry not extracted'
+
     # Deny delete/replace while allowing the updater to hash and back up the file.
     $blocked = [IO.File]::Open((Join-Path $app 'courses/catalog.js'), 'Open', 'Read', 'Read')
     try {
