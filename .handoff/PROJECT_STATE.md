@@ -2,6 +2,8 @@
 
 ## 2026-12-27 Windows startup checks
 
+Build `2026.12.27.1` includes update previews and a hosted startup check.
+
 Windows portable copies can use the Edge Start menu launcher for a GitHub check before each launch. Branch `codex/startup-update-prompt` is based on `6b3ae63`.
 
 

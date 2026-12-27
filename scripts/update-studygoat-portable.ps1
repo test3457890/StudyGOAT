@@ -143,13 +143,35 @@ function Read-StudyGoatMainRevision([string]$Advertisement) {
     return $refs[0].Groups[1].Value
 }
 
-function Confirm-StudyGoatUpdate($Revision, [switch]$Desktop) {
+function Get-StudyGoatPreview($App, $Revision) {
+    $local = Get-Content -Raw -LiteralPath (Join-Path $App 'StudyGOAT.html')
+    $current = [regex]::Match($local, 'id="appVersion">([0-9.]+)<').Groups[1].Value
+    $url = "https://raw.githubusercontent.com/test3457890/StudyGOAT/$Revision/CHANGELOG.md"
+    $response = Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 6
+    $log = [Text.Encoding]::UTF8.GetString($response.RawContentStream.ToArray())
+    $section = ($log -split '(?m)^## ')[1]
+    $latest = [regex]::Match($section, 'Build .(\d{4}\.\d{2}\.\d{2}\.\d+)').Groups[1].Value
+    if (!$latest) { throw 'Missing release version.' }
+    if ($current -and [version]$latest -lt [version]$current) { return }
+    $notes = @([regex]::Matches($section, '(?m)^- [^\r\n]+') | Select-Object -First 5 | ForEach-Object { $_.Value })
+    if ($current -eq $latest -or !$notes.Count) {
+        $commit = Invoke-RestMethod -Uri "https://api.github.com/repos/test3457890/StudyGOAT/commits/$Revision" -TimeoutSec 5
+        $notes = @('Latest GitHub change: ' + ($commit.commit.message -split '\r?\n')[0])
+    }
+    if (!$current) { $current = 'unknown' }
+    $summary = ($notes -join "`n") -replace '[\x00-\x09\x0b-\x1f\u202a-\u202e\u2066-\u2069]', ''
+    if ($summary.Length -gt 750) { $summary = $summary.Substring(0,747) + '...' }
+    return "Installed: $current    Available: $latest ($($Revision.Substring(0,7)))`n`n$summary"
+}
+
+function Confirm-StudyGoatUpdate($Preview, [switch]$Desktop) {
     if (!$Desktop) {
+        Write-Host $Preview
         Write-Host 'Download a full backup in StudyGOAT Settings, then finish your quiz and close StudyGOAT before updating.'
         return (Read-Host 'Install update in this folder? [y/N]') -in @('y','yes')
     }
     Add-Type -AssemblyName System.Windows.Forms
-    $message = "A new StudyGOAT revision ($($Revision.Substring(0,7))) is available on GitHub. Install it now?`n`nClose any other StudyGOAT windows first. Choose No to keep studying and ask again next time."
+    $message = "$Preview`n`nInstall this update from GitHub now?`nClose other StudyGOAT windows first. Choose No to ask again next time."
     return [Windows.Forms.MessageBox]::Show($message, 'StudyGOAT update', 'YesNo', 'Question', 'Button2') -eq 'Yes'
 }
 
@@ -161,7 +183,13 @@ function Update-StudyGoatCopy($App, [switch]$Desktop) {
     $lock = [IO.File]::Open((Get-StudyGoatPath $state 'update.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
     try {
         if (Test-Path -LiteralPath $pending) {
-            if ((Read-Host 'Close StudyGOAT before recovering an interrupted update. Recover now? [y/N]') -notin @('y','yes')) {
+            if ($Desktop) {
+                Add-Type -AssemblyName System.Windows.Forms
+                $recover = [Windows.Forms.MessageBox]::Show('Close StudyGOAT before recovering an interrupted update. Recover now?', 'StudyGOAT', 'YesNo') -eq 'Yes'
+            } else {
+                $recover = (Read-Host 'Close StudyGOAT before recovering an interrupted update. Recover now? [y/N]') -in @('y','yes')
+            }
+            if (!$recover) {
                 throw 'Recovery is required before launching this copy.'
             }
             Restore-StudyGoatUpdate $App $state $pending
@@ -178,7 +206,9 @@ function Update-StudyGoatCopy($App, [switch]$Desktop) {
             return
         }
         Write-Host "Published StudyGOAT revision: $($revision.Substring(0,7))."
-        if (!(Confirm-StudyGoatUpdate $revision -Desktop:$Desktop)) { return }
+        $preview = Get-StudyGoatPreview $App $revision
+        if (!$preview) { Write-Host 'This copy is newer than the published version.'; return }
+        if (!(Confirm-StudyGoatUpdate $preview -Desktop:$Desktop)) { return }
         $scratch = Get-StudyGoatPath $state ('download-' + [guid]::NewGuid().ToString('N'))
         [IO.Directory]::CreateDirectory($scratch) | Out-Null
         try {

@@ -17,7 +17,7 @@ const {pathToFileURL}=require('node:url');
       if(request.resourceType()==='fetch'){
         assert.equal(request.url(),website+'StudyGOAT.html');
         if(!latest)return route.abort();
-        return route.fulfill({contentType:'text/html',body:'<span id="appVersion">'+latest+'</span>'});
+        return route.fulfill({contentType:'text/html',body:'<span id="appVersion">'+latest+'</span><dialog id="releaseNotes"><section><ul><li>New quiz &amp; review</li></ul></section><section><ul><li>Old notes</li></ul></section></dialog>'});
       }
       const asset=new URL(request.url()).pathname.slice('/StudyGOAT/'.length);
       return route.fulfill({path:path.resolve(asset)});
@@ -34,6 +34,16 @@ const {pathToFileURL}=require('node:url');
     await check.click();
     await status.getByText(latest+' is available',{exact:false}).waitFor();
     assert.ok(await refresh.isVisible());
+    assert.match(await status.innerText(),/New quiz & review/);
+    assert.ok(!(await status.innerText()).includes('Old notes'));
+    const prompt=page.waitForEvent('dialog');
+    const reload=page.reload();
+    const dialog=await prompt;
+    assert.ok(dialog.message().includes(current)&&dialog.message().includes(latest));
+    assert.match(dialog.message(),/New quiz & review/);
+    await dialog.dismiss();
+    await reload;
+    await page.getByRole('button',{name:/What’s new/}).click();
     assert.equal(await page.locator('#appVersion').innerText(),current);
     page.once('dialog',dialog=>dialog.dismiss());
     await refresh.click();
@@ -47,12 +57,25 @@ const {pathToFileURL}=require('node:url');
     await status.getByText('Could not check for updates.',{exact:false}).waitFor();
     assert.ok(await check.isEnabled());
 
+    const downloaded=await browser.newPage();
+    await downloaded.route(website+'StudyGOAT.html',route=>route.fulfill({
+      headers:{'access-control-allow-origin':'*'},contentType:'text/html',
+      body:'<span id="appVersion">2099.01.01.1</span><dialog id="releaseNotes"><section><ul><li>New practice questions</li></ul></section></dialog>'
+    }));
+    await downloaded.goto(pathToFileURL(path.resolve('StudyGOAT.html')).href);
+    await downloaded.getByRole('button',{name:/What’s new/}).click();
+    await downloaded.getByRole('button',{name:'Check for updates'}).click();
+    await downloaded.locator('#studyGoatUpdateStatus').getByText(/New practice questions/).waitFor({timeout:5000});
+    assert.equal(await downloaded.locator('#reloadStudyGoat').isVisible(),false);
+    await downloaded.close();
+
     const offline=await browser.newContext({offline:true,viewport:{width:390,height:844}});
     try{
       const file=await offline.newPage();
       await file.goto(pathToFileURL(path.resolve('StudyGOAT.html')).href);
       await file.getByRole('button',{name:/What’s new/}).click();
       await file.getByRole('button',{name:'Check for updates'}).click();
+      await file.locator('#studyGoatUpdateStatus').getByText(/scripts\/open-studygoat/).waitFor();
       assert.match(await file.locator('#studyGoatUpdateStatus').innerText(),/scripts\/open-studygoat\.cmd/);
     }finally{await offline.close();}
     console.log('PASS: hosted newer and current builds, cancelled refresh, network failure, and offline launcher guidance.');

@@ -97,9 +97,9 @@ For an offline copy, use **Code → Download ZIP** on [GitHub](https://github.co
 
 ### Windows startup checks
 
-For an extracted ZIP on Windows with Microsoft Edge, run `scripts/install-studygoat-shortcut.ps1` from PowerShell to create or replace the **StudyGOAT** Start menu shortcut. Open that shortcut to check GitHub on each launch. A new revision on `main` prompts you to install. Choose **No** to open the saved copy and ask again next time. If GitHub is unavailable, the saved copy opens automatically. A first launch without a recorded revision may offer to sync the current copy.
+For an extracted ZIP on Windows with Microsoft Edge, run `scripts/install-studygoat-shortcut.ps1` from PowerShell to create or replace the **StudyGOAT** Start menu shortcut. Open that shortcut to check GitHub on each launch. For a new revision on `main`, review the installed and incoming versions and the latest release highlights before you choose. For same-version changes, the prompt shows the latest GitHub commit title. Choose **No** to open the saved copy and ask again next time. If GitHub is unavailable, the saved copy opens automatically. A first launch without a recorded revision may offer to sync the current copy.
 
-Close other StudyGOAT windows before accepting. The portable updater backs up replaced files and updates the app and course files only. Opening `StudyGOAT.html` directly skips the launcher. For Git checkouts, use `scripts/open-studygoat.cmd`.
+Close other StudyGOAT windows before accepting. The portable updater backs up replaced files and updates the app and course files only. Opening `StudyGOAT.html` directly skips the launcher. **What’s new → Check for updates** can still preview a newer published build. The hosted app checks at startup and asks before refreshing. For Git checkouts, use `scripts/open-studygoat.cmd`.
 
 For reliable progress in a downloaded copy, use the same browser and app address each time. [Step-by-step download, local server, backup, and update instructions](docs/Download%20and%20Study%20Guide.md) cover ZIP and Git installs. On Windows, launch downloaded copies with `scripts/open-studygoat.cmd` to check GitHub before opening the app. Back up progress in **Settings** before moving to a different browser, folder, or address. `index.html` redirects to the app on static hosting.
 

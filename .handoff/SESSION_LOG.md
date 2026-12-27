@@ -2,6 +2,8 @@
 
 ## 2026-12-27 Windows startup checks
 
+Added version and release highlights to desktop, manual and hosted prompts. Verified GitHub metadata and local Edge checks.
+
 Branch `codex/startup-update-prompt` from `6b3ae63` adds a Windows shortcut installer, desktop confirmation and regression tests. Verified the portable update and Edge launch locally. Next step is review of the draft PR and CI results.
 
 

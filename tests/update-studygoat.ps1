@@ -70,13 +70,18 @@ try {
     $script:downloads = 0
     $script:offline = $false
     $script:accept = $false
-    function Confirm-StudyGoatUpdate($Revision, [switch]$Desktop) {
+    function Confirm-StudyGoatUpdate($Preview, [switch]$Desktop) {
         if (!$Desktop) { throw 'Expected desktop confirmation.' }
+        $script:lastPreview = $Preview
         $script:prompts++
         return $script:accept
     }
     function Invoke-WebRequest($Uri, $TimeoutSec, [switch]$UseBasicParsing, $OutFile) {
         if ($script:offline) { throw 'Offline fixture' }
+        if ($Uri -like '*/CHANGELOG.md') {
+            $log = "## December 27`nBuild ``2026.12.27.1``.`n- New practice tools`n## Previous`n- Old feature"
+            return @{RawContentStream = [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes($log))}
+        }
         if ($OutFile) {
             $script:downloads++
             Copy-Item -LiteralPath (Join-Path $root 'update.zip') -Destination $OutFile
@@ -87,11 +92,16 @@ try {
     $launchCopy = Join-Path $root 'portable'
     [IO.Directory]::CreateDirectory($launchCopy) | Out-Null
     $entry = Join-Path $launchCopy 'StudyGOAT.html'
-    Set-Content -LiteralPath $entry -Value 'previous'
+    $previous = '<span id="appVersion">2026.12.16.1</span>'
+    Set-Content -LiteralPath $entry -Value '<span id="appVersion">2027.01.01.1</span>'
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 0 $script:prompts 'Skip older releases'
+    Set-Content -LiteralPath $entry -Value $previous
     Update-StudyGoatCopy $launchCopy -Desktop
     Assert-Equal 1 $script:prompts 'Prompt on new revision'
     Assert-Equal 0 $script:downloads 'Decline skips download'
-    Assert-Equal 'previous' (Get-Content $entry) 'Decline keeps app'
+    Assert-Equal "Installed: 2026.12.16.1    Available: 2026.12.27.1 (aaaaaaa)`n`n- New practice tools" $script:lastPreview 'Preview before confirmation'
+    Assert-Equal $previous (Get-Content $entry) 'Decline keeps app'
     $script:accept = $true
     Update-StudyGoatCopy $launchCopy -Desktop
     Assert-Equal 2 $script:prompts 'Ask again on next launch'

@@ -2,6 +2,8 @@
 
 ## 2026-12-27 Windows startup checks
 
+- [x] Show update details before users decide to install or refresh.
+
 - [x] Check GitHub on Windows shortcut launch and ask before installing. Verify decline, retry, acceptance, current and offline paths.
 
 
