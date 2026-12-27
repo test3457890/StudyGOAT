@@ -1,4 +1,4 @@
-param([switch]$Launch)
+param([switch]$Launch, [switch]$EdgeApp)
 
 $ErrorActionPreference = 'Stop'
 
@@ -143,7 +143,39 @@ function Read-StudyGoatMainRevision([string]$Advertisement) {
     return $refs[0].Groups[1].Value
 }
 
-function Update-StudyGoatCopy($App) {
+function Get-StudyGoatPreview($App, $Revision) {
+    $local = Get-Content -Raw -LiteralPath (Join-Path $App 'StudyGOAT.html')
+    $current = [regex]::Match($local, 'id="appVersion">([0-9.]+)<').Groups[1].Value
+    $url = "https://raw.githubusercontent.com/test3457890/StudyGOAT/$Revision/CHANGELOG.md"
+    $response = Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 6
+    $log = [Text.Encoding]::UTF8.GetString($response.RawContentStream.ToArray())
+    $section = ($log -split '(?m)^## ')[1]
+    $latest = [regex]::Match($section, 'Build .(\d{4}\.\d{2}\.\d{2}\.\d+)').Groups[1].Value
+    if (!$latest) { throw 'Missing release version.' }
+    if ($current -and [version]$latest -lt [version]$current) { return }
+    $notes = @([regex]::Matches($section, '(?m)^- [^\r\n]+') | Select-Object -First 5 | ForEach-Object { $_.Value })
+    if ($current -eq $latest -or !$notes.Count) {
+        $commit = Invoke-RestMethod -Uri "https://api.github.com/repos/test3457890/StudyGOAT/commits/$Revision" -TimeoutSec 5
+        $notes = @('Latest GitHub change: ' + ($commit.commit.message -split '\r?\n')[0])
+    }
+    if (!$current) { $current = 'unknown' }
+    $summary = ($notes -join "`n") -replace '[\x00-\x09\x0b-\x1f\u202a-\u202e\u2066-\u2069]', ''
+    if ($summary.Length -gt 750) { $summary = $summary.Substring(0,747) + '...' }
+    return "Installed: $current    Available: $latest ($($Revision.Substring(0,7)))`n`n$summary"
+}
+
+function Confirm-StudyGoatUpdate($Preview, [switch]$Desktop) {
+    if (!$Desktop) {
+        Write-Host $Preview
+        Write-Host 'Download a full backup in StudyGOAT Settings, then finish your quiz and close StudyGOAT before updating.'
+        return (Read-Host 'Install update in this folder? [y/N]') -in @('y','yes')
+    }
+    Add-Type -AssemblyName System.Windows.Forms
+    $message = "$Preview`n`nInstall this update from GitHub now?`nClose other StudyGOAT windows first. Choose No to ask again next time."
+    return [Windows.Forms.MessageBox]::Show($message, 'StudyGOAT update', 'YesNo', 'Question', 'Button2') -eq 'Yes'
+}
+
+function Update-StudyGoatCopy($App, [switch]$Desktop) {
     $state = Get-StudyGoatPath $App '.studygoat-update'
     [IO.Directory]::CreateDirectory($state) | Out-Null
     $pending = Get-StudyGoatPath $state 'pending.txt'
@@ -151,7 +183,13 @@ function Update-StudyGoatCopy($App) {
     $lock = [IO.File]::Open((Get-StudyGoatPath $state 'update.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
     try {
         if (Test-Path -LiteralPath $pending) {
-            if ((Read-Host 'Close StudyGOAT before recovering an interrupted update. Recover now? [y/N]') -notin @('y','yes')) {
+            if ($Desktop) {
+                Add-Type -AssemblyName System.Windows.Forms
+                $recover = [Windows.Forms.MessageBox]::Show('Close StudyGOAT before recovering an interrupted update. Recover now?', 'StudyGOAT', 'YesNo') -eq 'Yes'
+            } else {
+                $recover = (Read-Host 'Close StudyGOAT before recovering an interrupted update. Recover now? [y/N]') -in @('y','yes')
+            }
+            if (!$recover) {
                 throw 'Recovery is required before launching this copy.'
             }
             Restore-StudyGoatUpdate $App $state $pending
@@ -159,7 +197,8 @@ function Update-StudyGoatCopy($App) {
         }
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
         $refUrl = 'https://github.com/test3457890/StudyGOAT.git/info/refs?service=git-upload-pack'
-        $reply = Invoke-WebRequest -UseBasicParsing -Uri $refUrl -TimeoutSec 12
+        $ProgressPreference = 'SilentlyContinue'
+        $reply = Invoke-WebRequest -UseBasicParsing -Uri $refUrl -TimeoutSec 5
         $advertisement = [Text.Encoding]::ASCII.GetString($reply.RawContentStream.ToArray())
         $revision = Read-StudyGoatMainRevision $advertisement
         if ((Test-Path -LiteralPath $revisionFile) -and (Get-Content -LiteralPath $revisionFile -Raw).Trim() -eq $revision) {
@@ -167,8 +206,9 @@ function Update-StudyGoatCopy($App) {
             return
         }
         Write-Host "Published StudyGOAT revision: $($revision.Substring(0,7))."
-        Write-Host 'Download a full backup in StudyGOAT Settings, then finish your quiz and close StudyGOAT before updating.'
-        if ((Read-Host 'Install update in this folder? [y/N]') -notin @('y','yes')) { return }
+        $preview = Get-StudyGoatPreview $App $revision
+        if (!$preview) { Write-Host 'This copy is newer than the published version.'; return }
+        if (!(Confirm-StudyGoatUpdate $preview -Desktop:$Desktop)) { return }
         $scratch = Get-StudyGoatPath $state ('download-' + [guid]::NewGuid().ToString('N'))
         [IO.Directory]::CreateDirectory($scratch) | Out-Null
         try {
@@ -188,6 +228,10 @@ function Update-StudyGoatCopy($App) {
         }
     } catch {
         if (Test-Path -LiteralPath $pending) { throw }
+        if ($Desktop -and $scratch) {
+            Add-Type -AssemblyName System.Windows.Forms
+            [Windows.Forms.MessageBox]::Show('Update failed. Opening your saved copy.', 'StudyGOAT') | Out-Null
+        }
         Write-Warning "Update unavailable. Keeping the saved copy. $($_.Exception.Message)"
     } finally {
         $lock.Dispose()
@@ -200,6 +244,19 @@ if ($MyInvocation.InvocationName -ne '.') {
     $app = $directory.FullName
     $appFile = Get-StudyGoatPath $app 'StudyGOAT.html'
     if (-not [IO.File]::Exists($appFile)) { throw 'Put both launcher files in the scripts subfolder of your StudyGOAT folder.' }
+    if ($EdgeApp) {
+        if (Test-Path -LiteralPath (Join-Path $app '.git')) { throw 'Use open-studygoat.cmd for Git checkouts.' }
+        try {
+            Update-StudyGoatCopy $app -Desktop
+        } catch {
+            Add-Type -AssemblyName System.Windows.Forms
+            [Windows.Forms.MessageBox]::Show("Cannot safely open StudyGOAT. Close any other updater and retry.`n$($_.Exception.Message)", 'StudyGOAT') | Out-Null
+            exit 1
+        }
+        $edge = (Get-Item 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe').GetValue('')
+        Start-Process -FilePath $edge -ArgumentList ('--app="' + ([uri]$appFile).AbsoluteUri + '"')
+        return
+    }
     if (Test-Path -LiteralPath (Join-Path $app '.git')) {
         $env:STUDYGOAT_NO_PAUSE = '1'
         & (Join-Path $PSScriptRoot 'update-studygoat.cmd')

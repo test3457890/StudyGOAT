@@ -447,13 +447,20 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.16.1</span></h3>
+      <h3>Version <span id="appVersion">2026.12.27.1</span></h3>
       <div class="row">
-        <button type="button" onclick="checkForStudyGoatUpdate(this)">Check for updates</button>
+        <button type="button" id="checkStudyGoatUpdate" onclick="checkForStudyGoatUpdate(this)">Check for updates</button>
         <button type="button" id="reloadStudyGoat" hidden onclick="if (confirm('Finish your current study session before refreshing. Refresh now?')) location.reload()">Refresh StudyGOAT</button>
       </div>
-      <p id="studyGoatUpdateStatus" role="status"></p>
+      <p id="studyGoatUpdateStatus" role="status" style="white-space:pre-line;overflow-wrap:anywhere"></p>
       <p><a href="https://github.com/test3457890/StudyGOAT/blob/main/docs/Download%20and%20Study%20Guide.md#update-a-downloaded-windows-copy" target="_blank" rel="noopener">Update a downloaded Windows copy</a></p>
+      <h4><time datetime="2026-12-27">December 27, 2026</time></h4>
+      <ul>
+        <li>Preview the new version and its changes before deciding whether to update.</li>
+        <li>The Windows shortcut and hosted app check for updates at startup. Decline to keep studying and ask again next time.</li>
+      </ul>
+    </section>
+    <section>
       <h4><time datetime="2026-12-16">December 16, 2026</time></h4>
       <ul>
         <li>Added Auto-Play Cram for all 409 official 2026-2030 NCVEC Technician questions with adjustable speed, think pauses, 2x or 3x answer repeat, section filter, and flagged review deck.</li>
@@ -2298,13 +2305,18 @@ function save(){try{localStorage.setItem('cs315trainer',JSON.stringify(S))}catch
 function hud(){document.getElementById('xp').textContent=S.xp;const td=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');const g=(S.set&&S.set.goal)||15;const n=S.day&&S.day.d===td?S.day.n:0;const te=document.getElementById('today');te.textContent=n+' / '+g;te.className=n>=g?'good':'';document.getElementById('dstreak').textContent=(S.lastGoal===td||S.lastGoal===y)?(S.dstreak||0):0;let r=0,t=0;for(const k in S.stats){r+=S.stats[k].r;t+=S.stats[k].t}document.getElementById('acc').textContent=t?Math.round(100*r/t)+'%':'-'}
 const view=document.getElementById('view'),nav=document.getElementById('nav'),settingsDialog=document.getElementById('settingsDialog'),settingsContent=document.getElementById('settingsContent');
 const releaseNotes=document.getElementById('releaseNotes');
-async function checkForStudyGoatUpdate(button){
+const studyGoatHosted=location.href.startsWith('https://test3457890.github.io/StudyGOAT/');
+window.addEventListener('load',()=>{
+ if(studyGoatHosted)checkForStudyGoatUpdate(document.getElementById('checkStudyGoatUpdate'),true);
+},{once:true});
+async function checkForStudyGoatUpdate(button,startup=false){
  const status=document.getElementById('studyGoatUpdateStatus');
  const refresh=document.getElementById('reloadStudyGoat');
  const published='https://test3457890.github.io/StudyGOAT/StudyGOAT.html';
  refresh.hidden=true;
- if(!location.href.startsWith('https://test3457890.github.io/StudyGOAT/')){
-  status.textContent='To check this downloaded copy, close StudyGOAT and run scripts/open-studygoat.cmd from its folder.';
+ const localHelp='Close StudyGOAT and run scripts/open-studygoat.cmd from its folder to check and install updates on Windows.';
+ if(!studyGoatHosted&&location.protocol!=='file:'){
+  status.textContent=localHelp;
   return;
  }
  const request=new AbortController();
@@ -2320,10 +2332,19 @@ async function checkForStudyGoatUpdate(button){
   const latestFields=latest.split('.').map(Number),currentFields=current.split('.').map(Number);
   const changed=latestFields.findIndex((field,index)=>field!==currentFields[index]);
   const available=changed>=0&&latestFields[changed]>currentFields[changed];
-  refresh.hidden=!available;
-  status.textContent=available?'StudyGOAT '+latest+' is available. Finish your session before refreshing.':
-   changed===-1?'You’re on the current published version.':'This copy is newer than the published version.';
- }catch{status.textContent='Could not check for updates. You can keep studying in this copy.';}
+  refresh.hidden=!available||!studyGoatHosted;
+  if(available){
+   const highlights=Array.from(page.querySelectorAll('#releaseNotes section:first-of-type ul li'))
+    .slice(0,5).map(item=>'• '+item.textContent.trim()).join('\n').slice(0,750);
+   const preview='StudyGOAT '+latest+' is available. You have '+current+'.\n\n'+
+    (highlights||'No release notes are available for this build.');
+   status.textContent=preview+'\n\n'+(studyGoatHosted?'Finish your session before refreshing.':localHelp);
+   if(startup&&screen==='menu'&&!document.querySelector('dialog[open]')&&
+      confirm(preview+'\n\nRefresh StudyGOAT now?'))location.reload();
+  }else{
+   status.textContent=changed===-1?'You’re on the current published version.':'This copy is newer than the published version.';
+  }
+ }catch{status.textContent='Could not check for updates. You can keep studying in this copy.'+(studyGoatHosted?'':' '+localHelp);}
  finally{clearTimeout(timeout);button.disabled=false;}
 }
 function addReleaseNotesButton(){

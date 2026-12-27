@@ -1,5 +1,12 @@
 # Changelog
 
+## December 27, 2026
+
+Build `2026.12.27.1`.
+
+- Preview the new version and its changes before deciding whether to update.
+- The Windows shortcut and hosted app check for updates at startup. Decline to keep studying and ask again next time.
+
 ## December 16, 2026
 
 Build `2026.12.16.1`.

@@ -1,5 +1,12 @@
 # Latest verified tests
 
+## 2026-12-27 Windows startup checks
+
+The preview regression covers newer and older releases, cancellation, offline startup and downloaded HTML checks. Run npm test on LF files for the ACS fingerprint.
+
+Windows PowerShell passed `tests/update-studygoat.ps1` and Edge passed `node tests/studygoat-updates.cjs` on the startup prompt working tree based on `6b3ae63`. A separate portable copy installed revision `6b3ae63` from GitHub and opened in Edge. The current shortcut opened the installed app without prompting.
+
+
 ## All ten Technician picture guides
 
 - The full Edge 159.0.4402.55 browser suite passed on Windows. The Technician regression completed all eight new six-question drills through the visible Ham Cram entry point, checked unique official IDs and every group in each topic, and restored the previous guide step after each drill.
