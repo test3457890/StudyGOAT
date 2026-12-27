@@ -1,5 +1,10 @@
 # Development sessions
 
+## 2026-12-27 Windows startup checks
+
+Branch `codex/startup-update-prompt` from `6b3ae63` adds a Windows shortcut installer, desktop confirmation and regression tests. Verified the portable update and Edge launch locally. Next step is review of the draft PR and CI results.
+
+
 ## Technician Ham Cram
 
 Developed on `feature/technician-ham-cram` from `19390b724`. Updated the Technician visual module, integration adapter, browser regression, and course wiki. Verify the draft workflow before release review.

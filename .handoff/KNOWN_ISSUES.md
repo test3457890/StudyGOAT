@@ -1,5 +1,10 @@
 # Known issues and limitations
 
+## 2026-12-27 Windows startup checks
+
+The Windows prompt tracks main revisions, including documentation changes. Opening the HTML file directly skips the Windows launcher.
+
+
 - The Windows offline prototype covers hash table insertion and quicksort partitioning. It stores the offline quiz and one editor exercise in its own browser keys. The exercise JSON transfers its template and inputs. GitHub sync, shared progress backup, other templates and optional AI engines remain future work.
 - Keep version 1 probing and partition conventions and their visible walkthroughs compatible with saved version 1 inputs. Register a new generator version before changing that contract.
 

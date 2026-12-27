@@ -1,4 +1,4 @@
-param([switch]$Launch)
+param([switch]$Launch, [switch]$EdgeApp)
 
 $ErrorActionPreference = 'Stop'
 
@@ -143,7 +143,17 @@ function Read-StudyGoatMainRevision([string]$Advertisement) {
     return $refs[0].Groups[1].Value
 }
 
-function Update-StudyGoatCopy($App) {
+function Confirm-StudyGoatUpdate($Revision, [switch]$Desktop) {
+    if (!$Desktop) {
+        Write-Host 'Download a full backup in StudyGOAT Settings, then finish your quiz and close StudyGOAT before updating.'
+        return (Read-Host 'Install update in this folder? [y/N]') -in @('y','yes')
+    }
+    Add-Type -AssemblyName System.Windows.Forms
+    $message = "A new StudyGOAT revision ($($Revision.Substring(0,7))) is available on GitHub. Install it now?`n`nClose any other StudyGOAT windows first. Choose No to keep studying and ask again next time."
+    return [Windows.Forms.MessageBox]::Show($message, 'StudyGOAT update', 'YesNo', 'Question', 'Button2') -eq 'Yes'
+}
+
+function Update-StudyGoatCopy($App, [switch]$Desktop) {
     $state = Get-StudyGoatPath $App '.studygoat-update'
     [IO.Directory]::CreateDirectory($state) | Out-Null
     $pending = Get-StudyGoatPath $state 'pending.txt'
@@ -159,7 +169,8 @@ function Update-StudyGoatCopy($App) {
         }
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
         $refUrl = 'https://github.com/test3457890/StudyGOAT.git/info/refs?service=git-upload-pack'
-        $reply = Invoke-WebRequest -UseBasicParsing -Uri $refUrl -TimeoutSec 12
+        $ProgressPreference = 'SilentlyContinue'
+        $reply = Invoke-WebRequest -UseBasicParsing -Uri $refUrl -TimeoutSec 5
         $advertisement = [Text.Encoding]::ASCII.GetString($reply.RawContentStream.ToArray())
         $revision = Read-StudyGoatMainRevision $advertisement
         if ((Test-Path -LiteralPath $revisionFile) -and (Get-Content -LiteralPath $revisionFile -Raw).Trim() -eq $revision) {
@@ -167,8 +178,7 @@ function Update-StudyGoatCopy($App) {
             return
         }
         Write-Host "Published StudyGOAT revision: $($revision.Substring(0,7))."
-        Write-Host 'Download a full backup in StudyGOAT Settings, then finish your quiz and close StudyGOAT before updating.'
-        if ((Read-Host 'Install update in this folder? [y/N]') -notin @('y','yes')) { return }
+        if (!(Confirm-StudyGoatUpdate $revision -Desktop:$Desktop)) { return }
         $scratch = Get-StudyGoatPath $state ('download-' + [guid]::NewGuid().ToString('N'))
         [IO.Directory]::CreateDirectory($scratch) | Out-Null
         try {
@@ -188,6 +198,10 @@ function Update-StudyGoatCopy($App) {
         }
     } catch {
         if (Test-Path -LiteralPath $pending) { throw }
+        if ($Desktop -and $scratch) {
+            Add-Type -AssemblyName System.Windows.Forms
+            [Windows.Forms.MessageBox]::Show('Update failed. Opening your saved copy.', 'StudyGOAT') | Out-Null
+        }
         Write-Warning "Update unavailable. Keeping the saved copy. $($_.Exception.Message)"
     } finally {
         $lock.Dispose()
@@ -200,6 +214,19 @@ if ($MyInvocation.InvocationName -ne '.') {
     $app = $directory.FullName
     $appFile = Get-StudyGoatPath $app 'StudyGOAT.html'
     if (-not [IO.File]::Exists($appFile)) { throw 'Put both launcher files in the scripts subfolder of your StudyGOAT folder.' }
+    if ($EdgeApp) {
+        if (Test-Path -LiteralPath (Join-Path $app '.git')) { throw 'Use open-studygoat.cmd for Git checkouts.' }
+        try {
+            Update-StudyGoatCopy $app -Desktop
+        } catch {
+            Add-Type -AssemblyName System.Windows.Forms
+            [Windows.Forms.MessageBox]::Show("Cannot safely open StudyGOAT. Close any other updater and retry.`n$($_.Exception.Message)", 'StudyGOAT') | Out-Null
+            exit 1
+        }
+        $edge = (Get-Item 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe').GetValue('')
+        Start-Process -FilePath $edge -ArgumentList ('--app="' + ([uri]$appFile).AbsoluteUri + '"')
+        return
+    }
     if (Test-Path -LiteralPath (Join-Path $app '.git')) {
         $env:STUDYGOAT_NO_PAUSE = '1'
         & (Join-Path $PSScriptRoot 'update-studygoat.cmd')

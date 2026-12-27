@@ -65,6 +65,44 @@ try {
     Assert-Equal '{"private":true}' (Get-Content -LiteralPath (Join-Path $app 'my-study-backup.json')) 'Preserved local backup'
     Assert-Equal $false (Test-Path -LiteralPath (Join-Path $app 'README.md')) 'Ignored other repository files'
 
+    # Exercise the launch flow without contacting GitHub or displaying a dialog.
+    $script:prompts = 0
+    $script:downloads = 0
+    $script:offline = $false
+    $script:accept = $false
+    function Confirm-StudyGoatUpdate($Revision, [switch]$Desktop) {
+        if (!$Desktop) { throw 'Expected desktop confirmation.' }
+        $script:prompts++
+        return $script:accept
+    }
+    function Invoke-WebRequest($Uri, $TimeoutSec, [switch]$UseBasicParsing, $OutFile) {
+        if ($script:offline) { throw 'Offline fixture' }
+        if ($OutFile) {
+            $script:downloads++
+            Copy-Item -LiteralPath (Join-Path $root 'update.zip') -Destination $OutFile
+        } else {
+            return @{RawContentStream = [IO.MemoryStream]::new([Text.Encoding]::ASCII.GetBytes($advertisement))}
+        }
+    }
+    $launchCopy = Join-Path $root 'portable'
+    [IO.Directory]::CreateDirectory($launchCopy) | Out-Null
+    $entry = Join-Path $launchCopy 'StudyGOAT.html'
+    Set-Content -LiteralPath $entry -Value 'previous'
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 1 $script:prompts 'Prompt on new revision'
+    Assert-Equal 0 $script:downloads 'Decline skips download'
+    Assert-Equal 'previous' (Get-Content $entry) 'Decline keeps app'
+    $script:accept = $true
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 2 $script:prompts 'Ask again on next launch'
+    Assert-Equal 1 $script:downloads 'Accepted download'
+    Assert-Equal 'new catalog' (Get-Content (Join-Path $launchCopy 'courses/catalog.js')) 'Accepted install'
+    Update-StudyGoatCopy $launchCopy -Desktop
+    $script:offline = $true
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 2 $script:prompts 'No current or offline prompts'
+    Assert-Equal 1 $script:downloads 'No repeat install'
+
     $rejected = $false
     try { Get-StudyGoatPath $app 'courses/../../unsafe.txt' | Out-Null }
     catch { $rejected = $true }

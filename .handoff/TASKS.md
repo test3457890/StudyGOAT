@@ -1,5 +1,10 @@
 # Tasks
 
+## 2026-12-27 Windows startup checks
+
+- [x] Check GitHub on Windows shortcut launch and ask before installing. Verify decline, retry, acceptance, current and offline paths.
+
+
 ## Technician Ham Cram
 
 - [x] Connect all ten subelements to videos, recall prompts and the existing pool grading workflow.
