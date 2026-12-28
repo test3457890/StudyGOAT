@@ -1,5 +1,15 @@
 # Latest verified tests
 
+## 2026-12-28 stabilization follow-up, PR #116
+
+Linux cloud container, Playwright 1.58.2 with the preinstalled Chromium: `npm test`, `npm run catalog:check`, `npm run test:pool` and all 15 browser suites passed on the working tree committed with this entry. Check the PR for GitHub Actions on the exact head, including the Windows updater job.
+
+- `study-workflows` failed at line 483 because the search label changed on purpose. The test now checks the new label for a coding and a non-coding course.
+- `flight-test` failed next because it wrote to `S.set` in a new profile. The old `&&` chain hid this. `tests/run-browser.cjs` now runs every suite and lists all failures.
+- `explanation-safety` compares more than 50,000 built-in markup fields before and after cleaning and restores hostile backups. Removing the cleaning step makes it fail.
+
+Not tested: live Gemini, live Ollama, phones, tablets, Safari, Firefox, installed offline voices and screen readers.
+
 ## 2026-12-28 flight-test draft, PR #116
 
 Head `1e39e1f9bd7ce9c36ad0da921e52240bf681fe41` [run 52287290104](https://github.com/test3457890/StudyGOAT/actions/runs/52287290104): Windows updater, pool, catalog, unit suite, original browser test and Technician visuals passed. The study-workflows browser test failed because the new settings jump option duplicated the visible Storage and course data summary. The follow-up gives navigation options a distinct Go to prefix, an explicit accessible label, and opens the target disclosure; added direct regression. Re-run the complete workflow on follow-up head before release.

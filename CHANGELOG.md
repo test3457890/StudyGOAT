@@ -5,6 +5,10 @@
 Build `2026.12.27.2`.
 
 - Fixed shared explanation formatting so references stay readable without executing untrusted HTML.
+- Explanations keep their tables, tree drawings and literal tags, such as the circular queue and HTML tag questions.
+- Restored backups, progress codes and synced progress are checked and cleaned before use, so a changed file cannot run code in the app.
+- CISE 320 adds 11 tabletop labs with fictional evidence, specific instructor videos for its chapters and a references list.
+- Course search tolerates small spelling mistakes when an exact search finds nothing. Course numbers must still match.
 - Unified course category and search metadata to find abbreviations such as FCC and keep government and driving tracks in the correct directories.
 - Added instructor video library links and subject-specific tutoring for ethical hacking. Existing academic content and official question banks are unchanged.
 - Bundled Atkinson Hyperlegible and Lexend for offline reading and added device-font and speech-language options.

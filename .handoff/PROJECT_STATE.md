@@ -1,5 +1,9 @@
 # Project state
 
+## 2026-12-28 stabilization
+
+[PR #116](https://github.com/test3457890/StudyGOAT/pull/116) on `feat/flight-test-stabilization-2026-12-27` stays in draft until the owner authorizes a release. Both failing browser suites are fixed. Explanations keep diagrams, restored progress is cleaned at one boundary (`normalizeProgress`), CISE 320 has labs and references, and course search tolerates small typos. Larger features continue in separate pull requests based on this branch.
+
 ## 2026-12-27 flight-test modernization draft
 
 Branch `feat/flight-test-stabilization-2026-12-27` from main `6396f202a078d168dbd02ad2d9b8612af569c4f0`. Flight feedback led to shared explanation, course registry, offline fonts, AI routing, local tutoring memory, manual course import, encrypted progress and release-preview improvements. See [roadmap](../docs/Flight%20Test%20Roadmap.md). Existing course bank and NCVEC files unchanged. Draft only. Use `git rev-parse HEAD` for exact checkpoint. Next: verify exact draft CI; no publication without release authorization.

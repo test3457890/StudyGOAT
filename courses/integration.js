@@ -566,7 +566,7 @@ function openCourseCategory(category,search=''){
     const query=input.value,ids=[...kept.keys()];
     const order=window.libraryTools?.ordered(current,ids)||ids;
     let idsMatched=order.filter(id=>searchMatches(query,...courseSearchFields(id)));
-    if(!idsMatched.length)idsMatched=order.filter(id=>courseTypoMatch(query,[COURSES[id].code,COURSES[id].name,...(COURSE_ALIASES[id]||[])]));
+    if(!idsMatched.length)idsMatched=order.filter(id=>courseTypoMatch(query,courseSearchFields(id)));
     const matches=idsMatched.map(id=>kept.get(id));
     grid.classList.toggle('library-list',window.libraryTools?.list(current)===true);
     grid.replaceChildren(...matches);
@@ -603,7 +603,7 @@ function enableCourseSearch(){
     grid.replaceChildren();
     if(!query){status.textContent='';return;}
     let matches=courses.filter(course=>searchMatches(query,...course.terms));
-    if(!matches.length)matches=courses.filter(course=>courseTypoMatch(query,[course.label,...course.terms.slice(-6)]));
+    if(!matches.length)matches=courses.filter(course=>courseTypoMatch(query,[course.label,...course.terms]));
     status.textContent=matches.length?matches.length+' '+(matches.length===1?'course':'courses')+' found.':'No courses match your search.';
     for(const course of matches){
       const button=document.createElement('button');

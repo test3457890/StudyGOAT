@@ -22,6 +22,10 @@ StudyGOAT has **11 guided chapter topics, 22 flashcards and 44 original practice
 | 10 | Cryptography and key handling |
 | 11 | Cloud, IoT and shared responsibility |
 
+Each chapter also has a **tabletop lab** as its second lesson. A lab gives you a written authorization, fictional evidence and one decision to make. Labs use documentation or private addresses, work offline and never ask you to contact a live system.
+
+**Videos** lists supplemental Professor Messer Security+ lessons for the chapters, plus NIST, OWASP, MITRE ATT&CK and FIRST references. These are not assigned or CEH-specific videos. Titles and addresses were checked against search listings on December 28, 2026. Chapter 2 links the course index because no closer lesson was confirmed.
+
 Questions and explanations are written for StudyGOAT and are **not publisher or instructor exam questions**. Pearson's chapter headings guided topic selection. The original university syllabus, full assigned reading and actual test format were not available to verify. StudyGOAT does not reproduce the textbook, its review questions, or proprietary exam items.
 
 ## Study in the app
