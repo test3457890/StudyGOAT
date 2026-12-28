@@ -458,13 +458,30 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.27.2</span></h3>
+      <h3>Version <span id="appVersion">2026.12.28.1</span></h3>
       <div class="row">
         <button type="button" id="checkStudyGoatUpdate" onclick="checkForStudyGoatUpdate(this)">Check for updates</button>
         <button type="button" id="reloadStudyGoat" hidden onclick="if (confirm('Finish your current study session before refreshing. Refresh now?')) location.reload()">Refresh StudyGOAT</button>
       </div>
       <p id="studyGoatUpdateStatus" role="status" style="white-space:pre-line;overflow-wrap:anywhere"></p>
       <p><a href="https://github.com/test3457890/StudyGOAT/blob/main/docs/Download%20and%20Study%20Guide.md#update-a-downloaded-windows-copy" target="_blank" rel="noopener">Update a downloaded Windows copy</a></p>
+      <h4><time datetime="2026-12-28">December 28, 2026</time></h4>
+      <ul>
+        <li>Settings now has 16 named sections with quick links. Every earlier setting is still there.</li>
+        <li>The tutor searches your lessons first and cites the parts it used. You can view, edit, export or turn off its memory.</li>
+        <li>Search inside lessons, notes, flashcards and questions, with filters, your own tags and spelling help.</li>
+        <li>Download a smaller offline copy with only the courses you choose. Saved progress for other courses is kept.</li>
+        <li>Create courses without AI using a form with several topics, a text outline, or a JSON file. Possible duplicates are shown.</li>
+        <li>New reading options reduce motion, enlarge buttons and add paragraph spacing. Low-contrast labels are fixed.</li>
+        <li>Travel controls can stop update checks, background saving and downloaded tools one at a time.</li>
+        <li>Menus and settings can appear in Spanish, French, German or Portuguese as a preview. Study content is not translated.</li>
+        <li>Security: full copies read PDF, Word and PowerPoint files without the internet, and unsafe PDF fonts and oversized archives are blocked.</li>
+        <li>Known limits: no account sync, no bundled AI model or voices, and no signed update packages.</li>
+        <li>Your progress format is unchanged. Older backups still restore. Download a backup before updating.</li>
+        <li>To go back, restore the previous app files from your saved ZIP or the .studygoat-update folder. The ZIP is about 10 MB.</li>
+      </ul>
+    </section>
+    <section>
       <h4><time datetime="2026-12-27">December 27, 2026</time></h4>
       <ul>
         <li>Fixed shared explanation formatting so references stay readable without executing untrusted HTML.</li>
@@ -3300,25 +3317,67 @@ function glossQ(id){const G=GLOSS[id];const[t,d]=pick(G);const wrong=shuffle(G.f
 registerCustom();
 
 /* ---------- lib loaders (pdf, pptx/docx, python) ---------- */
-const CDN={pdf:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',pdfw:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',zip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',py:'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/'};
-function loadScript(src){if(!netAllowed('tools'))return Promise.reject(Error('Online tools are off in Settings → Travel and performance'));return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`)&&document.querySelector(`script[src="${src}"]`).dataset.ok)return res();const s=document.createElement('script');s.src=src;s.onload=()=>{s.dataset.ok=1;res()};s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
+const CDN={py:'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/'};
+// Document readers are bundled in assets/vendor. A single-file copy has no assets folder, so it
+// can download the same version, and the browser refuses a file that does not match the hash.
+const READERS={
+ pdf:{global:'pdfjsLib',file:'pdf.min.js',url:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',integrity:'sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ=='},
+ worker:{global:'pdfjsWorker',file:'pdf.worker.min.js',url:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',integrity:'sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw=='},
+ zip:{global:'JSZip',file:'jszip.min.js',url:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',integrity:'sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=='}};
+async function loadReader(name){
+ const tool=READERS[name];if(window[tool.global])return window[tool.global];
+ if(!IN_CLAUDE())try{await addScript('assets/vendor/'+tool.file)}catch(e){}
+ if(!window[tool.global])await loadScript(tool.url,tool.integrity);
+ return window[tool.global]}
+// A small archive can unpack to gigabytes, so check the declared sizes before reading a part.
+async function openZip(f){const Z=await loadReader('zip'),z=await Z.loadAsync(await f.arrayBuffer());
+ const parts=Object.values(z.files);if(parts.length>5000)throw new Error('This file has too many parts to open safely.');
+ let total=0;z.readText=async name=>{const part=z.file(name);if(!part)throw new Error('This document is missing its text.');total+=part._data?.uncompressedSize??Infinity;if(!(total<=60e6))throw new Error('This document unpacks to more than 60 MB.');return part.async('string')};return z}
+function addScript(src,integrity){return new Promise((res,rej)=>{const old=[...document.scripts].find(s=>s.getAttribute('src')===src);if(old?.dataset.ok)return res();old?.remove();const s=document.createElement('script');if(integrity){s.integrity=integrity;s.crossOrigin='anonymous'}s.src=src;s.onload=()=>{s.dataset.ok=1;res()};s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
+function loadScript(src,integrity){if(!netAllowed('tools'))return Promise.reject(Error('Online tools are off in Settings → Travel and performance'));return addScript(src,integrity)}
 // pdf.js 3.x can run script hidden in a PDF font (CVE-2024-4367) unless isEvalSupported is false.
-async function needPDF(){if(!window.pdfjsLib)await loadScript(CDN.pdf);if(!window.pdfjsWorker)await loadScript(CDN.pdfw);return window.pdfjsLib}
-async function needZip(){if(!window.JSZip)await loadScript(CDN.zip);return window.JSZip}
+async function needPDF(){const lib=await loadReader('pdf');await loadReader('worker');return lib}
 const unXml=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
-async function readFileText(f){const n=f.name.toLowerCase();
+async function readFileText(f){const n=f.name.toLowerCase();if(f.size>100e6)throw new Error('Choose a file under 100 MB.');
  if(/\.(txt|md|csv|c|h|py|java|js|json|tex|html?)$/.test(n))return await f.text();
  if(n.endsWith('.pdf')){const lib=await needPDF();const pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;const out=[];for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();out.push(`--- Page ${i} ---\n`+tc.items.map(t=>t.str+(t.hasEOL?'\n':' ')).join(''))}return out.join('\n')}
- if(n.endsWith('.pptx')){const Z=await needZip();const z=await Z.loadAsync(await f.arrayBuffer());const names=Object.keys(z.files).filter(x=>/^ppt\/slides\/slide\d+\.xml$/.test(x)).sort((a,b)=>+a.match(/slide(\d+)/)[1]-+b.match(/slide(\d+)/)[1]);const out=[];
-  for(const[i,x]of names.entries()){const xml=await z.file(x).async('string');const paras=xml.split(/<\/a:p>/).map(p=>[...p.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m=>m[1]).join('')).filter(s=>s.trim());out.push(`--- Slide ${i+1} ---\n`+unXml(paras.join('\n')))}return out.join('\n')}
- if(n.endsWith('.docx')){const Z=await needZip();const z=await Z.loadAsync(await f.arrayBuffer());const xml=await z.file('word/document.xml').async('string');return unXml(xml.split(/<\/w:p>/).map(p=>[...p.matchAll(/<w:t[^>]*>([^<]*)<\/w:t>/g)].map(m=>m[1]).join('')).filter(s=>s.trim()).join('\n'))}
+ if(n.endsWith('.pptx')){const z=await openZip(f);const names=Object.keys(z.files).filter(x=>/^ppt\/slides\/slide\d+\.xml$/.test(x)).sort((a,b)=>+a.match(/slide(\d+)/)[1]-+b.match(/slide(\d+)/)[1]);const out=[];
+  for(const[i,x]of names.entries()){const xml=await z.readText(x);const paras=xml.split(/<\/a:p>/).map(p=>[...p.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m=>m[1]).join('')).filter(s=>s.trim());out.push(`--- Slide ${i+1} ---\n`+unXml(paras.join('\n')))}return out.join('\n')}
+ if(n.endsWith('.docx')){const z=await openZip(f);const xml=await z.readText('word/document.xml');return unXml(xml.split(/<\/w:p>/).map(p=>[...p.matchAll(/<w:t[^>]*>([^<]*)<\/w:t>/g)].map(m=>m[1]).join('')).filter(s=>s.trim()).join('\n'))}
  if(/\.(png|jpe?g|webp|gif)$/.test(n))return null;
  throw new Error('unsupported')}
 async function pdfPagesToImages(f,max){const lib=await needPDF();const pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;const out=[];for(let i=1;i<=Math.min(pdf.numPages,max);i++){const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:1.6});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',0.85)))}return out}
-let PY=null,PYload=null;
-async function needPy(){if(PY)return PY;if(!PYload)PYload=(async()=>{await loadScript(CDN.py+'pyodide.js');PY=await loadPyodide({indexURL:CDN.py});return PY})();return PYload}
-async function runPy(code,outEl){outEl.style.display='block';outEl.textContent='Starting Python (first run takes a few seconds)…';try{const py=await needPy();const buf=[];py.setStdout({batched:s=>buf.push(s)});py.setStderr({batched:s=>buf.push(s)});outEl.textContent='Running…';
- try{await py.loadPackagesFromImports(code)}catch(e){}await py.runPythonAsync(code);outEl.textContent=buf.join('\n')||'(no output)'}catch(e){outEl.textContent=String(e&&e.message||e).split('\n').slice(-6).join('\n')||'Python could not start here. Copy the code and run it with python3.'}}
+// Examples can come from AI or an import, so Python runs in a worker. A worker has no page and no
+// browser storage, so code cannot read progress or a saved key. Ending the worker stops a loop.
+let PYW=null;const PY_LIMIT=30000;
+function pythonWorker(){
+ const source='('+function(){
+  let ready=null;
+  self.onmessage=async({data})=>{
+   const lines=[];
+   try{
+    if(!ready)ready=(async()=>{importScripts(data.base+'pyodide.js');return loadPyodide({indexURL:data.base})})();
+    const py=await ready,out={batched:text=>{lines.push(text);if(lines.length>5000)throw new Error('Too much output.')}};py.setStdout(out);py.setStderr(out);
+    try{await py.loadPackagesFromImports(data.code)}catch(e){}
+    self.postMessage({started:true});
+    const scope=py.toPy({__name__:'__main__'});await py.runPythonAsync(data.code,{globals:scope});scope.destroy();
+    self.postMessage({text:lines.join('\n')||'(no output)'});
+   }catch(e){self.postMessage({text:[...lines,...String(e&&e.message||e).trim().split('\n').slice(-6)].join('\n')||'Python could not start here.'})}
+  };
+ }.toString()+')()';
+ const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'})),worker=new Worker(url);URL.revokeObjectURL(url);return worker}
+function runPy(code,outEl){outEl.style.display='block';
+ if(!netAllowed('tools')&&!PYW){outEl.textContent='Python needs a download the first time. Online tools are off in Settings → Travel and performance.';return Promise.resolve()}
+ if(PYW?.busy){outEl.textContent='Another example is still running.';return Promise.resolve()}
+ outEl.textContent='Starting Python (first run takes a few seconds)…';
+ return new Promise(done=>{
+  let timer=null;const end=(text,stop)=>{clearTimeout(timer);if(stop&&PYW){PYW.worker.terminate();PYW=null}else if(PYW)PYW.busy=false;outEl.textContent=text;done()};
+  const failed='Python could not start here. Copy the code and run it with python3.';
+  try{PYW=PYW||{worker:pythonWorker()}}catch(e){PYW=null;outEl.textContent=failed;return done()}
+  PYW.busy=true;timer=setTimeout(()=>end(failed,true),120000);
+  PYW.worker.onmessage=({data})=>{if(data.started){outEl.textContent='Running…';clearTimeout(timer);timer=setTimeout(()=>end('Stopped after '+PY_LIMIT/1000+' seconds.',true),PY_LIMIT)}else end(data.text)};
+  PYW.worker.onerror=()=>end(failed,true);
+  PYW.worker.postMessage({code,base:CDN.py})})}
 function runBlock(btn){const box=btn.closest('.runwrap');const code=box.querySelector('pre').textContent;runPy(code,box.querySelector('.pyout'))}
 const runnable=(src,lang)=>`<div class="runwrap"><div class="cbar"><button class="cpy" onclick="copyCode(this)">📋 Copy</button>${lang==='Python'?'<button class="cpy" onclick="runBlock(this)">▶ Run it here</button>':''}</div><pre class="code">${esc(src)}</pre><pre class="pyout code" style="display:none"></pre></div>`;
 /*V2-CORE-END*/
