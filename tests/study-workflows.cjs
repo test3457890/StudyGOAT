@@ -480,9 +480,21 @@ async function checkSearch(browser){
     assert.ok(await page.locator('#readingAssignments > section:visible').count()>=5);
 
     await page.evaluate(()=>{enterCourse('cs315');resources();});
-    await page.getByRole('searchbox',{name:'Search video and code topics'}).fill('heap');
+    // The page covers videos, code and references, so every course shares one label.
+    const resourceSearch=page.getByRole('searchbox',{name:'Search video and resource topics',exact:true});
+    assert.match(await page.locator('#view h2').first().innerText(),/Videos & C code/);
+    await resourceSearch.fill('heap');
     assert.ok(await page.locator('#r_heap').isVisible());
     assert.equal(await page.locator('#r_sort').isVisible(),false);
+    await page.evaluate(()=>{enterCourse('cise320');resources();});
+    assert.match(await page.locator('#view h2').first().innerText(),/Videos & resources/);
+    const resourceCards=page.locator('#view [id^="r_"]:visible');
+    const allResources=await resourceCards.count();
+    await resourceSearch.fill('wireless');
+    const matchingResources=await resourceCards.count();
+    assert.ok(matchingResources>0&&matchingResources<allResources);
+    await resourceSearch.fill('');
+    assert.equal(await resourceCards.count(),allResources);
 
     await page.evaluate(()=>{
       cs315Lab.home();

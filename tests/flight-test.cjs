@@ -47,7 +47,8 @@ const {pathToFileURL}=require('node:url');
    const calls=[],original=window.fetch;
    window.fetch=async(url,options)=>{calls.push({url,body:JSON.parse(options.body||'{}')});return new Response(JSON.stringify({message:{content:'local reply'}}),{status:200})};
    try{
-    S.set.aiProv='local';S.set.travelMode=true;S.set.localModel='gemma3:1b';pickProvider();
+    // A new profile has no settings object until the first setS call.
+    setS('aiProv','local');setS('travelMode',true);setS('localModel','gemma3:1b');pickProvider();
     let blocked;try{await gemCall('question',{},false)}catch(e){blocked=e.code}
     const reply=await localCall('test');
     S.set.localModel='other:cloud';let rejected;try{await localCall('test')}catch(e){rejected=e.code}
