@@ -13,14 +13,21 @@ if(unlisted.length){console.error('Add these browser suites to tests/run-browser
 const wanted=process.argv.slice(2).map(name=>path.basename(name,'.cjs'));
 const unknown=wanted.filter(name=>!suites.includes(name));
 if(unknown.length){console.error('Unknown suite: '+unknown.join(', '));process.exit(1)}
+// A stuck suite fails with its last calls instead of using up the whole CI job.
+const limit=(Number(process.env.SUITE_SECONDS)||300)*1000;
 const queue=wanted.length?suites.filter(name=>wanted.includes(name)):[...suites],failed=[];
 function run(name){
  return new Promise(resolve=>{
-  const started=Date.now(),child=spawn(process.execPath,[path.join(__dirname,name+'.cjs')],{cwd:path.resolve(__dirname,'..')});
-  let output='';
-  child.stdout.on('data',data=>output+=data);child.stderr.on('data',data=>output+=data);
+  const started=Date.now(),child=spawn(process.execPath,[path.join(__dirname,name+'.cjs')],{cwd:path.resolve(__dirname,'..'),detached:process.platform!=='win32',env:{...process.env,DEBUG:'pw:api',DEBUG_COLORS:'0'}});
+  let output='',warnings='',rest='',stuck=false;const calls=[];
+  child.stdout.on('data',data=>output+=data);
+  // Browser calls stay out of the report unless a suite gets stuck.
+  child.stderr.on('data',data=>{const lines=(rest+data).split('\n');rest=lines.pop();for(const line of lines){if(/\bpw:api\b/.test(line)){calls.push(line.trim().slice(0,240));if(calls.length>25)calls.shift()}else if(line.trim())warnings+=line+'\n'}});
   child.on('error',error=>output+=error.stack);
+  const timer=setTimeout(()=>{stuck=true;try{process.kill(process.platform==='win32'?child.pid:-child.pid,'SIGKILL')}catch{child.kill('SIGKILL')}},limit);
   child.on('close',code=>{
+   clearTimeout(timer);if(code!==0)output+='\n'+warnings+rest;
+   if(stuck)output+='\nStopped after '+limit/1000+' seconds without finishing. Last browser calls:\n'+calls.join('\n');
    if(code!==0)failed.push(name);
    console.log(`\n== ${name}: ${code===0?'passed':'FAILED'} in ${Math.round((Date.now()-started)/1000)}s\n${output.trim()}`);
    resolve();
