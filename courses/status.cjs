@@ -51,7 +51,7 @@ const managed={
 function academicCourses(){
  const html=fs.readFileSync(path.join(__dirname,'../StudyGOAT.html'),'utf8');
  const hacking=fs.readFileSync(path.join(__dirname,'cise320.js'),'utf8');
- const courses=[['cs315','CS 315','Nine core algorithm topics with guided examples, practice and the separate final exam lab'],['cpsc222','CPSC 222','Discrete structures, including eight FSM topics with 16 lessons and 64 original questions'],['cise320','CISE 320','Eleven ethical hacking chapters with 11 lessons and 44 original questions']];
+ const courses=[['cs315','CS 315','Nine core algorithm topics with guided examples, practice and the separate final exam lab'],['cpsc222','CPSC 222','Discrete structures, including eight FSM topics with 16 lessons and 64 original questions'],['cise320','CISE 320','Eleven ethical hacking chapters with 11 lessons, 11 tabletop labs and 44 original questions']];
  for(const [id,code] of courses){
   if(id==='cise320'?!hacking.includes('COURSES.cise320='):!new RegExp(`\\b${id}:\\{code:'${code}'`).test(html))throw Error('Academic selector missing: '+id);
  }

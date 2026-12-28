@@ -7,7 +7,22 @@ function installLibraryTools(){
   const fromStorage=(name,fallback)=>{
     try{return JSON.parse(localStorage.getItem(name)||'null')??fallback;}catch(e){return fallback;}
   };
-  let prefs=fromStorage(key,{});
+  let prefs=fromStorage(key,{})||{};
+  // Older versions placed government and shared driving entries in Certifications
+  // in the organizer. Preserve intentional ordering/visibility in the correct group.
+  if(prefs&&typeof prefs==='object'){
+    for(const field of ['order','hidden']){
+      const list=Array.isArray(prefs.certifications?.[field])?prefs.certifications[field]:[];
+      for(const group of ['government','driving']){
+        const moved=list.filter(id=>Object.hasOwn(COURSES,id)&&registryGroup(id)===group);
+        if(!moved.length)continue;
+        const target=prefs[group]||{};
+        prefs[group]={...target,[field]:[...new Set([...(Array.isArray(target[field])?target[field]:[]),...moved])]};
+        prefs.certifications={...prefs.certifications,[field]:prefs.certifications[field].filter(id=>!moved.includes(id))};
+      }
+    }
+  }
+
   function preference(group){
     const value=prefs[group];
     return {order:Array.isArray(value?.order)?value.order:[],
@@ -23,13 +38,7 @@ function installLibraryTools(){
     return [...new Set([...order.filter(id=>ids.includes(id)),...ids])].filter(id=>showHidden||!hidden.includes(id));
   }
   function courseIds(group){
-    const catalog=window.STUDYGOAT_CATALOG?.tracks||[];
-    const tracks=new Map(catalog.map(track=>[track.id,track]));
-    return Object.keys(COURSES).filter(id=>{
-      const track=tracks.get(id);
-      const driving=track&&(track.jurisdiction||id==='drivingfoundations');
-      return group==='classes'?!track:group==='driving'?!!driving:!!track&&!driving;
-    });
+    return Object.keys(COURSES).filter(id=>registryGroup(id)===group);
   }
   const hidden=(group,id)=>preference(group).hidden.includes(id);
   const courseLabel=id=>COURSES[id].code+' · '+COURSES[id].name;
@@ -280,7 +289,7 @@ function installLibraryTools(){
     if(!ids.length)add(items,'p','No courses or topics here yet.');
     if(!itemSearch)itemSearch=window.choiceSearch?.addListSearch(items,'.library-item',{
       label:'Search this list',noun:'item',
-      fields:row=>[row.querySelector('strong').textContent,row.dataset.itemId]
+      fields:row=>[row.querySelector('strong').textContent,row.dataset.itemId,...courseSearchFields(row.dataset.itemId)]
     });
     itemSearch?.refresh();
   }
@@ -354,6 +363,22 @@ function installLibraryTools(){
       }catch(e){add(report,'p','Browser storage could not be measured here.');}
     });
     button(card,'Organize courses',()=>open('classes',()=>{if(screen==='menu')menu();}));
+    const jump=add(document.createElement('div'),'label','Jump to setting');
+    const select=add(jump,'select');
+    select.setAttribute('aria-label','Jump to setting'); select.id='settingsSectionJump';
+    const top=add(select,'option','Choose a section');top.value='';
+    const headings=[...card.querySelectorAll('h3'),card.querySelector('.goat-picker'),details].filter(Boolean);
+    headings.forEach((heading,i)=>{
+      const option=add(select,'option','Go to '+(heading.querySelector('legend,summary')?.textContent||heading.textContent));
+      option.value=String(i);
+    });
+    select.onchange=()=>{
+      const target=select.value!==''?headings[Number(select.value)]:null;
+      if(target?.tagName==='DETAILS')target.open=true;
+      target?.scrollIntoView({block:'start'});select.value='';
+    };
+    card.querySelector('.settings-head')?.after(jump);
+
   };
   window.libraryTools={open,ordered,hidden,clearCourse,
     hiddenCourse:id=>Object.keys(categories).some(group=>hidden(group,id)),list:group=>preference(group).list};

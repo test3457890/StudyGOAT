@@ -43,7 +43,7 @@ function installChoiceSearch(){
   function matchingOptions(select,query){
     return Array.from(select.options).filter(option=>!option.hidden&&!option.disabled&&
       !option.closest('optgroup')?.disabled&&searchMatches(query,option.label,option.value,
-        option.label.replaceAll('*',' star'),option.closest('optgroup')?.label||'',jurisdictionByCourse.get(option.value)||''));
+        option.label.replaceAll('*',' star'),option.closest('optgroup')?.label||'',jurisdictionByCourse.get(option.value)||'',...courseSearchFields(option.value)));
   }
   function describeMatches(count,noun){
     return count?count+' '+noun+(count===1?'':'s')+' found.':'No '+noun+'s match your search.';

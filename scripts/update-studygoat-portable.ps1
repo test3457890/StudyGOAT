@@ -175,14 +175,14 @@ function Get-StudyGoatPreview($App, $Revision) {
     $latest = [regex]::Match($section, 'Build .(\d{4}\.\d{2}\.\d{2}\.\d+)').Groups[1].Value
     if (!$latest) { throw 'Missing release version.' }
     if ($current -and [version]$latest -lt [version]$current) { return }
-    $notes = @([regex]::Matches($section, '(?m)^- [^\r\n]+') | Select-Object -First 5 | ForEach-Object { $_.Value })
+    $notes = @([regex]::Matches($section, '(?m)^- [^\r\n]+') | Select-Object -First 12 | ForEach-Object { $_.Value })
     if ($current -eq $latest -or !$notes.Count) {
         $commit = Invoke-RestMethod -Uri "https://api.github.com/repos/test3457890/StudyGOAT/commits/$Revision" -TimeoutSec 5
         $notes = @('Latest GitHub change: ' + ($commit.commit.message -split '\r?\n')[0])
     }
     if (!$current) { $current = 'unknown' }
     $summary = ($notes -join "`n") -replace '[\x00-\x09\x0b-\x1f\u202a-\u202e\u2066-\u2069]', ''
-    if ($summary.Length -gt 750) { $summary = $summary.Substring(0,747) + '...' }
+    if ($summary.Length -gt 1800) { $summary = $summary.Substring(0,1797) + '...' }
     return "Installed: $current    Available: $latest ($($Revision.Substring(0,7)))`n`n$summary"
 }
 
@@ -193,7 +193,7 @@ function Confirm-StudyGoatUpdate($Preview, [switch]$Desktop) {
         return (Read-Host 'Install update in this folder? [y/N]') -in @('y','yes')
     }
     Add-Type -AssemblyName System.Windows.Forms
-    $message = "$Preview`n`nInstall this update from GitHub now?`nClose other StudyGOAT windows first. Choose No to ask again next time."
+    $message = "$Preview`n`nInstall this update from GitHub now?`nExport a progress backup and close other StudyGOAT windows first. Choose No to ask again next time."
     return [Windows.Forms.MessageBox]::Show($message, 'StudyGOAT update', 'YesNo', 'Question', 'Button2') -eq 'Yes'
 }
 
