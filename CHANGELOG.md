@@ -21,6 +21,7 @@ Build `2026.12.28.1`.
 
 Build `2026.12.27.2`.
 
+- Fixed lost progress and slow studying after missing Part 107 chart questions. Saved mistakes no longer copy the large chart image, and a failed save now shows a warning.
 - Fixed shared explanation formatting so references stay readable without executing untrusted HTML.
 - Explanations keep their tables, tree drawings and literal tags, such as the circular queue and HTML tag questions.
 - Restored backups, progress codes and synced progress are checked and cleaned before use, so a changed file cannot run code in the app.
