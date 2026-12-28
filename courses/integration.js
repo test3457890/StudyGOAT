@@ -41,9 +41,24 @@ function certRefs(refs) {
     return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher)}: ${esc(s.title)}, ${esc(r.section)}</a>`;
   }).join(' · ');
 }
+const chartFigure=key=>typeof key==='string'&&CERT.faaChartFigures&&Object.hasOwn(CERT.faaChartFigures,key)?CERT.faaChartFigures[key]:null;
+function chartDiagram(key){
+  const f=chartFigure(key);if(!f)return '';
+  return `<figure class="faaChartFigure"><img src="${f.dataUrl}" alt="${esc(f.alt)}" style="display:block;max-width:100%;height:auto"><figcaption>${esc(f.title)}. ${esc(f.notice)}</figcaption></figure><details><summary>Enlarge chart for reading</summary><div style="max-width:100%;overflow:auto;max-height:70vh"><img src="${f.dataUrl}" alt="${esc(f.alt)}" style="width:1536px;max-width:none;height:auto"></div></details><details><summary>Chart text description</summary><p>${esc(f.description)}</p></details>`;
+}
+// A chart image is over 1 MB and appears twice. Saved mistakes keep its name, because two copies can fill browser storage.
+function keepChartsOut(state){
+  let changed=false;
+  for(const m of Array.isArray(state?.missed)?state.missed:[]){
+    if(typeof m?.viz!=='string'||m.viz.length<100000)continue;
+    const key=Object.keys(CERT.faaChartFigures||{}).find(key=>m.viz.includes(CERT.faaChartFigures[key].dataUrl));
+    if(key){m.viz='';m.chart=key;changed=true;}
+  }
+  return changed;
+}
+window.withChart=m=>!m?.chart?m:chartFigure(m.chart)?{...m,viz:chartDiagram(m.chart)}:{...m,diagramMissing:true};
 function certQuestion(topic, b) {
-  const f=b.figure&&CERT.faaChartFigures?.[b.figure];
-  const diagram=f?`<figure class="faaChartFigure"><img src="${f.dataUrl}" alt="${esc(f.alt)}" style="display:block;max-width:100%;height:auto"><figcaption>${esc(f.title)}. ${esc(f.notice)}</figcaption></figure><details><summary>Enlarge chart for reading</summary><div style="max-width:100%;overflow:auto;max-height:70vh"><img src="${f.dataUrl}" alt="${esc(f.alt)}" style="width:1536px;max-width:none;height:auto"></div></details><details><summary>Chart text description</summary><p>${esc(f.description)}</p></details>`:b.diagram?`<img src="${esc(b.diagram)}" alt="${esc(b.diagramAlt)}" style="max-width:100%">`:'';
+  const diagram=chartDiagram(b.figure)||(b.diagram?`<img src="${esc(b.diagram)}" alt="${esc(b.diagramAlt)}" style="max-width:100%">`:'');
   const q = Q(esc(b.q), diagram, esc(b.c[0]), b.c.slice(1).map(esc), `${esc(b.why)}<p class="hint">${esc(b.id)} · Objective ${esc(b.objectives.join(', '))}<br>${certRefs(b.refs)}</p>`);
   return Object.assign(q, {topic:topic.id, sourceId:b.id, objectives:b.objectives, refs:b.refs});
 }
@@ -723,6 +738,12 @@ endQuiz=function(){legacyEndQuiz();if(certTrack()){const p=view.querySelector('.
 // Existing answer-key formats remain unchanged; stable IDs prevent same-length prompt collisions.
 const legacyQid=qid;
 qid=function(q){return q.sourceId ? q.topic+'|'+q.sourceId : legacyQid(q);};
+const saveProgress=save;
+save=function(){keepChartsOut(S);saveProgress();};
+const cleanProgress=normalizeProgress;
+normalizeProgress=function(...args){const progress=cleanProgress(...args);keepChartsOut(progress);return progress;};
+// Shrink progress saved by earlier versions. The save time stays the same, so newer synced progress still wins.
+if(keepChartsOut(S))try{localStorage.setItem('cs315trainer',JSON.stringify(S));}catch(e){}
 const legacyRecordMiss=recordMiss;
 recordMiss=function(q,lastPick){legacyRecordMiss(q,lastPick);const m=(S.missed||[]).find(m=>m.id===qid(q));if(m&&q.sourceId)Object.assign(m,{sourceId:q.sourceId,objectives:q.objectives,refs:q.refs});};
 // Export a self-contained app without saved progress, uploaded documents or API keys.

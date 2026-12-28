@@ -448,6 +448,7 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <p><a href="https://github.com/test3457890/StudyGOAT/blob/main/docs/Download%20and%20Study%20Guide.md#update-a-downloaded-windows-copy" target="_blank" rel="noopener">Update a downloaded Windows copy</a></p>
       <h4><time datetime="2026-12-27">December 27, 2026</time></h4>
       <ul>
+        <li>Fixed lost progress and slow studying after missing Part 107 chart questions. Saved mistakes no longer copy the large chart image, and a failed save now shows a warning.</li>
         <li>Fixed shared explanation formatting so references stay readable without executing untrusted HTML.</li>
         <li>Explanations keep their tables, tree drawings and literal tags, such as the circular queue and HTML tag questions.</li>
         <li>Restored backups, progress codes and synced progress are checked and cleaned before use, so a changed file cannot run code in the app.</li>
@@ -2711,7 +2712,7 @@ function reviewMistakes(){screen='review';LS=null;quiz=null;activePrep=null;draw
  if(!list.length){rev=null;view.innerHTML='<div class="card"><h2>🔁 Mistakes deck</h2><p>No saved mistakes. Every question you miss in practice, quizzes or exams lands here, and it leaves the deck once you get it right.</p><button class="primary" onclick="home()">Back to topics</button></div>';return}
  rev={list,res:[]};view.innerHTML='<div class="card" id="qc"></div>';
  const end=()=>{const r=rev.res.filter(Boolean).length;const n=rev.list.length;rev=null;view.innerHTML=`<div class="card"><h2>🔁 Review done: ${r} / ${n}</h2><p>${(S.missed||[]).filter(m=>inCourse(m.topic)).length?`${S.missed.filter(m=>inCourse(m.topic)).length} still in your deck. Go again later, spacing it out helps it stick.`:'Your deck is empty. Nice work!'}</p><div class="row"><button class="primary" onclick="reviewMistakes()">Review again</button><button onclick="home()">Back to topics</button></div></div>`;drawNav();};
- studyQuestionSequence(i=>list[i]?{...list[i],choices:shuffle(list[i].choices)}:null,
+ studyQuestionSequence(i=>list[i]?{...(window.withChart?.(list[i])||list[i]),choices:shuffle(list[i].choices)}:null,
   i=>`<div class="hint">🔁 Mistake ${i+1} of ${list.length}</div><div class="prog"><span style="width:${100*i/list.length}%"></span></div>`,end);
 }
 
@@ -3223,7 +3224,7 @@ function setCloud(st){cloudState=st;const el=document.getElementById('cloudTxt')
 function save(){
  S.ts=Date.now();
  try{localStorage.setItem('cs315trainer',JSON.stringify(S));if(cloudState==='blocked')setCloud('local');}
- catch(e){if(cloudState==='local')setCloud('blocked');}
+ catch(e){if(cloudState==='local'){setCloud('blocked');toast('Your progress is not being saved in this browser. Download a full backup from Settings now.');}}
  queueCloud('progress');
 }
 function saveCustom(keys){try{localStorage.setItem('sg_custom',JSON.stringify(CUSTOM))}catch(e){}(keys||[]).forEach(k=>queueCloud(k))}
@@ -3581,7 +3582,7 @@ function startExam(){const ids=[...document.querySelectorAll('#exT .chip.sel')].
  const n=+document.getElementById('exN').value,m=+document.getElementById('exM').value,wk=document.getElementById('exWk').checked,mis=document.getElementById('exMis').checked;
  const weight=id=>{const p=pct(id);return wk?(p===null?2:p<60?3:p<80?2:1):1};let bag=[];ids.forEach(id=>{for(let k=0;k<weight(id);k++)bag.push(id)});
  const items=[];const misPool=mis?shuffle((S.missed||[]).filter(x=>ids.includes(x.topic))).slice(0,Math.round(n*0.2)):[];
- misPool.forEach(x=>items.push({type:'mc',topic:x.topic,q:Object.assign({},x,{choices:shuffle(x.choices)}),pts:1,fromMiss:true}));
+ misPool.forEach(x=>items.push({type:'mc',topic:x.topic,q:Object.assign({},window.withChart?.(x)||x,{choices:shuffle(x.choices)}),pts:1,fromMiss:true}));
  const tq=types.filter(t=>t!=='match');let i=0;const nMatch=types.includes('match')?Math.max(1,Math.round((n-items.length)/8)):0;
  while(items.length<n-nMatch){const id=pick(bag);items.push(mkItem(tq.length?tq[i++%tq.length]:'mc',id,ids))}
  for(let k=0;k<nMatch;k++)items.push(mkItem('match',pick(ids),ids));

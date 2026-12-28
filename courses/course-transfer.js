@@ -57,7 +57,7 @@ function installCourseTransfer(){
       if(prompt&&answer&&choices.length>=2&&choices.length<=12&&choices.includes(answer)){
         kept.set(id,{id,topic,prompt,answer,choices,why:portableText(question.why,10000),typeable:question.typeable===true,
           lastPick:typeof question.lastPick==='string'?question.lastPick.slice(0,1000):'',
-          diagramMissing:Boolean(question.diagramMissing||question.viz)});
+          diagramMissing:Boolean(question.diagramMissing||question.viz||question.chart)});
       }
     }
     return [...kept.values()].sort((a,b)=>a.id.localeCompare(b.id));
