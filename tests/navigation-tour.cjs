@@ -37,7 +37,7 @@ const path = require('node:path');
 
     await page.getByRole('button', { name: 'Go to main menu' }).click();
     await openTour();
-    const certificationCount = await page.evaluate(() => window.STUDYGOAT_CATALOG.tracks.filter(track => !track.jurisdiction && track.kind !== 'government').length);
+    const certificationCount = await page.evaluate(() => window.STUDYGOAT_CATALOG.tracks.filter(track => !track.jurisdiction && track.id !== 'drivingfoundations' && track.kind !== 'government').length);
     const governmentCount = await page.evaluate(() => window.STUDYGOAT_CATALOG.tracks.filter(track => track.kind === 'government').length);
     const certifications = page.getByRole('button', { name: new RegExp(`^Certifications ${certificationCount} study programs`) });
     await certifications.click();

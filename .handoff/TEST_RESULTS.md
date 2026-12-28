@@ -1,5 +1,9 @@
 # Latest verified tests
 
+## 2026-12-27 flight-test draft
+
+Local Linux: `npm test`, `npm run catalog:check`, `npm run test:pool` passed on the changed working tree (recheck exact head). Web Crypto round trip, independent randomized salt/IV, incorrect passphrase, and modified ciphertext rejection passed in Node. Browser executable missing from installed wrapper; Playwright Chromium download blocked in this workspace. New flight regressions and existing suites are wired into CI; do not report browser, Windows, live AI or hardware success until verified.
+
 ## 2026-12-27 portfolio updater release review
 
 Exact head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed [application and Windows updater checks](https://github.com/test3457890/StudyGOAT/actions/runs/52157997655) and [shared updater fixtures](https://github.com/test3457890/StudyGOAT/actions/runs/52157997658). New live archive and limit tests remain pending at this checkpoint. No production signing key or end-user machine used.

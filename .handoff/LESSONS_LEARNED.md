@@ -1,5 +1,9 @@
 # StudyGOAT lessons learned
 
+## Flight-test regressions
+
+An allowed font family in the dropdown is not proof the font is available offline. Bundle licensed font files and load them from the exported HTML in a network-disabled profile. Never re-escape source reference markup into visible tags: use the dedicated explanation boundary and reconstruct only known elements and HTTPS links. One course registry must be used for categories, search and organizer. Explicit AI policy must be checked before every actual request, including retry/recovery. Verify disabled cloud behavior with request counting rather than a UI label.
+
 Record a reproducible state, the cause, the fix and the verification for changes future agents may revisit.
 
 ## Button spacing after quiz feedback

@@ -31,7 +31,9 @@ function installStudyUpgrades() {
     if(!text)return;
     window.studyWellness?.recordStudy?.();
     const chunks=fullReply?replyChunks(text):[text.slice(0,5000)];
-    const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===S.set?.speechVoice);
+    const language=S.set?.speechLanguage||'en-US',voices=speechSynthesis.getVoices().filter(v=>!S.set?.travelMode||v.localService);
+    const voice=voices.find(v=>v.voiceURI===S.set?.speechVoice&&v.lang?.split('-')[0]===language.split('-')[0])||voices.find(v=>v.lang?.toLowerCase()===language.toLowerCase())||voices.find(v=>v.lang?.split('-')[0]===language.split('-')[0]);
+    if(S.set?.travelMode&&!voice){status.textContent='No installed offline voice for this language. Choose an available language or turn off Travel Mode.';return;}
     const rate=Number(S.set?.speechRate)||1;
     stop();
     const reading={status,utterance:null};
@@ -47,7 +49,7 @@ function installStudyUpgrades() {
       if(index===chunks.length){finish('Finished reading.');return;}
       const utterance=new SpeechSynthesisUtterance(chunks[index++]);
       reading.utterance=utterance;
-      utterance.lang='en-US';
+      utterance.lang=language;
       utterance.rate=rate;
       if(voice)utterance.voice=voice;
       utterance.onend=speakNext;
@@ -105,7 +107,8 @@ function installStudyUpgrades() {
       speed.value=String(S.set?.speechRate||1);
       speed.addEventListener('change',()=>{S.set=S.set||{};S.set.speechRate=Number(speed.value);save();if(ownsPlayback())read();});
       bar.appendChild(speed);
-      const voices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
+      const language=S.set?.speechLanguage||'en-US';
+      const voices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().split('-')[0]===language.toLowerCase().split('-')[0]&&(!S.set?.travelMode||v.localService));
       if(voices.length>1){
         const select=document.createElement('select');
         select.setAttribute('aria-label','Reading voice');

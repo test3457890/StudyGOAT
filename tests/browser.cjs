@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('file://'+path.resolve('StudyGOAT.html'));await page.waitForFunction(()=>typeof installStudyPrograms==='function');
 page.on('dialog',dialog=>dialog.message()==='Replace this course’s unfinished practice test?'?dialog.accept():dialog.dismiss());
 const tracks=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.map(t=>t.id));
-const certificationCount=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.filter(track=>!track.jurisdiction&&track.kind!=='government').length);
+const certificationCount=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.filter(track=>!track.jurisdiction&&track.id!=='drivingfoundations'&&track.kind!=='government').length);
 const governmentCount=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.filter(track=>track.kind==='government').length);
 for(const [id,caseCount] of [['network009',5],['dodcui',1],['dodcyber',1],['supplychain',1],['ciscoccst',3],['dcsa_ci',2],['attackiq_attck',2],['fema_is100',2],['fema_is906',2]]){
  const {kind,topic}=await page.evaluate(id=>{

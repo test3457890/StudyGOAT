@@ -1,0 +1,78 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+ try{
+  const page=await browser.newPage({viewport:{width:1280,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(pathToFileURL(path.resolve('StudyGOAT.html')).href);
+  await page.waitForFunction(()=>window.libraryTools&&window.choiceSearch&&window.CISE320);
+  const counts=await page.evaluate(()=>Object.keys(COURSES).reduce((out,id)=>(out[registryGroup(id)]++,out),{classes:0,certifications:0,government:0,driving:0}));
+  for(const group of ['classes','certifications','government']){
+   await page.evaluate(g=>openCourseCategory(g),group);
+   const ids=await page.locator('#categoryCourses [data-library-course]').evaluateAll(cards=>cards.map(card=>card.dataset.libraryCourse));
+   assert.equal(ids.length,counts[group]);
+   assert(await page.evaluate(({ids,group})=>ids.every(id=>registryGroup(id)===group),{ids,group}));
+  }
+  await page.evaluate(()=>menu());
+  await page.locator('#allCourseSearch').fill('FCC');
+  assert.match(await page.locator('#allCourseMatches').innerText(),/Amateur Radio Technician/);
+  await page.locator('#allCourseSearch').fill('HAM');
+  assert.match(await page.locator('#allCourseMatches').innerText(),/Amateur Radio Technician/);
+  await page.evaluate(()=>openCourseCategory('certifications'));
+  await page.locator('#courseSearch').fill('FCC');
+  assert.equal(await page.locator('#categoryCourses [data-library-course="technician"]').count(),1);
+  await page.evaluate(()=>{enterCourse('cise320');resources()});
+  assert.equal(await page.locator('#view .vidbox').count(),11);
+  assert.match(await page.locator('#view').innerText(),/instructor video library/i);
+  await page.evaluate(()=>tutor());
+  assert.match(await page.locator('#view h2').innerText(),/Study teacher/);
+  assert.doesNotMatch(await page.evaluate(()=>tutorRules()),/Teach in C/);
+  await page.locator('#tin2').fill('authorization');
+  await page.getByRole('button',{name:'Find in course (no AI)'}).click();
+  assert.match(await page.locator('#tlog').innerText(),/Course notes \(no AI tokens\)/);
+  const sanitized=await page.evaluate(()=>studyExplanationHTML('<b>Rule</b><p class="hint"><a href="https://example.com" onclick="bad()">Source</a></p><img src=x onerror="bad()"><script>bad()</script><a href="javascript:bad()">unsafe</a>'));
+  assert.match(sanitized,/<b>Rule<\/b>/);
+  assert.match(sanitized,/href="https:\/\/example.com\//);
+  assert.doesNotMatch(sanitized,/onclick|onerror|javascript:|<script|<img|bad\(\)/);
+  assert.match(await page.evaluate(()=>studyExplanationHTML('')),/No reviewed explanation/);
+  const feedback=await page.evaluate(()=>{enterCourse('technician');const q=genQ(CT()[0]);screen='topic';view.innerHTML='<div id="qc"></div>';show(q,()=>{});answer(q.choices.indexOf(q.answer));return document.getElementById('fb').textContent});
+  assert.doesNotMatch(feedback,/<p class=|<a href=/);
+  // Mock the transport in-page: prove policy dispatch and bounded loopback URL,
+  // not actual local model availability or Gemini service availability.
+  const ai=await page.evaluate(async()=>{
+   const calls=[],original=window.fetch;
+   window.fetch=async(url,options)=>{calls.push({url,body:JSON.parse(options.body||'{}')});return new Response(JSON.stringify({message:{content:'local reply'}}),{status:200})};
+   try{
+    S.set.aiProv='local';S.set.travelMode=true;S.set.localModel='gemma3:1b';pickProvider();
+    let blocked;try{await gemCall('question',{},false)}catch(e){blocked=e.code}
+    const reply=await localCall('test');
+    S.set.localModel='other:cloud';let rejected;try{await localCall('test')}catch(e){rejected=e.code}
+    return {calls,blocked,reply,rejected};
+   }finally{window.fetch=original;S.set.travelMode=false;S.set.aiProv='off';pickProvider()}
+  });
+  assert.equal(ai.blocked,'ai_policy');assert.equal(ai.reply,'local reply');assert.equal(ai.rejected,'local_model');
+  assert.equal(ai.calls.length,1);assert.equal(ai.calls[0].url,'http://127.0.0.1:11434/api/chat');
+  assert.equal(ai.calls[0].body.keep_alive,0);
+  await page.evaluate(()=>manualCourseCreator());
+  for(const [field,value] of Object.entries({manualCode:'SYN 101',manualName:'Synthetic travel course',manualTags:'FCC, synthetic',manualTopic:'Numbers',manualSource:'Original synthetic example',manualSteps:'One plus one is two.\nTwo plus two is four.',manualQuestion:'How many is two plus two?',manualCorrect:'4',manualWrong:'2\n3\n5',manualWhy:'Add two pairs.'}))await page.locator('#'+field).fill(value);
+  await page.getByRole('button',{name:'Preview manual course'}).click();
+  assert.match(await page.locator('#manualStatus').innerText(),/Valid structure/);
+  await page.getByRole('button',{name:'Import as a new local course'}).click();
+  assert.equal(await page.evaluate(()=>COURSES[CC].name),'Synthetic travel course');
+  assert.deepEqual(await page.evaluate(()=>COURSES[CC].tags),['FCC','synthetic']);
+  await page.evaluate(()=>settings());
+  const crypto=await page.evaluate(async()=>{
+    const input={schema:'studygoat-progress-v1',progress:{xp:123,stats:{}}},password='synthetic-test-password';
+    const enc=await progressTools.encryptBackup(input,password),decoded=await progressTools.decryptBackup(enc,password);
+    let rejected=false;try{await progressTools.decryptBackup(enc,'incorrect-passphrase')}catch{rejected=true}
+    return {decoded,rejected,encrypted:JSON.stringify(enc)};
+  });
+  assert.equal(crypto.decoded.progress.xp,123);assert(crypto.rejected);assert(!crypto.encrypted.includes('"xp"'));
+  assert.deepEqual(errors,[]);
+  console.log('Flight regressions: directories, aliases, ethical-hacking resources, safe explanations, local policy, manual import and authenticated backup passed');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

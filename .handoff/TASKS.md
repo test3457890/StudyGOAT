@@ -1,5 +1,12 @@
 # Tasks
 
+## 2026-12-27 flight feedback
+
+- [x] Implement the shared renderer, registry/search aliases, ethical-hacking resources and tutor type, bundled fonts, local AI policy and model controls, manual authoring, encrypted backup, and expanded preview.
+- [ ] Review exact-head Chromium and Windows updater checks; test actual Ollama, Gemini and user hardware separately.
+- [ ] Implement authenticated account sync and signed USB update ingestion only after data/trust design review.
+- [ ] Build actual downloadable content packs, expanded first-run flow, natural voice packages, interface/course translations, broader source and explanation review.
+
 ## 2026-12-27 portfolio updater release review
 
 - [x] Prior exact-head Windows fixture and application checks passed.

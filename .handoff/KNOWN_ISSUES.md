@@ -1,5 +1,9 @@
 # Known issues and limitations
 
+## 2026-12-27 flight-test draft
+
+Desktop loopback AI needs external Ollama runtime and browser-origin permission; model tags and response behavior are not audited. No automatic model downloads, mobile inference, background sync, complete translation or signed USB update feature. Encrypted exports contain progress only; use existing full backup for custom material. Existing browser taskbar icon remains controlled by Edge installation. See roadmap for unverified features.
+
 ## 2026-12-27 portfolio updater draft
 
 Existing downloaded launchers must be refreshed manually once to obtain the new self-update-capable launcher. Documentation-only skipping uses optional GitHub compare metadata; unavailable or potentially incomplete comparisons fall back to the existing confirmation. Portable main archive remains HTTPS/commit-pinned, not signed release verification. No signing key is provisioned.

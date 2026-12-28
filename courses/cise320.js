@@ -65,6 +65,12 @@ function installCise320(){
     BANK[id]=unit.questions.map(([q,...rest])=>({q,c:rest.slice(0,4),why:rest[4]+' Source alignment: '+chapter+' of '+book+'. Original StudyGOAT practice; not a publisher question.'}));
     GLOSS[id]=unit.cards;
     TOPICS[id]={name:chapter+': '+unit.name,short:unit.name,icon:'🛡️',course:'cise320',lec:chapter+' · '+book,notes:[unit.rule,unit.example,'Read the assigned '+chapter+' in the book; these original questions cover selected foundations only.'],gens:[()=>bankQ(id)]};
+    // The provider's video index is a supplemental resource, not assigned CEH material.
+    if(typeof VIDS!=='undefined'&&typeof SRCH!=='undefined'){
+      const videos=['Security controls and authorization','Networking fundamentals and secure protocols','Vulnerability management and assessment','Identity and access controls','Phishing and vulnerability remediation','Secure protocols and session security','Application security','Wireless security settings','Security monitoring','Hashing and digital signatures','Cloud and IoT security'];
+      VIDS[id]=[[videos[unit.chapter-1]+' (instructor video library)','https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/','Professor Messer Security+ supplemental video index. Choose a matching lesson; not an assigned or CEH-specific video.']];
+      SRCH[id]='Professor Messer Security+ '+videos[unit.chapter-1];
+    }
     LESSONS[id]=[mkLesson({t:unit.name,idea:[unit.rule],recipe:['Read the assigned chapter and identify the main concept.','Explain the concept in your own words before checking the example.','Practice the questions, then review every missed explanation.'],oops:['A correct answer in one round does not establish mastery.','Stay within written authorization when practicing on real systems.'],eli:unit.example,steps:[{text:unit.rule},{text:unit.example},{text:'Recall the rule without looking, then answer the chapter practice questions.'}]})];
   }
   if(S.course==='cise320')CC='cise320';

@@ -2,8 +2,16 @@
 
 ## December 27, 2026
 
-Build `2026.12.27.1`.
+Build `2026.12.27.2`.
 
+- Fixed shared explanation formatting so references stay readable without executing untrusted HTML.
+- Unified course category and search metadata to find abbreviations such as FCC and keep government and driving tracks in the correct directories.
+- Added instructor video library links and subject-specific tutoring for ethical hacking. Existing academic content and official question banks are unchanged.
+- Bundled Atkinson Hyperlegible and Lexend for offline reading and added device-font and speech-language options.
+- Added explicit offline AI and travel policies, Gemini model discovery without generating a reply, local tutor preferences, and token-free course note lookup.
+- Added manual course creation and validated JSON import so students can build a starter course without AI.
+- Added optional passphrase-encrypted progress backup for personal cloud-drive or USB storage. Automatic cross-device account sync is not included.
+- Expanded update previews and preserved existing manual and automatic update paths.
 - Preview the new version and its changes before deciding whether to update.
 - The Windows shortcut and hosted app check for updates at startup. Decline to keep studying and ask again next time.
 

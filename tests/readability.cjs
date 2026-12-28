@@ -120,6 +120,14 @@ const { pathToFileURL } = require('node:url');
       const fonts=await document.fonts.load('400 17px OpenDyslexic','Tree');
       return fonts[0]?.status==='loaded';
     }), 'The downloadable app embeds the font for offline use');
+    assert(await offline.evaluate(async()=> {
+      for(const [key,family] of [['atk','Atkinson Hyperlegible'],['lex','Lexend']]){
+        setS('ff',key);
+        const fonts=await document.fonts.load('400 17px "'+family+'"','StudyGOAT');
+        if(!fonts.some(font=>font.status==='loaded'))return false;
+      }
+      return true;
+    }), 'Atkinson and Lexend are genuinely bundled in the offline export');
     assert.deepEqual(errors,[]);
     console.log('Readability: original appearance, independent preferences, narrow layout, keyboard, accessibility tree, lesson formats and offline font passed');
   } finally {
