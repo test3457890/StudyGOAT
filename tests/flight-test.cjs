@@ -71,6 +71,25 @@ const {pathToFileURL}=require('node:url');
   assert.equal(ai.blocked,'ai_policy');assert.equal(ai.reply,'local reply');assert.equal(ai.rejected,'local_model');
   assert.equal(ai.calls.length,1);assert.equal(ai.calls[0].url,'http://127.0.0.1:11434/api/chat');
   assert.equal(ai.calls[0].body.keep_alive,0);
+  // Mock pdf.js and speech to check what the app asks them to do.
+  const media=await page.evaluate(async()=>{
+   const pdfOptions=[],oldPdf=window.pdfjsLib,oldWorker=window.pdfjsWorker;
+   window.pdfjsWorker={};window.pdfjsLib={getDocument:options=>{pdfOptions.push(options);return {promise:Promise.resolve({numPages:0})}}};
+   const file=new File(['%PDF'],'notes.pdf',{type:'application/pdf'});
+   await readFileText(file);await pdfPagesToImages(file,1);window.pdfjsLib=oldPdf;window.pdfjsWorker=oldWorker;
+   const spoken=[],online={name:'Online',voiceURI:'online',lang:'en-US',localService:false},installed={name:'Installed',voiceURI:'installed',lang:'en-US',localService:true};
+   let voices=[online];
+   Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>voices,speak:u=>spoken.push(u.voice?.voiceURI??'default'),cancel(){},pause(){},resume(){}}});
+   window.SpeechSynthesisUtterance=function(text){this.text=text};
+   const listen=()=>{const b=[...view.querySelectorAll('button')].find(b=>/Listen|Play|Read/.test(b.textContent));b.click();return b.textContent};
+   setS('travelMode',true);setS('speechVoice','online');enterCourse('cs315');studySuite.startPlaylist(CT());listen();
+   const travelOnline=spoken.length;voices=[online,installed];listen();const travelInstalled=spoken.slice();
+   setS('travelMode',false);listen();const normal=spoken.at(-1);setS('speechVoice','');
+   return {evalOff:pdfOptions.map(o=>o.isEvalSupported),travelOnline,travelInstalled,normal};
+  });
+  assert.deepEqual(media.evalOff,[false,false],'Uploaded PDF fonts cannot run script');
+  assert.equal(media.travelOnline,0,'Travel Mode never uses an online voice');
+  assert.deepEqual(media.travelInstalled,['installed']);assert.equal(media.normal,'online');
   await page.evaluate(()=>manualCourseCreator());
   for(const [field,value] of Object.entries({manualCode:'SYN 101',manualName:'Synthetic travel course',manualTags:'FCC, synthetic',manualTopic:'Numbers',manualSource:'Original synthetic example',manualSteps:'One plus one is two.\nTwo plus two is four.',manualQuestion:'How many is two plus two?',manualCorrect:'4',manualWrong:'2\n3\n5',manualWhy:'Add two pairs.'}))await page.locator('#'+field).fill(value);
   await page.getByRole('button',{name:'Preview manual course'}).click();
