@@ -107,7 +107,34 @@ const {pathToFileURL}=require('node:url');
     return {decoded,rejected,encrypted:JSON.stringify(enc)};
   });
   assert.equal(crypto.decoded.progress.xp,123);assert(crypto.rejected);assert(!crypto.encrypted.includes('"xp"'));
+  // Missed chart questions must not copy a 1.4 MB image into saved progress.
+  const charts=await browser.newContext(),chart=await charts.newPage();chart.on('pageerror',e=>errors.push(e.message));
+  const open=()=>chart.goto(pathToFileURL(path.resolve('StudyGOAT.html')).href).then(()=>chart.waitForFunction(()=>window.studyWellness));
+  await open();
+  const missed=await chart.evaluate(()=>{
+    enterCourse('faa107');const seen=new Map();
+    for(let i=0;i<2000&&seen.size<BANK.faa107_chart59.length;i++){const q=TOPICS.faa107_chart59.gens[0]();seen.set(q.sourceId,q)}
+    seen.forEach(q=>recordMiss(q,'wrong'));
+    save();return {stored:JSON.parse(localStorage.cs315trainer).missed.length,size:localStorage.cs315trainer.length,count:BANK.faa107_chart59.length};
+  });
+  assert(missed.count>2);assert.equal(missed.stored,missed.count,'Every missed chart question is saved');assert(missed.size<100000,'Saved progress stays small: '+missed.size);
+  await open();await chart.evaluate(()=>{enterCourse('faa107');reviewMistakes()});
+  assert(await chart.locator('.faaChartFigure img').first().evaluate(async img=>{await img.decode();return img.naturalWidth>1000}),'The chart returns in review');
+  await chart.evaluate(()=>answer(cur.choices.indexOf(cur.answer)));
+  assert.equal(await chart.evaluate(()=>S.missed.length),missed.count-1,'A correct review answer still clears the mistake');
+  // Progress and backups written by earlier versions still hold the image.
+  const old=await chart.evaluate(()=>{const q=TOPICS.faa107_chart59.gens[0]();
+    const row={id:qid(q),topic:q.topic,prompt:q.prompt,viz:q.viz,choices:q.choices,answer:q.answer,why:q.why,sourceId:q.sourceId};
+    const restored=normalizeProgress({...S,missed:[row]}).missed[0];
+    localStorage.setItem('cs315trainer',JSON.stringify({...S,xp:77,ts:1234,missed:[row]}));return {size:localStorage.cs315trainer.length,restored:[restored.id,restored.viz,restored.chart],id:row.id}});
+  assert(old.size>2000000);assert.deepEqual(old.restored,[old.id,'','figure59'],'A restored backup keeps the mistake without the image');
+  await open();const repaired=await chart.evaluate(()=>{const p=JSON.parse(localStorage.cs315trainer);return {size:localStorage.cs315trainer.length,xp:p.xp,ts:p.ts,id:p.missed[0].id}});
+  assert(repaired.size<100000);assert.deepEqual([repaired.xp,repaired.ts,repaired.id],[77,1234,old.id],'Old progress shrinks without losing data');
+  // A save that fails is announced.
+  await chart.evaluate(()=>{Storage.prototype.setItem=()=>{throw new DOMException('full','QuotaExceededError')};save()});
+  assert.match(await chart.locator('.toast').last().innerText(),/not being saved/);
+  await charts.close();
   assert.deepEqual(errors,[]);
-  console.log('Flight regressions: directories, aliases, ethical-hacking resources, safe explanations, local policy, manual import and authenticated backup passed');
+  console.log('Flight regressions: directories, aliases, ethical-hacking resources, safe explanations, local policy, manual import, authenticated backup and small chart mistakes passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
