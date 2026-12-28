@@ -1791,7 +1791,7 @@ async function checkStudyAudio(browser){
     assert.equal(backup.schema,'studygoat-progress-v1');
     assert.equal(backup.progress.suiteGames.played,7);
     await page.evaluate(()=>{S.suiteGames.played=9;save();});
-    await page.locator('#settingsDialog input[type="file"]').last().setInputFiles({name:'StudyGOAT Progress Backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+    await page.locator('#progressRestoreFile').setInputFiles({name:'StudyGOAT Progress Backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
     await page.getByRole('button',{name:'Restore backup and replace current progress'}).click();
     await page.waitForFunction(()=>document.querySelector('#progressRestoreResult')?.textContent.includes('Backup restored'),null,{timeout:10000});
     assert.equal(await page.evaluate(()=>S.suiteGames.played),7);

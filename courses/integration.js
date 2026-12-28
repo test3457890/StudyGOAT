@@ -787,7 +787,7 @@ getPristine=function(){
   if(typeof installStudyAlgorithms==='function'){
     const algorithms=d.createElement('script');algorithms.textContent=installStudyAlgorithms.toString()+';installStudyAlgorithms();';d.body.append(algorithms);
   }
-  for(const install of [typeof installCise320==='function'?installCise320:null,typeof installStudySuite==='function'?installStudySuite:null,typeof installExamBuilder==='function'?installExamBuilder:null,typeof installStudyWellness==='function'?installStudyWellness:null,typeof installProgressTools==='function'?installProgressTools:null,typeof installNavigationTour==='function'?installNavigationTour:null].filter(Boolean)){
+  for(const install of [typeof installCise320==='function'?installCise320:null,typeof installStudySuite==='function'?installStudySuite:null,typeof installExamBuilder==='function'?installExamBuilder:null,typeof installStudyWellness==='function'?installStudyWellness:null,typeof installProgressTools==='function'?installProgressTools:null,typeof installStudyAI==='function'?installStudyAI:null,typeof installNavigationTour==='function'?installNavigationTour:null].filter(Boolean)){
     const feature=d.createElement('script');
     feature.textContent=install.toString()+';'+install.name+'();';
     d.body.append(feature);
@@ -937,10 +937,10 @@ studyUpgradesScript.async=false;
 studyUpgradesScript.src='courses/study-upgrades.js?v=20261207answerfeedback';
 document.body.appendChild(studyUpgradesScript);
 
-for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','navigation-tour.js']){
+for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','study-ai.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261207answerfeedback','study-suite.js':'20261207answerfeedback','progress-tools.js':'20261202library','navigation-tour.js':'20261207directories'};
+  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261207answerfeedback','study-suite.js':'20261207answerfeedback','progress-tools.js':'20261228studyai','navigation-tour.js':'20261207directories'};
   const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
