@@ -1,8 +1,8 @@
 # Project state
 
-## 2026-12-28 modernization stack
+## 2026-12-28 modernization release
 
-Five draft pull requests, each based on the one before it. Nothing is merged. Release needs the owner's explicit approval.
+The owner approved the release. Pull requests #116 to #120 are merged into `main` in order, ending at `fdad013`, build `2026.12.28.1`. Tests, the Windows updater checks, code scanning and the hosted page deployment passed on that commit.
 
 | Order | Pull request | Branch | Content |
 | --- | --- | --- | --- |
@@ -12,13 +12,13 @@ Five draft pull requests, each based on the one before it. Nothing is merged. Re
 | 4 | [#119](https://github.com/test3457890/StudyGOAT/pull/119) | `feat/selective-downloads-course-builder` | Smaller copies, course creation |
 | 5 | [#120](https://github.com/test3457890/StudyGOAT/pull/120) | `feat/update-preview-docs-handoff` | Build `2026.12.28.1`, offline document readers, isolated Python, documentation |
 
-Fix a problem in the lowest branch that has it, then merge that branch forward. Never rebase or force-push. Course banks, answers, IDs and the progress format did not change.
+Start new work from `main` on a new branch. Never force-push. Course banks, answers, IDs and the progress format did not change.
 
 New modules: `study-ai.js` (search, memory, citations), `interface-language.js` (menu words), `settings-center.js` (sections, setup, voices, connections), `course-authoring.js` (form, outline, sharing), `course-downloads.js` (smaller copies). `assets/vendor` holds the document readers.
 
 ## 2026-12-28 stabilization
 
-[PR #116](https://github.com/test3457890/StudyGOAT/pull/116) on `feat/flight-test-stabilization-2026-12-27` stays in draft until the owner authorizes a release. Both failing browser suites are fixed. Explanations keep diagrams, restored progress is cleaned at one boundary (`normalizeProgress`), CISE 320 has labs and references, and course search tolerates small typos. Larger features continue in separate pull requests based on this branch.
+[PR #116](https://github.com/test3457890/StudyGOAT/pull/116) on `feat/flight-test-stabilization-2026-12-27` was merged on December 28. Both failing browser suites are fixed. Explanations keep diagrams, restored progress is cleaned at one boundary (`normalizeProgress`), CISE 320 has labs and references, and course search tolerates small typos. Larger features continue in separate pull requests based on this branch.
 
 ## 2026-12-27 flight-test modernization draft
 

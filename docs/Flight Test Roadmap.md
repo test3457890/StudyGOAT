@@ -4,7 +4,7 @@ Owner feedback, December 27, 2026. StudyGOAT must remain genuinely useful in air
 
 ## Status on December 28, 2026
 
-Work is in stacked draft pull requests: [#116](https://github.com/test3457890/StudyGOAT/pull/116), [#117](https://github.com/test3457890/StudyGOAT/pull/117), [#118](https://github.com/test3457890/StudyGOAT/pull/118), [#119](https://github.com/test3457890/StudyGOAT/pull/119) and [#120](https://github.com/test3457890/StudyGOAT/pull/120). Merge them in that order, only after the owner approves a release.
+Pull requests [#116](https://github.com/test3457890/StudyGOAT/pull/116) to [#120](https://github.com/test3457890/StudyGOAT/pull/120) are merged and released as build `2026.12.28.1`.
 
 | Area | Built and covered by automated tests | Still open |
 | --- | --- | --- |
