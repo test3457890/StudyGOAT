@@ -80,7 +80,7 @@ function installSettingsCenter(){
     ['Lessons, quizzes, flashcards, games, search, notes and progress','never',()=>true],
     ['Local AI (Ollama on this computer)','never, after the model is downloaded',()=>true],
     ['Gemini tutor, AI Builder and Test Review reading','while you use them',()=>netAllowed('ai')&&!['off','local'].includes(S.set?.aiProv)],
-    ['Run Python, and read PDF, Word or PowerPoint uploads','the first time in each session',()=>netAllowed('tools')],
+    ['Run Python. A single-file copy also needs it to read PDF, Word or PowerPoint uploads','the first time in each session',()=>netAllowed('tools')],
     ['Update check when the hosted app or Windows launcher opens','a moment at startup',()=>netAllowed('updates')],
     ['Saving through a connected Claude account','after each change',()=>netAllowed('sync')],
     ['Video and source links','only when you open one',()=>!S.set?.travelMode]

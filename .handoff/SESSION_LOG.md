@@ -1,5 +1,9 @@
 # Development sessions
 
+## 2026-12-28 modernization stack
+
+Continued from the stabilization draft. Built four follow-up pull requests on top of #116 and pushed each one. No release, merge, force-push, paid service or key was made. Next action: check GitHub Actions on every head in [project state](PROJECT_STATE.md), then wait for the owner's device tests and decisions in [tasks](TASKS.md).
+
 ## 2026-12-27 flight test
 
 Read main, AGENTS.md and shared handoff; prior PR #115 merged. Started a separate modernization draft instead of modifying open unrelated PRs. App code, local modules, licensed fonts, tests, changelog and authoring/roadmap documentation changed. No original course bank files or private learner data changed. Next action: push draft and verify exact-head GitHub Actions. User has not explicitly authorized production release in this session.

@@ -1,6 +1,6 @@
 # StudyGOAT product position and AI handoff
 
-Last checked: 2026-11-26. This document describes implemented behavior and evidence, so another maintainer can continue without guessing from the UI. StudyGOAT is meant for other learners as well as its creator.
+Last checked: 2026-12-28. Newer features are in [project state](../.handoff/PROJECT_STATE.md). This document describes implemented behavior and evidence, so another maintainer can continue without guessing from the UI. StudyGOAT is meant for other learners as well as its creator.
 
 ## Product promise
 

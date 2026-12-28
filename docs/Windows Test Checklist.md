@@ -26,3 +26,11 @@ Use this during the November 25, 2026 or later Windows testing session. Record t
 - [ ] Compare visible results to the README feature list. Report the exact browser and steps for any discrepancy.
 
 Automated content and browser checks are separate from this owner session. No boxes above are pre-checked.
+
+## December 28, 2026 additions
+
+- [ ] Install the hosted page in Edge, pin it, and restart Windows. Record the icon in the title bar, taskbar and Start menu.
+- [ ] Turn the internet off. Open the full copy, read a PDF and a Word file, and use Read aloud with an installed voice.
+- [ ] Download a smaller copy with two courses, restore a full backup in it, and check that progress is still there.
+- [ ] Use a screen reader for the setup, one quiz, and Settings.
+- [ ] Try one local model. Record the model, computer memory, and time for one answer.

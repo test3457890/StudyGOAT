@@ -2,24 +2,24 @@
 
 Owner feedback, December 27, 2026. StudyGOAT must remain genuinely useful in airplane mode. Existing courses, exact question IDs/answers, browser progress, standalone HTML export, ZIP downloads, original launchers and portable updater are the compatibility baseline.
 
-## Current draft
+## Status on December 28, 2026
 
-| Work | Draft implementation | Evidence still needed |
+Work is in stacked draft pull requests: [#116](https://github.com/test3457890/StudyGOAT/pull/116), [#117](https://github.com/test3457890/StudyGOAT/pull/117), [#118](https://github.com/test3457890/StudyGOAT/pull/118), [#119](https://github.com/test3457890/StudyGOAT/pull/119) and [#120](https://github.com/test3457890/StudyGOAT/pull/120). Merge them in that order, only after the owner approves a release.
+
+| Area | Built and covered by automated tests | Still open |
 | --- | --- | --- |
-| Explanations | Shared inert-template allowlist renderer; preserve HTTPS citations and readable formatting, show honest missing-explanation messages | Browser regression across practice, flashcards, exams, missed review, games and malformed backups; pedagogical coverage review |
-| Catalog | Consistent category registry, metadata/alias search, conservative typo fallback; preserve hidden/ordered preferences | Directory and search regression across all 95 courses; existing browser tests |
-| Ethical hacking | Subject-specific Study teacher, course-specific prompts, per-chapter supplemental instructor library and searches | Individual video link/coverage review; CEH/instructor syllabus alignment remains partial |
-| Fonts | OpenDyslexic plus bundled Atkinson Hyperlegible (regular/bold) and Lexend (variable), device-font alternatives | Cold offline browser export test for all bundled fonts; OS font availability varies |
-| AI | Explicit Auto, Claude, Gemini, Local, Off; discovery without generation; manual model id and pinned selection; no cloud fallback from Local/Off/Travel; bounded recent context | Real provider credentials and local runtime not exercised; in-flight requests cannot be recalled |
-| Local knowledge | Search current course notes without AI; editable tutor preference/language fields | More precise indexed retrieval, bounded persisted summaries and course-scope citations |
-| Local model candidates | Loopback-only Ollama text adapter, explicit install commands and model-tag availability test | Pin verified artifacts/digests and model licenses; local runtime hardware acceptance; no mobile claim |
-| Voice/languages | Browser voice language selection and local-only voices in Travel Mode | OS/browser voice acceptance; natural voice packs, UI translations and translated course content deferred |
-| Local authoring | One starter topic via form; versioned multi-topic JSON template with review/validate/apply; new IDs, no overwrites | Regression for incomplete, malformed, duplicate and hostile packages; broader authoring and authorized source imports |
-| Progress | Existing JSON/full backup and transfer retained; optional authenticated encrypted progress file; local restore verifies written progress | Browser Web Crypto tests; manual recovery and larger backups; full session/custom backup still separate |
-| Settings | Section jump menu without changing existing modal behavior | Responsive/keyboard browser regression; later dedicated section redesign |
-| Updates | Longer previews and backup guidance in hosted and Windows update prompts | Exact-head Windows tests; offline USB installer must verify trusted package authenticity |
-| First-run | Existing guided tour expanded to cover government training and search | Selective install/download packs, readiness checks, onboarding profile |
-| Cross-device accounts | No new backend, no public progress repo and no shared credential | Design authenticated user-owned service, per-account isolation, encrypted snapshots, conflicts, deletion/export, quotas, signed data migration |
+| Explanations and restored data | One cleaning boundary, with a comparison of all built-in content | Teaching quality review by a person |
+| Search | Course search, search inside content, filters, own tags, typos | Synonyms beyond the alias list |
+| AI | Off, local, Gemini, Claude; citations; daily limit; memory | Live Gemini and a real local model |
+| Settings | 16 sections, optional setup, connection switches | Owner review of wording |
+| Accessibility | Automated WCAG A and AA rules on 13 screens in 3 themes | Screen readers, Firefox, Safari, phones |
+| Languages | Menu preview in four languages | Native speaker review. Lesson translation |
+| Voice | Installed-only rule, voice list, speed | Real offline voices on each system |
+| Downloads | Smaller copies with chosen courses | Adding a course inside a smaller copy |
+| Course creation | Form, text outline, JSON, duplicates | Import from other study apps |
+| Documents | PDF, Word and PowerPoint reading offline in full copies | Damaged and very large real files |
+| Updates | Preview, rollback, Windows tests in Actions | Signed packages, taskbar icon |
+| Sync | [Design](Sync%20Design.md) and encrypted manual backup | Owner decision, then a separate build |
 
 ## Local AI setup (optional, not required to study)
 

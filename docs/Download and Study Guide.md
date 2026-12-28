@@ -75,6 +75,15 @@ The six-question quiz alternates hash table insertion and quicksort partitioning
 
 Open **Exercise editor** to change the numbers, preview the walkthrough, or practice the exercise. **Save exercise locally** stores one editable exercise in this browser. **Export exercise JSON** saves the current exercise inputs and generator version. An imported exercise stays in the editor until you save it locally. The exercise file contains no quiz answers, scores or study progress. Editor storage is separate from progress codes and GitHub.
 
+## Download only some courses
+
+1. Open **Settings → Courses and storage → Download only the courses I choose**.
+2. Open a category and tick courses. The estimated file size changes as you choose.
+3. Select **Download this copy**. The file works offline by itself. Classes and study tools are always included.
+4. Your progress is not in the file. Download a full backup and restore it in the new copy.
+
+A smaller copy keeps saved progress for courses it does not include. To add or remove courses later, open the full app, choose again, and restore the same backup.
+
 ## Choose a goat icon
 
 Open **Settings → Goat icon** and select a goat. The choice updates StudyGOAT’s mascot and the browser tab icon. Open StudyGOAT windows at the same address in the same browser profile share the choice.
@@ -120,6 +129,8 @@ The full backup includes main progress and custom course data. Separate browser 
 ## What notifications can and cannot do
 
 An ordinary page can show reminders and browser notifications while it remains open and permission is granted. It cannot promise a notification after every browser tab and the computer are closed. The downloadable calendar file offers a separate reminder after import into a compatible calendar. Audio uses browser voices; results and feedback remain local unless you choose to export or share them.
+
+For USB updates and going back to an earlier version, see [Updates and Recovery](Updates%20and%20Recovery.md).
 
 For maintainers: see [Product Position and AI Handoff](Product%20Position%20and%20AI%20Handoff.md). For screenshots of the other modes, see [the gallery](screenshots/README.md).
 
