@@ -65,6 +65,8 @@ const {pathToFileURL}=require('node:url');
   assert.equal(await page.evaluate(()=>COURSES[CC].name),'Synthetic travel course');
   assert.deepEqual(await page.evaluate(()=>COURSES[CC].tags),['FCC','synthetic']);
   await page.evaluate(()=>settings());
+  await page.getByRole('combobox',{name:'Jump to setting',exact:true}).selectOption({label:'Go to Storage and course data'});
+  assert(await page.locator('details.library-storage').evaluate(e=>e.open));
   const crypto=await page.evaluate(async()=>{
     const input={schema:'studygoat-progress-v1',progress:{xp:123,stats:{}}},password='synthetic-test-password';
     const enc=await progressTools.encryptBackup(input,password),decoded=await progressTools.decryptBackup(enc,password);

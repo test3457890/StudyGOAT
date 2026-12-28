@@ -365,13 +365,18 @@ function installLibraryTools(){
     button(card,'Organize courses',()=>open('classes',()=>{if(screen==='menu')menu();}));
     const jump=add(document.createElement('div'),'label','Jump to setting');
     const select=add(jump,'select');
+    select.setAttribute('aria-label','Jump to setting'); select.id='settingsSectionJump';
     const top=add(select,'option','Choose a section');top.value='';
     const headings=[...card.querySelectorAll('h3'),card.querySelector('.goat-picker'),details].filter(Boolean);
     headings.forEach((heading,i)=>{
-      const option=add(select,'option',heading.querySelector('legend,summary')?.textContent||heading.textContent);
+      const option=add(select,'option','Go to '+(heading.querySelector('legend,summary')?.textContent||heading.textContent));
       option.value=String(i);
     });
-    select.onchange=()=>{if(select.value!=='')headings[Number(select.value)]?.scrollIntoView({block:'start'});select.value=''};
+    select.onchange=()=>{
+      const target=select.value!==''?headings[Number(select.value)]:null;
+      if(target?.tagName==='DETAILS')target.open=true;
+      target?.scrollIntoView({block:'start'});select.value='';
+    };
     card.querySelector('.settings-head')?.after(jump);
 
   };

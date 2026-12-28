@@ -1,5 +1,9 @@
 # Latest verified tests
 
+## 2026-12-28 flight-test draft, PR #116
+
+Head `1e39e1f9bd7ce9c36ad0da921e52240bf681fe41` [run 52287290104](https://github.com/test3457890/StudyGOAT/actions/runs/52287290104): Windows updater, pool, catalog, unit suite, original browser test and Technician visuals passed. The study-workflows browser test failed because the new settings jump option duplicated the visible Storage and course data summary. The follow-up gives navigation options a distinct Go to prefix, an explicit accessible label, and opens the target disclosure; added direct regression. Re-run the complete workflow on follow-up head before release.
+
 ## 2026-12-27 flight-test draft
 
 Local Linux: `npm test`, `npm run catalog:check`, `npm run test:pool` passed on the changed working tree (recheck exact head). Web Crypto round trip, independent randomized salt/IV, incorrect passphrase, and modified ciphertext rejection passed in Node. Browser executable missing from installed wrapper; Playwright Chromium download blocked in this workspace. New flight regressions and existing suites are wired into CI; do not report browser, Windows, live AI or hardware success until verified.
