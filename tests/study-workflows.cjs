@@ -1689,14 +1689,16 @@ async function checkStudyAudio(browser){
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   const explanation=await page.locator('#view p[role="status"]').textContent();
   await page.getByRole('button',{name:'Read explanation'}).click();
-  assert.equal(await page.evaluate(()=>{
+  // Long text is spoken in parts, so read every part. Questions are random and vary in length.
+  const allSpeech=()=>page.evaluate(()=>{
     const chunks=[];
     while(speechSynthesis.current){
       chunks.push(speechSynthesis.current.text);
       speechSynthesis.finish();
     }
     return chunks.join(' ');
-  }),explanation);
+  });
+  assert.equal(await allSpeech(),explanation);
   await page.getByRole('button',{name:'Next question'}).click();
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   await page.evaluate(()=>{
@@ -1706,12 +1708,13 @@ async function checkStudyAudio(browser){
     }
   });
   await page.getByRole('button',{name:'Read review'}).first().click();
-  assert.match(await page.evaluate(()=>speechSynthesis.current.text),/Your answer: I don't know\. Correct:/);
+  assert.match(await allSpeech(),/Your answer: I don't know\. Correct:/);
   await page.evaluate(()=>window.cs315Lab.home());
   await page.getByRole('button',{name:'Cumulative final review (25)'}).click();
   await page.getByRole('button',{name:/I don't know/}).click();
   await page.getByRole('button',{name:'Read question'}).click();
-  assert.doesNotMatch(await page.evaluate(()=>speechSynthesis.current.text),/Answer recorded|Correct:/);
+  const reviewSpeech=await allSpeech();
+  assert(reviewSpeech.trim());assert.doesNotMatch(reviewSpeech,/Answer recorded|Correct:/);
   assert.equal(await page.getByRole('button',{name:'Read explanation'}).count(),0);
   await page.evaluate(()=>window.cs315Lab.home());
   await page.getByRole('button',{name:'Write C code'}).click();
@@ -1725,11 +1728,12 @@ async function checkStudyAudio(browser){
   await page.getByRole('checkbox',{name:'Written / code tracing',exact:true}).uncheck();
   await page.getByRole('button',{name:'Start practice exam'}).click();
   await page.getByRole('button',{name:'Read question'}).click();
-  assert.match(await page.evaluate(()=>speechSynthesis.current.text),/Option 1:.*Option 2:/);
-  assert.doesNotMatch(await page.evaluate(()=>speechSynthesis.current.text),/Correct choice:|You selected:/);
+  const examSpeech=await allSpeech();
+  assert.match(examSpeech,/Option 1:.*Option 2:/);
+  assert.doesNotMatch(examSpeech,/Correct choice:|You selected:/);
   for(let i=0;i<5;i++)await page.getByRole('button',{name:/I don't know/}).click();
   await page.getByRole('button',{name:'Read review'}).first().click();
-  assert.match(await page.evaluate(()=>speechSynthesis.current.text),/Your answer: I don't know\. Correct:/);
+  assert.match(await allSpeech(),/Your answer: I don't know\. Correct:/);
 
   await page.evaluate(()=>{enterCourse('technician');technicianPoolOpen();});
   await page.locator('#poolQuery').fill('T6C02');
@@ -1752,14 +1756,7 @@ async function checkStudyAudio(browser){
   await page.getByRole('button',{name:'Submit practice exam now'}).click();
   await page.locator('#poolQuestion > .card > details > summary').first().click();
   await page.getByRole('button',{name:'Read review'}).first().click();
-  const spokenReview=await page.evaluate(()=>{
-    const chunks=[];
-    while(speechSynthesis.current){
-      chunks.push(speechSynthesis.current.text);
-      speechSynthesis.finish();
-    }
-    return chunks.join(' ');
-  });
+  const spokenReview=await allSpeech();
   assert.match(spokenReview,/Published answer:/);
 
   await page.evaluate(()=>{enterCourse('cs315');window.studyUpgrades.startRecall(['sort']);});
