@@ -8,7 +8,7 @@
 - [ ] Owner: choose a sync option, a signing key plan, and a project license.
 - [ ] Have native speakers review the menu words.
 - [ ] Add a web app manifest and test the installed icon in Edge.
-- [ ] Merge the stack in order after release approval and passing checks on each exact head.
+- [x] Merge #116 to #120 in order, each after its checks and code scan passed.
 
 ## 2026-12-27 flight feedback
 
