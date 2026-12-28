@@ -367,6 +367,8 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 .settings-sections{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.settings-sections button{padding:8px 11px;font-size:calc(14px * var(--reading-scale,1))}
 .settings-group{border-top:1px solid var(--line);margin-top:26px;padding-top:4px;overflow-wrap:anywhere}.settings-group>h2{scroll-margin-top:12px}.settings-group>h2:focus{outline:none}.settings-group :where(input,select,textarea){max-width:100%}.settings-group li{margin:6px 0}
 #setupDialog h2:focus{outline:none}.settings-group label:not(.toggle):not(.filebtn):not(.formrow label)>:is(select,input){margin-left:8px}
+#downloadChooser{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);overflow:auto}#downloadChooser::backdrop{background:#030915bb}#downloadChooser .card{margin:0;border:0}#downloadChooser h2:focus{outline:none}#downloadChooser details{border-top:1px solid var(--line);padding:10px 0}.download-list{list-style:none;padding:0;max-height:300px;overflow:auto}.download-list label{overflow-wrap:anywhere}#downloadSize{font-weight:700}
+.author-form{display:grid;gap:12px}.author-form label:not(.toggle):not(.filebtn){display:grid;gap:4px}.author-form :where(input:not([type=checkbox]),textarea,select){width:100%;min-width:0}.author-form :where(input:not([type=checkbox]):not([type=file])),.settings-group label>input:is([type=password],[type=text],:not([type])){background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}.author-form button{justify-self:start}.toggle input{flex-shrink:0}.author-form fieldset{display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 #setupDialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);overflow:auto}#setupDialog::backdrop{background:#030915bb}#setupDialog .card{margin:0;border:0}.setup-step{display:grid;gap:14px}.setup-step>label:not(.toggle){display:grid;gap:4px}.setup-step :where(select,input[type=number]){width:100%}
 .card-action{display:inline-block;border-radius:11px;padding:14px 18px;background:var(--blue);color:var(--reading-on-accent,#071523);font-weight:700;font-size:calc(16px * var(--reading-scale,1))}
 #nav,button,header{--badge-text:var(--text)}:root:is([data-reading-theme="light"],[data-reading-theme="contrast"]){--badge-text:var(--text)}
@@ -4144,41 +4146,6 @@ function validateCoursePackage(value){
  });
  if(new Set(topics.map(t=>buildTopicName(t.name))).size!==topics.length)throw Error('Topic names must be unique.');
  return {course:{code:c.code.trim(),name:c.name.trim(),kind:c.kind,tags:c.tags||[],lang:c.kind==='code'&&['C','Python'].includes(c.lang)?c.lang:''},topics};
-}
-function manualCourseCreator(){
- screen='builder';BLD.cid=null;LS=null;quiz=null;cur=null;activePrep=null;drawNav();
- view.innerHTML='<div class="card"><button id="manualBack">Back to Upload & build</button><h2>Create a course without AI</h2><p>Make one starter topic by filling in the form, or import a validated StudyGOAT JSON package. Nothing is saved until you review and apply it. Only import material you are authorized to use.</p><div class="row"><button id="manualTemplate">Download example JSON template</button></div><label>Import course JSON <input id="manualFile" type="file" accept=".json,application/json"></label><h3>Manual starter topic</h3><div class="formrow"><label>Course code<input id="manualCode" maxlength="60"></label><label>Course name<input id="manualName" maxlength="160"></label></div><label>Search tags (comma-separated)<input id="manualTags" maxlength="600"></label><label>Topic name<input id="manualTopic" maxlength="160"></label><label>Source or author note<input id="manualSource" maxlength="300"></label><label>Lesson / worked example (one step per line)<textarea id="manualSteps" rows="5"></textarea></label><label>Practice question<textarea id="manualQuestion" rows="2"></textarea></label><label>Correct answer<input id="manualCorrect"></label><label>Wrong answers (3, one per line)<textarea id="manualWrong" rows="3"></textarea></label><label>Explanation<textarea id="manualWhy" rows="3"></textarea></label><button id="manualPreview">Preview manual course</button><p id="manualStatus" role="status"></p><div id="manualReview"></div></div>';
- const get=id=>document.getElementById(id),status=get('manualStatus'),review=get('manualReview');
- get('manualBack').onclick=()=>builder();
- function prepare(data){
-  review.replaceChildren();
-  try{
-   const pkg=validateCoursePackage(data),heading=document.createElement('h3');
-   heading.textContent=pkg.course.code+' · '+pkg.course.name;review.append(heading);
-   for(const t of pkg.topics){
-    const detail=document.createElement('details'),summary=document.createElement('summary');
-    summary.textContent=t.name+' · '+t.bank.length+' questions · '+t.lessons.length+' lessons';detail.append(summary);
-    const text=document.createElement('p');text.textContent=t.lec;detail.append(text);
-    for(const q of t.bank){const p=document.createElement('p');p.textContent=q.q+' | Correct: '+q.c[0]+' | Alternatives: '+q.c.slice(1).join(' / ')+' | Explanation: '+q.why;detail.append(p)}
-    review.append(detail);
-   }
-   const apply=document.createElement('button');apply.textContent='Import as a new local course';apply.className='primary';review.append(apply);status.textContent='Valid structure. Review the content and answer keys before importing.';
-   apply.onclick=()=>{
-    const cid='u'+uidS(),next=JSON.parse(JSON.stringify(CUSTOM));
-    next.courses[cid]={...pkg.course,prof:'Manually authored',color:'#77d8c0',badge:'📚',ts:Date.now()};
-    for(const t of pkg.topics){const tid='u'+uidS();next.topics[tid]={...t,course:cid,auto:false,ts:Date.now()}}
-    try{localStorage.setItem('sg_custom',JSON.stringify(next));CUSTOM=next;registerCustom();enterCourse(cid)}
-    catch{status.textContent='Could not save this course. Check browser storage.'}
-   };
-  }catch(e){status.textContent=e?.detail||e?.message||'Invalid package. Check the template.'}
- }
- get('manualTemplate').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(coursePackageTemplate(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='StudyGOAT-course-template.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
- get('manualFile').onchange=async()=>{review.replaceChildren();try{const f=get('manualFile').files[0];if(!f||f.size>2000000)throw Error('Choose a JSON course file under 2 MB.');prepare(JSON.parse(await f.text()))}catch(e){status.textContent=e.message}};
- get('manualPreview').onclick=()=>{
-  const v=id=>get(id).value.trim(),lines=id=>v(id).split(/\n/).map(t=>t.trim()).filter(Boolean);
-  const steps=lines('manualSteps'),name=v('manualTopic');
-  prepare({schema:'studygoat-course-v1',course:{code:v('manualCode'),name:v('manualName'),kind:'other',tags:v('manualTags').split(',').map(t=>t.trim()).filter(Boolean)},topics:[{name,lec:v('manualSource'),notes:steps,lessons:[{t:name,steps:steps.map(text=>({text}))}],bank:[{q:v('manualQuestion'),c:[v('manualCorrect'),...lines('manualWrong')],why:v('manualWhy')}]}]});
- };
 }
 const builderError=e=>e?.code==='builder_content'?esc(e.detail):aiErr(e);
 const buildTopicName=name=>stripH(name).toLowerCase();
