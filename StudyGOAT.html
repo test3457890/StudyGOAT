@@ -3352,12 +3352,13 @@ async function pdfPagesToImages(f,max){const lib=await needPDF();const pdf=await
 // browser storage, so code cannot read progress or a saved key. Ending the worker stops a loop.
 let PYW=null;const PY_LIMIT=30000;
 function pythonWorker(){
- const source='('+function(){
+ // The download address is fixed here, so a message can never change where Python comes from.
+ const source='('+function(base){
   let ready=null;
   self.onmessage=async({data})=>{
    const lines=[];
    try{
-    if(!ready)ready=(async()=>{importScripts(data.base+'pyodide.js');return loadPyodide({indexURL:data.base})})();
+    if(!ready)ready=(async()=>{importScripts(base+'pyodide.js');return loadPyodide({indexURL:base})})();
     const py=await ready,out={batched:text=>{lines.push(text);if(lines.length>5000)throw new Error('Too much output.')}};py.setStdout(out);py.setStderr(out);
     try{await py.loadPackagesFromImports(data.code)}catch(e){}
     self.postMessage({started:true});
@@ -3365,7 +3366,7 @@ function pythonWorker(){
     self.postMessage({text:lines.join('\n')||'(no output)'});
    }catch(e){self.postMessage({text:[...lines,...String(e&&e.message||e).trim().split('\n').slice(-6)].join('\n')||'Python could not start here.'})}
   };
- }.toString()+')()';
+ }.toString()+')('+JSON.stringify(CDN.py)+')';
  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'})),worker=new Worker(url);URL.revokeObjectURL(url);return worker}
 function runPy(code,outEl){outEl.style.display='block';
  if(!netAllowed('tools')&&!PYW){outEl.textContent='Python needs a download the first time. Online tools are off in Settings → Travel and performance.';return Promise.resolve()}
@@ -3378,7 +3379,7 @@ function runPy(code,outEl){outEl.style.display='block';
   PYW.busy=true;timer=setTimeout(()=>end(failed,true),120000);
   PYW.worker.onmessage=({data})=>{if(data.started){outEl.textContent='Running…';clearTimeout(timer);timer=setTimeout(()=>end('Stopped after '+PY_LIMIT/1000+' seconds.',true),PY_LIMIT)}else end(data.text)};
   PYW.worker.onerror=()=>end(failed,true);
-  PYW.worker.postMessage({code,base:CDN.py})})}
+  PYW.worker.postMessage({code})})}
 function runBlock(btn){const box=btn.closest('.runwrap');const code=box.querySelector('pre').textContent;runPy(code,box.querySelector('.pyout'))}
 const runnable=(src,lang)=>`<div class="runwrap"><div class="cbar"><button class="cpy" onclick="copyCode(this)">📋 Copy</button>${lang==='Python'?'<button class="cpy" onclick="runBlock(this)">▶ Run it here</button>':''}</div><pre class="code">${esc(src)}</pre><pre class="pyout code" style="display:none"></pre></div>`;
 /*V2-CORE-END*/
