@@ -1174,7 +1174,7 @@ function genPostfix(){const E=mkExpr();if(Math.random()<0.7)return CS315Walk.att
 const TAGS=['body','h1','p','ol','li','center','div'];
 function mkTags(){const out=[];const g=d=>{const n=1+rnd(d>1?2:1);for(let i=0;i<n&&out.length<10;i++){const t=pick(TAGS);out.push('<'+t+'>');if(d>0&&Math.random()<0.6)g(d-1);out.push('</'+t+'>')}};g(2);
  const broken=Math.random()<0.5;if(broken){const cl=out.map((t,i)=>t.startsWith('</')?i:-1).filter(i=>i>=0);if(Math.random()<0.5&&cl.length>1){const[i,j]=sample(cl,2);if(out[i]!==out[j])[out[i],out[j]]=[out[j],out[i]];else out.splice(i,1)}else out.splice(pick(cl),1)}
- const st=[];let err=null;for(let i=0;i<out.length;i++){const t=out[i];if(!t.startsWith('</'))st.push(t.slice(1,-1));else{const top=st.pop();if(top!==t.slice(2,-1)){err=`${t} arrived, but the top of the stack is ${top?'&lt;'+top+'&gt;':'nothing'}.`;break}}}if(!err&&st.length)err=`The input ended but &lt;${st[st.length-1]}&gt; was never closed.`;return{out,err}}
+ const st=[];let err=null;for(let i=0;i<out.length;i++){const t=out[i];if(!t.startsWith('</'))st.push(t.slice(1,-1));else{const top=st.pop();if(top!==t.slice(2,-1)){err=`${t.replace('<','&lt;').replace('>','&gt;')} arrived, but the top of the stack is ${top?'&lt;'+top+'&gt;':'nothing'}.`;break}}}if(!err&&st.length)err=`The input ended but &lt;${st[st.length-1]}&gt; was never closed.`;return{out,err}}
 function genTags(){const{out,err}=mkTags();return CS315Walk.attach(Q('Using a stack, are these HTML tags properly matched?',`<div class="mono" style="text-align:center;font-size:17px">${out.map(t=>t.replace(/</g,'&lt;').replace(/>/g,'&gt;')).join(' ')}</div>`,err?'No':'Yes',['Yes','No'],err?'Push every opening tag. On a closing tag, pop and compare. '+err:'Every closing tag matched the tag on top of the stack, and the stack ended empty.'), "tagMatch", {tokens:out}, genTags)}
 BANK.stack=[
  {q:'A stack behaves like:',c:['LIFO: Last In, First Out','FIFO: First In, First Out','Sorted order','Random order'],why:'Like a stack of dishes: the last bowl you put on is the first one you take off.'},
@@ -2814,7 +2814,7 @@ function setTravelMode(on){setS('travelMode',on);if(on){clearTimeout(cloudT);TUT
 function setS(k,v){S.set=S.set||{};if(k==='aiProv'&&S.set[k]!==v){TUT?.ctl?.abort();BLD?.ctl?.abort();AG?.ctl?.abort();TRV?.ctl?.abort()}S.set[k]=v;save();applySet();hud()}
 function exportP(){const b=document.getElementById('expBox');b.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));b.style.display='block';document.getElementById('expRow').style.display='';b.select()}
 function copyExp(btn){const b=document.getElementById('expBox');navigator.clipboard.writeText(b.value).then(()=>{btn.textContent='✓ Copied'},()=>{b.select();btn.textContent='Press Ctrl+C to copy'})}
-function importP(){const m=document.getElementById('impMsg');try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('impBox').value.trim()))));if(typeof o.xp!=='number'||!o.stats)throw 0;S=Object.assign({xp:0,streak:0,best:0,stats:{}},o);save();applySet();hud();m.innerHTML='<span class="good">✓ Progress imported.</span>'}catch(e){m.innerHTML='<span class="bad">That code did not work. Copy the whole thing and try again.</span>'}}
+function importP(){const m=document.getElementById('impMsg');try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('impBox').value.trim()))));if(typeof o.xp!=='number'||!o.stats)throw 0;S=normalizeProgress(o);save();applySet();hud();m.innerHTML='<span class="good">✓ Progress imported.</span>'}catch(e){m.innerHTML='<span class="bad">That code did not work. Copy the whole thing and try again.</span>'}}
 
 
 /* ---------- learning mode UI ---------- */
@@ -3090,34 +3090,89 @@ Object.assign(COURSES.cs315,{icon:BADGE('&lt;/&gt;','#62b6ff'),kind:'code',lang:
 Object.assign(COURSES.cpsc222,{icon:BADGE('∑','#54d88b'),kind:'math',lang:'Python'});
 const KIND_LBL={code:'Coding class',math:'Math class',other:'General class'};
 // Explanation content is a separate trust boundary from authored lesson diagrams.
-function studyExplanationHTML(value){
- const source=String(value??'').trim();
- if(!source)return 'No reviewed explanation is available for this question. Review the relevant lesson or source and flag the missing explanation.';
- const allowed=new Set(['B','STRONG','I','EM','CODE','PRE','BR','P','UL','OL','LI','SUB','SUP','A']);
- const template=document.createElement('template');
- // Older exported records may contain escaped reference markup. Decode only known
- // formatting tags, then construct fresh elements with no arbitrary attributes.
- template.innerHTML=source.replace(/&lt;(\/?(?:b|strong|i|em|code|pre|br|p|ul|ol|li|sub|sup|a)(?:\s+[^<>]*?)?\/?)&gt;/gi,'<$1>');
+// cleanStudyHTML rebuilds markup from allowlists: no element ids, event handlers, scripts,
+// arbitrary styles or remote images. It keeps the tables, trees and charts that
+// built-in explanations and saved mistakes use.
+const STUDY_TAGS=new Set('B STRONG I EM CODE PRE BR P UL OL LI SUB SUP A SMALL DIV SPAN TABLE THEAD TBODY TR TD TH FIGURE FIGCAPTION IMG DETAILS SUMMARY'.split(' '));
+const STUDY_SVG_TAGS=new Set('svg g line rect text tspan circle ellipse path polyline polygon defs marker'.split(' '));
+const STUDY_CLASSES=new Set('row ar ix v lb srt cmp swp piv old info mono code big stk tp ll n muted ht ch tomb viz sk lv dash tt lbl place taken ham mat hint faaChartFigure'.split(' '));
+const STUDY_SVG_ATTRS=new Set('viewBox refX refY markerWidth markerHeight orient width height x y x1 y1 x2 y2 cx cy r rx ry d points fill stroke stroke-width stroke-dasharray text-anchor font-size font-weight font-family role aria-label'.split(' '));
+const STUDY_STYLES=['text-align','font-size','line-height','margin-top','margin-bottom','justify-content','align-self','row-gap','column-gap','display','max-width','max-height','width','height','overflow-x','overflow-y'];
+function cleanStudyHTML(value){
+ const template=document.createElement('template');template.innerHTML=String(value??'');
  const out=document.createElement('div');
  function copy(node,parent){
   if(node.nodeType===3){parent.append(document.createTextNode(node.textContent));return}
   if(node.nodeType!==1)return;
-  if(!allowed.has(node.tagName)){
-   if(!['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','TEMPLATE'].includes(node.tagName))
+  const svg=node.namespaceURI==='http://www.w3.org/2000/svg';
+  if(svg?!STUDY_SVG_TAGS.has(node.localName):!STUDY_TAGS.has(node.tagName)){
+   if(!svg&&!['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','MATH','TEMPLATE','NOSCRIPT','TEXTAREA','TITLE'].includes(node.tagName))
     [...node.childNodes].forEach(child=>copy(child,parent));
    return;
   }
-  const child=document.createElement(node.tagName.toLowerCase());
-  if(node.tagName==='A'){
-   try{const url=new URL(node.getAttribute('href')||'');
-    if(url.protocol==='https:'&&!url.username&&!url.password){child.href=url.href;child.target='_blank';child.rel='noopener noreferrer'}
-   }catch{}
+  const child=svg?document.createElementNS(node.namespaceURI,node.localName):document.createElement(node.localName);
+  if(svg){
+   for(const {name,value} of node.attributes)if(STUDY_SVG_ATTRS.has(name)&&(name==='aria-label'||!/url\s*\(|javascript:|expression/i.test(value)))child.setAttribute(name,value);
+    else if(name==='id'&&node.localName==='marker'&&/^[a-z]{1,12}$/i.test(value)||name==='marker-end'&&/^url\(#[a-z]{1,12}\)$/i.test(value))child.setAttribute(name,value);
+  }else{
+   const classes=[...node.classList].filter(name=>STUDY_CLASSES.has(name));
+   if(classes.length)child.className=classes.join(' ');
+   for(const name of STUDY_STYLES){const v=node.style.getPropertyValue(name);if(v&&/^[\w .%-]+$/.test(v))child.style.setProperty(name,v)}
+   if(node.tagName==='A'){
+    try{const url=new URL(node.getAttribute('href')||'');
+     if(url.protocol==='https:'&&!url.username&&!url.password){child.href=url.href;child.target='_blank';child.rel='noopener noreferrer'}
+    }catch{}
+   }
+   if(node.tagName==='IMG'){
+    const src=node.getAttribute('src')||'';
+    if(!/^data:image\/(?:png|jpeg|webp|gif|svg\+xml)[;,]/i.test(src))return;
+    child.setAttribute('src',src);child.setAttribute('alt',node.getAttribute('alt')||'');
+   }
   }
-  if(node.tagName==='P'&&node.classList.contains('hint'))child.className='hint';
   [...node.childNodes].forEach(n=>copy(n,child));parent.append(child);
  }
  [...template.content.childNodes].forEach(node=>copy(node,out));
- return out.textContent.trim()?out.innerHTML:'No reviewed explanation is available for this question. Review the relevant lesson or source.';
+ return out;
+}
+function studyExplanationHTML(value){
+ let source=String(value??'').trim();
+ if(!source)return 'No reviewed explanation is available for this question. Review the relevant lesson or source and flag the missing explanation.';
+ // Transferred records can hold an escaped certification reference block. Decode
+ // only that block. Other escaped tags are question content, such as &lt;p&gt;.
+ source=source.replace(/&lt;p class=(?:&quot;|")hint(?:&quot;|")&gt;[\s\S]*$/i,block=>block
+  .replace(/&lt;(\/?(?:p|br|a)(?:\s[^<>]*?)?\/?)&gt;/gi,(_,tag)=>'<'+tag.replace(/&quot;/g,'"').replace(/&amp;/g,'&')+'>'));
+ const out=cleanStudyHTML(source);
+ return out.textContent.trim()||out.querySelector('svg,img')?out.innerHTML:'No reviewed explanation is available for this question. Review the relevant lesson or source.';
+}
+// Backups, progress codes and synced records can come from another person or an
+// edited file. Repair types and clean stored question markup before screens use it.
+function normalizeProgress(input){
+ if(!input||typeof input!=='object'||Array.isArray(input)||!input.stats||typeof input.stats!=='object'||Array.isArray(input.stats))throw Error('Invalid progress');
+ const p={xp:0,streak:0,best:0,...JSON.parse(JSON.stringify(input))};
+ const num=(v,fallback=0)=>['number','string'].includes(typeof v)&&v!==''&&Number.isFinite(+v)?+v:fallback;
+ const plain=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+ const rows=v=>(Array.isArray(v)?v:[]).filter(x=>x&&typeof x==='object'&&!Array.isArray(x));
+ const safeId=v=>typeof v==='string'&&/^[\w-]{1,80}$/.test(v);
+ const html=v=>{const text=String(v??'');return /[<&]/.test(text)?cleanStudyHTML(text).innerHTML:text};
+ const day=v=>typeof v==='string'&&/^[\w ,.:/-]{0,40}$/.test(v)?v:'';
+ for(const key of ['xp','streak','best','dstreak'])if(key in p)p[key]=num(p[key]);
+ p.stats=Object.fromEntries(Object.entries(p.stats).filter(([,v])=>v&&typeof v==='object').map(([id,v])=>[id,{...v,r:num(v.r),t:num(v.t)}]));
+ if(p.day)p.day={...plain(p.day),d:day(p.day.d),n:num(p.day.n)};
+ const numbers=o=>Object.fromEntries(Object.entries(plain(o)).map(([id,v])=>[id,v&&typeof v==='object'?numbers(v):num(v)]));
+ for(const key of ['cards','lrn','bests'])if(p[key])p[key]=numbers(p[key]);
+ if(p.missed)p.missed=rows(p.missed).filter(m=>safeId(m.topic)&&m.prompt).map(m=>({...m,id:String(m.id??''),prompt:html(m.prompt),viz:html(m.viz),
+  answer:html(m.answer),why:html(m.why),...(Array.isArray(m.choices)?{choices:m.choices.map(html)}:{})}));
+ if(p.exams)p.exams=rows(p.exams).map(e=>({...e,d:day(e.d),r:num(e.r),n:num(e.n)}));
+ if(p.preps)p.preps=rows(p.preps).filter(x=>safeId(x.id)).map(x=>({...x,name:String(x.name??''),date:day(x.date),topics:(Array.isArray(x.topics)?x.topics:[]).filter(safeId)}));
+ if(p.reviews)p.reviews=rows(p.reviews).map(r=>({...r,id:safeId(r.id)?r.id:'r'+uidS(),name:String(r.name??'Test review'),d:day(r.d),score:String(r.score??''),
+  items:rows(r.items).map(x=>({...x,topic:safeId(x.topic)&&Object.hasOwn(TOPICS,x.topic)?x.topic:'',practice:rows(x.practice).filter(q=>Array.isArray(q.c)&&q.c.length)}))}));
+ if(p.set){
+  p.set={...plain(p.set)};
+  if('goal' in p.set)p.set.goal=Math.max(5,num(p.set.goal,15));
+  for(const key of Object.keys(p.set))if(p.set[key]&&typeof p.set[key]==='object'&&!['gModels','ttypes'].includes(key)&&JSON.stringify(p.set[key]).includes('<'))delete p.set[key];
+  if('gModel' in p.set&&!/^gemini-[a-z0-9.-]{1,90}$/i.test(p.set.gModel)){delete p.set.gModel;delete p.set.gModelPinned}
+ }
+ return p;
 }
 const safeH=s=>esc(String(s==null?'':s)).replace(/&lt;(\/?)(b|i|code|br|sub|sup)\s*\/?&gt;/g,'<$1$2>');
 const strip=s=>String(s||'').replace(/[\u2013\u2014]/g,', ');
@@ -3157,7 +3212,7 @@ async function cloudInit(){if(S.set?.travelMode)return;setCloud('load');try{cons
  OWNER=!!(u&&await u.isOwner());if(OWNER)BASE='me';else{const id=u&&await u.id();if(!id){setCloud('local');return}BASE='data/users/'+id}DB=db;
  const snap=await Promise.race([db.collection(BASE).get(),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),10000))]);let changed=false,hadProgress=false;
  for(const d of snap.docs){const b=d.data()||{};let v;try{v=JSON.parse(b.data)}catch(e){continue}const k=d.id;
-  if(k==='progress'){hadProgress=true;if((b.ts||0)>(S.ts||0)){S=Object.assign({xp:0,streak:0,best:0,stats:{}},v);try{localStorage.setItem('cs315trainer',JSON.stringify(S))}catch(e){}changed=true}else if((S.ts||0)>(b.ts||0))queueCloud('progress')}
+  if(k==='progress'){hadProgress=true;if((b.ts||0)>(S.ts||0)){S=normalizeProgress(v);try{localStorage.setItem('cs315trainer',JSON.stringify(S))}catch(e){}changed=true}else if((S.ts||0)>(b.ts||0))queueCloud('progress')}
   else{const[kind,...rest]=k.split('-');const id=rest.join('-');const bag=BAG(kind);if(!bag)continue;if(!bag[id]||(bag[id].ts||0)<(b.ts||0)){bag[id]=v;changed=true}}}
  for(const[bag,p]of[[CUSTOM.courses,'cc'],[CUSTOM.topics,'ct'],[CUSTOM.batches,'cb'],[CUSTOM.extra,'cx']])for(const id in bag)if(!snap.docs.some(d=>d.id===p+'-'+id))queueCloud(p+'-'+id);
  if(!hadProgress&&(S.ts||Object.keys(S.stats||{}).length))queueCloud('progress');
@@ -3389,7 +3444,7 @@ settings=function(){_settings();const card=settingsCard();const box=document.cre
  <div class="row" style="margin-top:0"><button onclick="backupDown(this)">⬇️ Download full backup</button><label class="filebtn">⬆️ Restore full backup<input type="file" accept=".json,application/json" onchange="backupUp(this)"></label><span id="bkMsg"></span></div>`;
  const ai=document.createElement('div');ai.innerHTML=aiSettingsHTML();card.insertBefore(box,card.querySelector('h3:nth-of-type(4)'));card.insertBefore(ai,box)};
 async function backupDown(btn){const data=JSON.stringify({app:'StudyGOAT',v:2,S,CUSTOM});const m=document.getElementById('bkMsg'),filename='StudyGOAT-backup-'+new Date().toLocaleDateString('en-CA')+'.json';if(typeof claude!=='undefined'&&claude.use){try{const d=await claude.use('downloads');if(d){await d.save({filename,data});m.innerHTML='<span class="good">✓ Backup saved.</span>';return}}catch(e){}}try{const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);m.innerHTML='<span class="good">✓ Backup downloaded. Keep it private.</span>'}catch(e){exportP();m.textContent='Download unavailable here. Copy the progress code shown below.'}}
-async function backupUp(inp){const m=document.getElementById('bkMsg');try{const o=JSON.parse(await inp.files[0].text());if(!o.S||!o.S.stats)throw 0;S=Object.assign({xp:0,streak:0,best:0,stats:{}},o.S);if(o.CUSTOM){CUSTOM=Object.assign({courses:{},topics:{},batches:{},extra:{}},o.CUSTOM);try{localStorage.setItem('sg_custom',JSON.stringify(CUSTOM))}catch(e){}}save();saveCustom(allKeys());registerCustom();applySet();hud();m.innerHTML='<span class="good">✓ Restored.</span>'}catch(e){m.innerHTML='<span class="bad">That file did not work.</span>'}}
+async function backupUp(inp){const m=document.getElementById('bkMsg');try{const o=JSON.parse(await inp.files[0].text());if(!o.S||!o.S.stats)throw 0;S=normalizeProgress(o.S);if(o.CUSTOM){CUSTOM=Object.assign({courses:{},topics:{},batches:{},extra:{}},o.CUSTOM);try{localStorage.setItem('sg_custom',JSON.stringify(CUSTOM))}catch(e){}}save();saveCustom(allKeys());registerCustom();applySet();hud();m.innerHTML='<span class="good">✓ Restored.</span>'}catch(e){m.innerHTML='<span class="bad">That file did not work.</span>'}}
 const allKeys=()=>[...Object.keys(CUSTOM.courses).map(k=>'cc-'+k),...Object.keys(CUSTOM.topics).map(k=>'ct-'+k),...Object.keys(CUSTOM.batches).map(k=>'cb-'+k),...Object.keys(CUSTOM.extra).map(k=>'cx-'+k)];
 /*V2-UI-END*/
 /*V2-TEST*/
@@ -3484,7 +3539,7 @@ function examSetup(){if(EX?.timer)clearInterval(EX.timer);EX=null;screen='exam';
  <div class="formrow" style="margin-top:14px"><label>Questions<select id="exN"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>50</option></select></label><label>Time limit<select id="exM"><option value="10">10 min</option><option value="25" selected>25 min</option><option value="50">50 min</option><option value="75">75 min (full exam)</option><option value="0">No timer</option></select></label></div>
  <div class="row"><label class="toggle"><input type="checkbox" id="exMis" ${(S.missed||[]).some(x=>inCourse(x.topic))?'checked':''}> Mix in questions from my Mistakes deck</label><label class="toggle"><input type="checkbox" id="exWk" checked> Ask more from my weak topics</label></div>
  <div class="row"><button class="primary big" onclick="startExam()">Start test</button>${CC==='cs315'?'<button onclick="cs315TestHistory()">Completed tests</button>':''}<span id="exErr" class="bad"></span></div>
- ${hist.length?`<p class="hint">Recent tests: ${hist.map(e=>`${e.d}: <b>${Math.round(100*e.r/e.n)}%</b>`).join(' · ')}</p>`:''}</div>`;
+ ${hist.length?`<p class="hint">Recent tests: ${hist.map(e=>`${esc(e.d)}: <b>${Math.round(100*e.r/e.n)}%</b>`).join(' · ')}</p>`:''}</div>`;
  practiceTestResumeButton(document.getElementById('testResume'),CC);
  window.choiceSearch?.addTopicSearch(document.getElementById('exT'),'Search test topics');
 }
@@ -3820,7 +3875,7 @@ function testReview(global){if(global!==undefined)TRV.global=!!global;screen='tr
  <div class="row"><button class="primary" onclick="trAnalyze()" ${AI?'':'disabled'}>🔍 Read my test and build a review</button><button id="trStop" style="display:none" onclick="TRV.ctl&&TRV.ctl.abort()">■ Stop</button></div><div id="trMsg"></div>
  <h3>✍️ Option 2: type a question you missed</h3><div class="formrow"><label style="flex:2">Question<textarea id="trQ" rows="2" placeholder="Paste or type the question"></textarea></label></div><div class="formrow"><label>My answer<input id="trY"></label><label>Correct answer (if you know it)<input id="trA"></label></div>
  <div class="row"><button onclick="trManual()">➕ Add to a review</button><span id="trMMsg"></span></div></div>
- ${mine.length?`<div class="card"><h3 style="margin-top:0">Your test reviews</h3><div id="savedTestReviews">${mine.map(r=>`<div class="trrow"><div><b>${esc(r.name)}</b> <span class="hint">${esc((COURSES[r.course]||{}).code||'')} · ${r.d} · ${r.items.length} questions${r.score?' · '+esc(r.score):''}</span></div><div class="row" style="margin:0"><button class="primary" onclick="trOpen('${r.id}')">Open</button><button onclick="trDel('${r.id}',this)">🗑️</button></div></div>`).join('')}</div></div>`:''}`;
+ ${mine.length?`<div class="card"><h3 style="margin-top:0">Your test reviews</h3><div id="savedTestReviews">${mine.map(r=>`<div class="trrow"><div><b>${esc(r.name)}</b> <span class="hint">${esc((COURSES[r.course]||{}).code||'')} · ${esc(r.d)} · ${r.items.length} questions${r.score?' · '+esc(r.score):''}</span></div><div class="row" style="margin:0"><button class="primary" onclick="trOpen('${r.id}')">Open</button><button onclick="trDel('${r.id}',this)">🗑️</button></div></div>`).join('')}</div></div>`:''}`;
  window.choiceSearch?.addListSearch(document.getElementById('savedTestReviews'),'.trrow',{
   label:'Search saved test reviews',noun:'review',minimum:5,fields:item=>[item.firstElementChild.textContent]
  });
@@ -3846,7 +3901,7 @@ async function trManual(){const q=document.getElementById('trQ').value.trim(),y=
  trOpen(r.id)}
 function trDel(id,b){if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to delete';return}S.reviews=S.reviews.filter(r=>r.id!==id);save();testReview()}
 function trOpen(id){const r=S.reviews.find(x=>x.id===id);if(!r)return testReview();if(COURSES[r.course])CC=r.course;TRV.global=false;screen='treview';drawNav();const topics=[...new Set(r.items.map(x=>x.topic).filter(Boolean))];const nP=r.items.reduce((a,x)=>a+x.practice.length,0);
- view.innerHTML=`<div class="card"><div class="row" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">📄 ${esc(r.name)}</h2><button onclick="testReview()">← All reviews</button></div><p class="muted">${esc(COURSES[r.course].code)} · ${r.d}${r.score?' · score: '+esc(r.score):''} · ${r.items.length} missed</p>
+ view.innerHTML=`<div class="card"><div class="row" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">📄 ${esc(r.name)}</h2><button onclick="testReview()">← All reviews</button></div><p class="muted">${esc(COURSES[r.course].code)} · ${esc(r.d)}${r.score?' · score: '+esc(r.score):''} · ${r.items.length} missed</p>
  <div class="row">${nP?`<button class="primary big" onclick="trQuiz('${r.id}')">🎯 Practice the ${nP} similar questions</button>`:''}${topics.length?`<button class="big" onclick="startQuizIds(${arrJS(topics)})">🔀 Quiz on these topics</button><button class="big" onclick="activePrep=null;examSetup();setTimeout(()=>document.querySelectorAll('#exT .chip').forEach(c=>c.classList.toggle('sel',${arrJS(topics)}.includes(c.dataset.id))),0)">📝 Practice test on these topics</button>`:''}</div>
  ${topics.length?`<p><b>Topics to work on:</b> ${topics.map(t=>`<button onclick="learn('${t}',0)">${esc(TOPICS[t].icon)} ${esc(TOPICS[t].name)}</button>`).join(' ')}</p>`:''}</div>
  ${r.items.map((x,k)=>`<div class="card trq"><span class="tag">Q${k+1}${x.topic?' · '+esc(TOPICS[x.topic].icon)+' '+esc(TOPICS[x.topic].name):''}</span><div class="prompt">${esc(x.q)}</div><p><b class="bad">You wrote:</b> ${esc(x.your||'(blank)')}</p><p><b class="good">Correct:</b> ${esc(x.correct||'?')}</p>${x.why?`<div class="stepbox">${mdLite(x.why)}</div>`:''}${x.fix?`<p>🧠 <b>Remember:</b> ${esc(x.fix)}</p>`:''}

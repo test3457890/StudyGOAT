@@ -155,7 +155,7 @@ function installProgressTools(){
         const p=data?.progress;
         if(data?.schema!=='studygoat-progress-v1'||!p||typeof p!=='object'||Array.isArray(p)||!Number.isFinite(p.xp)||!p.stats||typeof p.stats!=='object'||Array.isArray(p.stats))throw Error('Invalid backup');
         if(!testStorage())throw Error('Saving unavailable');
-        const original=S,serialized=JSON.stringify({...p,ts:Date.now()}),previous=localStorage.getItem('cs315trainer');
+        const original=S,serialized=JSON.stringify({...normalizeProgress(p),ts:Date.now()}),previous=localStorage.getItem('cs315trainer');
         try{
           // Store then verify the entire value before changing in-memory progress.
           localStorage.setItem('cs315trainer',serialized);
