@@ -79,7 +79,7 @@ function installProgressTools(){
   }
   function rememberTutor({course,topic,mode,deep,turns}){
     writeLocal(tutorKey(course),{topic,mode,deep,turns:turns.slice(-14).map(turn=>({
-      role:turn.role,content:turn.content.slice(0,16000)
+      role:turn.role,content:turn.content.slice(0,16000),...(turn.sources?.length?{sources:turn.sources}:{})
     }))});
   }
   const baseMenu=menu;
@@ -143,7 +143,7 @@ function installProgressTools(){
       finally{pass.value='';encryptButton.disabled=false}
     });
     const label=make('label',c,'Choose a StudyGOAT backup JSON file to restore: ');
-    const file=make('input',label);file.type='file';file.accept='.json,application/json';
+    const file=make('input',label);file.type='file';file.accept='.json,application/json';file.id='progressRestoreFile';
     const restore=button(c,'Restore backup and replace current progress',async()=>{
       if(!file.files?.[0]){status.textContent='Choose a backup first.';return;}
       if(file.files[0].size>7_000_000){status.textContent='This backup is too large. Use an encrypted file under 7 MB or a progress JSON under 5 MB.';return;}
