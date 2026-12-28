@@ -4,9 +4,9 @@
 
 Build `2026.12.28.1`.
 
+- Fixed lost progress and slow studying after missing Part 107 chart questions. Saved mistakes no longer copy the large chart image, and a failed save now shows a warning.
 - Settings now has 16 named sections with quick links. Every earlier setting is still there.
-- The tutor searches your lessons first and cites the parts it used. You can view, edit, export or turn off its memory.
-- Search inside lessons, notes, flashcards and questions, with filters, your own tags and spelling help.
+- The tutor searches your lessons first, cites the parts it used, and has a memory you can edit or turn off. Search covers lessons, notes, flashcards and questions.
 - Download a smaller offline copy with only the courses you choose. Saved progress for other courses is kept.
 - Create courses without AI using a form with several topics, a text outline, or a JSON file. Possible duplicates are shown.
 - New reading options reduce motion, enlarge buttons and add paragraph spacing. Low-contrast labels are fixed.

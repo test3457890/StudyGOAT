@@ -7,7 +7,7 @@ Commit `e9c5e49`, Linux cloud container, Playwright 1.58.2 with Chromium: `npm c
 - Compared with `main` in a browser: 2,295 bank questions, 466 topics and 95 courses keep the same IDs, choices and answers. `courses/catalog.json` is unchanged.
 - `accessibility` found no automated WCAG A or AA failures on 13 screens in 3 themes.
 - Python isolation was also run once with the real Pyodide 0.26.2 files. The suite uses a stand-in.
-- `browser` has rarely hung in GitHub Actions since at least December 9, most recently on `14ba94f`. The cause is unknown. Local repeat runs did not reproduce it. `tests/run-browser.cjs` now stops a stuck suite after 5 minutes and prints its last calls.
+- The `browser` suite stalls in GitHub Actions since at least December 9 came from a real bug. A missed Part 107 Figure 59 question copied a 2.8 MB image into saved progress, and each save rewrote it. With one saved copy, 409 answers took 8.8 s before the fix and 0.34 s after it. `flight-test` covers it. `tests/run-browser.cjs` stops any stuck suite after 5 minutes and prints its last calls.
 
 ## 2026-12-28 stabilization follow-up, PR #116
 
