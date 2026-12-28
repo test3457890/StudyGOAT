@@ -812,6 +812,11 @@ getPristine=function(){
     feature.textContent=installTutorVideoLinks.toString()+';installTutorVideoLinks();';
     d.body.append(feature);
   }
+  for(const install of [typeof installInterfaceLanguage==='function'?installInterfaceLanguage:null,typeof installSettingsCenter==='function'?installSettingsCenter:null].filter(Boolean)){
+    const feature=d.createElement('script');
+    feature.textContent=install.toString()+';'+install.name+'();';
+    d.body.append(feature);
+  }
   return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
 };
 const browseHistory=[];
@@ -934,13 +939,13 @@ document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
 studyUpgradesScript.async=false;
-studyUpgradesScript.src='courses/study-upgrades.js?v=20261207answerfeedback';
+studyUpgradesScript.src='courses/study-upgrades.js?v=20261228voices';
 document.body.appendChild(studyUpgradesScript);
 
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','study-ai.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261207answerfeedback','study-suite.js':'20261207answerfeedback','progress-tools.js':'20261228studyai','navigation-tour.js':'20261207directories'};
+  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261207answerfeedback','study-suite.js':'20261228voices','progress-tools.js':'20261228studyai','navigation-tour.js':'20261207directories'};
   const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
@@ -959,6 +964,12 @@ const searchScript=document.createElement('script');
 searchScript.async=false;
 searchScript.src='courses/choice-search.js?v=20261207searchaudit';
 document.body.appendChild(searchScript);
+
+for(const feature of ['interface-language.js','settings-center.js']){
+  const script=document.createElement('script');
+  script.async=false;script.src='courses/'+feature;
+  document.body.appendChild(script);
+}
 
 const tutorVideoScript=document.createElement('script');
 tutorVideoScript.async=false;

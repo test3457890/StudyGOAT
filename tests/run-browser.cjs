@@ -5,8 +5,8 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 // Longest suites first so the total time stays close to the slowest one.
-const suites=['browser','study-workflows','technician-visuals','spacing','unknown-controls','cs315-offline','navigation-tour','settings-dialog','explanation-safety',
- 'gemini-model','course-builder','readability','study-ai','cs315-walkthroughs','studygoat-updates','flight-test'];
+const suites=['browser','study-workflows','technician-visuals','spacing','accessibility','unknown-controls','cs315-offline','navigation-tour','settings-dialog','explanation-safety',
+ 'gemini-model','course-builder','readability','study-ai','settings-center','cs315-walkthroughs','studygoat-updates','flight-test'];
 const unlisted=fs.readdirSync(__dirname).filter(file=>file.endsWith('.cjs')&&file!=='run-browser.cjs'&&
  fs.readFileSync(path.join(__dirname,file),'utf8').includes("require('playwright')")).map(file=>file.slice(0,-4)).filter(name=>!suites.includes(name));
 if(unlisted.length){console.error('Add these browser suites to tests/run-browser.cjs: '+unlisted.join(', '));process.exit(1)}
