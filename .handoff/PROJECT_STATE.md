@@ -10,7 +10,7 @@ Five draft pull requests, each based on the one before it. Nothing is merged. Re
 | 2 | [#117](https://github.com/test3457890/StudyGOAT/pull/117) | `feat/ai-memory-retrieval-safety` | Content search, AI memory, limits, local model list |
 | 3 | [#118](https://github.com/test3457890/StudyGOAT/pull/118) | `feat/settings-accessibility-language` | Settings sections, setup, accessibility, connections, menu languages |
 | 4 | [#119](https://github.com/test3457890/StudyGOAT/pull/119) | `feat/selective-downloads-course-builder` | Smaller copies, course creation |
-| 5 | See GitHub | `feat/update-preview-docs-handoff` | Build `2026.12.28.1`, offline document readers, isolated Python, documentation |
+| 5 | [#120](https://github.com/test3457890/StudyGOAT/pull/120) | `feat/update-preview-docs-handoff` | Build `2026.12.28.1`, offline document readers, isolated Python, documentation |
 
 Fix a problem in the lowest branch that has it, then merge that branch forward. Never rebase or force-push. Course banks, answers, IDs and the progress format did not change.
 
