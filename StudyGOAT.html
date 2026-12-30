@@ -660,7 +660,7 @@ const sample=(a,k)=>shuffle(a).slice(0,k);
 function uniq(n,lo,hi){const s=new Set();while(s.size<n)s.add(lo+rnd(hi-lo+1));return [...s]}
 const cmp=(a,b)=>typeof a==='number'?a-b:String(a).localeCompare(String(b));
 // build 4 unique choices; filler() makes extra wrong answers if needed
-function choices(correct,wrong,filler){const out=[String(correct)];for(const w of wrong){const s=String(w);if(!out.includes(s)&&out.length<4)out.push(s)}let g=0;while(out.length<4&&filler&&g++<200){const s=String(filler());if(!out.includes(s))out.push(s)}return shuffle(out)}
+function choices(correct,wrong,filler){const out=[String(correct)];const add=w=>{const s=String(w);if(s.trim()&&!out.includes(s)&&out.length<4)out.push(s)};wrong.forEach(add);for(let g=0;out.length<4&&filler&&g<200;g++)add(filler());return shuffle(out)}
 function Q(prompt,viz,correct,wrong,why,filler){return{prompt,viz,answer:String(correct),choices:choices(correct,wrong,filler),why}}
 
 /* ---------- trees ---------- */
@@ -1201,7 +1201,7 @@ function stackOps(){const ops=[];const st=[];const pops=[];const n=6+rnd(3);whil
 function genStackOps(){const{ops,st,pops}=stackOps();const k=pick(pops.length>1?['top','pops','stack']:['top','stack']);const L=ops.map(o=>o.startsWith('push')?`push(&s, ${o.slice(5)});`:'pop(&s);');
  if(k==='top')return StudyWalk.attach(Q(`An array stack starts empty with <b>top = -1</b>. After these operations, what is <b>top</b> (the index)?`,codeViz(L),st.length-1,[st.length,st.length-2,ops.length-1,pops.length],`Each push does top++, each pop does top--. ${ops.filter(o=>o!=='pop').length} pushes - ${pops.length} pops = ${st.length} items, so top = ${st.length-1}.`), q=>stackWalk(q,ops), genStackOps);
  if(k==='pops')return StudyWalk.attach(Q('What values come off the stack, in order?',codeViz(L),pops.join(', '),[pops.slice().reverse().join(', '),[...pops.slice(1),st[st.length-1]||0].join(', ')],`Stacks are LIFO: each pop takes the most recent push still on the stack. Popped: ${pops.join(', ')}.`,()=>shuffle(pops).join(', ')), q=>stackWalk(q,ops), genStackOps);
- return StudyWalk.attach(Q('What is left on the stack, from <b>bottom to top</b>?',codeViz(L),st.length?st.join(', '):'empty',[st.slice().reverse().join(', '),[...st,pops[0]].join(', ')],`Left (bottom to top): ${st.join(', ')||'nothing'}.${stackCol(st)}`,()=>shuffle(st).join(', ')||'empty'), q=>stackWalk(q,ops), genStackOps)}
+ return StudyWalk.attach(Q('What is left on the stack, from <b>bottom to top</b>?',codeViz(L),st.length?st.join(', '):'empty',[st.slice().reverse().join(', '),[...st,pops[0]].join(', ')],`Left (bottom to top): ${st.join(', ')||'nothing'}.${stackCol(st)}`,()=>shuffle(st.length?st:pops).join(', ')), q=>stackWalk(q,ops), genStackOps)}
 function mkExpr(){for(;;){let ops=0;const g=d=>{if(d===0||(d<3&&Math.random()<0.35))return{post:[],val:0,leaf:true};const op=pick(['+','-','*','*','/']);const L=g(d-1),R=g(d-1);ops++;return{op,l:L,r:R}};
  const t=g(3);if(ops<2||ops>4)continue;let ok=true;const fill=n=>{if(n.leaf){n.val=1+rnd(9);n.post=[n.val];n.inf=String(n.val);return}fill(n.l);fill(n.r);
   if(n.op==='/'){if(n.r.leaf){const v=Math.abs(n.l.val);const ds=rng(1,10).filter(d=>v%d===0&&d>1);if(!ds.length||v===0){n.op='+'}else{n.r.val=pick(ds);n.r.post=[n.r.val];n.r.inf=String(n.r.val)}}else n.op='+'}
@@ -2516,13 +2516,26 @@ function keepFocus(draw){
  if(wanted)refocus(wanted);
 }
 // The same for every button used from the keyboard or a screen reader. A mouse click has a
-// count in detail, so pointer use stays as it was.
-let clickFocus=null;
-window.addEventListener('click',e=>{
- const from=document.activeElement;
- clickFocus=!e.detail&&from&&(view.contains(from)||nav.contains(from))?focusKey(from):null;
-},true);
-window.addEventListener('click',()=>{if(clickFocus)refocus(clickFocus);clickFocus=null});
+// count in detail, so pointer use stays as it was. Settings redraw after each change, so
+// their focus returns by name or, when the wording changed too, by place.
+let lostFocus=null;
+const dialogControls=dialog=>[...dialog.querySelectorAll('button,input,select,textarea,summary')];
+const controlName=e=>[e.type,e.id,e.getAttribute('aria-label')||e.closest('label')?.textContent||e.textContent].join('|');
+function noteFocus(e){
+ const from=document.activeElement,dialog=from?.closest?.('dialog[open]');lostFocus=null;
+ if(!from||e.type==='click'&&e.detail)return;
+ if(dialog)lostFocus={dialog,name:controlName(from),type:from.type,place:dialogControls(dialog).indexOf(from)};
+ else if(e.type==='click'&&(view.contains(from)||nav.contains(from)))lostFocus={wanted:focusKey(from)};
+}
+function returnFocus(){
+ const lost=lostFocus;lostFocus=null;if(!lost)return;
+ if(!lost.dialog)return refocus(lost.wanted);
+ const now=document.activeElement;
+ if(!lost.dialog.open||now&&now!==document.body&&now!==lost.dialog)return;
+ const controls=dialogControls(lost.dialog),same=controls.find(e=>controlName(e)===lost.name)||controls[lost.place];
+ if(same&&same.type===lost.type)same.focus({preventScroll:true});
+}
+for(const type of ['click','change']){window.addEventListener(type,noteFocus,true);window.addEventListener(type,returnFocus)}
 // Cards that act as buttons also answer Enter and Space, like a real button.
 document.addEventListener('keydown',e=>{
  if((e.key!=='Enter'&&e.key!==' ')||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey)return;
@@ -2933,7 +2946,7 @@ function settings(){const opening=!settingsDialog.open;if(opening){settingsRetur
  <h3>💾 Move your progress to another device</h3><p class="hint" style="margin-top:0">Progress is saved in this browser only. Copy your code here, then paste it into Import on the other device.</p>
  <div class="row" style="margin-top:0"><button onclick="exportP()">📤 Show my progress code</button></div><textarea id="expBox" readonly style="display:none"></textarea><div class="row" id="expRow" style="display:none"><button class="primary" onclick="copyExp(this)">📋 Copy code</button></div>
  <textarea id="impBox" placeholder="Paste a progress code here to import"></textarea><div class="row"><button onclick="importP()">📥 Import</button><span id="impMsg"></span></div>
- <h3>🗑️ Reset</h3><button onclick="if(this.dataset.sure){const keep=S.set;S={xp:0,streak:0,best:0,stats:{},set:keep,course:CC};clearStudyDrafts();save();hud();closeSettings();home()}else{this.dataset.sure=1;this.textContent='Click again to erase all progress'}">Reset all progress</button></div>`;
+ <h3>🗑️ Reset</h3><button onclick="if(this.dataset.sure){const keep=S.set;S={xp:0,streak:0,best:0,stats:{},set:keep,course:CC};clearStudyDrafts();save();safetyCopy.flush();hud();closeSettings();home()}else{this.dataset.sure=1;this.textContent='Click again to erase all progress'}">Reset all progress</button></div>`;
  if(opening)settingsDialog.showModal()}
 // One place decides whether a kind of background or cloud connection is allowed.
 function netAllowed(kind){return!S.set?.travelMode&&!S.set?.['no_'+kind]}
@@ -3121,7 +3134,7 @@ function openGameReview(questions,onClose){
  const draw=()=>{
   window.studyUpgrades?.stop();
   const q=questions[index];
-  dialog.innerHTML=`<div class="card"><div class="settings-head"><h2>Previous question ${index+1} of ${questions.length}</h2><form method="dialog"><button>Return to current question</button></form></div><div class="prompt">${q.prompt}</div>${q.viz?`<div class="viz">${q.viz}</div>`:''}<p>Answer: ${safeH(q.answer)}</p><p>${studyExplanationHTML(q.why)}</p><div class="row"><button data-review="-1">Previous</button><button data-review="1">Next reviewed question</button></div><section></section></div>`;
+  dialog.innerHTML=`<div class="card"><div class="settings-head"><h2>Previous question ${index+1} of ${questions.length}</h2><form method="dialog"><button>Return to current question</button></form></div><div class="prompt">${q.prompt}</div>${q.viz?`<div class="viz">${q.viz}</div>`:''}<p>Answer: ${q.answer}</p><p>${studyExplanationHTML(q.why)}</p><div class="row"><button data-review="-1">Previous</button><button data-review="1">Next reviewed question</button></div><section></section></div>`;
   const previous=dialog.querySelector('[data-review="-1"]'),next=dialog.querySelector('[data-review="1"]');
   previous.disabled=index===0;next.disabled=index===questions.length-1;
   previous.onclick=()=>{index--;draw();dialog.querySelector('[data-review="1"]').focus();};
@@ -3179,7 +3192,7 @@ function ltReviewPrevious(){
 }
 function ltRemember(){
  const {c,shown,truth}=LT.cur;
- LT.history.push({prompt:esc(c.front+' means '+shown),answer:(truth?'Match. ':'No match. ')+c.back,why:c.why});
+ LT.history.push({prompt:esc(c.front+' means '+shown),answer:(truth?'Match. ':'No match. ')+esc(c.back),why:c.why});
 }
 function ltNext(){if(!LT)return;LT.locked=false;const c=pick(LT.cards);const truth=Math.random()<0.5;let shown=c.back;if(!truth){const others=LT.cards.filter(x=>x.back!==c.back);const same=others.filter(x=>x.topic===c.topic);shown=pick(same.length?same:others).back}LT.cur={c,truth,shown};
  view.innerHTML=prepBar()+backBar()+`<div class="card lt"><div class="row" style="justify-content:space-between;margin-top:0"><span class="clock">⏱ <b id="ltClock">60.0</b> s</span><span class="bzscore">⭐ ${LT.score}${LT.streak>2?` <span class="streak">🔥×${LT.streak}</span>`:''}</span></div><div class="prog"><span id="ltBar" style="width:${100*(LT.end-Date.now())/60000}%;background:#62b6ff;transition:none"></span></div>
@@ -3331,18 +3344,79 @@ try{const c=JSON.parse(localStorage.getItem('sg_custom')||'null');if(c)CUSTOM=Ob
 function setCloud(st){cloudState=st;const el=document.getElementById('cloudTxt');if(!el)return;el.textContent={ok:'Synced',saving:'Syncing…',local:'This browser',blocked:'Save unavailable',err:'Retrying',load:'Loading…'}[st]||st;
  const p=document.getElementById('cloudPill');
  if(p)p.title=st==='blocked'?'Browser saving is unavailable. Keep a progress backup from Settings.':st==='ok'?'Progress is saved in this browser and synced to your connected account. Select this badge to transfer one course.':'StudyGOAT saves as you study in this browser. Select this badge to transfer one course.'}
+/* A second copy of progress and built classes, on this device only.
+   Chromium can lose everything localStorage saved during a visit when the app is opened from a
+   file. IndexedDB keeps it. At the start, a copy that is newer than the main record means the
+   main record was lost, so the copy is put back. API keys and chats are not copied. */
+const safetyCopy=(()=>{
+ const start={xp:S.xp,stats:JSON.parse(JSON.stringify(S.stats||{}))},kept={progress:'',classes:''};
+ const time=key=>{try{const raw=localStorage.getItem(key);return raw===null?0:Number(JSON.parse(raw)?.ts)||Infinity}catch(e){return Infinity}};
+ // Records from old versions can lack a time. They count as current and are never replaced.
+ const saved={progress:time('cs315trainer'),classes:time('sg_custom')};
+ let db=null,timer=null,classesChanged=false;
+ const store=mode=>db.transaction('copies',mode).objectStore('copies');
+ const read=key=>new Promise(done=>{const q=store('readonly').get(key);q.onsuccess=()=>done(q.result);q.onerror=()=>done(null)});
+ function open(){return new Promise((done,fail)=>{
+  const q=indexedDB.open('studygoat-safety-copy',1);
+  q.onupgradeneeded=()=>q.result.createObjectStore('copies');
+  q.onsuccess=()=>done(q.result);q.onerror=()=>fail(q.error);q.onblocked=()=>fail(Error('blocked'));
+ })}
+ // Answers given in the moment before the copy was read are added to it.
+ function withNewAnswers(copy){
+  for(const [id,now] of Object.entries(S.stats||{})){
+   const old=start.stats[id]||{r:0,t:0},r=now.r-old.r,t=now.t-old.t;
+   if(t>0){const row=copy.stats[id]??={r:0,t:0};row.r+=r;row.t+=t;
+    Object.assign((copy.answerAttempts??={})[id]??={},S.answerAttempts?.[id])}
+  }
+  copy.xp=(copy.xp||0)+Math.max(0,S.xp-start.xp);
+  const known=new Set((copy.missed||[]).map(m=>m.id));
+  copy.missed=(copy.missed||[]).concat((S.missed||[]).filter(m=>!known.has(m.id)));
+  return copy;
+ }
+ async function recover(){
+  const [progress,classes]=await Promise.all([read('progress'),read('classes')]);
+  if(document.readyState!=='complete')await new Promise(done=>addEventListener('load',done,{once:true}));
+  let found=false;
+  if(classes?.ts>saved.classes){CUSTOM=Object.assign({courses:{},topics:{},batches:{},extra:{}},JSON.parse(classes.value));registerCustom();saveCustom([]);found=true}
+  if(progress?.ts>saved.progress){
+   const copy=JSON.parse(progress.value);
+   if(copy?.stats){S=Object.assign({xp:0,streak:0,best:0},withNewAnswers(copy));if(COURSES[S.course]&&screen==='menu')CC=S.course;found=true}
+  }
+  if(!found)return;
+  save();applySet();hud();
+  if(screen==='menu')menu();else if(screen==='home')home();
+  toast('Your browser lost its saved progress. StudyGOAT put it back from the copy on this device.');
+ }
+ const ready=(async()=>{
+  try{db=await open();db.onversionchange=()=>{db.close();db=null}}catch(e){return}
+  try{await recover()}catch(e){console.warn('The safety copy could not be read.')}
+ })();
+ async function flush(){
+  clearTimeout(timer);timer=null;await ready;if(!db)return;
+  try{
+   const put=(key,value,ts)=>{if(value===kept[key])return;kept[key]=value;const request=store('readwrite').put({value,ts},key);request.onerror=e=>{e.preventDefault();kept[key]=''}};
+   if(S.ts)put('progress',JSON.stringify(S),S.ts);
+   if(classesChanged&&CUSTOM.ts){classesChanged=false;put('classes',JSON.stringify(CUSTOM),CUSTOM.ts)}
+  }catch(e){}
+ }
+ addEventListener('pagehide',flush);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+ return {ready,flush,note(classes){if(classes)classesChanged=true;if(!timer)timer=setTimeout(flush,400)}};
+})();
 function save(){
  S.ts=Date.now();
  try{localStorage.setItem('cs315trainer',JSON.stringify(S));if(cloudState==='blocked')setCloud('local');}
  catch(e){if(cloudState==='local'){setCloud('blocked');toast('Your progress is not being saved in this browser. Download a full backup from Settings now.');}}
+ safetyCopy.note();
  queueCloud('progress');
 }
 let storageWarned='';
 function storageWarning(message){if(storageWarned===message)return;storageWarned=message;toast('Browser storage is full or unavailable. '+message)}
 function saveCustom(keys){
- let saved=true;
+ let saved=true;CUSTOM.ts=Date.now();
  try{localStorage.setItem('sg_custom',JSON.stringify(CUSTOM))}
  catch(e){saved=false;storageWarning('Your classes are not being saved. Download a full backup from Settings now.')}
+ safetyCopy.note(true);
  (keys||[]).forEach(k=>queueCloud(k));
  return saved;
 }
@@ -3831,7 +3905,7 @@ function exDraw(){const it=EX.items[EX.i],a=EX.ans[EX.i],unknown=!!EX.unknown?.[
   if(it.type==='match'){const L='ABCDE';const ans=unknown?{}:a||{};body=`<div class="prompt">Match each term to its meaning.</div><div class="mgrid"><div>${it.pairs.map((p,k)=>`<div class="mrow"><select aria-label="Meaning of ${esc(p[0])}" onchange="exMatch(${k},this.value)" ${unknown?'disabled':''}><option value="">-</option>${it.order.map((o,j)=>`<option value="${o}" ${ans[k]===o?'selected':''}>${L[j]}</option>`).join('')}</select> <b>${esc(p[0])}</b></div>`).join('')}</div><div>${it.order.map((o,j)=>`<div class="mdef"><b>${L[j]}.</b> ${esc(it.pairs[o][1])}</div>`).join('')}</div></div>`}
  document.getElementById('qc').innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><span class="hint">Question ${EX.i+1} of ${EX.n} · ${lbl}</span>${EX.end?'<span class="clock">⏱ <b id="exClock"></b></span>':''}</div><p id="exSaveStatus" class="hint"></p><div class="exbar" id="exbar"></div>
  <span class="tag">${esc(t.icon)} ${esc(t.name)}</span>${it.fromMiss?' <span class="tag">from Mistakes</span>':''}${body}
-  ${unknown?`<div class="fb show"><b>I don't know — counted as missed and saved for review.</b><p><b>Correct answer:</b> ${it.type==='match'?it.pairs.map(p=>`<b>${esc(p[0])}</b>: ${esc(p[1])}`).join('<br>'):it.type==='tf'?(it.truth?'True':'False')+' · '+safeH(it.q.answer):safeH(it.q.answer)}</p>${it.q?.why?`<div>${studyExplanationHTML(it.q.why)}</div>`:''}</div>`:''}
+  ${unknown?`<div class="fb show"><b>I don't know — counted as missed and saved for review.</b><p><b>Correct answer:</b> ${it.type==='match'?it.pairs.map(p=>`<b>${esc(p[0])}</b>: ${esc(p[1])}`).join('<br>'):it.type==='tf'?(it.truth?'True':'False')+' · '+it.q.answer:it.q.answer}</p>${it.q?.why?`<div>${studyExplanationHTML(it.q.why)}</div>`:''}</div>`:''}
   <div class="row"><button onclick="exGo(-1)" ${EX.i?'':'disabled'}>← Back</button><button class="primary" onclick="exGo(1)">${EX.i===EX.n-1?'Review & submit':'Next →'}</button><button onclick="exUnknown()" ${unknown?'disabled':''}>🤷 I don't know</button><button onclick="EX.flag[EX.i]=!EX.flag[EX.i];keepFocus(exDraw)">${EX.flag[EX.i]?'🚩 Flagged':'🏳️ Flag'}</button><button onclick="exConfirm()">Submit test</button><button onclick="examSetup()">Save and leave</button></div><div id="exConf"></div>`;
  savePracticeTest();exBar();exTick();const ti=document.getElementById('tin');if(ti){ti.focus();ti.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();exGo(1)}}}}
 function exAnswered(k){const a=EX.ans[k];return a!==undefined&&!(typeof a==='string'&&!a.trim())&&!(typeof a==='object'&&a!==null&&!Object.keys(a).length)}

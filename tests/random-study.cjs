@@ -64,7 +64,7 @@ async function explore({count,seed,travel,focus}){
   const wide=document.documentElement.scrollWidth-document.documentElement.clientWidth;if(wide>1)report('overflow',wide+'px past the screen edge at '+innerWidth+'px');
   if(document.querySelectorAll('#view [id]').length){const seen=new Set();for(const node of view.querySelectorAll('[id]')){if(seen.has(node.id)){report('duplicate-id',node.id);break}seen.add(node.id)}}
  }
- return {issues,trail:trail.length,heap:performance.memory?.usedJSHeapSize||0,nodes:document.querySelectorAll('*').length,dialogs:document.querySelectorAll('dialog').length,storage:JSON.stringify(localStorage).length};
+ return {issues,trail:trail.length,recent:trail.slice(-60),heap:performance.memory?.usedJSHeapSize||0,nodes:document.querySelectorAll('*').length,dialogs:document.querySelectorAll('dialog').length,storage:JSON.stringify(localStorage).length};
 }
 
 async function session(browser,seed){
@@ -89,9 +89,12 @@ async function session(browser,seed){
   done+=count;batch++;
   if(batch%3===0){
    const before=await page.evaluate(()=>{save();return {xp:S.xp,stats:JSON.stringify(S.stats),missed:(S.missed||[]).length}});
-   await page.reload();await ready();
+   const saved=await page.evaluate(()=>localStorage.getItem('cs315trainer')?.length);
+   // Chromium can drop a write when a file:// page reloads within milliseconds of it, even on a
+   // page without this app. Nobody reloads that fast, so wait a moment first.
+   await page.waitForTimeout(150);await page.reload();await ready();
    const after=await page.evaluate(()=>({xp:S.xp,stats:JSON.stringify(S.stats),missed:(S.missed||[]).length}));
-   if(JSON.stringify(before)!==JSON.stringify(after))issues.push({kind:'lost-on-reload',detail:JSON.stringify({before,after}).slice(0,400),seed});
+   if(JSON.stringify(before)!==JSON.stringify(after))issues.push({kind:'lost-on-reload',detail:JSON.stringify({before,after}).slice(0,400),seed,saved,now:await page.evaluate(()=>[Object.keys(localStorage),localStorage.getItem('cs315trainer')?.length,sessionStorage.length]),trail:stats?.recent});
   }
  }
  if(travel&&await page.evaluate(()=>S.set?.travelMode!==true))issues.push({kind:'travel-mode-changed',detail:'Travel Mode turned itself off',seed});
@@ -105,7 +108,7 @@ async function session(browser,seed){
  await Promise.all(Array.from({length:Number(process.env.RANDOM_WORKERS)||2},async()=>{while(seeds.length)results.push(await session(browser,seeds.shift()))}));
  await browser.close();
  const groups=new Map();for(const issue of results.flatMap(row=>row.issues)){const key=issue.kind+' '+issue.detail.replace(/\d+/g,'#').slice(0,110);if(!groups.has(key))groups.set(key,{...issue,times:0});groups.get(key).times++}
- if(process.env.RANDOM_VERBOSE)for(const row of results)console.log(JSON.stringify({seed:row.seed,requests:row.requests,...row.stats,issues:row.issues.length}));
+ if(process.env.RANDOM_VERBOSE)for(const row of results)console.log(JSON.stringify({seed:row.seed,requests:row.requests,...row.stats,recent:undefined,issues:row.issues.length}));
  if(groups.size){console.error(groups.size+' kinds of problem:\n'+[...groups.values()].map(issue=>JSON.stringify(issue,null,1)).join('\n'));process.exit(1)}
  console.log(`Random study in ${engine}: ${results.length} seeds, ${results.length*steps} actions, reloads, four screen sizes and Travel Mode passed`);
 })().catch(error=>{console.error(error);process.exit(1)});

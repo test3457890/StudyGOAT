@@ -48,6 +48,18 @@ check('A saved test review opens after its class was deleted',async page=>{
  await page.getByRole('button',{name:/Practice the 1 similar/}).click();
  assert.equal(await page.locator('#quizPrompt').textContent(),'Pick');
 });
+check('Every question type gives a clear set of choices',async page=>{
+ const bad=await page.evaluate(()=>{
+  const out=[],text=html=>{const d=document.createElement('div');d.innerHTML=html;return d.textContent.replace(/\s+/g,' ').trim()};
+  for(const id of Object.keys(TOPICS)){CC=TOPICS[id].course;for(let i=0;i<(TOPICS[id].gens.length>2?160:25);i++){
+   const q=genQ(id),shown=q.choices.map(c=>text(c)||(/<svg|<img/.test(c)?c:''));
+   if(shown.some(c=>!c)||shown.length<2||new Set(shown).size!==shown.length||!q.choices.includes(q.answer)||!text(q.why||'')||/\bNaN\b|\[object/.test(text(q.prompt+q.why)))out.push(id+': '+text(q.prompt).slice(0,80)+' | '+shown.join(' | '));
+  }}
+  for(let i=0;i<3000;i++){const q=genStackOps();if(q.choices.some(c=>!c.trim()))out.push('stack: blank choice')}
+  return [...new Set(out)].slice(0,5);
+ });
+ assert.deepEqual(bad,[]);
+});
 check('Study cards show plain text and keep their saved levels',async page=>{
  const result=await page.evaluate(()=>{
   const coded=/&(?:#39|quot|amp|lt|gt|nbsp);/,out={cards:0,bad:[],ids:new Set()};
@@ -168,6 +180,28 @@ check('Keyboard focus stays in the activity after each action',async page=>{
  await page.keyboard.press('Space');assert.ok(await page.evaluate(()=>FC.flip));
  await page.evaluate(()=>menu());await page.evaluate(()=>enterCourse('cs315'));
 });
+check('Settings keep keyboard focus after each change',async page=>{
+ await page.evaluate(()=>{enterCourse('cs315');settings();document.querySelectorAll('#settingsContent details').forEach(d=>{d.open=true})});
+ const lost=await page.evaluate(async()=>{
+  const out=[],menus=()=>[...document.querySelectorAll('#settingsContent select')];
+  for(let i=0;i<menus().length;i++){
+   document.querySelectorAll('#settingsContent details').forEach(d=>{d.open=true});
+   const menu=menus()[i];if(!menu||menu.disabled||!menu.checkVisibility()||menu.getAttribute('aria-label')==='Jump to setting')continue;
+   menu.focus();menu.selectedIndex=(menu.selectedIndex+1)%menu.options.length;menu.dispatchEvent(new Event('change',{bubbles:true}));
+   await new Promise(done=>setTimeout(done,20)); // The option search is added after a redraw.
+   if(document.activeElement.tagName!=='SELECT')out.push(menu.getAttribute('aria-label')||menu.id||menu.closest('label')?.textContent.slice(0,40));
+  }
+  return out;
+ });
+ assert.deepEqual(lost,[]);
+});
+check('Answers with quotes read normally after I don\'t know',async page=>{
+ await page.evaluate(()=>{enterCourse('utahdriving');const q={topic:CT()[0],prompt:'Pick',viz:'',choices:['The arrow&#39;s way','No'],answer:'The arrow&#39;s way',why:'Because.'};
+  beginPracticeTest([{type:'mc',topic:q.topic,q,pts:1}],{ids:[q.topic],types:['mc'],m:0});exUnknown()});
+ assert.match(await page.locator('#qc .fb').first().textContent(),/The arrow's way/);
+ await page.evaluate(()=>{startBlitz([CT()[0]]);BZ.res=[{q:{prompt:'Pick',answer:'The arrow&#39;s way',why:'Because.'}}];bzReviewPrevious()});
+ assert.match(await page.locator('#gameReviewDialog').textContent(),/Answer: The arrow's way/);
+});
 check('Topic choices work from the keyboard and say if they are selected',async page=>{
  await page.evaluate(()=>{enterCourse('cs315');examSetup()});
  const chip=page.locator('#exT .chip[data-id="sort"]');assert.equal(await chip.getAttribute('aria-pressed'),'true');
@@ -193,8 +227,31 @@ check('Two open windows add to the same progress',async (page,context)=>{
  await page.evaluate(()=>{enterCourse('cs315');for(let i=0;i<5;i++)recordAnswerAttempt('sort',true);S.xp+=50;save()});
  await other.waitForFunction(()=>S.stats.sort?.t===5);
  await other.evaluate(()=>{recordAnswerAttempt('heap',true);save()});
- await page.reload();await page.waitForFunction(()=>window.courseDownloads);
+ await page.waitForTimeout(150);await page.reload();await page.waitForFunction(()=>window.courseDownloads);
  assert.deepEqual(await page.evaluate(()=>[S.stats.sort.t,S.stats.heap.t,S.xp]),[5,1,50]);
+});
+check('Progress and classes come back when the browser loses its saved record',async page=>{
+ const again=async change=>{await page.evaluate(change);await page.reload();await page.waitForFunction(()=>window.courseDownloads);await page.evaluate(()=>safetyCopy.ready)};
+ await page.evaluate(async()=>{enterCourse('cs315');recordAnswerAttempt('sort',true);S.xp=40;save();CUSTOM.courses.uone={code:'ONE',name:'One',kind:'other'};saveCustom([]);registerCustom();await safetyCopy.flush()});
+ const old=await page.evaluate(()=>localStorage.getItem('cs315trainer'));
+ // The whole record is missing.
+ await again(()=>{localStorage.removeItem('cs315trainer');localStorage.removeItem('sg_custom')});
+ assert.deepEqual(await page.evaluate(()=>[S.xp,S.stats.sort.t,!!COURSES.uone,JSON.parse(localStorage.getItem('cs315trainer')).xp]),[40,1,true,40]);
+ assert.match(await page.locator('.toast').first().textContent(),/put it back/);
+ // Only the newest answers are missing.
+ await page.evaluate(async()=>{recordAnswerAttempt('heap',false);save();await safetyCopy.flush()});
+ await page.evaluate(value=>localStorage.setItem('cs315trainer',value),old);await again(()=>{});
+ assert.equal(await page.evaluate(()=>S.stats.heap?.t),1);
+ // A current record is never replaced, and neither is one from an old version without a time.
+ await again(()=>{S.xp=7;save()});assert.equal(await page.evaluate(()=>S.xp),7);
+ await again(()=>localStorage.setItem('cs315trainer','{"xp":3,"stats":{}}'));assert.equal(await page.evaluate(()=>S.xp),3);
+ // A reset stays a reset.
+ await page.evaluate(()=>{settings();const b=[...document.querySelectorAll('button')].find(b=>b.textContent==='Reset all progress');b.click();b.click()});
+ await page.evaluate(()=>safetyCopy.flush());await again(()=>localStorage.removeItem('cs315trainer'));
+ assert.deepEqual(await page.evaluate(()=>[S.xp,Object.keys(S.stats)]),[0,[]]);
+ // Keys and chats stay out of the copy.
+ const copy=await page.evaluate(()=>new Promise(done=>{const q=indexedDB.open('studygoat-safety-copy');q.onsuccess=()=>{const all=q.result.transaction('copies').objectStore('copies').getAllKeys();all.onsuccess=()=>done(all.result)}}));
+ assert.deepEqual(copy.sort(),['classes','progress']);
 });
 check('Resetting progress also clears unfinished quizzes and tests',async page=>{
  await page.evaluate(()=>{enterCourse('cs315');startQuiz(['sort']);beginPracticeTest([{type:'mc',topic:'sort',q:genQ('sort'),pts:1}],{ids:['sort'],types:['mc'],m:0});localStorage.setItem('sg_custom','{"courses":{}}');home();settings()});
@@ -234,7 +291,7 @@ check('A long mixed session offline keeps every answer',async (page,context)=>{
  });
  const count=()=>page.evaluate(()=>Object.values(S.stats).reduce((a,x)=>a+x.t,0));
  assert.equal(await count(),total);
- await page.reload();await page.waitForFunction(()=>window.courseDownloads);
+ await page.waitForTimeout(150);await page.reload();await page.waitForFunction(()=>window.courseDownloads);
  assert.equal(await count(),total);assert.ok(await page.evaluate(()=>S.missed.length<=150));
 });
 

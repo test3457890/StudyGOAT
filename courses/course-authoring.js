@@ -177,12 +177,12 @@ Why: Multiply 2 by 1,000 because one kilometre has 1,000 metres.
         report('Valid structure. Review the content and answer keys before importing.'+(twice.length?' Possible duplicates:':''),twice);
         const apply=make('button',review,own?'Add to '+own.code:'Import as a new local course');apply.className='primary';
         apply.onclick=()=>{
-          const cid=own?id:'u'+uidS(),next=JSON.parse(JSON.stringify(CUSTOM));
+          const cid=own?id:'u'+uidS(),next={...JSON.parse(JSON.stringify(CUSTOM)),ts:Date.now()};
           if(!own)next.courses[cid]={...pkg.course,prof:'Manually authored',color:'#77d8c0',badge:'📚',ts:Date.now()};
           for(const t of pkg.topics)next.topics['u'+uidS()]={...t,course:cid,auto:false,ts:Date.now()};
           try{localStorage.setItem('sg_custom',JSON.stringify(next));}
           catch{report('Could not save this course. Check browser storage.');return;}
-          CUSTOM=next;registerCustom();enterCourse(cid);
+          CUSTOM=next;safetyCopy.note(true);registerCustom();enterCourse(cid);
         };
       }catch(e){report(e?.detail||e?.message||'Invalid package. Check the template.');}
     }
