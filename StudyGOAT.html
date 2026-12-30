@@ -141,7 +141,7 @@ table.mem td.addr{font-size:calc(12px * var(--reading-scale,1));color:var(--mute
 .typed{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.typed input{flex:1;min-width:220px;background:var(--reading-inset,#0c1422);border:2px solid var(--line);border-radius:10px;color:var(--text);padding:12px 14px;font-size:calc(18px * var(--reading-scale,1));font-family:ui-monospace,Consolas,monospace}
 .typed input.okIn{border-color:var(--green)}.typed input.badIn{border-color:var(--red)}
 .choices button.picked{outline:3px solid var(--gold);background:var(--reading-selected,#3b4f72)}
-.badge{background:var(--red);color:var(--reading-contrast-text,#fff);border-radius:10px;padding:0 7px;font-size:calc(12px * var(--reading-scale,1));margin-left:2px}
+.badge{background:var(--red);color:var(--reading-contrast-text,#171717);border-radius:10px;padding:0 7px;font-size:calc(12px * var(--reading-scale,1));margin-left:2px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--reading-correct,#1f6b45);color:var(--reading-toast-text,#fff);padding:12px 20px;border-radius:12px;font-weight:700;z-index:9;box-shadow:0 8px 30px #0008}
 .clock{font-family:ui-monospace,Consolas,monospace;font-size:calc(18px * var(--reading-scale,1))}
 details.exq{border-top:1px solid var(--line);padding:10px 0}details.exq summary{cursor:pointer;font-weight:600}
@@ -331,6 +331,8 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
 :root:is([data-reading-theme="light"],[data-reading-theme="contrast"]){
   color-scheme:var(--reading-scheme);
 }
+#settingsDialog a{color:var(--blue)}
+:root[data-reading-theme="dark"] .answer-correct a{color:#c4e4ff}
 :root:is([data-reading-theme="light"],[data-reading-theme="contrast"]) a{color:var(--reading-link)}
 :root:is([data-reading-theme="light"],[data-reading-theme="contrast"]) :focus-visible{outline:3px solid var(--reading-outline);outline-offset:3px}
 [data-reading-theme="contrast"] :where(button:not(.brand-home),input:not([type="range"]),select,textarea){border:1px solid var(--line)}
@@ -2300,7 +2302,35 @@ function genQ(id){const q=pick(TOPICS[id].gens)();q.topic=id;return q}
 
 /* ---------- state ---------- */
 let S={xp:0,streak:0,best:0,stats:{}};
-try{const s=JSON.parse(localStorage.getItem('cs315trainer')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+// One damaged part of the saved record must not stop the app from opening. Only parts with the
+// wrong shape are replaced. Returns true when something was replaced.
+function repairProgress(p){
+ let changed=false;
+ const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ if(!plain(p.stats)){p.stats={};changed=true}
+ for(const [id,row] of Object.entries(p.stats))if(!plain(row)){delete p.stats[id];changed=true}
+ for(const key of ['missed','reviews','preps','exams','suiteGameResults','studyFeedback']){
+  if(p[key]==null)continue;
+  const rows=Array.isArray(p[key])?p[key].filter(plain):[];
+  if(rows.length!==p[key].length){p[key]=rows;changed=true}
+ }
+ // An imported mistake can lack its choices. It stays reviewable with its answer.
+ for(const m of p.missed||[])if(!Array.isArray(m.choices)||!m.choices.length)m.choices=[String(m.answer??'')];
+ return changed;
+}
+// Keeps the unreadable original in this browser, so nothing is erased by the repair.
+function keepUnreadable(name,raw){
+ try{localStorage.setItem('studygoat-unreadable-'+name,raw)}catch(e){}
+ addEventListener('load',()=>toast('Part of your saved '+name+' could not be read. The rest is ready, and the original is kept in this browser.'),{once:true});
+}
+function readSaved(key,name,use){
+ let raw=null;
+ try{raw=localStorage.getItem(key);if(raw===null)return;
+  const value=JSON.parse(raw);if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Not a record');
+  if(use(value))keepUnreadable(name,raw);
+ }catch(e){if(raw)keepUnreadable(name,raw)}
+}
+readSaved('cs315trainer','progress',s=>{const changed=repairProgress(s);S=Object.assign(S,s);return changed});
 const COURSES={cs315:{code:'CS 315',name:'Data Structures & Analysis of Algorithms',icon:'🧱',prof:'Course study',color:'#62b6ff',foot:'Covers CS 315 Lect 01 to 25.'},cpsc222:{code:'CPSC 222',name:'Introduction to Discrete Structures',icon:'🧮',prof:'Course study',color:'#54d88b',foot:'Covers CPSC 222 slides from Sets through Boolean Matrices and Composition of Relations, Moore and Mealy machines, Petri nets, keypad locks, plus the midterm practice set.'}};
 let CC=S.course&&COURSES[S.course]?S.course:'cs315';
 const CT=()=>Object.keys(TOPICS).filter(id=>TOPICS[id].course===CC);
@@ -2652,7 +2682,7 @@ function accPct(ids){let r=0,t=0;for(const id of ids){const s=S.stats[id];if(s){
 function prepBar(){const p=activePrep&&getPrep(activePrep);return p?`<div class="prepbar"><span>📅 Studying for <b>${esc(p.name)}</b> · ${dueText(p)}</span><button onclick="openPrep('${p.id}')">← Back to ${esc(p.name)}</button></div>`:''}
 function prepHome(){screen='prep';activePrep=null;LS=null;cur=null;quiz=null;drawNav();S.preps=S.preps||[];
  view.innerHTML=`<div class="card"><h2>📅 Weekly Quiz Prep</h2><p class="muted">Pick the topics on your next quiz and save them as a group. Each group gets its own study plan, quiz, and weak-spot drill, sorted so the topics that need the most work come first.</p>
- ${S.preps.filter(p=>(p.course||'cs315')===CC).length?`<div class="grid">${S.preps.filter(p=>(p.course||'cs315')===CC).map(p=>`<div class="card topic" style="background:#152238"><b style="font-size:19px">${esc(p.name)}</b><small>${dueText(p)}</small><div>${prepTopics(p).map(t=>esc(TOPICS[t].icon)+' '+esc(TOPICS[t].name)).join('<br>')||'These topics are no longer available.'}</div><small>Lessons ${lessonPct(p.topics)}% · Accuracy ${accPct(p.topics)??'-'}${accPct(p.topics)===null?'':'%'}</small><div class="bar"><span style="width:${lessonPct(p.topics)}%"></span></div><div class="row" style="margin-top:4px"><button class="primary" onclick="openPrep('${p.id}')">Open</button><button onclick="delPrep('${p.id}',this)">Delete</button></div></div>`).join('')}</div>`:'<p class="hint">No quiz groups yet. Make your first one below.</p>'}</div>
+ ${S.preps.filter(p=>(p.course||'cs315')===CC).length?`<div class="grid">${S.preps.filter(p=>(p.course||'cs315')===CC).map(p=>`<div class="card topic" style="background:var(--reading-surface,#152238)"><b style="font-size:19px">${esc(p.name)}</b><small>${dueText(p)}</small><div>${prepTopics(p).map(t=>esc(TOPICS[t].icon)+' '+esc(TOPICS[t].name)).join('<br>')||'These topics are no longer available.'}</div><small>Lessons ${lessonPct(p.topics)}% · Accuracy ${accPct(p.topics)??'-'}${accPct(p.topics)===null?'':'%'}</small><div class="bar"><span style="width:${lessonPct(p.topics)}%"></span></div><div class="row" style="margin-top:4px"><button class="primary" onclick="openPrep('${p.id}')">Open</button><button onclick="delPrep('${p.id}',this)">Delete</button></div></div>`).join('')}</div>`:'<p class="hint">No quiz groups yet. Make your first one below.</p>'}</div>
  <div class="card" style="margin-top:16px" id="pform"></div>`;prepForm(null)}
 function prepForm(p){const f=document.getElementById('pform');const sel=new Set(p?p.topics:[]);
  f.innerHTML=`<h2>${p?'✏️ Edit '+esc(p.name):'➕ New quiz group'}</h2><div class="formrow"><label>Name<input id="pname" maxlength="40" placeholder="Quiz ${(S.preps||[]).length+1}" value="${p?esc(p.name):''}"></label><label>Quiz date (optional)<input id="pdate" type="date" value="${p&&p.date?p.date:''}"></label></div>
@@ -3321,6 +3351,7 @@ function normalizeProgress(input){
   for(const key of Object.keys(p.set))if(p.set[key]&&typeof p.set[key]==='object'&&!['gModels','ttypes'].includes(key)&&JSON.stringify(p.set[key]).includes('<'))delete p.set[key];
   if('gModel' in p.set&&!/^gemini-[a-z0-9.-]{1,90}$/i.test(p.set.gModel)){delete p.set.gModel;delete p.set.gModelPinned}
  }
+ repairProgress(p);
  return p;
 }
 const safeH=s=>esc(String(s==null?'':s)).replace(/&lt;(\/?)(b|i|code|br|sub|sup)\s*\/?&gt;/g,'<$1$2>');
@@ -3340,7 +3371,7 @@ async function aiJSON(prompt,opts){if(!AI)throw{code:'no_ai'};const v=await AI.j
 let DB=null,BASE=null,OWNER=false,cloudState='local',cloudBusy=false,cloudDirty=new Set(),cloudT=null;
 let CUSTOM={courses:{},topics:{},batches:{},extra:{}};
 const BAG=k=>({cc:CUSTOM.courses,ct:CUSTOM.topics,cb:CUSTOM.batches,cx:CUSTOM.extra})[k]||null;
-try{const c=JSON.parse(localStorage.getItem('sg_custom')||'null');if(c)CUSTOM=Object.assign(CUSTOM,c)}catch(e){}CUSTOM.extra=CUSTOM.extra||{};
+readSaved('sg_custom','classes',c=>{CUSTOM=Object.assign(CUSTOM,c)});CUSTOM.extra=CUSTOM.extra||{};
 function setCloud(st){cloudState=st;const el=document.getElementById('cloudTxt');if(!el)return;el.textContent={ok:'Synced',saving:'Syncing…',local:'This browser',blocked:'Save unavailable',err:'Retrying',load:'Loading…'}[st]||st;
  const p=document.getElementById('cloudPill');
  if(p)p.title=st==='blocked'?'Browser saving is unavailable. Keep a progress backup from Settings.':st==='ok'?'Progress is saved in this browser and synced to your connected account. Select this badge to transfer one course.':'StudyGOAT saves as you study in this browser. Select this badge to transfer one course.'}
@@ -3350,8 +3381,9 @@ function setCloud(st){cloudState=st;const el=document.getElementById('cloudTxt')
    main record was lost, so the copy is put back. API keys and chats are not copied. */
 const safetyCopy=(()=>{
  const start={xp:S.xp,stats:JSON.parse(JSON.stringify(S.stats||{}))},kept={progress:'',classes:''};
- const time=key=>{try{const raw=localStorage.getItem(key);return raw===null?0:Number(JSON.parse(raw)?.ts)||Infinity}catch(e){return Infinity}};
+ const time=key=>{try{const raw=localStorage.getItem(key);const value=JSON.parse(raw);return value&&typeof value==='object'?Number(value.ts)||Infinity:0}catch(e){return 0}};
  // Records from old versions can lack a time. They count as current and are never replaced.
+ // A missing or unreadable record has no time, so any copy is better.
  const saved={progress:time('cs315trainer'),classes:time('sg_custom')};
  let db=null,timer=null,classesChanged=false;
  const store=mode=>db.transaction('copies',mode).objectStore('copies');
@@ -3380,7 +3412,7 @@ const safetyCopy=(()=>{
   if(classes?.ts>saved.classes){CUSTOM=Object.assign({courses:{},topics:{},batches:{},extra:{}},JSON.parse(classes.value));registerCustom();saveCustom([]);found=true}
   if(progress?.ts>saved.progress){
    const copy=JSON.parse(progress.value);
-   if(copy?.stats){S=Object.assign({xp:0,streak:0,best:0},withNewAnswers(copy));if(COURSES[S.course]&&screen==='menu')CC=S.course;found=true}
+   if(copy?.stats){repairProgress(copy);S=Object.assign({xp:0,streak:0,best:0},withNewAnswers(copy));if(COURSES[S.course]&&screen==='menu')CC=S.course;found=true}
   }
   if(!found)return;
   save();applySet();hud();
@@ -3427,7 +3459,7 @@ window.addEventListener('storage',e=>{
  try{
   const value=JSON.parse(e.newValue);
   if(!value||typeof value!=='object')return;
-  if(e.key==='cs315trainer'&&value.stats&&(value.ts||0)>=(S.ts||0)){S=Object.assign({xp:0,streak:0,best:0,stats:{}},value);applySet();hud()}
+  if(e.key==='cs315trainer'&&value.stats&&(value.ts||0)>=(S.ts||0)){repairProgress(value);S=Object.assign({xp:0,streak:0,best:0,stats:{}},value);applySet();hud()}
   else if(e.key==='sg_custom'){CUSTOM=Object.assign({courses:{},topics:{},batches:{},extra:{}},value);registerCustom()}
  }catch(error){}
 });

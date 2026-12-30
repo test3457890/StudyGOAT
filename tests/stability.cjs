@@ -253,6 +253,69 @@ check('Progress and classes come back when the browser loses its saved record',a
  const copy=await page.evaluate(()=>new Promise(done=>{const q=indexedDB.open('studygoat-safety-copy');q.onsuccess=()=>{const all=q.result.transaction('copies').objectStore('copies').getAllKeys();all.onsuccess=()=>done(all.result)}}));
  assert.deepEqual(copy.sort(),['classes','progress']);
 });
+check('A damaged part of the saved record never stops the app',async page=>{
+ const open=async raw=>{
+  await page.evaluate(async raw=>{await safetyCopy.flush();localStorage.setItem('cs315trainer',typeof raw==='string'?raw:JSON.stringify({xp:12,ts:Date.now()+9e6,course:'cs315',set:{},stats:{sort:{r:1,t:2}},...raw}))},raw);
+  await page.waitForTimeout(150);await page.reload();await page.waitForFunction(()=>window.courseDownloads);await page.evaluate(()=>safetyCopy.ready);
+ };
+ for(const part of [{missed:'x'},{missed:[null]},{missed:[{id:'m',topic:'sort',prompt:'Old mistake',answer:'Yes'}]},{reviews:{}},{preps:5},{exams:[null]},{suiteGameResults:'x'},{studyFeedback:[null]},{cs315Lab:{}},{cs315Lab:[]},{stats:{sort:{r:1,t:2},heap:null}}]){
+  await open(part);
+  assert.deepEqual(await page.evaluate(()=>{enterCourse('cs315');for(const go of [home,playHub,reviewMistakes,testReview,settings,closeSettings,window.cs315Lab.home])go();return[S.xp,S.stats.sort.t]}),[12,2],JSON.stringify(part));
+ }
+ await open({missed:'x'});
+ assert.match(await page.evaluate(()=>localStorage.getItem('studygoat-unreadable-progress')),/"missed":"x"/);
+ // A record that cannot be read at all comes back from the copy on this device.
+ await page.evaluate(async()=>{S.xp=31;save();await safetyCopy.flush()});
+ await open('{broken');
+ assert.equal(await page.evaluate(()=>S.xp),31);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('studygoat-unreadable-progress')),'{broken');
+});
+check('A slow connection never sends a learner back to the course list',async(_,context)=>{
+ for(const late of ['integration.js','cise320.js','navigation-tour.js']){
+  let send;const opened=new Promise(done=>send=done);
+  await context.route(url=>url.pathname.endsWith('/courses/'+late),async route=>{await opened;await route.continue()});
+  const page=await context.newPage();await page.goto(app,{waitUntil:'commit'});
+  await page.waitForFunction(()=>typeof enterCourse==='function'&&screen==='menu'&&document.querySelector('#view button'));
+  await page.evaluate(()=>{enterCourse('cs315');practice('sort')});
+  const prompt=await page.evaluate(()=>document.querySelector('#quizPrompt').textContent);
+  send();await page.waitForFunction(()=>window.courseDownloads);
+  assert.deepEqual(await page.evaluate(()=>[CC,document.querySelector('#quizPrompt')?.textContent]),['cs315',prompt],late);
+  await page.close();
+ }
+});
+// Text that is hard to read against its own background. The limits are the WCAG AA ones.
+const lowContrast=()=>{
+ const color=c=>{const n=c.match(/[\d.]+/g).map(Number);return c.startsWith('color(srgb')?[n[0]*255,n[1]*255,n[2]*255,n[3]??1]:[n[0],n[1],n[2],n[3]??1]};
+ const light=c=>{const part=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*part(c[0])+.7152*part(c[1])+.0722*part(c[2])};
+ const over=(top,under)=>[0,1,2].map(i=>top[i]*top[3]+under[i]*(1-top[3])).concat(1);
+ const found=new Set(),walk=document.createTreeWalker(document.querySelector('dialog[open]')||document.body,NodeFilter.SHOW_TEXT);
+ for(let node;node=walk.nextNode();){
+  const e=node.parentElement;if(!node.data.trim()||e.closest('svg,script,style,option,[aria-hidden=true],:disabled')||!e.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;
+  const layers=[];let picture=false;
+  for(let x=e;x;x=x.parentElement){const s=getComputedStyle(x);if(s.backgroundImage!=='none'){picture=true;break}const c=color(s.backgroundColor);if(c[3])layers.push(c);if(c[3]===1)break}
+  if(picture)continue;
+  const back=layers.reverse().reduce((under,top)=>over(top,under),[255,255,255,1]),style=getComputedStyle(e),a=light(over(color(style.color),back)),b=light(back);
+  const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05),size=parseFloat(style.fontSize),large=size>=24||size>=18.66&&style.fontWeight>=700;
+  if(ratio<(large?3:4.5)-.02)found.add(ratio.toFixed(1)+' '+node.data.trim().slice(0,40));
+ }
+ return [...found];
+};
+check('Text stays readable in every theme',async page=>{
+ for(const theme of ['dark','light','contrast'])for(const course of ['cs315','technician']){
+  await page.evaluate(([theme,course])=>{S.set={...S.set,readingTheme:theme,ans:'mc'};applySet();menu();enterCourse(course);
+   S.missed=[{id:'m',topic:CT()[0],prompt:'Review me',choices:['Yes','No'],answer:'Yes',why:'Because.'}];S.preps=[{id:'p1',name:'Unit test',date:'2030-01-02',course,topics:CT().slice(0,2)}];home()},[theme,course]);
+  const seen=async where=>assert.deepEqual(await page.evaluate(lowContrast),[],theme+' '+where);
+  await seen('home');
+  const count=await page.locator('#nav button').count();
+  for(let i=1;i<count;i++){
+   const label=await page.evaluate(i=>{const b=document.querySelectorAll('#nav button')[i];b?.click();return b?.textContent},i);await seen(label);
+   await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
+  }
+  await page.evaluate(()=>{practice(CT()[0]);answer(cur.choices.indexOf(cur.answer))});await seen('right answer');
+  await page.evaluate(()=>{settings();document.querySelectorAll('#settingsContent details').forEach(d=>{d.open=true})});await seen('settings');
+  await page.evaluate(()=>closeSettings());
+ }
+});
 check('Resetting progress also clears unfinished quizzes and tests',async page=>{
  await page.evaluate(()=>{enterCourse('cs315');startQuiz(['sort']);beginPracticeTest([{type:'mc',topic:'sort',q:genQ('sort'),pts:1}],{ids:['sort'],types:['mc'],m:0});localStorage.setItem('sg_custom','{"courses":{}}');home();settings()});
  await page.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.textContent==='Reset all progress');b.click();b.click()});

@@ -110,7 +110,7 @@ function installCise320(){
           {text:lab.explain,ask:{q:lab.ask[0],a:lab.ask[1],wrong:lab.ask.slice(2)}},{text:'<b>Report it:</b> '+lab.report}]})];
   }
   if(S.course==='cise320')CC='cise320';
-  menu();
+  if(screen==='menu')menu(); // A learner may already be studying when this file arrives.
   window.CISE320={source,edition:'5th edition (2026)',chapters:units.length,questions:units.reduce((n,u)=>n+u.questions.length,0)};
 }
 installCise320();

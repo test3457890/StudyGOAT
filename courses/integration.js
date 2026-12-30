@@ -933,7 +933,7 @@ installTechnicianVisuals({
   poolFigure:id=>technicianPoolFigure(CERT.technicianPool.questions.find(q=>q.id===id))
 });
 Object.assign(window,{faaAcsOpen,faaAcsFilter,technicianPoolOpen,technicianPoolExamStart,technicianPoolExamFinish,technicianPoolFilter,technicianPoolStart,technicianPoolChoose,technicianPoolAnswer,technicianPoolPrevious,technicianPoolNext,securityLab,checkSecurityLab,chartLab,checkChartLab,studyRoute,toggleRoute,startRoutePractice,startPoolGroup,fsmLab,fsmEvent,fsmReset,fsmRecognize,keypadRecognize,certSources,startCertExam,startChapterPractice,startObjectivePractice,accessReviewLab,checkAccessReview,drivingDirectory,openDrivingState,openCourseCategory,filterDrivingStates});
-menu();
+if(screen==='menu')menu();else if(screen==='home')home();else drawNav(); // This file can arrive after study began.
 }
 installStudyPrograms();
 
