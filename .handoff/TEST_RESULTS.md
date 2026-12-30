@@ -2,7 +2,7 @@
 
 ## 2026-12-30 application-wide stabilization
 
-Linux cloud container, Playwright 1.58.2 with Chromium 159: `npm run test:pool`, `npm run catalog:check`, `npm test` and all 22 browser suites passed. Check GitHub Actions for the exact head, the Windows updater, Firefox and WebKit.
+Linux cloud container, Playwright 1.58.2 with Chromium 159: `npm run test:pool`, `npm run catalog:check`, `npm test` and all 22 browser suites passed. Firefox 146 and Playwright's WebKit each passed all 34 `stability` checks and seeded random study. Check GitHub Actions for the exact head and the Windows updater.
 
 - 466 topics, 2,295 bank questions, flashcards, lessons, the Technician pool and the CS 315 exam rows are identical to main.
 - `stability` has 34 checks. It also passed on a full exported copy. `random-study` passed on a full and a two-course copy.

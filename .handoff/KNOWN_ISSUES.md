@@ -6,7 +6,7 @@
 - Low: Reset all progress keeps the separate CS 315 offline quiz and exercise.
 - The safety copy is written within half a second. An answer given in the last moment before a crash can still be lost.
 - The safety copy is on the same device. Clearing browser data removes both records, so a downloaded backup is still needed.
-- Not run on real devices: Windows, phones, tablets, Safari, screen readers, installed voices, live Gemini and local models.
+- Playwright's WebKit is close to Safari but is not Safari. Not run on real devices: Windows, phones, tablets, Safari, screen readers, installed voices, live Gemini and local models.
 
 ## 2026-12-28 modernization stack
 

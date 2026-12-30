@@ -81,8 +81,8 @@ check('Study cards show plain text and keep their saved levels',async page=>{
 check('No study screen runs past the edge of a narrow phone',async page=>{
  const wide=await page.evaluate(()=>{
   const out=[],look=name=>{const extra=document.documentElement.scrollWidth-document.documentElement.clientWidth;if(extra>1)out.push(CC+' '+name+' '+extra)};
-  for(const id of Object.keys(COURSES)){enterCourse(id);look('home');learn(CT()[0],0);look('lesson');practice(CT()[0]);look('practice');playHub();look('play');examSetup();look('test');examBuilder.setup();look('exam')}
-  testReview(true);look('review');builder();look('builder');menu();look('menu');return out;
+  for(const id of Object.keys(COURSES)){enterCourse(id);look('home');learn(CT()[0],0);look('lesson');practice(CT()[0]);look('practice');playHub();look('play');examSetup();look('test');examBuilder.setup();look('exam');testReview(true);look('review')}
+  builder();look('builder');menu();look('menu');return out;
  });
  assert.deepEqual(wide,[]);
 },{viewport:{width:320,height:640}});
@@ -376,6 +376,8 @@ check('A long mixed session offline keeps every answer',async (page,context)=>{
  });
  const count=()=>page.evaluate(()=>Object.values(S.stats).reduce((a,x)=>a+x.t,0));
  assert.equal(await count(),total);
+ // Playwright's WebKit cannot open any file:// page while it plays offline. Web requests stay blocked either way.
+ if(engine==='webkit')await context.setOffline(false);
  await page.waitForTimeout(150);await page.reload();await page.waitForFunction(()=>window.courseDownloads);
  assert.equal(await count(),total);assert.ok(await page.evaluate(()=>S.missed.length<=150));
 });

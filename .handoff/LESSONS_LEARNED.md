@@ -9,9 +9,10 @@
 | Each question slower in a long session | Every opened settings page added a `voiceschanged` listener that kept about 1,600 elements | One shared listener, `onVoicesChange` | 4,320 questions: 28 ms each at the end on main, 7 ms after |
 | Sent back to the course list while studying | Late modules called `menu()` without checking the screen | Redraw only the current screen | `stability` delays each file |
 | App would not open | One saved field had the wrong shape | `repairProgress` | 281 damaged records, no errors |
+| Pages scroll sideways in WebKit only | The text of a long menu choice spills out of its box, even with `overflow:hidden` | `select{contain:paint}` | `stability` and random study in WebKit |
 | Wrong grade after changing screens | A keyboard shortcut reached the previous question | Shortcuts need a visible question | `stability` and seeded study |
 
-A listener on a long-lived object such as `speechSynthesis`, `window` or `document` must not close over a page that is redrawn. A module that loads late must check `screen` before it draws. Escape text once: `mkLesson` and catalog text already hold safe markup, so use `stripH` where plain text is needed.
+A listener on a long-lived object such as `speechSynthesis`, `window` or `document` must not close over a page that is redrawn. A module that loads late must check `screen` before it draws. Escape text once: `mkLesson` and catalog text already hold safe markup, so use `stripH` where plain text is needed. Playwright's WebKit cannot open any `file://` page in offline mode, so block web requests there instead.
 
 ## Flight-test regressions
 

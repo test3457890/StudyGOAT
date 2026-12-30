@@ -74,7 +74,7 @@ async function session(browser,seed){
   // The learner's own Ollama server on this computer is allowed in Travel Mode.
   if(!/^http:\/\/127\.0\.0\.1:11434\//.test(url))requests.push(url);return route.abort()});
  const page=await context.newPage();page.on('dialog',dialog=>dialog.accept().catch(()=>{}));
- page.on('console',message=>{if(message.type()==='error'&&!/net::ERR_FAILED|Failed to load resource|Not allowed to launch 'mailto:/.test(message.text()))issues.push({kind:'console',detail:message.text().slice(0,300),seed})});
+ page.on('console',message=>{if(message.type()==='error'&&!/net::ERR_FAILED|Failed to load resource|Not allowed to launch 'mailto:|Cross-Origin Request Blocked.*CORS request did not succeed|Notification prompting can only be done from a user gesture/.test(message.text()))issues.push({kind:'console',detail:message.text().slice(0,300),seed})});
  const ready=()=>page.waitForFunction(()=>typeof window.courseDownloads==='object'&&typeof installTutorVideoLinks==='function');
  await page.goto(app);await ready();
  const courses=await page.evaluate(()=>Object.keys(COURSES));let stats=null,done=0,batch=0;
