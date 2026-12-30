@@ -413,7 +413,7 @@ function studyRoute(){
   technicianPoolStopTimer();screen='readingplan';LS=null;cur=null;quiz=null;activePrep=null;
   if(EX?.timer)clearInterval(EX.timer);EX=null;drawNav();
   const progress=S.readingPlans?.[t.id]||{};
-  view.innerHTML=`<div class="card"><button onclick="home()">Back to course</button><h2>${esc(t.code)} study path</h2><p>${esc(t.readingPlanNotice)}</p>${t.providerInfo?`<p>${certRefs([t.providerInfo.ref])}</p>`:''}<p id="routeProgress" role="status" aria-live="polite"></p><p>Checks record your own reading and preparation. They do not grade your work or award a credential.</p></div><div id="readingAssignments">${t.readingPlan.map((r,i)=>`<section class="card"><label><input id="routeCheck_${i}" type="checkbox" ${progress[r.id]?'checked':''} onchange="toggleRoute(${i},this.checked)"> Reviewed: ${esc(r.title)}</label><details><summary>Open assignment and study tools</summary><p>${esc(r.assignment)}</p><p>${esc(r.kind)}</p>${t.providerInfo?'':`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Open official reading for ${esc(r.title)}</a></p>`}${r.topics.map(id=>{const p=certTopic(id);return p?`<h3>${esc(p.name)}</h3>${p.lessons.map((l,j)=>`<button onclick="learn('${id}',${j})">${esc(l.t)}</button>`).join('')}`:'';}).join('')}${r.topics.some(id=>certTopic(id)?.bank.length)?`<button onclick="startRoutePractice(${i})">Practice selected lessons for ${esc(r.title)}</button>`:''}${r.poolGroup?`<button onclick="startPoolGroup('${r.poolGroup}')">Practice every ${esc(r.poolGroup)} pool item</button>`:''}</details></section>`).join('')}</div>`;
+  view.innerHTML=`<div class="card"><button onclick="home()">Back to course</button><h2>${esc(t.code)} study path</h2><p>${esc(t.readingPlanNotice)}</p>${t.providerInfo?`<p>${certRefs([t.providerInfo.ref])}</p>`:''}<p id="routeProgress" role="status" aria-live="polite"></p><p>Checks record your own reading and preparation. They do not grade your work or award a credential.</p></div><div id="readingAssignments">${t.readingPlan.map((r,i)=>`<section class="card"><label><input id="routeCheck_${i}" type="checkbox" ${progress[r.id]?'checked':''} onchange="toggleRoute(${i},this.checked)"> Reviewed: ${esc(r.title)}</label><details><summary>Open assignment and study tools</summary><p>${esc(r.assignment)}</p><p>${esc(r.kind)}</p>${t.providerInfo?'':`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Open official reading for ${esc(r.title)}</a></p>`}${r.topics.map(id=>{const p=certTopic(id);return p?`<h3>${esc(p.name)}</h3>${p.lessons.map((l,j)=>`<button onclick="learn('${id}',${j})">${l.t}</button>`).join('')}`:'';}).join('')}${r.topics.some(id=>certTopic(id)?.bank.length)?`<button onclick="startRoutePractice(${i})">Practice selected lessons for ${esc(r.title)}</button>`:''}${r.poolGroup?`<button onclick="startPoolGroup('${r.poolGroup}')">Practice every ${esc(r.poolGroup)} pool item</button>`:''}</details></section>`).join('')}</div>`;
   window.choiceSearch?.addListSearch(document.getElementById('readingAssignments'),'section',{
     label:'Search reading assignments',noun:'assignment',minimum:5,fields:row=>[row.textContent]
   });
@@ -945,18 +945,18 @@ document.body.appendChild(cs315ReviewScript);
 
 const cs315PracticeScript=document.createElement('script');
 cs315PracticeScript.async=false;
-cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261208walkthrough';
+cs315PracticeScript.src='courses/cs315-exam-lab.js?v=20261230stability';
 document.body.appendChild(cs315PracticeScript);
 
 const studyUpgradesScript=document.createElement('script');
 studyUpgradesScript.async=false;
-studyUpgradesScript.src='courses/study-upgrades.js?v=20261228voices';
+studyUpgradesScript.src='courses/study-upgrades.js?v=20261230stability';
 document.body.appendChild(studyUpgradesScript);
 
 for(const feature of ['cise320.js','algorithm-generators.js','study-suite.js','exam-builder.js','study-wellness.js','progress-tools.js','study-ai.js','navigation-tour.js']){
   const script=document.createElement('script');
   script.async=false;
-  const versions={'study-wellness.js':'20261203readability','exam-builder.js':'20261207answerfeedback','study-suite.js':'20261228voices','progress-tools.js':'20261228studyai','navigation-tour.js':'20261207directories'};
+  const versions={'cise320.js':'20261230stability','study-wellness.js':'20261230stability','exam-builder.js':'20261230stability','study-suite.js':'20261230stability','progress-tools.js':'20261230stability','navigation-tour.js':'20261230stability'};
   const version=versions[feature];
   script.src='courses/'+feature+(version?'?v='+version:'');
   document.body.appendChild(script);
@@ -973,16 +973,16 @@ document.body.appendChild(libraryScript);
 
 const searchScript=document.createElement('script');
 searchScript.async=false;
-searchScript.src='courses/choice-search.js?v=20261207searchaudit';
+searchScript.src='courses/choice-search.js?v=20261230stability';
 document.body.appendChild(searchScript);
 
 for(const feature of ['interface-language.js','settings-center.js','course-authoring.js','course-downloads.js']){
   const script=document.createElement('script');
-  script.async=false;script.src='courses/'+feature;
+  script.async=false;script.src='courses/'+feature+'?v=20261230stability';
   document.body.appendChild(script);
 }
 
 const tutorVideoScript=document.createElement('script');
 tutorVideoScript.async=false;
-tutorVideoScript.src='courses/tutor-video-links.js?v=20261202weblinks';
+tutorVideoScript.src='courses/tutor-video-links.js?v=20261230stability';
 document.body.appendChild(tutorVideoScript);

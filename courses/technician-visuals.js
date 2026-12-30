@@ -883,10 +883,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
       }
     }
     if (typeof speechSynthesis !== 'undefined') {
-      speechSynthesis.addEventListener?.('voiceschanged', function late() {
-        if (voiceEl.isConnected) populateVoices();
-        else speechSynthesis.removeEventListener('voiceschanged', late);
-      });
+      onVoicesChange(voiceEl, populateVoices);
       populateVoices();
     }
 

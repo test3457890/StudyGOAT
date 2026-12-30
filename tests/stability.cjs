@@ -316,6 +316,28 @@ check('Text stays readable in every theme',async page=>{
   await page.evaluate(()=>closeSettings());
  }
 });
+check('Opening settings many times leaves nothing behind',async(page,context)=>{
+ const added=await page.evaluate(()=>{let n=0;const add=speechSynthesis.addEventListener;speechSynthesis.addEventListener=function(...a){n++;return add?.apply(this,a)};
+  for(let i=0;i<10;i++){settings();closeSettings()}return n});
+ assert.ok(added<=1,added+' voice listeners were added');
+ if(engine!=='chromium')return;
+ // Every closed settings page used to stay in memory, about 1,600 elements each time.
+ const client=await context.newCDPSession(page);await client.send('Performance.enable');
+ const elements=async()=>{await page.waitForTimeout(300);await client.send('HeapProfiler.collectGarbage');return(await client.send('Performance.getMetrics')).metrics.find(m=>m.name==='Nodes').value};
+ const before=await elements();await page.evaluate(()=>{for(let i=0;i<30;i++){settings();closeSettings()}});
+ const after=await elements();assert.ok(after-before<8000,'page elements grew from '+before+' to '+after);
+});
+check('No lesson or course page shows quotes as code',async page=>{
+ const found=await page.evaluate(()=>{
+  const out=new Set(),look=place=>{const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+   for(let n;n=walk.nextNode();)if(/&(?:#39|amp|quot|nbsp);/.test(n.data)&&!n.parentElement.closest('script,style'))out.add(place+': '+n.data.slice(0,80))};
+  for(const course of Object.keys(COURSES)){menu();enterCourse(course);look(course);
+   for(const id of CT())(LESSONS[id]||[]).forEach((_,i)=>{learn(id,i);look(id+' lesson '+i)});
+   home();look(course+' after a lesson')}
+  return [...out];
+ });
+ assert.deepEqual(found,[]);
+});
 check('Resetting progress also clears unfinished quizzes and tests',async page=>{
  await page.evaluate(()=>{enterCourse('cs315');startQuiz(['sort']);beginPracticeTest([{type:'mc',topic:'sort',q:genQ('sort'),pts:1}],{ids:['sort'],types:['mc'],m:0});localStorage.setItem('sg_custom','{"courses":{}}');home();settings()});
  await page.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.textContent==='Reset all progress');b.click();b.click()});

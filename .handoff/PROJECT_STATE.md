@@ -1,5 +1,14 @@
 # Project state
 
+## 2026-12-30 application-wide stabilization draft
+
+Branch `fix/app-wide-stability-2026-12-30` from main `e71d55e5385d70576527289bcc824183f1a049e3`, build `2026.12.30.1`. Find the [draft pull request](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afix%2Fapp-wide-stability-2026-12-30) for the checked commit. Not merged, deployed or released.
+
+- `StudyGOAT.html` has a `safetyCopy` of progress and built classes in IndexedDB. It is on the same device, holds no keys or chats, and is used only when the main record is missing, unreadable or older.
+- `repairProgress` replaces only the damaged parts of a saved record. `readSaved` keeps the original under `studygoat-unreadable-progress` or `studygoat-unreadable-classes`.
+- `tests/stability.cjs` has one check per defect. `tests/random-study.cjs` studies at random from a seed. Both run in Chromium with the other suites and in Firefox and WebKit in a separate job.
+- Question banks, answers, IDs and the progress format did not change.
+
 ## 2026-12-28 modernization release
 
 The owner approved the release. Pull requests #116 to #120 are merged into `main` in order, ending at `fdad013`, build `2026.12.28.1`. Tests, the Windows updater checks, code scanning and the hosted page deployment passed on that commit.

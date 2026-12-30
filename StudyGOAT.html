@@ -461,13 +461,28 @@ button.knowb{background:var(--reading-correct,#1f6b45)}button.learnb{background:
       <form method="dialog"><button aria-label="Close update log">Close</button></form>
     </div>
     <section>
-      <h3>Version <span id="appVersion">2026.12.28.1</span></h3>
+      <h3>Version <span id="appVersion">2026.12.30.1</span></h3>
       <div class="row">
         <button type="button" id="checkStudyGoatUpdate" onclick="checkForStudyGoatUpdate(this)">Check for updates</button>
         <button type="button" id="reloadStudyGoat" hidden onclick="if (confirm('Finish your current study session before refreshing. Refresh now?')) location.reload()">Refresh StudyGOAT</button>
       </div>
       <p id="studyGoatUpdateStatus" role="status" style="white-space:pre-line;overflow-wrap:anywhere"></p>
       <p><a href="https://github.com/test3457890/StudyGOAT/blob/main/docs/Download%20and%20Study%20Guide.md#update-a-downloaded-windows-copy" target="_blank" rel="noopener">Update a downloaded Windows copy</a></p>
+      <h4><time datetime="2026-12-30">December 30, 2026</time></h4>
+      <ul>
+        <li>Fixed progress that could disappear after closing or reloading the app. A second copy on your device now puts it back if the browser loses it.</li>
+        <li>Studying in two windows no longer erases answers from one of them.</li>
+        <li>Settings no longer slows the app down over a long session.</li>
+        <li>A slow connection no longer sends you back to the course list while you study.</li>
+        <li>If part of your saved progress is damaged, the app still opens. The original is kept in your browser.</li>
+        <li>Fixed buttons that did nothing, repeated or blank answer choices, and quotes shown as code.</li>
+        <li>Fixed practice test, game and timer mistakes, including answers graded against an earlier question.</li>
+        <li>Topic buttons, game cards and settings work with the keyboard and keep their place.</li>
+        <li>Badges, links and quiz group cards are easier to read in every theme. Long names fit on small screens.</li>
+        <li>Your progress format and all course questions are unchanged. Older backups still restore. Download a backup before updating.</li>
+      </ul>
+    </section>
+    <section>
       <h4><time datetime="2026-12-28">December 28, 2026</time></h4>
       <ul>
         <li>Fixed lost progress and slow studying after missing Part 107 chart questions. Saved mistakes no longer copy the large chart image, and a failed save now shows a warning.</li>
@@ -2981,6 +2996,13 @@ function settings(){const opening=!settingsDialog.open;if(opening){settingsRetur
 // One place decides whether a kind of background or cloud connection is allowed.
 function netAllowed(kind){return!S.set?.travelMode&&!S.set?.['no_'+kind]}
 function offlineVoicesOnly(){return!!(S.set?.travelMode||S.set?.localVoices)}
+// Refills the newest voice menu when the system voices change. One listener serves every
+// menu, because a listener per menu kept each closed settings page in memory.
+let voiceMenu=null;
+function onVoicesChange(menu,fill){
+ if(!voiceMenu)speechSynthesis.addEventListener?.('voiceschanged',()=>{if(voiceMenu.menu.isConnected)voiceMenu.fill()});
+ voiceMenu={menu,fill};
+}
 function pickVoice(){
  if(typeof speechSynthesis==='undefined')return null;
  const language=(S.set?.speechLanguage||'en-US').toLowerCase(),code=language.split('-')[0];
@@ -4620,7 +4642,7 @@ async function v2Init(){pickProvider();if(AI)v2Rerender();if(S.set?.travelMode||
 applySet();hud();menu();v2Init();
 </script>
 <script src="courses/catalog.js?v=20261208networkgov"></script>
-<script src="courses/technician-visuals.js?v=20261216ytmath"></script>
-<script src="courses/integration.js?v=20261216ytmath"></script>
+<script src="courses/technician-visuals.js?v=20261230stability"></script>
+<script src="courses/integration.js?v=20261230stability"></script>
 </body>
 </html>

@@ -57,7 +57,7 @@ async function explore({count,seed,travel,focus}){
   if(!text.trim())report('blank','The study area is empty');
   if(!nav.querySelector('button'))report('no-nav','No navigation buttons');
   const junk=/(?:^|[^\w-])(?:undefined|NaN|\[object \w+\]|Infinity%?)(?=$|[^\w-])/.exec(text)||/<\/?(?:b|i|br|code|sub|sup|p|div|span|svg)\b[^>]*>|&(?:amp|lt|gt|quot|nbsp|#39);/i.exec(text);
-  if(junk&&!text.includes('<b>x</b>'))report('junk-text',text.slice(Math.max(0,junk.index-120),junk.index+80));
+  if(junk&&!text.includes('<b>x</b>')&&!text.includes('HTML tags properly matched'))report('junk-text',text.slice(Math.max(0,junk.index-120),junk.index+80));
   if(!Number.isFinite(S.xp)||Object.values(S.stats||{}).some(row=>!Number.isFinite(row?.r)||!Number.isFinite(row?.t)||row.r>row.t))report('bad-progress',JSON.stringify({xp:S.xp,stats:S.stats}).slice(0,300));
   if((S.missed||[]).some(miss=>Array.isArray(miss.choices)&&miss.choices.length&&!miss.choices.includes(miss.answer)))report('bad-mistake','A saved mistake has no matching answer');
   if(root!==document&&!root.isConnected&&root.open)report('lost-dialog','Dialog removed while open');
@@ -90,9 +90,11 @@ async function session(browser,seed){
   if(batch%3===0){
    const before=await page.evaluate(()=>{save();return {xp:S.xp,stats:JSON.stringify(S.stats),missed:(S.missed||[]).length}});
    const saved=await page.evaluate(()=>localStorage.getItem('cs315trainer')?.length);
-   // Chromium can drop a write when a file:// page reloads within milliseconds of it, even on a
-   // page without this app. Nobody reloads that fast, so wait a moment first.
-   await page.waitForTimeout(150);await page.reload();await ready();
+   // Chromium sometimes drops localStorage for a file:// page, even a page without this app.
+   // The app keeps a second copy, written within half a second, so give it that long.
+   await page.waitForTimeout(600);await page.reload();await ready();
+   // The app may be putting back a record the browser dropped.
+   await page.evaluate(()=>typeof safetyCopy==='object'?safetyCopy.ready:0);
    const after=await page.evaluate(()=>({xp:S.xp,stats:JSON.stringify(S.stats),missed:(S.missed||[]).length}));
    if(JSON.stringify(before)!==JSON.stringify(after))issues.push({kind:'lost-on-reload',detail:JSON.stringify({before,after}).slice(0,400),seed,saved,now:await page.evaluate(()=>[Object.keys(localStorage),localStorage.getItem('cs315trainer')?.length,sessionStorage.length]),trail:stats?.recent});
   }

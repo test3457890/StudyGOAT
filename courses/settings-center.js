@@ -65,7 +65,7 @@ function installSettingsCenter(){
       status.textContent=all.length?(local?local+' voice'+(local===1?'':'s')+' for this language report that they are installed on this device.':'No voice for this language reports that it is installed on this device. Add one in your system settings to read aloud offline.'):'This browser has not listed any voices yet.';
     };
     picker.onchange=()=>setS('speechVoice',picker.value);
-    fill();speechSynthesis.addEventListener?.('voiceschanged',function late(){if(picker.isConnected)fill();else speechSynthesis.removeEventListener('voiceschanged',late);});
+    fill();onVoicesChange(picker,fill);
     check(box,'Use only voices installed on this device',s.localVoices,v=>{setS('localVoices',v);fill();});
     const buttons=make('div',box);buttons.className='row';
     button(buttons,'Play a sample',()=>{

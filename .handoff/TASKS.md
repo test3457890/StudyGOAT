@@ -1,5 +1,13 @@
 # Tasks
 
+## 2026-12-30 application-wide stabilization
+
+- [x] Audit study modes, settings, course tools and saved data. Fix the defects found and add a check for each.
+- [x] Add seeded random study and a Firefox and WebKit job.
+- [ ] Owner: review the draft pull request and decide on the release.
+- [ ] Owner: try it on Windows, a phone and a tablet, with a screen reader and installed voices.
+- [ ] Owner: try live Gemini and one local model.
+
 ## 2026-12-28 modernization stack
 
 - [x] Content search, AI memory, settings sections, optional setup, connection switches, smaller copies, course creation, offline document reading, isolated Python.

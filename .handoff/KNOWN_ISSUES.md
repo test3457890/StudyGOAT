@@ -1,5 +1,13 @@
 # Known issues and limitations
 
+## 2026-12-30 stabilization
+
+- Low: after a few actions, such as closing some messages, keyboard focus returns to the start of the page.
+- Low: Reset all progress keeps the separate CS 315 offline quiz and exercise.
+- The safety copy is written within half a second. An answer given in the last moment before a crash can still be lost.
+- The safety copy is on the same device. Clearing browser data removes both records, so a downloaded backup is still needed.
+- Not run on real devices: Windows, phones, tablets, Safari, screen readers, installed voices, live Gemini and local models.
+
 ## 2026-12-28 modernization stack
 
 - Not run by anyone yet: live Gemini, a real local model, installed offline voices, screen readers, phones, tablets, Safari, Firefox, and the Windows taskbar icon.
