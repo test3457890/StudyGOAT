@@ -5,7 +5,14 @@ function installStudyWellness(){
   document.head.appendChild(css);
   const el=(tag,parent,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);parent.appendChild(e);return e;};
   const button=(parent,label,fn)=>{const b=el('button',parent,label);b.type='button';b.onclick=fn;return b;};
-  const state=()=>{if(!S.wellness||typeof S.wellness!=='object')S.wellness={focus:25,rest:5,phase:'idle',endsAt:0,remaining:0,daily:'',notify:false,completedFocus:0};return S.wellness;};
+  const defaults={focus:25,rest:5,phase:'idle',endsAt:0,remaining:0,daily:'',notify:false,completedFocus:0};
+  const state=()=>{
+    if(!S.wellness||typeof S.wellness!=='object'||Array.isArray(S.wellness))S.wellness={};
+    const s=S.wellness;
+    // A backup from another version can lack a field. A missing length would stop the timer.
+    for(const key of Object.keys(defaults))if(typeof s[key]!==typeof defaults[key]||Number.isNaN(s[key]))s[key]=defaults[key];
+    return s;
+  };
   const today=()=>new Date().toLocaleDateString('en-CA');
   const canNotify=()=>typeof Notification!=='undefined'&&window.isSecureContext&&Notification.permission==='granted';
   const activityKey='studygoat-last-study-v1',reminderKey='studygoat-last-reminder-v1';
@@ -115,8 +122,8 @@ function installStudyWellness(){
     }
     checkReminder(s,now);
     const clock=document.getElementById('wellnessClock');
-    if(clock){const left=s.phase==='paused'?s.remaining:Math.max(0,s.endsAt-now);
-      clock.textContent=s.phase==='idle'?'Ready':Math.ceil(left/60000)+' min '+(Math.floor((left%60000)/1000)).toString().padStart(2,'0')+' sec';
+    if(clock){const left=Math.ceil((s.phase==='paused'?s.remaining:Math.max(0,s.endsAt-now))/1000);
+      clock.textContent=s.phase==='idle'?'Ready':Math.floor(left/60)+' min '+(left%60).toString().padStart(2,'0')+' sec';
       const phase=document.getElementById('wellnessPhase');if(phase)phase.textContent=({idle:'Ready to study',focus:'Focus time',break:'Take a break',paused:'Paused'})[s.phase]||'Ready';
     }
   }

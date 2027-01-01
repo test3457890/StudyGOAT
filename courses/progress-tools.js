@@ -54,7 +54,7 @@ function installProgressTools(){
     const course=typeof last?.id==='string'&&Object.hasOwn(TOPICS,last.id)&&TOPICS[last.id].course;
     const lesson=course&&COURSES[course]&&Number.isInteger(last.li)&&LESSONS[last.id]?.[last.li];
     if(lesson&&!window.libraryTools?.hiddenCourse(course)&&Number.isInteger(last.i)&&last.i>=0){
-      button(actions,'Resume lesson: '+lesson.t,()=>resumeLesson(course)).className='primary resume-lesson';
+      button(actions,'Resume lesson: '+stripH(lesson.t),()=>resumeLesson(course)).className='primary resume-lesson';
     }
     for(const id of Object.keys(COURSES)){
       if(window.libraryTools?.hiddenCourse(id))continue;

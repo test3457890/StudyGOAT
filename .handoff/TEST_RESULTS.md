@@ -1,5 +1,15 @@
 # Latest verified tests
 
+## 2026-12-30 application-wide stabilization
+
+Linux cloud container, Playwright 1.58.2 with Chromium 159: `npm run test:pool`, `npm run catalog:check`, `npm test` and all 22 browser suites passed. Firefox 146 and Playwright's WebKit each passed all 34 `stability` checks and seeded random study. Check GitHub Actions for the exact head and the Windows updater.
+
+- 466 topics, 2,295 bank questions, flashcards, lessons, the Technician pool and the CS 315 exam rows are identical to main.
+- `stability` has 34 checks. It also passed on a full exported copy. `random-study` passed on a full and a two-course copy.
+- Seeded random study: about 56,000 actions on the final code found no page errors, lost progress or unexpected requests.
+- No page scrolls sideways at 320, 360 and 390 pixels. No text is below WCAG AA contrast on the scanned pages in 3 themes.
+- Mocked or simulated: speech, local AI replies, screen sizes and touch.
+
 ## 2026-12-28 modernization stack, PR #120
 
 Commit `e9c5e49`, Linux cloud container, Playwright 1.58.2 with Chromium: `npm ci` (0 vulnerabilities), `npm test`, `npm run catalog:check`, `npm run test:pool`, the update checker tests and all 20 browser suites passed. Check GitHub Actions for the exact head of each pull request.
@@ -12,6 +22,8 @@ Commit `e9c5e49`, Linux cloud container, Playwright 1.58.2 with Chromium: `npm c
 ## Defensive Preparedness Supplement, draft PR #113
 
 On December 26, the feature's pool, catalog and all nine unit scripts passed as reported; its Chromium workflow failed because the Classes directory had four entries instead of the previous three. This January 1 maintenance draft preserves current main's browser runner, checks exact membership including the supplement, and adds a dedicated browser suite for the four drills, grading, persistence and clean offline export. The prior result does not certify the new head. Check exact-head Actions for pool, catalog, unit, browser and Windows updater checks.
+
+On January 1, 2027 this branch was combined with PR #123. That exposed one defect: the course file redrew the menu when it loaded, which could interrupt study that had already begun. It now redraws only on the menu, with a regression check. All unit scripts, the pool and catalog checks and all 23 Chromium suites passed. Merge PR #123 first.
 
 ## 2026-12-28 stabilization follow-up, PR #116
 

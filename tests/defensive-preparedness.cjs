@@ -12,6 +12,7 @@ const ctx={
   S:{course:'defprep'},
   CC:'cs315',
   window:{},
+  screen:'menu',
   menu(){ctx.menuCalls=(ctx.menuCalls||0)+1;},
   BADGE:()=>'',
   mkLesson:x=>x,
@@ -27,6 +28,8 @@ const ids=Object.keys(ctx.TOPICS);
 assert.deepEqual(ids,['defprep1','defprep2','defprep3','defprep4']);
 assert.equal(ctx.CC,'defprep');
 assert.equal(ctx.menuCalls,1);
+// Study that began before this file loaded stays on screen.
+ctx.screen='practice';vm.runInContext('installDefensivePreparedness()',ctx);assert.equal(ctx.menuCalls,1);
 assert.equal(ctx.COURSES.defprep.kind,'other');
 assert.match(ctx.COURSES.defprep.prof,/no academic credit or official credential/i);
 assert.match(ctx.COURSES.defprep.foot,/separate from official certifications/i);

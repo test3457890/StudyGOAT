@@ -152,7 +152,7 @@ function installStudySuite() {
     p.setAttribute('role','status');window.StudyWalk?.readExplanation(parent,answer,why);
   }
   function nextTraversal(){
-    prepare('algorithmgame');const c=card();button(c,'← Back to games',playHub);
+    prepare('algorithmgame');const c=card();button(c,'← Back to games',()=>playHub());
     const item=gameItem(),index=active.index;
     if(index>=5){completedGame();one('h2',c,'Round complete · '+active.correct+' / 5');button(c,'Play again',()=>startTraversal(active.kind));return;}
     const gen=window.STUDYGOAT_ALGORITHMS,seed=(active.seed+index*7919)>>>0;
@@ -178,7 +178,7 @@ function installStudySuite() {
   }
   function startSorting(){active={kind:'sorting',number:0,correct:0,seed:Date.now()>>>0,course:CC};rememberGame();drawSorting();}
   function drawSorting(){
-    prepare('algorithmgame');const c=card();button(c,'← Back to games',playHub);
+    prepare('algorithmgame');const c=card();button(c,'← Back to games',()=>playHub());
     const sorting=window.STUDYGOAT_ALGORITHMS.insertion(active.seed).stages;
     const item=gameItem(),index=active.index;
     if(index>=sorting.length){completedGame();one('h2',c,'Sorting complete · '+active.correct+' / '+sorting.length);button(c,'Try again',startSorting);return;}
@@ -202,7 +202,7 @@ function installStudySuite() {
   }
   let playlist=null;
   function startPlaylist(ids,resume=false){
-    ids=gIds(ids);const deck=cardsFor(ids).filter(c=>plain(c.front).length<=140&&plain(c.back).length<=180).slice(0,30);
+    ids=gIds(ids);const deck=cardsFor(ids).filter(c=>c.front.length<=140&&c.back.length<=180).slice(0,30);
     const index=resume?Math.min(Math.max(0,Number(S.audioPlaylist?.index)||0),Math.max(0,deck.length-1)):0;
     const revealed=resume&&Array.isArray(S.audioPlaylist?.revealed)?S.audioPlaylist.revealed:[];
     playlist={ids,deck,i:index};S.audioPlaylist={course:CC,index,ids,revealed,pauseSeconds:Number(S.audioPlaylist?.pauseSeconds)||0};save();drawPlaylist();
@@ -214,7 +214,8 @@ function installStudySuite() {
     const voice=pickVoice();if(offlineVoicesOnly()&&!voice)return false;
     u.lang=S.set?.speechLanguage||'en-US';u.rate=Number(S.set?.speechRate)||1;
     if(voice)u.voice=voice;
-    u.onend=()=>{if(onDone)onDone();};speechSynthesis.speak(u);audio=u;return true;
+    // Some browsers also report an end after a stop, so only the current speech may continue.
+    audio=u;u.onend=()=>{if(audio===u&&onDone)onDone();};speechSynthesis.speak(u);return true;
   }
   function drawPlaylist(){
     prepare('audioplaylist');const c=card();button(c,'← Back to Today',dashboard);
@@ -228,24 +229,24 @@ function installStudySuite() {
     pauseChoice.onchange=()=>{stopAudio();S.audioPlaylist.pauseSeconds=Number(pauseChoice.value);save();};
     one('p',c,'Timed recall begins after the prompt finishes speaking. If this browser cannot speak or signal that speech ended, use Reveal answer instead.').className='hint';
     const item=playlist.deck[playlist.i],counter=one('p',c,'Card '+(playlist.i+1)+' of '+playlist.deck.length);counter.className='hint';
-    one('p',c,plain(item.front)).className='suite-challenge';
+    one('p',c,item.front).className='suite-challenge';
     const controls=one('div',c);controls.className='suite-audio';
     const status=one('p',c);status.setAttribute('role','status');status.className='hint';
     button(controls,'🔊 Read prompt',()=>{stopAudio();const seconds=Number(S.audioPlaylist.pauseSeconds)||0;
-      const spoken=say(item.front,()=>{if(seconds>0&&answer.hidden){status.textContent='Recall the answer for '+seconds+' seconds.';timer=setTimeout(()=>{timer=null;if(answer.hidden){showAnswer();status.textContent=say(item.back)?'Reading answer.':'Answer revealed.';}},seconds*1000);}});
+      const spoken=say(esc(item.front),()=>{if(seconds>0&&answer.hidden){status.textContent='Recall the answer for '+seconds+' seconds.';timer=setTimeout(()=>{timer=null;if(answer.hidden){showAnswer();status.textContent=say(esc(item.back))?'Reading answer.':'Answer revealed.';}},seconds*1000);}});
       status.textContent=spoken?'Reading prompt. Recall the answer before revealing.':'Speech is unavailable here; read the prompt on screen.';
     });
     button(controls,'Pause / Resume',()=>{if(typeof speechSynthesis==='undefined')return;if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause();});
     button(controls,'Stop',()=>{stopAudio();status.textContent='Stopped.';});
-    const answer=one('div',c);answer.hidden=true;answer.className='suite-feedback';answer.textContent=plain(item.back);
+    const answer=one('div',c);answer.hidden=true;answer.className='suite-feedback';answer.textContent=item.back;
     const showAnswer=()=>{
       if(!answer.hidden)return;
       answer.hidden=false;reveal.disabled=true;unknown.disabled=true;next.disabled=false;
       if(!S.audioPlaylist.revealed.includes(item.id)){S.audioPlaylist.revealed.push(item.id);save();}
-      button(controls,'🔊 Read answer',()=>{status.textContent=say(item.back)?'Reading answer.':'Speech is unavailable here.';});
+      button(controls,'🔊 Read answer',()=>{status.textContent=say(esc(item.back))?'Reading answer.':'Speech is unavailable here.';});
       if(item.why){
         one('p',answer,plain(item.why));
-        button(controls,'🔊 Read explanation',()=>{status.textContent=say([item.back,item.why].join('. '))?'Reading explanation.':'Speech is unavailable here.';});
+        button(controls,'🔊 Read explanation',()=>{status.textContent=say([esc(item.back),item.why].join('. '))?'Reading explanation.':'Speech is unavailable here.';});
       }
     };
     const reveal=button(controls,'Reveal answer',()=>{if(timer){clearTimeout(timer);timer=null;}showAnswer();});

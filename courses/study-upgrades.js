@@ -172,7 +172,7 @@ function installStudyUpgrades() {
     window.progressTools?.rememberLesson?.();
     const title=LESSONS[LS.id]?.[LS.li]?.t||TOPICS[LS.id]?.name||'Lesson';
     const head=document.createElement('div');head.className='study-step-head';
-    const h=document.createElement('h3');h.textContent=title;head.appendChild(h);
+    const h=document.createElement('h3');h.textContent=stripH(title);head.appendChild(h);
     const count=document.createElement('span');count.className='hint';count.textContent='Step '+(LS.i+1)+' / '+LS.steps.length;head.appendChild(count);
     lc.prepend(head);
     const goal=document.createElement('p');goal.className='hint';

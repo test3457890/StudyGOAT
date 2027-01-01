@@ -258,7 +258,7 @@ function installDefensivePreparedness(){
   }
 
   if(S.course==='defprep')CC='defprep';
-  menu();
+  if(screen==='menu')menu(); // A learner may already be studying when this file arrives.
   window.DEFENSIVE_PREP={
     id:'defprep',
     supplemental:true,
