@@ -1,13 +1,50 @@
 # Latest verified tests
 
-## Defensive Preparedness Supplement
+## Defensive Preparedness Supplement, draft PR #113
 
-- Branch `feat/defensive-preparedness-supplement` (from `main` `6b3ae63e6d764a353292d9306e500ccedf17204a`):
-  - `npm run test:pool`: PASS (`all 409 prompts, four choices, answer keys and four errata match the fingerprinted revised NCVEC PDF`).
-  - `npm run catalog:check`: PASS (`catalog documentation matches source`).
-  - `npm test`: PASS (all 8 baseline scripts plus `tests/defensive-preparedness.cjs`: `DEFENSIVE PREP: 4 units, 20 original keyed questions, 4 scenario drills, and separation guards passed`).
-  - Confirmed `courses/catalog.json` (`2a0b905145177eb1f7ee80e37a7d4fd1c50624d19279e3e41d4c6fe378aed2cb`) and `courses/catalog.js` (`4fd5611b0546127dfa206038a95ca002c7915bf7abbea7ba916d79ef4d058f2a`) match `main` byte-for-byte.
-  - `npm run test:browser` not run on this Linux VM (Playwright browser binary not installed); check GitHub Actions `verify.yml` on the Draft PR.
+On December 26, the feature's pool, catalog and all nine unit scripts passed as reported; its Chromium workflow failed because the Classes directory had four entries instead of the previous three. This January 1 maintenance draft preserves current main's browser runner, checks exact membership including the supplement, and adds a dedicated browser suite for the four drills, grading, persistence and clean offline export. The prior result does not certify the new head. Check exact-head Actions for pool, catalog, unit, browser and Windows updater checks.
+
+## 2026-12-28 modernization stack, PR #120
+
+Commit `e9c5e49`, Linux cloud container, Playwright 1.58.2 with Chromium: `npm ci` (0 vulnerabilities), `npm test`, `npm run catalog:check`, `npm run test:pool`, the update checker tests and all 20 browser suites passed. Check GitHub Actions for the exact head of each pull request.
+
+- Compared with `main` in a browser: 2,295 bank questions, 466 topics and 95 courses keep the same IDs, choices and answers. `courses/catalog.json` is unchanged.
+- `accessibility` found no automated WCAG A or AA failures on 13 screens in 3 themes.
+- Python isolation was also run once with the real Pyodide 0.26.2 files. The suite uses a stand-in.
+- The `browser` suite stalls in GitHub Actions since at least December 9 came from a real bug. A missed Part 107 Figure 59 question copied a 2.8 MB image into saved progress, and each save rewrote it. With one saved copy, 409 answers took 8.8 s before the fix and 0.34 s after it. `flight-test` covers it. `tests/run-browser.cjs` stops any stuck suite after 5 minutes and prints its last calls.
+
+## 2026-12-28 stabilization follow-up, PR #116
+
+Linux cloud container, Playwright 1.58.2 with the preinstalled Chromium: `npm test`, `npm run catalog:check`, `npm run test:pool` and all 15 browser suites passed on the working tree committed with this entry. Check the PR for GitHub Actions on the exact head, including the Windows updater job.
+
+- `study-workflows` failed at line 483 because the search label changed on purpose. The test now checks the new label for a coding and a non-coding course.
+- `flight-test` failed next because it wrote to `S.set` in a new profile. The old `&&` chain hid this. `tests/run-browser.cjs` now runs every suite and lists all failures.
+- `explanation-safety` compares more than 50,000 built-in markup fields before and after cleaning and restores hostile backups. Removing the cleaning step makes it fail.
+
+Not tested: live Gemini, live Ollama, phones, tablets, Safari, Firefox, installed offline voices and screen readers.
+
+## 2026-12-28 flight-test draft, PR #116
+
+Head `1e39e1f9bd7ce9c36ad0da921e52240bf681fe41` [run 52287290104](https://github.com/test3457890/StudyGOAT/actions/runs/52287290104): Windows updater, pool, catalog, unit suite, original browser test and Technician visuals passed. The study-workflows browser test failed because the new settings jump option duplicated the visible Storage and course data summary. The follow-up gives navigation options a distinct Go to prefix, an explicit accessible label, and opens the target disclosure; added direct regression. Re-run the complete workflow on follow-up head before release.
+
+## 2026-12-27 flight-test draft
+
+Local Linux: `npm test`, `npm run catalog:check`, `npm run test:pool` passed on the changed working tree (recheck exact head). Web Crypto round trip, independent randomized salt/IV, incorrect passphrase, and modified ciphertext rejection passed in Node. Browser executable missing from installed wrapper; Playwright Chromium download blocked in this workspace. New flight regressions and existing suites are wired into CI; do not report browser, Windows, live AI or hardware success until verified.
+
+## 2026-12-27 portfolio updater release review
+
+Exact head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed [application and Windows updater checks](https://github.com/test3457890/StudyGOAT/actions/runs/52157997655) and [shared updater fixtures](https://github.com/test3457890/StudyGOAT/actions/runs/52157997658). New live archive and limit tests remain pending at this checkpoint. No production signing key or end-user machine used.
+
+## 2026-12-27 portfolio updater draft
+
+Shared Python checker tests passed on Linux using generated fixture keys; Windows PowerShell changes have fixture assertions but cannot be executed in this Linux workspace. Verify exact draft head in GitHub Actions before use.
+
+## 2026-12-27 Windows startup checks
+
+The preview regression covers newer and older releases, cancellation, offline startup and downloaded HTML checks. Run npm test on LF files for the ACS fingerprint.
+
+Windows PowerShell passed `tests/update-studygoat.ps1` and Edge passed `node tests/studygoat-updates.cjs` on the startup prompt working tree based on `6b3ae63`. A separate portable copy installed revision `6b3ae63` from GitHub and opened in Edge. The current shortcut opened the installed app without prompting.
+
 
 ## All ten Technician picture guides
 

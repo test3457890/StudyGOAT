@@ -61,5 +61,6 @@ for(const drill of meta.drills){
 
 const integrationSrc=fs.readFileSync(path.join(__dirname,'../courses/integration.js'),'utf8');
 assert.ok(integrationSrc.includes("'defensive-preparedness.js'"),'integration.js must load defensive-preparedness.js');
+assert.ok(integrationSrc.includes("typeof installDefensivePreparedness==='function'?installDefensivePreparedness:null"),'getPristine must embed the supplemental course');
 
 console.log('DEFENSIVE PREP: 4 units, 20 original keyed questions, 4 scenario drills, and separation guards passed');

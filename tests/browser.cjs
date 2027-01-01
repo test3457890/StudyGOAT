@@ -1,8 +1,10 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
-(async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('file://'+path.resolve('StudyGOAT.html'));await page.waitForFunction(()=>typeof installStudyPrograms==='function');
+(async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('file://'+path.resolve('StudyGOAT.html'));await page.waitForFunction(()=>typeof installStudyPrograms==='function'&&window.DEFENSIVE_PREP);
+ const expectedClasses=['cise320','cpsc222','cs315','defprep'];
+ const actualClasses=async target=>target.locator('#categoryCourses [data-library-course]').evaluateAll(cards=>cards.map(card=>card.dataset.libraryCourse).sort());
 page.on('dialog',dialog=>dialog.message()==='Replace this course’s unfinished practice test?'?dialog.accept():dialog.dismiss());
 const tracks=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.map(t=>t.id));
-const certificationCount=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.filter(track=>!track.jurisdiction&&track.kind!=='government').length);
+const certificationCount=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.filter(track=>!track.jurisdiction&&track.id!=='drivingfoundations'&&track.kind!=='government').length);
 const governmentCount=await page.evaluate(()=>window.STUDYGOAT_CATALOG.tracks.filter(track=>track.kind==='government').length);
 for(const [id,caseCount] of [['network009',5],['dodcui',1],['dodcyber',1],['supplychain',1],['ciscoccst',3],['dcsa_ci',2],['attackiq_attck',2],['fema_is100',2],['fema_is906',2]]){
  const {kind,topic}=await page.evaluate(id=>{
@@ -59,12 +61,12 @@ for(const [id,caseCount] of [['network009',5],['dodcui',1],['dodcyber',1],['supp
 assert.equal(await page.locator('#courseCategories button').count(),4);
 assert.match(await page.locator('.footer').innerText(),/Progress saves in this browser between sessions/);
 assert(await page.evaluate(()=>{const a=document.querySelector('#view>.card').getBoundingClientRect(),b=document.querySelector('#courseCategories').getBoundingClientRect();return b.top-a.bottom>=16}),'Category cards have space below the intro');
-await page.locator('#courseCategories button').filter({hasText:'Classes'}).click();assert.equal(await page.locator('.course').count(),3);
+await page.locator('#courseCategories button').filter({hasText:'Classes'}).click();assert.deepEqual(await actualClasses(page),expectedClasses);
 assert(await page.evaluate(()=>{const a=document.querySelector('#view>.card').getBoundingClientRect(),b=document.querySelector('#categoryCourses').getBoundingClientRect(),c=document.querySelector('#view>.card:last-child').getBoundingClientRect();return b.top-a.bottom>=16&&c.top-b.bottom>=16}),'Course list and class tools have section spacing');
 assert(await page.evaluate(()=>{const [a,b]=[...document.querySelectorAll('#view>.card:last-child .row button')].map(x=>x.getBoundingClientRect());return b.left-a.right>=8}),'Class tool buttons have space between them');
 await page.locator('#courseSearch').fill('CPSC 222');assert.equal(await page.locator('.course').count(),1);
 await page.locator('#courseSearch').fill('missing course');assert.equal(await page.locator('.course').count(),0);assert.match(await page.locator('#courseSearchStatus').innerText(),/No courses/);
-await page.locator('#courseSearch').fill('');assert.equal(await page.locator('.course').count(),3);
+await page.locator('#courseSearch').fill('');assert.deepEqual(await actualClasses(page),expectedClasses);
 assert(!/Heather Marriott|Rizi Aznita/.test(await page.locator('body').innerText()));
 await page.evaluate(()=>openCourseCategory('certifications'));assert.equal(await page.locator('.course').count(),certificationCount);
 await page.locator('#courseSearch').fill('FAA');assert.equal(await page.locator('.course').count(),1);
@@ -360,7 +362,7 @@ const exportDir=fs.mkdtempSync(path.join(os.tmpdir(),'studygoat-export-'));
 const exportPath=path.join(exportDir,'StudyGOAT.html');
 fs.writeFileSync(exportPath,await page.evaluate(()=>getPristine()));
 const exported=await browser.newPage();await exported.goto('file://'+exportPath,{waitUntil:'domcontentloaded'});
-assert.equal(await exported.locator('#courseCategories button').count(),4);await exported.evaluate(()=>openCourseCategory('classes'));assert.equal(await exported.locator('.course[role=button]').count(),3);await exported.evaluate(()=>openCourseCategory('certifications'));assert.equal(await exported.locator('.course[role=button]').count(),certificationCount,'Export preserves categorized study tracks');await exported.locator('#categoryCourses [data-library-course="ciscoccst"]').click();assert.equal(await exported.evaluate(()=>CC),'ciscoccst');await exported.evaluate(()=>openCourseCategory('government'));assert.equal(await exported.locator('.course[role=button]').count(),governmentCount);
+assert.equal(await exported.locator('#courseCategories button').count(),4);await exported.evaluate(()=>openCourseCategory('classes'));assert.deepEqual(await actualClasses(exported),expectedClasses);await exported.evaluate(()=>openCourseCategory('certifications'));assert.equal(await exported.locator('.course[role=button]').count(),certificationCount,'Export preserves categorized study tracks');await exported.locator('#categoryCourses [data-library-course="ciscoccst"]').click();assert.equal(await exported.evaluate(()=>CC),'ciscoccst');await exported.evaluate(()=>openCourseCategory('government'));assert.equal(await exported.locator('.course[role=button]').count(),governmentCount);
 await exported.evaluate(()=>{enterCourse('cs315');practice('sort',genPart)});
 await exported.locator('#unknownBtn').click();
 await exported.getByRole('button',{name:'Walk me through it'}).click();

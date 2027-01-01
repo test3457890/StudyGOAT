@@ -26,7 +26,7 @@ try {
     $zipRoot = Join-Path $root 'zip-source'
     $revision = 'a' * 40
     $source = Join-Path $zipRoot "StudyGOAT-$revision"
-    foreach ($directory in $state,(Join-Path $source 'courses/sources'),(Join-Path $source 'assets'),(Join-Path $app 'courses')) {
+    foreach ($directory in $state,(Join-Path $source 'courses/sources'),(Join-Path $source 'assets'),(Join-Path $source 'scripts'),(Join-Path $app 'courses')) {
         [IO.Directory]::CreateDirectory($directory) | Out-Null
     }
     Set-Content -LiteralPath (Join-Path $source 'StudyGOAT.html') -Value '<script src="courses/catalog.js?v=fixture"></script><script src="courses/integration.js"></script>'
@@ -35,6 +35,8 @@ try {
     Set-Content -LiteralPath (Join-Path $source 'courses/integration.js') -Value 'new integration'
     Set-Content -LiteralPath (Join-Path $source 'courses/catalog.js') -Value 'new catalog'
     Set-Content -LiteralPath (Join-Path $source 'courses/sources/sample.pdf') -Value 'reference'
+    Set-Content -LiteralPath (Join-Path $source 'scripts/update-studygoat-portable.ps1') -Value '# test launcher'
+    Set-Content -LiteralPath (Join-Path $source 'scripts/not-a-launcher.ps1') -Value '# skip'
     Set-Content -LiteralPath (Join-Path $source 'README.md') -Value 'ignore this file'
     Set-Content -LiteralPath (Join-Path $app 'StudyGOAT.html') -Value 'old app'
     Set-Content -LiteralPath (Join-Path $app 'courses/catalog.js') -Value 'old catalog'
@@ -44,7 +46,26 @@ try {
     [IO.Compression.ZipFile]::CreateFromDirectory($zipRoot, $zip)
     $work = Join-Path $root 'prepared'
     $files = Expand-StudyGoatRuntime $zip $revision $work
-    Assert-Equal 6 $files.Count 'Runtime paths only'
+    Assert-Equal 7 $files.Count 'Runtime paths only'
+
+    # An actual compressed oversized member must be rejected before extraction.
+    $overZip = Join-Path $root 'oversized.zip'
+    $overArchive = [IO.Compression.ZipFile]::Open($overZip, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $overEntry = $overArchive.CreateEntry("StudyGOAT-$revision/assets/oversized.bin")
+        $stream = $overEntry.Open()
+        try {
+            $buffer = New-Object byte[] (1MB)
+            for ($i=0; $i -lt 128; $i++) { $stream.Write($buffer,0,$buffer.Length) }
+            $stream.WriteByte(0)
+        } finally { $stream.Dispose() }
+    } finally { $overArchive.Dispose() }
+    $oversizedWork = Join-Path $root 'oversized-prepared'
+    $rejected = $false
+    try { Expand-StudyGoatRuntime $overZip $revision $oversizedWork | Out-Null }
+    catch { if ($_.Exception.Message -like '*128 MiB extraction limit*') { $rejected=$true } else { throw } }
+    Assert-Equal $true $rejected 'Oversized member rejected before extraction'
+    Assert-Equal $false (Test-Path -LiteralPath (Join-Path $oversizedWork 'assets/oversized.bin')) 'Oversized entry not extracted'
 
     # Deny delete/replace while allowing the updater to hash and back up the file.
     $blocked = [IO.File]::Open((Join-Path $app 'courses/catalog.js'), 'Open', 'Read', 'Read')
@@ -64,6 +85,69 @@ try {
     Assert-Equal 'reference' (Get-Content -LiteralPath (Join-Path $app 'courses/sources/sample.pdf')) 'Installed nested runtime file'
     Assert-Equal '{"private":true}' (Get-Content -LiteralPath (Join-Path $app 'my-study-backup.json')) 'Preserved local backup'
     Assert-Equal $false (Test-Path -LiteralPath (Join-Path $app 'README.md')) 'Ignored other repository files'
+
+    Assert-Equal '# test launcher' (Get-Content -LiteralPath (Join-Path $app 'scripts/update-studygoat-portable.ps1')) 'Updated allowlisted launcher'
+    Assert-Equal $false (Test-Path -LiteralPath (Join-Path $app 'scripts/not-a-launcher.ps1')) 'Ignored unlisted script'
+    function Invoke-RestMethod($Uri, $TimeoutSec) {
+        if ($Uri -notlike '*/compare/*') { throw 'Unexpected REST request' }
+        return $script:comparison
+    }
+    $script:comparison = @{status='ahead'; files=@(@{filename='docs/guide.md'},@{filename='README.md'})}
+    Assert-Equal $true (Test-StudyGoatDocumentationOnly $otherRef $mainRef) 'Documentation-only changes'
+    $script:comparison = @{status='ahead'; files=@(@{filename='docs/guide.md';previous_filename='courses/catalog.js'})}
+    Assert-Equal $false (Test-StudyGoatDocumentationOnly $otherRef $mainRef) 'Renamed runtime path'
+    $script:comparison = @{status='diverged'; files=@(@{filename='README.md'})}
+    Assert-Equal $false (Test-StudyGoatDocumentationOnly $otherRef $mainRef) 'Divergence cannot skip'
+    $script:comparison = @{status='ahead'; files=@(@{filename='README.md'}) * 300}
+    Assert-Equal $false (Test-StudyGoatDocumentationOnly $otherRef $mainRef) 'Possibly truncated comparison cannot skip'
+
+    # Exercise the launch flow without contacting GitHub or displaying a dialog.
+    $script:prompts = 0
+    $script:downloads = 0
+    $script:offline = $false
+    $script:accept = $false
+    function Confirm-StudyGoatUpdate($Preview, [switch]$Desktop) {
+        if (!$Desktop) { throw 'Expected desktop confirmation.' }
+        $script:lastPreview = $Preview
+        $script:prompts++
+        return $script:accept
+    }
+    function Invoke-WebRequest($Uri, $TimeoutSec, [switch]$UseBasicParsing, $OutFile) {
+        if ($script:offline) { throw 'Offline fixture' }
+        if ($Uri -like '*/CHANGELOG.md') {
+            $log = "## December 27`nBuild ``2026.12.27.1``.`n- New practice tools`n## Previous`n- Old feature"
+            return @{RawContentStream = [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes($log))}
+        }
+        if ($OutFile) {
+            $script:downloads++
+            Copy-Item -LiteralPath (Join-Path $root 'update.zip') -Destination $OutFile
+        } else {
+            return @{RawContentStream = [IO.MemoryStream]::new([Text.Encoding]::ASCII.GetBytes($advertisement))}
+        }
+    }
+    $launchCopy = Join-Path $root 'portable'
+    [IO.Directory]::CreateDirectory($launchCopy) | Out-Null
+    $entry = Join-Path $launchCopy 'StudyGOAT.html'
+    $previous = '<span id="appVersion">2026.12.16.1</span>'
+    Set-Content -LiteralPath $entry -Value '<span id="appVersion">2027.01.01.1</span>'
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 0 $script:prompts 'Skip older releases'
+    Set-Content -LiteralPath $entry -Value $previous
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 1 $script:prompts 'Prompt on new revision'
+    Assert-Equal 0 $script:downloads 'Decline skips download'
+    Assert-Equal "Installed: 2026.12.16.1    Available: 2026.12.27.1 (aaaaaaa)`n`n- New practice tools" $script:lastPreview 'Preview before confirmation'
+    Assert-Equal $previous (Get-Content $entry) 'Decline keeps app'
+    $script:accept = $true
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 2 $script:prompts 'Ask again on next launch'
+    Assert-Equal 1 $script:downloads 'Accepted download'
+    Assert-Equal 'new catalog' (Get-Content (Join-Path $launchCopy 'courses/catalog.js')) 'Accepted install'
+    Update-StudyGoatCopy $launchCopy -Desktop
+    $script:offline = $true
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 2 $script:prompts 'No current or offline prompts'
+    Assert-Equal 1 $script:downloads 'No repeat install'
 
     $rejected = $false
     try { Get-StudyGoatPath $app 'courses/../../unsafe.txt' | Out-Null }

@@ -1,9 +1,32 @@
 # Development sessions
 
-## 2026-12-26 — Defensive Preparedness Supplement
+## 2027-01-01 defensive preparedness draft repair
 
-- Branch `feat/defensive-preparedness-supplement` from `main` `6b3ae63e6d764a353292d9306e500ccedf17204a`. Added `courses/defensive-preparedness.js` via `courses/integration.js`, `tests/defensive-preparedness.cjs`, `docs/Defensive Preparedness Supplement.md`, `docs/AI-HANDOFF-DEFENSIVE-PREP.md`, and updated `.handoff/*` (`CHANGELOG.md` kept at released build `2026.12.16.1` to preserve `tests/content.cjs` parity).
-- Preserved `courses/catalog.json`, `courses/catalog.js`, existing course/question IDs, answer orderings, and the NCVEC pool untouched. Feature commit `915e4870fa41d9dac326395a89556f6acb459d81`, [draft PR #113](https://github.com/test3457890/StudyGOAT/pull/113). Next action: verify GitHub Actions `verify.yml` on the Draft PR.
+- PR #113, branch `feat/defensive-preparedness-supplement`, original head `4f76ec356671c3e5fbb7e17b0430864560bdfd81`, synchronized with main `e71d55e5385d70576527289bcc824183f1a049e3`. The four original non-credit units, questions, drills, glossary cards and catalog separation are preserved.
+- Original implementation `915e4870fa41d9dac326395a89556f6acb459d81` added the content, unit checks, and documentation. The exact old PR workflow failed a stale class-count assertion; the original module was also absent from getPristine. The repair retains main and the original course while addressing both issues. Next: verify the draft's exact-head CI and owner review.
+
+## 2026-12-28 modernization stack
+
+Continued from the stabilization draft. Built four follow-up pull requests on top of #116 and pushed each one. After owner approval, all five were merged in order. The code scan flagged how the Python worker received its download address in #120, and that was fixed before merging. No force-push, paid service or key was used. Next action: the owner's device tests and decisions in [tasks](TASKS.md).
+
+## 2026-12-27 flight test
+
+Read main, AGENTS.md and shared handoff; prior PR #115 merged. Started a separate modernization draft instead of modifying open unrelated PRs. App code, local modules, licensed fonts, tests, changelog and authoring/roadmap documentation changed. No original course bank files or private learner data changed. Next action: push draft and verify exact-head GitHub Actions. User has not explicitly authorized production release in this session.
+
+## 2026-12-27 portfolio updater release review
+
+User authorized merging tested updater changes into main. PR #115 code head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed full app, Windows updater and shared fixtures. Added a compressed oversized archive member regression and a live, commit-pinned GitHub archive test using only synthetic local data; updated Windows workflow. Verify the new checkpoint in Actions before merge, then check main. Existing launcher delivery remains unsigned and manual bootstrap refresh is still required.
+
+## 2026-12-27 portfolio updater draft
+
+Read-only baseline: main `f140d3f` (PR #114), prior CI passed. New draft scope: portable updater, regression fixture, portfolio checker and tests, and handoff. Local shared Python tests passed, no Windows runtime. Next action: review exact draft CI then test a disposable Windows ZIP and interrupted launcher upgrade. No merge/release.
+
+## 2026-12-27 Windows startup checks
+
+Added version and release highlights to desktop, manual and hosted prompts. Verified GitHub metadata and local Edge checks.
+
+Branch `codex/startup-update-prompt` from `6b3ae63` adds a Windows shortcut installer, desktop confirmation and regression tests. Verified the portable update and Edge launch locally. Next step is review of the draft PR and CI results.
+
 
 ## Technician Ham Cram
 

@@ -49,3 +49,7 @@
 
 1. Verify GitHub Actions `verify.yml` (pool, catalog, unit, and Chromium browser suites) passes on the Draft PR.
 2. Perform manual screen-reader/accessibility checks before considering merge.
+
+## 2027-01-01 maintenance follow-up
+
+The old draft's browser job failed with a stale three-class assertion. The existing module loader did not include its installer in the standalone export. The updated draft incorporates main e71d55e5385d70576527289bcc824183f1a049e3, keeps the original source content untouched, checks exact directory membership and navigation, embeds the module in getPristine, and adds a standalone browser test to the shared runner. Previous test results refer only to the older checkpoint. Verify the current head's CI and conduct independent review before any release. No catalog, official pool, installer, updater, or production release change is intended.

@@ -1,10 +1,46 @@
 # Tasks
 
-## Defensive Preparedness Supplement
+## Defensive Preparedness Supplement (draft PR #113)
 
-- [x] Add `courses/defensive-preparedness.js` (4 units, 20 original questions, 4 scenario drills, no-credit/no-credential framing) loaded via `courses/integration.js`.
-- [x] Add `tests/defensive-preparedness.cjs` (wired into `npm test`), `docs/Defensive Preparedness Supplement.md`, and `docs/AI-HANDOFF-DEFENSIVE-PREP.md` (`CHANGELOG.md` kept at released build `2026.12.16.1` for `tests/content.cjs` parity).
-- [ ] Verify GitHub Actions `verify.yml` (including Playwright Chromium browser suite) on the Draft PR head.
+- [x] Preserve the four original units, 20 original questions, four fictional scenario drills, and 12 glossary cards.
+- [x] Integrate the module into current main's dynamic loader and standalone export; keep current catalog and source banks unchanged.
+- [x] Add the browser suite and update exact directory membership and navigation assertions for the new supplemental course.
+- [ ] Verify exact-head full GitHub Actions and independent review; manual screen-reader checks remain open. Do not merge or release without owner authorization.
+
+## 2026-12-28 modernization stack
+
+- [x] Content search, AI memory, settings sections, optional setup, connection switches, smaller copies, course creation, offline document reading, isolated Python.
+- [ ] Owner: test on Windows, a phone, and with a screen reader. Record results in the [Windows checklist](../docs/Windows%20Test%20Checklist.md).
+- [ ] Owner: try Gemini with a real key and one local model.
+- [ ] Owner: choose a sync option, a signing key plan, and a project license.
+- [ ] Have native speakers review the menu words.
+- [ ] Add a web app manifest and test the installed icon in Edge.
+- [x] Merge #116 to #120 in order, each after its checks and code scan passed.
+
+## 2026-12-27 flight feedback
+
+- [x] Implement the shared renderer, registry/search aliases, ethical-hacking resources and tutor type, bundled fonts, local AI policy and model controls, manual authoring, encrypted backup, and expanded preview.
+- [ ] Review exact-head Chromium and Windows updater checks; test actual Ollama, Gemini and user hardware separately.
+- [ ] Implement authenticated account sync and signed USB update ingestion only after data/trust design review.
+- [ ] Build actual downloadable content packs, expanded first-run flow, natural voice packages, interface/course translations, broader source and explanation review.
+
+## 2026-12-27 portfolio updater release review
+
+- [x] Prior exact-head Windows fixture and application checks passed.
+- [ ] Verify the new oversized-member test and actual revision archive installation on Windows Actions.
+- [ ] Merge after exact-head application checks and archive tests succeed; signed production package provisioning and real-user hardware acceptance are separate follow-up gates.
+
+## 2026-12-27 portfolio updater draft
+
+- [x] Add updater/launcher allowlist, archive limits and docs-only comparison fallback.
+- [ ] Verify Windows PowerShell fixture, live ZIP upgrade, cutoff limits, and signed release provisioning before publishing.
+
+## 2026-12-27 Windows startup checks
+
+- [x] Show update details before users decide to install or refresh.
+
+- [x] Check GitHub on Windows shortcut launch and ask before installing. Verify decline, retry, acceptance, current and offline paths.
+
 
 ## Technician Ham Cram
 

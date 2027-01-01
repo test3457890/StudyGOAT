@@ -95,6 +95,12 @@ On Windows, open the [hosted StudyGOAT app](https://test3457890.github.io/StudyG
 
 For an offline copy, use **Code → Download ZIP** on [GitHub](https://github.com/test3457890/StudyGOAT), extract the whole ZIP to a permanent folder, and open `StudyGOAT.html`. Keep its `courses` folder beside it. On Windows, right-click the ZIP and choose **Extract All**; on macOS or Linux, use the system archive extractor. There is no Node, Python, account, or AI key requirement for built-in study. Downloading just `StudyGOAT.html` leaves out the course scripts.
 
+### Windows startup checks
+
+For an extracted ZIP on Windows with Microsoft Edge, run `scripts/install-studygoat-shortcut.ps1` from PowerShell to create or replace the **StudyGOAT** Start menu shortcut. Open that shortcut to check GitHub on each launch. For a new revision on `main`, review the installed and incoming versions and the latest release highlights before you choose. For same-version changes, the prompt shows the latest GitHub commit title. Choose **No** to open the saved copy and ask again next time. If GitHub is unavailable, the saved copy opens automatically. A first launch without a recorded revision may offer to sync the current copy.
+
+Close other StudyGOAT windows before accepting. The portable updater backs up replaced files and updates the app and course files only. Opening `StudyGOAT.html` directly skips the launcher. **What’s new → Check for updates** can still preview a newer published build. The hosted app checks at startup and asks before refreshing. For Git checkouts, use `scripts/open-studygoat.cmd`.
+
 For reliable progress in a downloaded copy, use the same browser and app address each time. [Step-by-step download, local server, backup, and update instructions](docs/Download%20and%20Study%20Guide.md) cover ZIP and Git installs. On Windows, launch downloaded copies with `scripts/open-studygoat.cmd` to check GitHub before opening the app. Back up progress in **Settings** before moving to a different browser, folder, or address. `index.html` redirects to the app on static hosting.
 
 ## Study program status
@@ -108,7 +114,7 @@ Catalog updated 2026-12-08. 95 built-in courses: 3 academic selectors plus 92 ca
 | --- | --- |
 | CS 315 | Nine core algorithm topics with guided examples, practice and the separate final exam lab |
 | CPSC 222 | Discrete structures, including eight FSM topics with 16 lessons and 64 original questions |
-| CISE 320 | Eleven ethical hacking chapters with 11 lessons and 44 original questions |
+| CISE 320 | Eleven ethical hacking chapters with 11 lessons, 11 tabletop labs and 44 original questions |
 
 ### Certification and licensing prep
 

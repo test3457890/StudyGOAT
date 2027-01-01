@@ -30,3 +30,7 @@ npm test
 ```
 
 `tests/defensive-preparedness.cjs` verifies course separation metadata, unit/question/glossary/lesson counts, distinct answer choices, provenance disclaimers, dynamic loading in `courses/integration.js`, and saved-course restoration (`S.course === 'defprep'`).
+
+## Current draft integration
+
+The supplemental program appears in Classes alongside other non-catalog study material, clearly described as supplemental with no official credit. It is included in full and smaller self-contained exports, like the existing built-in classes. `npm run test:browser -- defensive-preparedness-browser` exercises the visible directory, four scenario drills, grading, saved progress and offline export. Exact-head CI and manual accessibility review remain release requirements.

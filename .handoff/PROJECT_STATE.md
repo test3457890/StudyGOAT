@@ -1,10 +1,48 @@
 # Project state
 
-## Defensive Preparedness Supplement
+## 2027-01-01 defensive preparedness draft repair
 
-- Branch `feat/defensive-preparedness-supplement` starts from `main` at `6b3ae63e6d764a353292d9306e500ccedf17204a`.
-- Adds `courses/defensive-preparedness.js` (loaded via `courses/integration.js`), registering supplemental course `COURSES.defprep` (`kind: 'other'`, no academic credit or credential claim) with 4 units (`defprep1`..`defprep4`), 12 glossary cards, 4 repeatable fictional tabletop drills, and 20 original 4-choice questions. Keeps `courses/catalog.json`, `courses/catalog.js`, existing course/question IDs, and the NCVEC pool untouched.
-- Detailed 8-section handoff: `docs/AI-HANDOFF-DEFENSIVE-PREP.md`. Feature commit `915e4870fa41d9dac326395a89556f6acb459d81`, [draft PR #113](https://github.com/test3457890/StudyGOAT/pull/113).
+- PR #113, branch `feat/defensive-preparedness-supplement`, original head `4f76ec356671c3e5fbb7e17b0430864560bdfd81`, synchronized with main `e71d55e5385d70576527289bcc824183f1a049e3`. The four original non-credit units, questions, drills, glossary cards and catalog separation are preserved.
+- Retains all modernization changes; adds the supplemental installer to full and smaller self-contained exports, shared test runner coverage, and updated class-directory assertions. No release or main change. See [supplement handoff](../docs/AI-HANDOFF-DEFENSIVE-PREP.md). Check exact head with `git rev-parse HEAD`.
+
+## 2026-12-28 modernization release
+
+The owner approved the release. Pull requests #116 to #120 are merged into `main` in order, ending at `fdad013`, build `2026.12.28.1`. Tests, the Windows updater checks, code scanning and the hosted page deployment passed on that commit.
+
+| Order | Pull request | Branch | Content |
+| --- | --- | --- | --- |
+| 1 | [#116](https://github.com/test3457890/StudyGOAT/pull/116) | `feat/flight-test-stabilization-2026-12-27` | Stabilization |
+| 2 | [#117](https://github.com/test3457890/StudyGOAT/pull/117) | `feat/ai-memory-retrieval-safety` | Content search, AI memory, limits, local model list |
+| 3 | [#118](https://github.com/test3457890/StudyGOAT/pull/118) | `feat/settings-accessibility-language` | Settings sections, setup, accessibility, connections, menu languages |
+| 4 | [#119](https://github.com/test3457890/StudyGOAT/pull/119) | `feat/selective-downloads-course-builder` | Smaller copies, course creation |
+| 5 | [#120](https://github.com/test3457890/StudyGOAT/pull/120) | `feat/update-preview-docs-handoff` | Build `2026.12.28.1`, offline document readers, isolated Python, documentation |
+
+Start new work from `main` on a new branch. Never force-push. Course banks, answers, IDs and the progress format did not change.
+
+New modules: `study-ai.js` (search, memory, citations), `interface-language.js` (menu words), `settings-center.js` (sections, setup, voices, connections), `course-authoring.js` (form, outline, sharing), `course-downloads.js` (smaller copies). `assets/vendor` holds the document readers.
+
+## 2026-12-28 stabilization
+
+[PR #116](https://github.com/test3457890/StudyGOAT/pull/116) on `feat/flight-test-stabilization-2026-12-27` was merged on December 28. Both failing browser suites are fixed. Explanations keep diagrams, restored progress is cleaned at one boundary (`normalizeProgress`), CISE 320 has labs and references, and course search tolerates small typos. Larger features continue in separate pull requests based on this branch.
+
+## 2026-12-27 flight-test modernization draft
+
+Branch `feat/flight-test-stabilization-2026-12-27` from main `6396f202a078d168dbd02ad2d9b8612af569c4f0`. Flight feedback led to shared explanation, course registry, offline fonts, AI routing, local tutoring memory, manual course import, encrypted progress and release-preview improvements. See [roadmap](../docs/Flight%20Test%20Roadmap.md). Existing course bank and NCVEC files unchanged. Draft only. Use `git rev-parse HEAD` for exact checkpoint. Next: verify exact draft CI; no publication without release authorization.
+
+## 2026-12-27 portfolio updater release review
+
+PR #115 is explicitly authorized for main after verification. Exact code head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed both StudyGOAT application and Windows updater jobs plus shared fixture CI. New tests cover the oversized-member extraction limit and a real immutable GitHub ZIP in a disposable installation, with no changes to existing course content or launcher trust model. Wait for exact-head CI before merging. Signed-package production provisioning remains separate and unresolved.
+
+## 2026-12-27 portfolio updater draft
+
+Branch `feat/portfolio-update-standard-2026-12-27` from main `f140d3f`: staged allowlisted launcher updates, limited archive extraction, and conservative documentation-only revision detection. The shared release verifier is maintenance tooling, not a new automatic installer.
+
+## 2026-12-27 Windows startup checks
+
+Build `2026.12.27.1` includes update previews and a hosted startup check.
+
+Windows portable copies can use the Edge Start menu launcher for a GitHub check before each launch. Branch `codex/startup-update-prompt` is based on `6b3ae63`.
+
 
 ## Technician Ham Cram
 

@@ -49,14 +49,16 @@ if errorlevel 1 (
   goto fail
 )
 
-echo An update is available.
+echo Changes in this update:
+git -C "%APPDIR%" --no-pager log --no-color --no-decorate --format=oneline --abbrev-commit -8 HEAD..%LATEST%
+echo Target revision: %LATEST%
 echo Your saved progress stays in this browser profile. A backup is available in Settings.
 choice /C YN /M "Have you finished your session and closed StudyGOAT? Install update"
 if errorlevel 2 (
   echo Update skipped.
   goto done
 )
-git -C "%APPDIR%" merge --ff-only FETCH_HEAD
+git -C "%APPDIR%" merge --ff-only %LATEST%
 if errorlevel 1 (
   echo Update failed. Your previous version remains in place.
   goto fail
