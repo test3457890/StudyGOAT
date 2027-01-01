@@ -1,9 +1,5 @@
 # Latest verified tests
 
-## Defensive Preparedness Supplement, draft PR #113
-
-On December 26, the feature's pool, catalog and all nine unit scripts passed as reported; its Chromium workflow failed because the Classes directory had four entries instead of the previous three. This January 1 maintenance draft preserves current main's browser runner, checks exact membership including the supplement, and adds a dedicated browser suite for the four drills, grading, persistence and clean offline export. The prior result does not certify the new head. Check exact-head Actions for pool, catalog, unit, browser and Windows updater checks.
-
 ## 2026-12-28 modernization stack, PR #120
 
 Commit `e9c5e49`, Linux cloud container, Playwright 1.58.2 with Chromium: `npm ci` (0 vulnerabilities), `npm test`, `npm run catalog:check`, `npm run test:pool`, the update checker tests and all 20 browser suites passed. Check GitHub Actions for the exact head of each pull request.
@@ -12,6 +8,10 @@ Commit `e9c5e49`, Linux cloud container, Playwright 1.58.2 with Chromium: `npm c
 - `accessibility` found no automated WCAG A or AA failures on 13 screens in 3 themes.
 - Python isolation was also run once with the real Pyodide 0.26.2 files. The suite uses a stand-in.
 - The `browser` suite stalls in GitHub Actions since at least December 9 came from a real bug. A missed Part 107 Figure 59 question copied a 2.8 MB image into saved progress, and each save rewrote it. With one saved copy, 409 answers took 8.8 s before the fix and 0.34 s after it. `flight-test` covers it. `tests/run-browser.cjs` stops any stuck suite after 5 minutes and prints its last calls.
+
+## Defensive Preparedness Supplement, draft PR #113
+
+On December 26, the feature's pool, catalog and all nine unit scripts passed as reported; its Chromium workflow failed because the Classes directory had four entries instead of the previous three. This January 1 maintenance draft preserves current main's browser runner, checks exact membership including the supplement, and adds a dedicated browser suite for the four drills, grading, persistence and clean offline export. The prior result does not certify the new head. Check exact-head Actions for pool, catalog, unit, browser and Windows updater checks.
 
 ## 2026-12-28 stabilization follow-up, PR #116
 

@@ -1,10 +1,5 @@
 # Project state
 
-## 2027-01-01 defensive preparedness draft repair
-
-- PR #113, branch `feat/defensive-preparedness-supplement`, original head `4f76ec356671c3e5fbb7e17b0430864560bdfd81`, synchronized with main `e71d55e5385d70576527289bcc824183f1a049e3`. The four original non-credit units, questions, drills, glossary cards and catalog separation are preserved.
-- Retains all modernization changes; adds the supplemental installer to full and smaller self-contained exports, shared test runner coverage, and updated class-directory assertions. No release or main change. See [supplement handoff](../docs/AI-HANDOFF-DEFENSIVE-PREP.md). Check exact head with `git rev-parse HEAD`.
-
 ## 2026-12-28 modernization release
 
 The owner approved the release. Pull requests #116 to #120 are merged into `main` in order, ending at `fdad013`, build `2026.12.28.1`. Tests, the Windows updater checks, code scanning and the hosted page deployment passed on that commit.
@@ -20,6 +15,11 @@ The owner approved the release. Pull requests #116 to #120 are merged into `main
 Start new work from `main` on a new branch. Never force-push. Course banks, answers, IDs and the progress format did not change.
 
 New modules: `study-ai.js` (search, memory, citations), `interface-language.js` (menu words), `settings-center.js` (sections, setup, voices, connections), `course-authoring.js` (form, outline, sharing), `course-downloads.js` (smaller copies). `assets/vendor` holds the document readers.
+
+## 2027-01-01 defensive preparedness draft repair
+
+- PR #113, branch `feat/defensive-preparedness-supplement`, original head `4f76ec356671c3e5fbb7e17b0430864560bdfd81`, synchronized with main `e71d55e5385d70576527289bcc824183f1a049e3`. The four original non-credit units, questions, drills, glossary cards and catalog separation are preserved.
+- Retains all modernization changes; adds the supplemental installer to full and smaller self-contained exports, shared test runner coverage, and updated class-directory assertions. No release or main change. See [supplement handoff](../docs/AI-HANDOFF-DEFENSIVE-PREP.md). Check exact head with `git rev-parse HEAD`.
 
 ## 2026-12-28 stabilization
 

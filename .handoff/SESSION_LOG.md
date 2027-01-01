@@ -1,13 +1,13 @@
 # Development sessions
 
+## 2026-12-28 modernization stack
+
+Continued from the stabilization draft. Built four follow-up pull requests on top of #116 and pushed each one. After owner approval, all five were merged in order. The code scan flagged how the Python worker received its download address in #120, and that was fixed before merging. No force-push, paid service or key was used. Next action: the owner's device tests and decisions in [tasks](TASKS.md).
+
 ## 2027-01-01 defensive preparedness draft repair
 
 - PR #113, branch `feat/defensive-preparedness-supplement`, original head `4f76ec356671c3e5fbb7e17b0430864560bdfd81`, synchronized with main `e71d55e5385d70576527289bcc824183f1a049e3`. The four original non-credit units, questions, drills, glossary cards and catalog separation are preserved.
 - Original implementation `915e4870fa41d9dac326395a89556f6acb459d81` added the content, unit checks, and documentation. The exact old PR workflow failed a stale class-count assertion; the original module was also absent from getPristine. The repair retains main and the original course while addressing both issues. Next: verify the draft's exact-head CI and owner review.
-
-## 2026-12-28 modernization stack
-
-Continued from the stabilization draft. Built four follow-up pull requests on top of #116 and pushed each one. After owner approval, all five were merged in order. The code scan flagged how the Python worker received its download address in #120, and that was fixed before merging. No force-push, paid service or key was used. Next action: the owner's device tests and decisions in [tasks](TASKS.md).
 
 ## 2026-12-27 flight test
 

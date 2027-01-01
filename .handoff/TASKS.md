@@ -1,12 +1,5 @@
 # Tasks
 
-## Defensive Preparedness Supplement (draft PR #113)
-
-- [x] Preserve the four original units, 20 original questions, four fictional scenario drills, and 12 glossary cards.
-- [x] Integrate the module into current main's dynamic loader and standalone export; keep current catalog and source banks unchanged.
-- [x] Add the browser suite and update exact directory membership and navigation assertions for the new supplemental course.
-- [ ] Verify exact-head full GitHub Actions and independent review; manual screen-reader checks remain open. Do not merge or release without owner authorization.
-
 ## 2026-12-28 modernization stack
 
 - [x] Content search, AI memory, settings sections, optional setup, connection switches, smaller copies, course creation, offline document reading, isolated Python.
@@ -16,6 +9,13 @@
 - [ ] Have native speakers review the menu words.
 - [ ] Add a web app manifest and test the installed icon in Edge.
 - [x] Merge #116 to #120 in order, each after its checks and code scan passed.
+
+## Defensive Preparedness Supplement (draft PR #113)
+
+- [x] Preserve the four original units, 20 original questions, four fictional scenario drills, and 12 glossary cards.
+- [x] Integrate the module into current main's dynamic loader and standalone export; keep current catalog and source banks unchanged.
+- [x] Add the browser suite and update exact directory membership and navigation assertions for the new supplemental course.
+- [ ] Verify exact-head full GitHub Actions and independent review; manual screen-reader checks remain open. Do not merge or release without owner authorization.
 
 ## 2026-12-27 flight feedback
 
