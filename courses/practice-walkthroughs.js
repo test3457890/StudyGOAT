@@ -111,7 +111,7 @@ function installPracticeWalkthroughs() {
   function explanation({prompt, viz, answer, why, instructions = []}) {
     const start = prompt ? esc(stripH(prompt)) : 'Start with the information in the question.';
     const middle = instructions.length ? instructions.map(text => step('', esc(text))) :
-      why ? [step('', safeH(why))] : [];
+      why ? [step('', typeof studyExplanationHTML==='function'?studyExplanationHTML(why):safeH(why))] : [];
     return [step(viz || '', start), ...middle, step('', 'Answer: ' + esc(stripH(answer)))];
   }
 
@@ -131,7 +131,7 @@ function installPracticeWalkthroughs() {
     const summary = document.createElement('summary');
     summary.textContent = 'Review explanation';
     const explanation = document.createElement('p');
-    explanation.innerHTML = safeH(why);
+    explanation.innerHTML = studyExplanationHTML(why);
     details.append(summary, explanation);
     parent.append(details);
   }

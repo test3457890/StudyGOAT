@@ -210,8 +210,9 @@ function installStudySuite() {
   function say(text,onDone){
     if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined')return false;
     speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(text).slice(0,1000));
-    u.rate=Number(S.set?.speechRate)||1;
-    const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===S.set?.speechVoice);
+    // Without a chosen voice the browser can pick an online one, so offline modes need an installed voice.
+    const voice=pickVoice();if(offlineVoicesOnly()&&!voice)return false;
+    u.lang=S.set?.speechLanguage||'en-US';u.rate=Number(S.set?.speechRate)||1;
     if(voice)u.voice=voice;
     u.onend=()=>{if(onDone)onDone();};speechSynthesis.speak(u);audio=u;return true;
   }

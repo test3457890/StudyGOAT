@@ -1,9 +1,39 @@
 # Changelog
 
+## December 28, 2026
+
+Build `2026.12.28.1`.
+
+- Fixed lost progress and slow studying after missing Part 107 chart questions. Saved mistakes no longer copy the large chart image, and a failed save now shows a warning.
+- Settings now has 16 named sections with quick links. Every earlier setting is still there.
+- The tutor searches your lessons first, cites the parts it used, and has a memory you can edit or turn off. Search covers lessons, notes, flashcards and questions.
+- Download a smaller offline copy with only the courses you choose. Saved progress for other courses is kept.
+- Create courses without AI using a form with several topics, a text outline, or a JSON file. Possible duplicates are shown.
+- New reading options reduce motion, enlarge buttons and add paragraph spacing. Low-contrast labels are fixed.
+- Travel controls can stop update checks, background saving and downloaded tools one at a time.
+- Menus and settings can appear in Spanish, French, German or Portuguese as a preview. Study content is not translated.
+- Security: full copies read PDF, Word and PowerPoint files without the internet, and unsafe PDF fonts and oversized archives are blocked.
+- Known limits: no account sync, no bundled AI model or voices, and no signed update packages.
+- Your progress format is unchanged. Older backups still restore. Download a backup before updating.
+- To go back, restore the previous app files from your saved ZIP or the .studygoat-update folder. The ZIP is about 10 MB.
+
 ## December 27, 2026
 
-Build `2026.12.27.1`.
+Build `2026.12.27.2`.
 
+- Fixed lost progress and slow studying after missing Part 107 chart questions. Saved mistakes no longer copy the large chart image, and a failed save now shows a warning.
+- Fixed shared explanation formatting so references stay readable without executing untrusted HTML.
+- Explanations keep their tables, tree drawings and literal tags, such as the circular queue and HTML tag questions.
+- Restored backups, progress codes and synced progress are checked and cleaned before use, so a changed file cannot run code in the app.
+- CISE 320 adds 11 tabletop labs with fictional evidence, specific instructor videos for its chapters and a references list.
+- Course search tolerates small spelling mistakes when an exact search finds nothing. Course numbers must still match.
+- Unified course category and search metadata to find abbreviations such as FCC and keep government and driving tracks in the correct directories.
+- Added instructor video library links and subject-specific tutoring for ethical hacking. Existing academic content and official question banks are unchanged.
+- Bundled Atkinson Hyperlegible and Lexend for offline reading and added device-font and speech-language options.
+- Added explicit offline AI and travel policies, Gemini model discovery without generating a reply, local tutor preferences, and token-free course note lookup.
+- Added manual course creation and validated JSON import so students can build a starter course without AI.
+- Added optional passphrase-encrypted progress backup for personal cloud-drive or USB storage. Automatic cross-device account sync is not included.
+- Expanded update previews and preserved existing manual and automatic update paths.
 - Preview the new version and its changes before deciding whether to update.
 - The Windows shortcut and hosted app check for updates at startup. Decline to keep studying and ask again next time.
 

@@ -64,7 +64,7 @@ function installNavigationTour(){
     const categories=view.querySelector('#courseCategories');
     if(categories)return {
       index:0,anchor:categories,title:'Choose what to study',
-      body:'Choose Classes, Certifications, or Driving Tests. The tour will follow your choice.'
+      body:'Choose Classes, Certifications, Government training prep, or Driving Tests. Search by course name, acronym or state. The tour will follow your choice.'
     };
     if(view.querySelector('#categoryCourses'))return {
       index:1,anchor:firstSection,target:view.querySelector('#courseSearch'),title:'Find your course',

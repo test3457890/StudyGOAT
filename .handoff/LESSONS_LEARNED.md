@@ -1,5 +1,9 @@
 # StudyGOAT lessons learned
 
+## Flight-test regressions
+
+An allowed font family in the dropdown is not proof the font is available offline. Bundle licensed font files and load them from the exported HTML in a network-disabled profile. Never re-escape source reference markup into visible tags: use the dedicated explanation boundary and reconstruct only known elements and HTTPS links. One course registry must be used for categories, search and organizer. Explicit AI policy must be checked before every actual request, including retry/recovery. Verify disabled cloud behavior with request counting rather than a UI label.
+
 Record a reproducible state, the cause, the fix and the verification for changes future agents may revisit.
 
 ## Button spacing after quiz feedback
@@ -50,3 +54,9 @@ For control changes, run `node tests/spacing.cjs` and `npm run test:browser`. Ad
 - Use wrapping rows for the guide launchers and both sets of drill actions. Check the open formula, selected answer, revealed feedback and next question at 320, 390, 768 and 1366 pixels with the largest built-in text size.
 - Open the standalone export with network access blocked. Its scripts are embedded by the export adapter, so a new source file must be included explicitly.
 - For the expanded topic set, enter through the public Ham Cram picker and finish each fixed drill. Check that all six questions are distinct and the deck includes every official group in that subelement. At phone width, open the official schematic and its text description at enlarged text size.
+
+## 2026-12-28 trust boundaries and test chains
+
+- Put new markup used by built-in explanations through `cleanStudyHTML`. If `explanation-safety` reports a change, extend the allowlist instead of bypassing it.
+- Every path that replaces `S` with outside data must call `normalizeProgress`. Preserve nested records: `S.bests` is stored per course.
+- List each new Playwright suite in `tests/run-browser.cjs`. The runner stops if one is missing.

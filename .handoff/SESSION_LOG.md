@@ -1,5 +1,13 @@
 # Development sessions
 
+## 2026-12-28 modernization stack
+
+Continued from the stabilization draft. Built four follow-up pull requests on top of #116 and pushed each one. After owner approval, all five were merged in order. The code scan flagged how the Python worker received its download address in #120, and that was fixed before merging. No force-push, paid service or key was used. Next action: the owner's device tests and decisions in [tasks](TASKS.md).
+
+## 2026-12-27 flight test
+
+Read main, AGENTS.md and shared handoff; prior PR #115 merged. Started a separate modernization draft instead of modifying open unrelated PRs. App code, local modules, licensed fonts, tests, changelog and authoring/roadmap documentation changed. No original course bank files or private learner data changed. Next action: push draft and verify exact-head GitHub Actions. User has not explicitly authorized production release in this session.
+
 ## 2026-12-27 portfolio updater release review
 
 User authorized merging tested updater changes into main. PR #115 code head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed full app, Windows updater and shared fixtures. Added a compressed oversized archive member regression and a live, commit-pinned GitHub archive test using only synthetic local data; updated Windows workflow. Verify the new checkpoint in Actions before merge, then check main. Existing launcher delivery remains unsigned and manual bootstrap refresh is still required.

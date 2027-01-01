@@ -1,5 +1,29 @@
 # Project state
 
+## 2026-12-28 modernization release
+
+The owner approved the release. Pull requests #116 to #120 are merged into `main` in order, ending at `fdad013`, build `2026.12.28.1`. Tests, the Windows updater checks, code scanning and the hosted page deployment passed on that commit.
+
+| Order | Pull request | Branch | Content |
+| --- | --- | --- | --- |
+| 1 | [#116](https://github.com/test3457890/StudyGOAT/pull/116) | `feat/flight-test-stabilization-2026-12-27` | Stabilization |
+| 2 | [#117](https://github.com/test3457890/StudyGOAT/pull/117) | `feat/ai-memory-retrieval-safety` | Content search, AI memory, limits, local model list |
+| 3 | [#118](https://github.com/test3457890/StudyGOAT/pull/118) | `feat/settings-accessibility-language` | Settings sections, setup, accessibility, connections, menu languages |
+| 4 | [#119](https://github.com/test3457890/StudyGOAT/pull/119) | `feat/selective-downloads-course-builder` | Smaller copies, course creation |
+| 5 | [#120](https://github.com/test3457890/StudyGOAT/pull/120) | `feat/update-preview-docs-handoff` | Build `2026.12.28.1`, offline document readers, isolated Python, documentation |
+
+Start new work from `main` on a new branch. Never force-push. Course banks, answers, IDs and the progress format did not change.
+
+New modules: `study-ai.js` (search, memory, citations), `interface-language.js` (menu words), `settings-center.js` (sections, setup, voices, connections), `course-authoring.js` (form, outline, sharing), `course-downloads.js` (smaller copies). `assets/vendor` holds the document readers.
+
+## 2026-12-28 stabilization
+
+[PR #116](https://github.com/test3457890/StudyGOAT/pull/116) on `feat/flight-test-stabilization-2026-12-27` was merged on December 28. Both failing browser suites are fixed. Explanations keep diagrams, restored progress is cleaned at one boundary (`normalizeProgress`), CISE 320 has labs and references, and course search tolerates small typos. Larger features continue in separate pull requests based on this branch.
+
+## 2026-12-27 flight-test modernization draft
+
+Branch `feat/flight-test-stabilization-2026-12-27` from main `6396f202a078d168dbd02ad2d9b8612af569c4f0`. Flight feedback led to shared explanation, course registry, offline fonts, AI routing, local tutoring memory, manual course import, encrypted progress and release-preview improvements. See [roadmap](../docs/Flight%20Test%20Roadmap.md). Existing course bank and NCVEC files unchanged. Draft only. Use `git rev-parse HEAD` for exact checkpoint. Next: verify exact draft CI; no publication without release authorization.
+
 ## 2026-12-27 portfolio updater release review
 
 PR #115 is explicitly authorized for main after verification. Exact code head `17f724f7ac78fbb54cdf1bdc176d06a5d6a12dcb` passed both StudyGOAT application and Windows updater jobs plus shared fixture CI. New tests cover the oversized-member extraction limit and a real immutable GitHub ZIP in a disposable installation, with no changes to existing course content or launcher trust model. Wait for exact-head CI before merging. Signed-package production provisioning remains separate and unresolved.

@@ -480,9 +480,21 @@ async function checkSearch(browser){
     assert.ok(await page.locator('#readingAssignments > section:visible').count()>=5);
 
     await page.evaluate(()=>{enterCourse('cs315');resources();});
-    await page.getByRole('searchbox',{name:'Search video and code topics'}).fill('heap');
+    // The page covers videos, code and references, so every course shares one label.
+    const resourceSearch=page.getByRole('searchbox',{name:'Search video and resource topics',exact:true});
+    assert.match(await page.locator('#view h2').first().innerText(),/Videos & C code/);
+    await resourceSearch.fill('heap');
     assert.ok(await page.locator('#r_heap').isVisible());
     assert.equal(await page.locator('#r_sort').isVisible(),false);
+    await page.evaluate(()=>{enterCourse('cise320');resources();});
+    assert.match(await page.locator('#view h2').first().innerText(),/Videos & resources/);
+    const resourceCards=page.locator('#view [id^="r_"]:visible');
+    const allResources=await resourceCards.count();
+    await resourceSearch.fill('wireless');
+    const matchingResources=await resourceCards.count();
+    assert.ok(matchingResources>0&&matchingResources<allResources);
+    await resourceSearch.fill('');
+    assert.equal(await resourceCards.count(),allResources);
 
     await page.evaluate(()=>{
       cs315Lab.home();
@@ -1677,14 +1689,16 @@ async function checkStudyAudio(browser){
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   const explanation=await page.locator('#view p[role="status"]').textContent();
   await page.getByRole('button',{name:'Read explanation'}).click();
-  assert.equal(await page.evaluate(()=>{
+  // Long text is spoken in parts, so read every part. Questions are random and vary in length.
+  const allSpeech=()=>page.evaluate(()=>{
     const chunks=[];
     while(speechSynthesis.current){
       chunks.push(speechSynthesis.current.text);
       speechSynthesis.finish();
     }
     return chunks.join(' ');
-  }),explanation);
+  });
+  assert.equal(await allSpeech(),explanation);
   await page.getByRole('button',{name:'Next question'}).click();
   assert.equal(await page.evaluate(()=>speechSynthesis.speaking),false);
   await page.evaluate(()=>{
@@ -1694,12 +1708,13 @@ async function checkStudyAudio(browser){
     }
   });
   await page.getByRole('button',{name:'Read review'}).first().click();
-  assert.match(await page.evaluate(()=>speechSynthesis.current.text),/Your answer: I don't know\. Correct:/);
+  assert.match(await allSpeech(),/Your answer: I don't know\. Correct:/);
   await page.evaluate(()=>window.cs315Lab.home());
   await page.getByRole('button',{name:'Cumulative final review (25)'}).click();
   await page.getByRole('button',{name:/I don't know/}).click();
   await page.getByRole('button',{name:'Read question'}).click();
-  assert.doesNotMatch(await page.evaluate(()=>speechSynthesis.current.text),/Answer recorded|Correct:/);
+  const reviewSpeech=await allSpeech();
+  assert(reviewSpeech.trim());assert.doesNotMatch(reviewSpeech,/Answer recorded|Correct:/);
   assert.equal(await page.getByRole('button',{name:'Read explanation'}).count(),0);
   await page.evaluate(()=>window.cs315Lab.home());
   await page.getByRole('button',{name:'Write C code'}).click();
@@ -1713,11 +1728,12 @@ async function checkStudyAudio(browser){
   await page.getByRole('checkbox',{name:'Written / code tracing',exact:true}).uncheck();
   await page.getByRole('button',{name:'Start practice exam'}).click();
   await page.getByRole('button',{name:'Read question'}).click();
-  assert.match(await page.evaluate(()=>speechSynthesis.current.text),/Option 1:.*Option 2:/);
-  assert.doesNotMatch(await page.evaluate(()=>speechSynthesis.current.text),/Correct choice:|You selected:/);
+  const examSpeech=await allSpeech();
+  assert.match(examSpeech,/Option 1:.*Option 2:/);
+  assert.doesNotMatch(examSpeech,/Correct choice:|You selected:/);
   for(let i=0;i<5;i++)await page.getByRole('button',{name:/I don't know/}).click();
   await page.getByRole('button',{name:'Read review'}).first().click();
-  assert.match(await page.evaluate(()=>speechSynthesis.current.text),/Your answer: I don't know\. Correct:/);
+  assert.match(await allSpeech(),/Your answer: I don't know\. Correct:/);
 
   await page.evaluate(()=>{enterCourse('technician');technicianPoolOpen();});
   await page.locator('#poolQuery').fill('T6C02');
@@ -1740,14 +1756,7 @@ async function checkStudyAudio(browser){
   await page.getByRole('button',{name:'Submit practice exam now'}).click();
   await page.locator('#poolQuestion > .card > details > summary').first().click();
   await page.getByRole('button',{name:'Read review'}).first().click();
-  const spokenReview=await page.evaluate(()=>{
-    const chunks=[];
-    while(speechSynthesis.current){
-      chunks.push(speechSynthesis.current.text);
-      speechSynthesis.finish();
-    }
-    return chunks.join(' ');
-  });
+  const spokenReview=await allSpeech();
   assert.match(spokenReview,/Published answer:/);
 
   await page.evaluate(()=>{enterCourse('cs315');window.studyUpgrades.startRecall(['sort']);});
@@ -1782,7 +1791,7 @@ async function checkStudyAudio(browser){
     assert.equal(backup.schema,'studygoat-progress-v1');
     assert.equal(backup.progress.suiteGames.played,7);
     await page.evaluate(()=>{S.suiteGames.played=9;save();});
-    await page.locator('#settingsDialog input[type="file"]').last().setInputFiles({name:'StudyGOAT Progress Backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+    await page.locator('#progressRestoreFile').setInputFiles({name:'StudyGOAT Progress Backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
     await page.getByRole('button',{name:'Restore backup and replace current progress'}).click();
     await page.waitForFunction(()=>document.querySelector('#progressRestoreResult')?.textContent.includes('Backup restored'),null,{timeout:10000});
     assert.equal(await page.evaluate(()=>S.suiteGames.played),7);

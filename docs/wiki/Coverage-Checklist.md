@@ -9,7 +9,7 @@ Catalog updated 2026-12-08. 95 built-in courses: 3 academic selectors plus 92 ca
 | --- | --- |
 | CS 315 | Nine core algorithm topics with guided examples, practice and the separate final exam lab |
 | CPSC 222 | Discrete structures, including eight FSM topics with 16 lessons and 64 original questions |
-| CISE 320 | Eleven ethical hacking chapters with 11 lessons and 44 original questions |
+| CISE 320 | Eleven ethical hacking chapters with 11 lessons, 11 tabletop labs and 44 original questions |
 
 ### Certification and licensing prep
 
