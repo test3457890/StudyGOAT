@@ -18,8 +18,8 @@ const screens={menu:()=>menu(),category:()=>openCourseCategory('certifications')
    await page.evaluate(t=>{setS('readingTheme',t);setS('calm',true)},theme);
    for(const [name,open] of Object.entries(screens)){
     await page.evaluate(open);await page.waitForTimeout(100);
-    // A theme change fades its colors. Measure after the fade, or a slow computer reads the colors halfway.
-    await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a instanceof CSSTransition).map(a=>a.finished.catch(()=>{}))));
+    // A theme change fades its colors, and one fade can start the next. Measure once none are left.
+    await page.waitForFunction(()=>!document.getAnimations().some(a=>a instanceof CSSTransition));
     const {passes,violations}=await page.evaluate(()=>axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa']}).then(r=>({passes:r.passes.length,violations:r.violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes[0].html.slice(0,160))})));
     assert.ok(passes>5,theme+' '+name+' was checked');problems.push(...violations.map(v=>theme+' '+name+': '+v));
    }
