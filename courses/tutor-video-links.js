@@ -131,7 +131,7 @@ function installTutorVideoLinks(){
     const ids=Object.keys(TOPICS).filter(id=>TOPICS[id].course===chat.course);
     const course=COURSES[chat.course];
     if(!course)return;
-    const names=ids.flatMap(id=>[...new Set([TOPICS[id].name,TOPICS[id].short,...(LESSONS[id]||[]).map(lesson=>lesson.t)])]
+    const names=ids.flatMap(id=>[...new Set([TOPICS[id].name,TOPICS[id].short,...(LESSONS[id]||[]).map(lesson=>stripH(lesson.t))])]
       .filter(Boolean).map(name=>({id,name}))).sort((a,b)=>words(b.name).length-words(a.name).length);
     const matchTopic=text=>names.find(entry=>includesPhrase(text,entry.name));
     const recent=history.slice(-5,-1).map(turn=>turn.content.slice(0,300)).join(' ');

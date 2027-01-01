@@ -1,5 +1,19 @@
 # StudyGOAT lessons learned
 
+## Stabilization, December 30
+
+| State | Cause | Fix | Verification |
+| --- | --- | --- | --- |
+| Progress gone after a reload of a `file://` page | Chromium 159 can drop localStorage for file pages. A page without StudyGOAT does it too. IndexedDB kept its data in the same runs | Second copy in IndexedDB, restored only when newer | In fresh private profiles under load, main lost progress in 559 of 1,157 reloads. The branch had 559 drops in 1,145 reloads and restored all of them |
+| Answers erased with two windows open | Each window saved its own older record | Adopt newer records through the `storage` event | `stability` |
+| Each question slower in a long session | Every opened settings page added a `voiceschanged` listener that kept about 1,600 elements | One shared listener, `onVoicesChange` | 4,320 questions: 28 ms each at the end on main, 7 ms after |
+| Sent back to the course list while studying | Late modules called `menu()` without checking the screen | Redraw only the current screen | `stability` delays each file |
+| App would not open | One saved field had the wrong shape | `repairProgress` | 281 damaged records, no errors |
+| Pages scroll sideways in WebKit only | The text of a long menu choice spills out of its box, even with `overflow:hidden` | `select{contain:paint}` | `stability` and random study in WebKit |
+| Wrong grade after changing screens | A keyboard shortcut reached the previous question | Shortcuts need a visible question | `stability` and seeded study |
+
+A listener on a long-lived object such as `speechSynthesis`, `window` or `document` must not close over a page that is redrawn. A module that loads late must check `screen` before it draws. Escape text once: `mkLesson` and catalog text already hold safe markup, so use `stripH` where plain text is needed. Playwright's WebKit cannot open any `file://` page in offline mode, so block web requests there instead.
+
 ## Flight-test regressions
 
 An allowed font family in the dropdown is not proof the font is available offline. Bundle licensed font files and load them from the exported HTML in a network-disabled profile. Never re-escape source reference markup into visible tags: use the dedicated explanation boundary and reconstruct only known elements and HTTPS links. One course registry must be used for categories, search and organizer. Explicit AI policy must be checked before every actual request, including retry/recovery. Verify disabled cloud behavior with request counting rather than a UI label.

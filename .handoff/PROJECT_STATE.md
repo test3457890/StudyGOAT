@@ -1,5 +1,14 @@
 # Project state
 
+## 2026-12-30 application-wide stabilization draft
+
+Branch `fix/app-wide-stability-2026-12-30` from main `e71d55e5385d70576527289bcc824183f1a049e3`, build `2026.12.30.1`. Find the [draft pull request](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afix%2Fapp-wide-stability-2026-12-30) for the checked commit. Not merged, deployed or released.
+
+- `StudyGOAT.html` has a `safetyCopy` of progress and built classes in IndexedDB. It is on the same device, holds no keys or chats, and is used only when the main record is missing, unreadable or older.
+- `repairProgress` replaces only the damaged parts of a saved record. `readSaved` keeps the original under `studygoat-unreadable-progress` or `studygoat-unreadable-classes`.
+- `tests/stability.cjs` has one check per defect. `tests/random-study.cjs` studies at random from a seed. Both run in Chromium with the other suites and in Firefox and WebKit in a separate job.
+- Question banks, answers, IDs and the progress format did not change.
+
 ## 2026-12-28 modernization release
 
 The owner approved the release. Pull requests #116 to #120 are merged into `main` in order, ending at `fdad013`, build `2026.12.28.1`. Tests, the Windows updater checks, code scanning and the hosted page deployment passed on that commit.
@@ -15,6 +24,11 @@ The owner approved the release. Pull requests #116 to #120 are merged into `main
 Start new work from `main` on a new branch. Never force-push. Course banks, answers, IDs and the progress format did not change.
 
 New modules: `study-ai.js` (search, memory, citations), `interface-language.js` (menu words), `settings-center.js` (sections, setup, voices, connections), `course-authoring.js` (form, outline, sharing), `course-downloads.js` (smaller copies). `assets/vendor` holds the document readers.
+
+## 2027-01-01 defensive preparedness draft repair
+
+- PR #113, branch `feat/defensive-preparedness-supplement`, original head `4f76ec356671c3e5fbb7e17b0430864560bdfd81`, synchronized with main `e71d55e5385d70576527289bcc824183f1a049e3`. The four original non-credit units, questions, drills, glossary cards and catalog separation are preserved.
+- Retains all modernization changes; adds the supplemental installer to full and smaller self-contained exports, shared test runner coverage, and updated class-directory assertions. No release or main change. See [supplement handoff](../docs/AI-HANDOFF-DEFENSIVE-PREP.md). Check exact head with `git rev-parse HEAD`.
 
 ## 2026-12-28 stabilization
 

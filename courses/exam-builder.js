@@ -79,29 +79,37 @@ function installExamBuilder(){
     if(store().session&&!store().session.submitted&&store().session.course===CC)btn(actions,'Resume saved exam',()=>{session=store().session;drawQuestion();});
   }
   function current(){const p=pool(),s=session||store().session;return p.find(q=>q.id===s?.items[s?.index]);}
-  function drawQuestion(){
+  // Banks list the correct choice first. Give each saved question its own mixed order. Answers
+  // keep their original numbers, so exams saved by earlier versions still grade the same way.
+  function optionOrder(s,q){
+    const saved=s.order?.[q.id],all=q.options.map((_,i)=>i);
+    if(Array.isArray(saved)&&saved.length===all.length&&all.every(i=>saved.includes(i)))return saved;
+    return (s.order??={})[q.id]=shuffleCopy(all);
+  }
+  function drawQuestion(moved){
     const s=session||store().session;if(!s||s.course!==CC){setup();return;}session=s;
     if(s.index>=s.items.length){results();return;}shell();const c=el('div',view);c.className='card';
-    btn(c,'Save and leave',setup);
+    btn(c,'Save and leave',()=>{if(controls.length||input){(s.drafts??={})[q.id]=selected();save();}setup();});
+    let controls=[],input,selected;
     const q=current();if(!q){el('p',c,'This question changed since your exam was saved. Start a new practice exam.');btn(c,'New exam',()=>{store().session=null;setup();});return;}
     el('p',c,'Question '+(s.index+1)+' of '+s.items.length+' · '+(TOPICS[q.topic]?.name||q.topic)+' · '+({mc:'Multiple choice',multi:'Select all that apply',typed:'Written answer'}[q.type]||q.type)).className='hint';
-    el('h2',c,q.prompt);const diagram=renderDiagram(q,c);if(q.code){const pre=el('pre',c),code=el('code',pre,q.code);pre.style.cssText='white-space:pre-wrap;overflow:auto';}
+    const heading=el('h2',c,q.prompt),diagram=renderDiagram(q,c);if(q.code){const pre=el('pre',c),code=el('code',pre,q.code);pre.style.cssText='white-space:pre-wrap;overflow:auto';}
     const saved=s.drafts?.[q.id]??s.answers[q.id],options=el('div',c);
-    let controls=[],input;
     if(q.type==='typed'){input=el('input',options);input.setAttribute('aria-label','Your written answer');input.autocomplete='off';input.style.cssText='display:block;width:100%;max-width:580px;min-height:44px';input.value=typeof saved==='string'?saved:'';}
     else {
-      q.options.forEach((choice,i)=>{const label=el('label',options);label.style.cssText='display:block;margin:8px 0;padding:8px;background:var(--reading-surface,#203555);border-radius:8px';
+      optionOrder(s,q).forEach(i=>{const choice=q.options[i],label=el('label',options);label.style.cssText='display:block;margin:8px 0;padding:8px;background:var(--reading-surface,#203555);border-radius:8px';
         const pick=el('input',label);pick.type=q.type==='multi'?'checkbox':'radio';if(q.type==='mc')pick.name='blueprintChoice';
         pick.checked=Array.isArray(saved)&&saved.includes(i);
-        controls.push(pick);el('span',label,' '+choice);
+        controls[i]=pick;el('span',label,' '+choice);
       });
     }
     window.studyUpgrades?.addReadAloud?.(c,()=>[q.prompt,diagram,q.code,
-      ...(q.options||[]).map((choice,i)=>'Option '+(i+1)+': '+choice)
+      ...(q.options?optionOrder(s,q):[]).map((i,place)=>'Option '+(place+1)+': '+q.options[i])
     ].filter(Boolean).join('. '),'Read question');
     const message=el('p',c);message.setAttribute('role','alert');
-    const selected=()=>q.type==='typed'?input.value:controls.flatMap((box,i)=>box.checked?[i]:[]);
-    const move=delta=>{s.index+=delta;store().session=s;save();drawQuestion();};
+    selected=()=>q.type==='typed'?input.value:controls.flatMap((box,i)=>box.checked?[i]:[]);
+    const move=delta=>{s.index+=delta;store().session=s;save();drawQuestion(true);};
+    options.onchange=()=>{(s.drafts??={})[q.id]=selected();store().session=s;save();};
     const clearDraft=()=>{if(s.drafts)delete s.drafts[q.id];};
     const saveAnswer=()=>{const draft=selected(),value=typeof draft==='string'?draft.trim():draft;
       if(!value.length){message.textContent='Enter or select an answer to continue.';return;}
@@ -111,6 +119,7 @@ function installExamBuilder(){
     btn(actions,s.index===s.items.length-1?'Finish and review':'Save answer and continue',saveAnswer);
     btn(c,"🤷 I don't know",()=>{s.unknown=s.unknown||{};s.unknown[q.id]=true;s.answers[q.id]=null;const answer=q.type==='typed'?q.answer:q.correct.map(i=>q.options[i]).join('; ');markQuestionForReview(q.topic,'blueprint|'+q.id,q.prompt,answer,q.why);clearDraft();move(1);});
     btn(actions,'Skip this question',()=>{clearDraft();move(1);});
+    if(moved===true){heading.tabIndex=-1;heading.focus?.();}
   }
   function isCorrect(q,answer,s){
     if(s?.overrides?.[q.id]?.accepted)return true;
@@ -134,7 +143,7 @@ function installExamBuilder(){
       if(ok)summary.className='answer-correct';
       if(q.type==='typed'){el('p',details,'Your answer: '+(s.unknown?.[q.id]?"I don't know":a||'Skipped')+'. Expected: '+q.answer+'.');}
       else if(s.unknown?.[q.id])el('p',details,"Your answer: I don't know. Correct: "+q.correct.map(i=>q.options[i]).join('; ')+'.');
-      else q.options.forEach((choice,i)=>el('p',details,(q.correct.includes(i)?'✓ Correct choice: ':'')+(Array.isArray(a)&&a.includes(i)?'You selected: ':'')+choice));
+      else optionOrder(s,q).forEach(i=>el('p',details,(q.correct.includes(i)?'✓ Correct choice: ':'')+(Array.isArray(a)&&a.includes(i)?'You selected: ':'')+q.options[i]));
       el('p',details,q.why);
       window.studyUpgrades?.addReadAloud?.(details,()=>[q.prompt,...Array.from(
         details.querySelectorAll(':scope > p'),paragraph=>paragraph.textContent
@@ -145,7 +154,8 @@ function installExamBuilder(){
       }
       const note=el('textarea',details);note.setAttribute('aria-label','Report issue with '+q.id);note.placeholder='Report an ambiguous or incorrect answer (saved privately in your progress)';note.style.cssText='display:block;width:100%;min-height:58px';
       note.value=S.questionFlags?.[q.id]?.note||'';
-      btn(details,'Save question feedback',()=>{S.questionFlags=S.questionFlags||{};S.questionFlags[q.id]={note:note.value.slice(0,500),at:Date.now(),course:CC};save();note.insertAdjacentText('afterend',' Saved privately.');});
+      const noteSaved=el('span',details);noteSaved.setAttribute('role','status');
+      btn(details,'Save question feedback',()=>{S.questionFlags=S.questionFlags||{};S.questionFlags[q.id]={note:note.value.slice(0,500),at:Date.now(),course:CC};save();noteSaved.textContent=' Saved privately. ';});
     });
   }
   const baseNav=drawNav;

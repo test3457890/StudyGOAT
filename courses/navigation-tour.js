@@ -154,6 +154,6 @@ function installNavigationTour(){
     showStep();
   }
   window.studyTour={start:startTour,stop:stopTour,get step(){return current?.index??-1}};
-  menu();
+  if(screen==='menu')menu();else drawNav(); // Never leave a course that was opened while this loaded.
 }
 installNavigationTour();

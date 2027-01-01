@@ -2,7 +2,7 @@
   "name": "studygoat",
   "private": true,
   "scripts": {
-    "test": "node tests/content.cjs && node tests/cs315-exam-lab.cjs && node tests/study-upgrades.cjs && node tests/study-suite.cjs && node tests/exam-builder.cjs && node tests/algorithm-generators.cjs && node tests/wellness-progress.cjs && node tests/cise320.cjs",
+    "test": "node tests/content.cjs && node tests/cs315-exam-lab.cjs && node tests/study-upgrades.cjs && node tests/study-suite.cjs && node tests/exam-builder.cjs && node tests/algorithm-generators.cjs && node tests/wellness-progress.cjs && node tests/cise320.cjs && node tests/defensive-preparedness.cjs",
     "test:browser": "node tests/run-browser.cjs",
     "catalog:build": "node courses/build.cjs",
     "catalog:stats": "node courses/status.cjs",
