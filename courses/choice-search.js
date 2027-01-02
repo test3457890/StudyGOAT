@@ -176,7 +176,9 @@ function installChoiceSearch(){
     const label=labelFor(select),wrapper=select.closest('label');
     const anchor=wrapper?.querySelectorAll('select').length===1?wrapper:select;
     const field=document.createElement('div');field.className='choice-search-field';
+    const focused=anchor.contains(document.activeElement)?document.activeElement:null;
     anchor.before(field);field.append(anchor);
+    focused?.focus({preventScroll:true}); // Moving a menu in the page drops its keyboard focus.
     if(inline){
       const control=addInlineSearch(field,select,select.dataset.inlineSearch||'Search '+label.toLowerCase());
       decorated.set(select,{...control,field,inline:true});

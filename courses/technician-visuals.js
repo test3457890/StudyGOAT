@@ -743,10 +743,26 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
   let autoCramToken = 0;
   let autoCramPlaying = false;
 
+  let autoCramSpoke = false;
+
   function stopAutoCram() {
     autoCramPlaying = false;
     autoCramToken++;
-    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+    if (autoCramSpoke && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+    autoCramSpoke = false;
+  }
+
+  // Opening any other screen ends playback, not only the two buttons on this screen.
+  const navBeforeAutoCram = drawNav;
+  drawNav = function() {
+    if (screen !== 'technicianautocram') stopAutoCram();
+    navBeforeAutoCram();
+  };
+
+  function autoCramVoices() {
+    if (typeof speechSynthesis === 'undefined') return [];
+    return speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith('en') &&
+      (v.localService || !offlineVoicesOnly()));
   }
 
   function openAutoCram(initialTopic = 'ALL') {
@@ -855,8 +871,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
     let revealed = true;
 
     function populateVoices() {
-      if (typeof speechSynthesis === 'undefined') return;
-      const voices = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const voices = autoCramVoices();
       if (!voices.length) return;
       const prev = voiceEl.value;
       voiceEl.innerHTML = voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
@@ -868,17 +883,29 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
       }
     }
     if (typeof speechSynthesis !== 'undefined') {
-      speechSynthesis.onvoiceschanged = populateVoices;
+      onVoicesChange(voiceEl, populateVoices);
       populateVoices();
     }
 
     function speakText(text, token) {
       return new Promise(resolve => {
-        if (token !== autoCramToken || typeof speechSynthesis === 'undefined') { resolve(false); return; }
+        if (token !== autoCramToken) { resolve(false); return; }
+        const voices = autoCramVoices();
+        // Without a chosen voice the browser can pick an online one, so offline modes need an installed voice.
+        if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined' ||
+            (offlineVoicesOnly() && !voices.length)) {
+          stopAutoCram();
+          playBtn.textContent = 'Play Auto-Cram';
+          phaseEl.textContent = 'No voice is available here. Use Next to study without sound.';
+          resolve(false);
+          return;
+        }
         speechSynthesis.cancel();
+        autoCramSpoke = true;
         const u = new SpeechSynthesisUtterance(text);
         u.rate = Number(rateEl.value);
-        const chosen = speechSynthesis.getVoices().find(v => v.name === voiceEl.value);
+        const chosen = voices.find(v => v.name === voiceEl.value) || voices[0];
+        u.lang = chosen?.lang || 'en-US';
         if (chosen) u.voice = chosen;
         u.onend = () => resolve(token === autoCramToken);
         u.onerror = () => resolve(token === autoCramToken);
@@ -902,12 +929,16 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
       flagBtn.setAttribute('aria-pressed', String(isFlagged));
       if (revealed) {
         ansBoxEl.classList.remove('is-hidden');
+        ansBoxEl.removeAttribute('role');
+        ansBoxEl.removeAttribute('tabindex');
         ansLabelEl.textContent = `Correct answer (${letter})`;
         ansTextEl.textContent = correctText;
       } else {
         ansBoxEl.classList.add('is-hidden');
+        ansBoxEl.setAttribute('role', 'button');
+        ansBoxEl.tabIndex = 0;
         ansLabelEl.textContent = 'Answer hidden';
-        ansTextEl.textContent = 'Think of the answer, or click here to reveal.';
+        ansTextEl.textContent = 'Think of the answer, then select here to reveal it.';
       }
       if (choicesToggleEl.checked) {
         choicesListEl.hidden = false;
@@ -988,6 +1019,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
     async function repeatOnce() {
       const wasPlaying = autoCramPlaying;
       stopAutoCram();
+      playBtn.textContent = 'Play Auto-Cram';
       const token = ++autoCramToken;
       const item = deck[index];
       revealed = true;
@@ -1000,6 +1032,8 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
         if (!await speakText((r === 1 ? 'Answer: ' : 'Again: ') + ans, token)) break;
         if (r < reps) await pauseMs(1100, token);
       }
+      // Another button or screen took over while the answer was read.
+      if (token !== autoCramToken) return;
       phaseEl.textContent = 'Ready';
       if (wasPlaying) runPlayback();
     }
@@ -1018,6 +1052,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
     byId('autocram-prev').onclick = () => {
       const was = autoCramPlaying;
       stopAutoCram();
+      phaseEl.textContent = 'Ready';
       if (index > 0) index--;
       revealed = !hideEl.checked;
       renderCard();
@@ -1026,6 +1061,7 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
     byId('autocram-next').onclick = () => {
       const was = autoCramPlaying;
       stopAutoCram();
+      phaseEl.textContent = 'Ready';
       if (index < deck.length - 1) index++;
       revealed = !hideEl.checked;
       renderCard();
@@ -1033,6 +1069,11 @@ function installTechnicianVisuals({poolIsCurrent, stopPoolTimer, startDrill, poo
     };
     byId('autocram-repeat').onclick = repeatOnce;
     ansBoxEl.onclick = () => { revealed = true; renderCard(); };
+    ansBoxEl.onkeydown = event => {
+      if (revealed || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      ansBoxEl.click();
+    };
     flagBtn.onclick = () => {
       const id = deck[index].id;
       if (flagged.has(id)) flagged.delete(id); else flagged.add(id);

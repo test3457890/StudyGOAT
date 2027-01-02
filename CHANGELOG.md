@@ -1,5 +1,20 @@
 # Changelog
 
+## December 30, 2026
+
+Build `2026.12.30.1`.
+
+- Fixed progress that could disappear after closing or reloading the app. A second copy on your device now puts it back if the browser loses it.
+- Studying in two windows no longer erases answers from one of them.
+- Settings no longer slows the app down over a long session.
+- A slow connection no longer sends you back to the course list while you study.
+- If part of your saved progress is damaged, the app still opens. The original is kept in your browser.
+- Fixed buttons that did nothing, repeated or blank answer choices, and quotes shown as code.
+- Fixed practice test, game and timer mistakes, including answers graded against an earlier question.
+- Topic buttons, game cards and settings work with the keyboard and keep their place.
+- Badges, links and quiz group cards are easier to read in every theme. Long names fit on small screens.
+- Your progress format and all course questions are unchanged. Older backups still restore. Download a backup before updating.
+
 ## December 28, 2026
 
 Build `2026.12.28.1`.

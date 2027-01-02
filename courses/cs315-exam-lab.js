@@ -234,8 +234,11 @@ function installCs315ExamLab() {
     ['bst','Search a BST','Write a function that returns the matching node or NULL. Test empty, root, leaf, and absent key.','Compare one branch per node: O(height).','const Node *find(const Node *p, int key) {\n    while(p && p->key!=key)\n        p=key<p->key?p->left:p->right;\n    return p;\n}']
   ];
   function state() {
-    if(!S.cs315Lab || typeof S.cs315Lab!=='object') S.cs315Lab={answers:{},drafts:{},attempts:[],session:null};
-    return S.cs315Lab;
+    if(!S.cs315Lab || typeof S.cs315Lab!=='object' || Array.isArray(S.cs315Lab)) S.cs315Lab={session:null};
+    const lab=S.cs315Lab;
+    lab.answers??={};lab.drafts??={};
+    if(!Array.isArray(lab.attempts))lab.attempts=[];
+    return lab;
   }
   function element(tag, parent, value) { const e=document.createElement(tag);if(value!==undefined)e.textContent=value;parent.appendChild(e);return e; }
   function button(parent, label, action) {const b=element('button',parent,label);b.onclick=action;return b;}

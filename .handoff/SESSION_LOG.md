@@ -1,5 +1,9 @@
 # Development sessions
 
+## 2026-12-30 application-wide stabilization
+
+Compared every change with unmodified main `e71d55e`. Read the app and its modules, ran seeded random study, damaged-data, contrast, narrow-screen, long-session and storage tests, and fixed what they found. Left open pull requests #112, #113 and #121 alone. Next action: check the exact head of the draft, then owner review.
+
 ## 2026-12-28 modernization stack
 
 Continued from the stabilization draft. Built four follow-up pull requests on top of #116 and pushed each one. After owner approval, all five were merged in order. The code scan flagged how the Python worker received its download address in #120, and that was fixed before merging. No force-push, paid service or key was used. Next action: the owner's device tests and decisions in [tasks](TASKS.md).

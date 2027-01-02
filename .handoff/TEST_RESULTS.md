@@ -1,5 +1,15 @@
 # Latest verified tests
 
+## 2026-12-30 application-wide stabilization
+
+Linux cloud container, Playwright 1.58.2 with Chromium 159: `npm run test:pool`, `npm run catalog:check`, `npm test` and all 22 browser suites passed. Firefox 146 and Playwright's WebKit each passed all 34 `stability` checks and seeded random study. Check GitHub Actions for the exact head and the Windows updater.
+
+- 466 topics, 2,295 bank questions, flashcards, lessons, the Technician pool and the CS 315 exam rows are identical to main.
+- `stability` has 34 checks. It also passed on a full exported copy. `random-study` passed on a full and a two-course copy.
+- Seeded random study: about 56,000 actions on the final code found no page errors, lost progress or unexpected requests.
+- No page scrolls sideways at 320, 360 and 390 pixels. No text is below WCAG AA contrast on the scanned pages in 3 themes.
+- Mocked or simulated: speech, local AI replies, screen sizes and touch.
+
 ## 2026-12-28 modernization stack, PR #120
 
 Commit `e9c5e49`, Linux cloud container, Playwright 1.58.2 with Chromium: `npm ci` (0 vulnerabilities), `npm test`, `npm run catalog:check`, `npm run test:pool`, the update checker tests and all 20 browser suites passed. Check GitHub Actions for the exact head of each pull request.

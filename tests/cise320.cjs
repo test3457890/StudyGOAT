@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
-const ctx={BANK:{},GLOSS:{},TOPICS:{},LESSONS:{},COURSES:{},S:{course:'cise320'},CC:'cs315',window:{},VIDS:{},SRCH:{},REFS:{},menu(){ctx.menuCalls=(ctx.menuCalls||0)+1;},BADGE:()=>'',mkLesson:x=>x,bankQ:id=>ctx.BANK[id][0]};
+const ctx={BANK:{},GLOSS:{},TOPICS:{},LESSONS:{},COURSES:{},S:{course:'cise320'},CC:'cs315',window:{},VIDS:{},SRCH:{},REFS:{},screen:'menu',menu(){ctx.menuCalls=(ctx.menuCalls||0)+1;},BADGE:()=>'',mkLesson:x=>x,bankQ:id=>ctx.BANK[id][0]};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../courses/cise320.js'),'utf8'),ctx);
 const ids=Object.keys(ctx.TOPICS);
@@ -10,6 +10,8 @@ assert.equal(ids.length,11);
 assert.deepEqual(ids,Array.from({length:11},(_,i)=>'cise320ch'+(i+1)));
 assert.equal(ctx.CC,'cise320');
 assert.equal(ctx.menuCalls,1);
+// Study that began before this file loaded stays on screen.
+ctx.screen='practice';vm.runInContext('installCise320()',ctx);assert.equal(ctx.menuCalls,1);
 assert.equal(ctx.window.CISE320.questions,44);
 for(const id of ids){
   assert.equal(ctx.TOPICS[id].course,'cise320');
