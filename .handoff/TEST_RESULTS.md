@@ -2,6 +2,9 @@
 
 ## 2026-12-30 application-wide stabilization
 
+- Release review on January 2: [Verify study programs](https://github.com/test3457890/StudyGOAT/actions/runs/52825211033) and [CodeQL](https://github.com/test3457890/StudyGOAT/actions/runs/52825206738) passed on exact PR head `39182a32fe6bbddcaba7474824c8c08bb53901fd`. Independently passed locally on Windows Edge: `npm run catalog:check`, `npm test`, `node tests/studygoat-updates.cjs`, and all 34 `node tests/stability.cjs` checks. The merge commit has the identical application tree.
+- [Pages deployment](https://github.com/test3457890/StudyGOAT/actions/runs/53311731070) passed at merge commit `7dd8ecfb685a95735c23823f174e617a3d21e616`. The hosted HTML served `2026.12.30.1`. A separate Edge context opened and reloaded the candidate with prior-version saved data and network requests blocked or served from the candidate tree. The original installed Edge app then completed Check for updates → Refresh StudyGOAT → current published version. Local comparisons of progress (excluding save timestamp), unfinished quiz records and last lesson matched before and after. No private learner records were placed in the repository.
+
 Linux cloud container, Playwright 1.58.2 with Chromium 159: `npm run test:pool`, `npm run catalog:check`, `npm test` and all 22 browser suites passed. Firefox 146 and Playwright's WebKit each passed all 34 `stability` checks and seeded random study. Check GitHub Actions for the exact head and the Windows updater.
 
 - 466 topics, 2,295 bank questions, flashcards, lessons, the Technician pool and the CS 315 exam rows are identical to main.

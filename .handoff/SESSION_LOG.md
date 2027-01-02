@@ -1,5 +1,9 @@
 # Development sessions
 
+## 2027-01-02 — Released December 30 stabilization and verified installed app update
+
+Owner authorized publication after an independent review. [PR #123](https://github.com/test3457890/StudyGOAT/pull/123) passed eight checks on `39182a32fe6bbddcaba7474824c8c08bb53901fd` and merged at `7dd8ecfb685a95735c23823f174e617a3d21e616`. Verified the Pages deployment and actual in-app upgrade from `2026.12.28.1` to `2026.12.30.1` in the existing Windows Edge profile. Verified pre-update recovery files and independently compared saved progress, unfinished quiz and last-lesson records before and after. Local catalog, unit, updater UI and 34 stabilization tests passed. Other drafts were left alone. Remaining device, accessibility and provider coverage is in [tasks](TASKS.md).
+
 ## 2026-12-30 application-wide stabilization
 
 Compared every change with unmodified main `e71d55e`. Read the app and its modules, ran seeded random study, damaged-data, contrast, narrow-screen, long-session and storage tests, and fixed what they found. Left open pull requests #112, #113 and #121 alone. Next action: check the exact head of the draft, then owner review.

@@ -2,6 +2,8 @@
 
 ## Stabilization, December 30
 
+For an installed hosted app that reports it is current, first compare its displayed version with the live Pages HTML and the deployed commit. A newer version in an open draft PR is unavailable through the published update checker. Before refreshing an existing profile, download and validate a full backup and separately preserve unfinished quiz and last-lesson storage records. The standard full backup does not contain those records. Exercise the visible update control after Pages finishes, then compare the same saved records and confirm the new version reports current. Keep private recovery files outside the repository.
+
 | State | Cause | Fix | Verification |
 | --- | --- | --- | --- |
 | Progress gone after a reload of a `file://` page | Chromium 159 can drop localStorage for file pages. A page without StudyGOAT does it too. IndexedDB kept its data in the same runs | Second copy in IndexedDB, restored only when newer | In fresh private profiles under load, main lost progress in 559 of 1,157 reloads. The branch had 559 drops in 1,145 reloads and restored all of them |
