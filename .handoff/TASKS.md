@@ -4,8 +4,9 @@
 
 - [x] Audit study modes, settings, course tools and saved data. Fix the defects found and add a check for each.
 - [x] Add seeded random study and a Firefox and WebKit job.
-- [ ] Owner: review the draft pull request and decide on the release.
-- [ ] Owner: try it on Windows, a phone and a tablet, with a screen reader and installed voices.
+- [x] Independent review, owner release approval, exact-head checks, merge and hosted deployment of PR #123.
+- [x] Verify an installed Windows Edge hosted app update from the previous release using the existing address and profile, including progress, unfinished quizzes and last-lesson preservation.
+- [ ] Test remaining Windows workflows, a phone and a tablet, a screen reader and installed voices.
 - [ ] Owner: try live Gemini and one local model.
 
 ## 2026-12-28 modernization stack

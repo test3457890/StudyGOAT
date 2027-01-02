@@ -1,8 +1,8 @@
 # Project state
 
-## 2026-12-30 application-wide stabilization draft
+## 2026-12-30 application-wide stabilization release
 
-Branch `fix/app-wide-stability-2026-12-30` from main `e71d55e5385d70576527289bcc824183f1a049e3`, build `2026.12.30.1`. Find the [draft pull request](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afix%2Fapp-wide-stability-2026-12-30) for the checked commit. Not merged, deployed or released.
+Build `2026.12.30.1` was authorized by the owner and released on January 2, 2027. [PR #123](https://github.com/test3457890/StudyGOAT/pull/123) merged exact checked head `39182a32fe6bbddcaba7474824c8c08bb53901fd` into main at `7dd8ecfb685a95735c23823f174e617a3d21e616`. [GitHub Pages](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) deployed that build. The existing Windows Edge installed hosted app successfully detected, installed and rechecked the update. Private local backups were verified before updating and the existing progress and active study records matched afterwards.
 
 - `StudyGOAT.html` has a `safetyCopy` of progress and built classes in IndexedDB. It is on the same device, holds no keys or chats, and is used only when the main record is missing, unreadable or older.
 - `repairProgress` replaces only the damaged parts of a saved record. `readSaved` keeps the original under `studygoat-unreadable-progress` or `studygoat-unreadable-classes`.
