@@ -1,5 +1,9 @@
 # Development sessions
 
+## 2027-01-02 — Future updater verification
+
+Verified remote and local main at `0fc0610075a7b67638fa29261b3d41df2abd0cbe` before starting the authorized updater follow-up. The existing Windows launcher could abort before confirmation if a same-build revision's optional REST commit description was rate-limited. Made that description optional and tested the complete same-build installation with REST unavailable. Added accepted future manual and automatic refresh regressions, including a saved quiz and progress, and a build-number check in the required verification job. Local targeted checks and an immutable live archive test passed. Application runtime and learner-data format are unchanged. Next action: verify the follow-up PR's exact head, merge and confirm main and Pages.
+
 ## 2027-01-02 — Released December 30 stabilization and verified installed app update
 
 Owner authorized publication after an independent review. [PR #123](https://github.com/test3457890/StudyGOAT/pull/123) passed eight checks on `39182a32fe6bbddcaba7474824c8c08bb53901fd` and merged at `7dd8ecfb685a95735c23823f174e617a3d21e616`. Verified the Pages deployment and actual in-app upgrade from `2026.12.28.1` to `2026.12.30.1` in the existing Windows Edge profile. Verified pre-update recovery files and independently compared saved progress, unfinished quiz and last-lesson records before and after. Local catalog, unit, updater UI and 34 stabilization tests passed. Other drafts were left alone. Remaining device, accessibility and provider coverage is in [tasks](TASKS.md).

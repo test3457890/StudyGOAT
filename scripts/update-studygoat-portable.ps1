@@ -177,8 +177,15 @@ function Get-StudyGoatPreview($App, $Revision) {
     if ($current -and [version]$latest -lt [version]$current) { return }
     $notes = @([regex]::Matches($section, '(?m)^- [^\r\n]+') | Select-Object -First 12 | ForEach-Object { $_.Value })
     if ($current -eq $latest -or !$notes.Count) {
-        $commit = Invoke-RestMethod -Uri "https://api.github.com/repos/test3457890/StudyGOAT/commits/$Revision" -TimeoutSec 5
-        $notes = @('Latest GitHub change: ' + ($commit.commit.message -split '\r?\n')[0])
+        # The immutable Git revision and changelog were already obtained. The optional
+        # commit description must not make an update depend on the unauthenticated REST quota.
+        $notes = @('GitHub revision changed. The commit description is unavailable.')
+        try {
+            $commit = Invoke-RestMethod -Uri "https://api.github.com/repos/test3457890/StudyGOAT/commits/$Revision" -TimeoutSec 5
+            if ($commit.commit.message) {
+                $notes = @('Latest GitHub change: ' + ($commit.commit.message -split '\r?\n')[0])
+            }
+        } catch { }
     }
     if (!$current) { $current = 'unknown' }
     $summary = ($notes -join "`n") -replace '[\x00-\x09\x0b-\x1f\u202a-\u202e\u2066-\u2069]', ''

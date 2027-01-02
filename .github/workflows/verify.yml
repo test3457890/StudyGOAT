@@ -11,9 +11,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      - name: Require an advancing hosted release version for runtime changes
+        if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
+        env:
+          STUDYGOAT_RELEASE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node tests/update-release-version.cjs "$STUDYGOAT_RELEASE_BASE"
       - run: npm ci --ignore-scripts
       - run: npx playwright install chromium
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils

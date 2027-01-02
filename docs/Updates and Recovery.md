@@ -13,6 +13,8 @@ Progress stays in the browser and is not part of the app files. Keep the same fo
 
 Every update message shows the installed version, the available version and the release notes. The release notes must say what changed, what was fixed, security changes, known limits, the effect on progress, the size, and how to go back. `CHANGELOG.md` and the notes inside the app must match. A test checks that.
 
+For every hosted release containing runtime changes, advance the numeric `appVersion` in `StudyGOAT.html` and update the matching release notes in `CHANGELOG.md`. The hosted update checker compares build numbers, so publishing changed files with the same number leaves installed browsers unaware of the release. The verification workflow checks that the build advances on pull requests targeting `main` and on pushes to `main`; documentation, tests and Windows-launcher-only changes can retain the hosted build number. The Windows launcher checks the immutable Git revision independently and can offer a revised launcher with the same app version even if GitHub's optional commit-description API is rate-limited.
+
 ## USB or fully offline update
 
 1. On a connected computer, download the repository ZIP from the official GitHub page.
