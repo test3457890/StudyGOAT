@@ -88,7 +88,9 @@ try {
 
     Assert-Equal '# test launcher' (Get-Content -LiteralPath (Join-Path $app 'scripts/update-studygoat-portable.ps1')) 'Updated allowlisted launcher'
     Assert-Equal $false (Test-Path -LiteralPath (Join-Path $app 'scripts/not-a-launcher.ps1')) 'Ignored unlisted script'
+    $script:denyRest = $false
     function Invoke-RestMethod($Uri, $TimeoutSec) {
+        if ($script:denyRest) { throw 'Anonymous GitHub REST rate limit fixture' }
         if ($Uri -notlike '*/compare/*') { throw 'Unexpected REST request' }
         return $script:comparison
     }
@@ -129,6 +131,25 @@ try {
     [IO.Directory]::CreateDirectory($launchCopy) | Out-Null
     $entry = Join-Path $launchCopy 'StudyGOAT.html'
     $previous = '<span id="appVersion">2026.12.16.1</span>'
+    # A same-build runtime/launcher revision still needs to update when GitHub's
+    # optional commit-description REST endpoint is unavailable.
+    $script:denyRest = $true
+    Set-Content -LiteralPath $entry -Value '<span id="appVersion">2026.12.27.1</span>'
+    [IO.Directory]::CreateDirectory((Join-Path $launchCopy '.studygoat-update')) | Out-Null
+    Set-Content -LiteralPath (Join-Path $launchCopy '.studygoat-update/revision.txt') -Value $otherRef
+    $sameBuildPreview = Get-StudyGoatPreview $launchCopy $mainRef
+    Assert-Equal "Installed: 2026.12.27.1    Available: 2026.12.27.1 (aaaaaaa)`n`nGitHub revision changed. The commit description is unavailable." $sameBuildPreview 'Same-build preview survives REST failure'
+    $script:accept = $true
+    Update-StudyGoatCopy $launchCopy -Desktop
+    Assert-Equal 1 $script:downloads 'Same-build revision installs with REST unavailable'
+    Assert-Equal $mainRef (Get-Content (Join-Path $launchCopy '.studygoat-update/revision.txt')) 'Same-build installed revision recorded'
+    $script:denyRest = $false
+    $launchCopy = Join-Path $root 'portable-next-build'
+    [IO.Directory]::CreateDirectory($launchCopy) | Out-Null
+    $entry = Join-Path $launchCopy 'StudyGOAT.html'
+    $script:prompts = 0
+    $script:downloads = 0
+    $script:accept = $false
     Set-Content -LiteralPath $entry -Value '<span id="appVersion">2027.01.01.1</span>'
     Update-StudyGoatCopy $launchCopy -Desktop
     Assert-Equal 0 $script:prompts 'Skip older releases'

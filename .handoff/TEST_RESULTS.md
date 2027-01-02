@@ -1,5 +1,11 @@
 # Latest verified tests
 
+## 2027-01-02 updater reliability follow-up
+
+- Windows Edge: `node tests/studygoat-updates.cjs` passed simulated future releases through both manual and startup approval, declined refresh, year rollover, exact progress and unfinished-quiz preservation, current/older/invalid versions, network failure and offline guidance.
+- Windows PowerShell: `tests/update-studygoat.ps1` passed a same-build newer revision when both REST comparison and commit-description calls fail, download confirmation/retry, locked-file rollback and private-backup preservation. `tests/update-studygoat-live-archive.ps1 -Revision 0fc0610075a7b67638fa29261b3d41df2abd0cbe` fetched a real immutable main ZIP, installed 48 allowlisted paths, verified hashes and preservation, then repeated the install without changes.
+- The release-version check accepted the historical December 28-to-30 release and documentation-only handoff, rejected an unchanged-build runtime change and a lower build. `npm test` and `npm run catalog:check` passed locally. GitHub CI must verify the precise follow-up head before merging.
+
 ## 2026-12-30 application-wide stabilization
 
 - Release review on January 2: [Verify study programs](https://github.com/test3457890/StudyGOAT/actions/runs/52825211033) and [CodeQL](https://github.com/test3457890/StudyGOAT/actions/runs/52825206738) passed on exact PR head `39182a32fe6bbddcaba7474824c8c08bb53901fd`. Independently passed locally on Windows Edge: `npm run catalog:check`, `npm test`, `node tests/studygoat-updates.cjs`, and all 34 `node tests/stability.cjs` checks. The merge commit has the identical application tree.

@@ -1,5 +1,9 @@
 # Project state
 
+## 2027-01-02 updater reliability follow-up
+
+Branch `fix/future-updater-verification-2027-01-02` starts from main `0fc0610075a7b67638fa29261b3d41df2abd0cbe`; see the [follow-up PR](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afix%2Ffuture-updater-verification-2027-01-02) for exact-head checks and merge status. The Windows downloaded-copy launcher can preview and install a same-build Git revision even when GitHub's optional REST commit description is unavailable. Hosted runtime releases must advance the build number; the existing required `verify` CI job now checks this on main-targeted pull requests and main pushes. The browser regression accepts simulated future builds through both manual and startup update prompts and compares saved progress and the unfinished quiz afterward. The hosted release remains `2026.12.30.1`, as its runtime files did not change.
+
 ## 2026-12-30 application-wide stabilization release
 
 Build `2026.12.30.1` was authorized by the owner and released on January 2, 2027. [PR #123](https://github.com/test3457890/StudyGOAT/pull/123) merged exact checked head `39182a32fe6bbddcaba7474824c8c08bb53901fd` into main at `7dd8ecfb685a95735c23823f174e617a3d21e616`. [GitHub Pages](https://test3457890.github.io/StudyGOAT/StudyGOAT.html) deployed that build. The existing Windows Edge installed hosted app successfully detected, installed and rechecked the update. Private local backups were verified before updating and the existing progress and active study records matched afterwards.

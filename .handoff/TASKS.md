@@ -1,5 +1,12 @@
 # Tasks
 
+## 2027-01-02 updater reliability follow-up
+
+- [x] Exercise accepted and canceled hosted updates, including startup and year rollover; compare progress and unfinished quiz records.
+- [x] Tolerate GitHub REST failures for same-build Windows revision previews; verify rollback, local backup preservation and repeated install.
+- [x] Add the release-version check to the required verification job so future hosted runtime changes must advance their build number.
+- Follow the [updater follow-up PR](https://github.com/test3457890/StudyGOAT/pulls?q=is%3Apr+head%3Afix%2Ffuture-updater-verification-2027-01-02) for exact-head CI and merge status. Confirm published Pages and local/remote main after merging.
+
 ## 2026-12-30 application-wide stabilization
 
 - [x] Audit study modes, settings, course tools and saved data. Fix the defects found and add a check for each.

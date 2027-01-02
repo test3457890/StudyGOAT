@@ -1,5 +1,9 @@
 # StudyGOAT lessons learned
 
+## Future updater verification, January 2
+
+GitHub's commit description is optional: once the launcher has the immutable revision and changelog, an anonymous REST rate-limit failure must not prevent offering the update. Test the complete accepted installation and the next check. Hosted update tests must approve a future release and reload its HTML, then confirm saved progress and unfinished quizzes still match. A changed runtime without an advanced `appVersion` cannot be discovered by the hosted checker; validate this in the required CI job while allowing documentation and launcher-only revisions to keep the hosted version.
+
 ## Stabilization, December 30
 
 For an installed hosted app that reports it is current, first compare its displayed version with the live Pages HTML and the deployed commit. A newer version in an open draft PR is unavailable through the published update checker. Before refreshing an existing profile, download and validate a full backup and separately preserve unfinished quiz and last-lesson storage records. The standard full backup does not contain those records. Exercise the visible update control after Pages finishes, then compare the same saved records and confirm the new version reports current. Keep private recovery files outside the repository.
